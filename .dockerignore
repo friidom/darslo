@@ -1,0 +1,11 @@
+node_modules
+**/node_modules
+storage
+.env
+.env.*
+content/.build
+web/dist
+server/src/generated
+.local
+.claude
+.git
