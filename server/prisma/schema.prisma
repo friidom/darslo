@@ -1,0 +1,107 @@
+// В БД — только данные пользователей. Учебный контент живёт в Git (content/) и в bundle.
+// Ссылки на контент — строковые неизменяемые ID (courseId, topicId, questionId),
+// поэтому старые попытки остаются читаемыми после обновления контента.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Анонимный пользователь (cookie). telegramId — для будущего входа через Telegram (D3).
+model User {
+  id          String          @id @default(cuid())
+  telegramId  String?         @unique
+  displayName String?
+  createdAt   DateTime        @default(now())
+  lastSeenAt  DateTime        @default(now())
+  progress    TopicProgress[]
+  attempts    Attempt[]
+  answers     Answer[]
+  reports     Report[]
+}
+
+model TopicProgress {
+  userId    String
+  courseId  String
+  topicId   String
+  readAt    DateTime?
+  updatedAt DateTime  @updatedAt
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, courseId, topicId])
+  @@index([userId, updatedAt])
+}
+
+enum AttemptMode {
+  practice
+  checkpoint
+  exam
+  diagnostic
+}
+
+model Attempt {
+  id             String      @id @default(cuid())
+  userId         String
+  courseId       String
+  mode           AttemptMode
+  /// { questionIds: string[], sections?: {id,title,points,questionIds}[] }
+  plan           Json
+  /// Версия bundle на момент попытки (историческая совместимость)
+  contentVersion String
+  startedAt      DateTime    @default(now())
+  finishedAt     DateTime?
+  score          Float?
+  maxScore       Float?
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers        Answer[]
+
+  @@index([userId, courseId, startedAt])
+}
+
+model Answer {
+  id         String   @id @default(cuid())
+  attemptId  String
+  userId     String
+  courseId   String
+  questionId String
+  topicId    String
+  response   Json
+  /// 0 / 0.5 / 1; null — развёрнутый ответ ещё не оценён (самопроверка)
+  score      Float?
+  timeMs     Int?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  attempt    Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
+  @@index([userId, courseId, topicId, createdAt])
+  @@index([courseId, questionId])
+}
+
+enum ReportStatus {
+  open
+  resolved
+  dismissed
+}
+
+/// «Сообщить об ошибке» в теме, вопросе или термине (D8).
+model Report {
+  id             String       @id @default(cuid())
+  userId         String?
+  courseId       String
+  targetType     String
+  targetId       String
+  message        String
+  contentVersion String
+  status         ReportStatus @default(open)
+  createdAt      DateTime     @default(now())
+  user           User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([courseId, targetType, targetId])
+}
