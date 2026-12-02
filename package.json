@@ -1,0 +1,38 @@
+{
+  "name": "darslo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Darslo — платформа подготовки к финальным экзаменам",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "ingest",
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "npm run content:build && concurrently -k -n server,web -c blue,green \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run content:build && npm run build -w web",
+    "typecheck": "tsc -p shared && tsc -p ingest && tsc -p server && tsc -p web && tsc -p scripts",
+    "test": "node --import tsx --test \"ingest/test/*.test.ts\" \"scripts/test/*.test.ts\"",
+    "content:build": "tsx scripts/content-build.ts",
+    "content:check": "tsx scripts/content-build.ts --check",
+    "content:prod": "tsx scripts/content-build.ts --prod",
+    "course:new": "tsx scripts/new-course.ts",
+    "ingest": "tsx ingest/src/cli.ts",
+    "db:dev": "prisma dev --name darslo --detach --config server/prisma.config.ts",
+    "db:migrate": "npm run migrate -w server",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "concurrently": "^9.2.1",
+    "prettier": "^3.6.2",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "yaml": "^2.9.1"
+  }
+}
