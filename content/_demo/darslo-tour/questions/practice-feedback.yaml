@@ -1,0 +1,37 @@
+- id: q-practice-001
+  topic: practice-feedback
+  type: single
+  prompt: 'Что происходит после ответа в режиме практики?'
+  options:
+    - { id: a, text: 'Сразу показывается разбор с объяснением' }
+    - { id: b, text: 'Ничего — результаты будут в конце семестра' }
+    - { id: c, text: 'Вопрос пропадает навсегда' }
+  answer: a
+  explanation: 'В практике разбор показывается сразу, в симуляторе экзамена — только после попытки.'
+  difficulty: 1
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }
+
+- id: q-practice-002
+  topic: practice-feedback
+  type: multi
+  prompt: 'Какие типы вопросов уже поддерживаются?'
+  options:
+    - { id: a, text: 'Один ответ' }
+    - { id: b, text: 'Несколько ответов' }
+    - { id: c, text: 'Ввод ответа' }
+    - { id: d, text: 'SQL-песочница' }
+  answer: [a, b, c]
+  explanation: 'SQL-песочница отложена на будущее; развёрнутые ответы тоже есть — с самопроверкой.'
+  difficulty: 2
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }
+
+- id: q-practice-003
+  topic: practice-feedback
+  type: open
+  prompt: 'Объясните своими словами, зачем отвечать на вопрос до того, как смотреть разбор.'
+  rubric:
+    - 'Говорит, что попытка вспомнить укрепляет память'
+    - 'Говорит, что ошибка показывает, что нужно повторить'
+  sampleAnswer: 'Когда я пытаюсь вспомнить ответ сам, материал запоминается лучше. А если ошибаюсь, сразу вижу пробел и знаю, что повторить.'
+  difficulty: 2
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }

@@ -1,0 +1,23 @@
+# ДЕМО-КУРС. Показывает возможности платформы на примере её собственных правил.
+# Учебных материалов университета здесь нет. В prod-сборку не попадает (demo: true).
+id: darslo-tour
+title: 'Демо: как готовиться с Darslo'
+shortTitle: 'Демо-тур'
+description: 'Как устроены roadmap, уроки, практика и симулятор экзамена. Учебных материалов университета здесь нет.'
+language: ru
+demo: true
+status: published
+instructors: []
+exam:
+  date: null
+  dateStatus: unverified
+  formats: [test, written]
+  durationMinutes: 10
+  notes: 'Дата намеренно не задана: так выглядит курс, пока дата экзамена не подтверждена.'
+units:
+  - id: unit-basics
+    title: 'Как устроена подготовка'
+    topics: [roadmap, lessons-and-terms]
+  - id: unit-practice
+    title: 'Практика и экзамен'
+    topics: [practice-feedback, exam-simulator]

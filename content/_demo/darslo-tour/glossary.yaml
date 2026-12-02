@@ -1,0 +1,31 @@
+# Демо-глоссарий: термины самой платформы.
+- slug: roadmap
+  term: Roadmap
+  definition: 'Упорядоченный план курса: юниты и темы в том порядке, в котором их стоит проходить перед экзаменом.'
+  translations: { ru: 'Дорожная карта', uz: 'Yoʻl xaritasi', en: 'Roadmap' }
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }
+- slug: exam-status
+  term: 'Статус темы на экзамене'
+  definition: 'Насколько подтверждено, что тема будет на экзамене: confirmed — указана в официальных требованиях, likely — вероятна по материалам курса, unverified — пока не подтверждена.'
+  translations: { ru: 'Статус темы', uz: 'Mavzu holati', en: 'Exam status' }
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }
+- slug: mastery
+  term: 'Уровень владения'
+  definition: 'Оценка по последним ответам: Изучено → Уверенно (≥70% из последних 10, минимум 4 ответа) → Освоено (≥85%, минимум 6).'
+  translations: { ru: 'Уровень владения', uz: 'Oʻzlashtirish darajasi', en: 'Mastery' }
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }
+- slug: checkpoint
+  term: 'Чекпоинт'
+  definition: 'Короткий вопрос внутри урока. Проверяет понимание сразу после объяснения, до перехода дальше.'
+  translations: { ru: 'Чекпоинт', uz: 'Nazorat savoli', en: 'Checkpoint' }
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }
+- slug: source-ref
+  term: 'Ссылка на источник'
+  definition: 'Указание на оригинальный документ и страницы, из которых взят материал. Есть у каждой одобренной темы, вопроса и термина.'
+  translations: { ru: 'Ссылка на источник', uz: 'Manbaga havola', en: 'Source reference' }
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }
+- slug: blueprint
+  term: 'Blueprint экзамена'
+  definition: 'Описание структуры экзамена: части, типы и количество вопросов, время. По нему собирается симулятор.'
+  translations: { ru: 'Структура экзамена', uz: 'Imtihon tuzilmasi', en: 'Exam blueprint' }
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }

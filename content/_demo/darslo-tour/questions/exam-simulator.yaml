@@ -1,0 +1,25 @@
+- id: q-exam-001
+  topic: exam-simulator
+  type: single
+  prompt: 'Откуда берётся структура симулятора экзамена?'
+  options:
+    - { id: a, text: 'Из blueprint, составленного по требованиям к экзамену' }
+    - { id: b, text: 'Генерируется случайно' }
+    - { id: c, text: 'Одинакова для всех курсов' }
+  answer: a
+  explanation: 'Blueprint повторяет реальный формат экзамена конкретного курса.'
+  difficulty: 1
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }
+
+- id: q-exam-002
+  topic: exam-simulator
+  type: single
+  prompt: 'Что показывают итоги симулятора?'
+  options:
+    - { id: a, text: 'Баллы по темам и список слабых тем' }
+    - { id: b, text: 'Только общий балл' }
+    - { id: c, text: 'Рейтинг среди студентов' }
+  answer: a
+  explanation: 'Итоги разбиты по темам, чтобы было понятно, к чему вернуться.'
+  difficulty: 1
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }

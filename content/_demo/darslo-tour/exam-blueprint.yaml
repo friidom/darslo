@@ -1,0 +1,15 @@
+# Демо-blueprint. У реального курса структура берётся из требований к экзамену.
+status: unverified
+durationMinutes: 10
+notes: 'Демо-структура: тестовая часть и один развёрнутый ответ.'
+sections:
+  - id: part-a
+    title: 'Часть A — тест'
+    types: [single, multi, fill]
+    count: 6
+    points: 6
+  - id: part-b
+    title: 'Часть B — развёрнутый ответ'
+    types: [open]
+    count: 1
+    points: 2

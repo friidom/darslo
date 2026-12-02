@@ -1,0 +1,25 @@
+# Курс Darslo. Создаётся командой: npm run course:new -- <course-id>
+# Главное правило: ничего не выдумывать. Всё, что не подтверждено документом, — null / unverified.
+
+id: __COURSE_ID__ # неизменяемый ID (kebab-case). После публикации не менять.
+title: 'TODO: официальное название курса из силлабуса'
+description: ''
+language: ru # язык экзамена: ru | uz | en (D4) — контент пишется на нём
+demo: false
+status: draft # draft → published (только когда есть одобренные темы)
+instructors: [] # только из официальных документов
+
+exam:
+  date: null # YYYY-MM-DD — только из официального источника
+  dateStatus: unverified # confirmed | likely | unverified
+  formats: [] # test | written | oral | practical | project | other
+  durationMinutes: null
+  notes: ''
+  sources: [] # [{ sourceId: "sha256:…", pages: "1" }] — откуда известна дата/формат
+
+# Юниты заполняются после того, как команда утвердит roadmap, предложенный по источникам.
+units: []
+# units:
+#   - id: unit-1
+#     title: 'Название раздела из силлабуса'
+#     topics: [topic-id-1, topic-id-2]

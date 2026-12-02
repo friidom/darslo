@@ -1,0 +1,26 @@
+- id: q-lessons-001
+  topic: lessons-and-terms
+  type: single
+  prompt: 'Как открыть определение термина в уроке?'
+  options:
+    - { id: a, text: 'Нажать на подчёркнутый термин' }
+    - { id: b, text: 'Найти его в конце курса' }
+    - { id: c, text: 'Определения доступны только преподавателю' }
+  answer: a
+  explanation: 'Термины подчёркнуты: нажатие открывает определение и перевод.'
+  difficulty: 1
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }
+
+- id: q-lessons-002
+  topic: lessons-and-terms
+  type: multi
+  prompt: 'Что обязательно есть у каждой одобренной темы? Отметьте все верные варианты.'
+  options:
+    - { id: a, text: 'Ссылка на источник со страницами' }
+    - { id: b, text: 'Отметка человека-ревьюера' }
+    - { id: c, text: 'Видеолекция' }
+    - { id: d, text: 'Оценка преподавателя' }
+  answer: [a, b]
+  explanation: 'Одобренный материал всегда прослеживается до источника и проверен человеком.'
+  difficulty: 2
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }

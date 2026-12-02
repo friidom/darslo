@@ -1,0 +1,34 @@
+- id: q-roadmap-001
+  topic: roadmap
+  type: single
+  prompt: 'Что означает статус темы «unverified»?'
+  options:
+    - { id: a, text: 'Тема точно будет на экзамене' }
+    - { id: b, text: 'Тема пока не подтверждена документом' }
+    - { id: c, text: 'Тема уже изучена' }
+  answer: b
+  explanation: 'unverified — подтверждения в официальных документах пока нет. Darslo не угадывает темы экзамена.'
+  difficulty: 1
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }
+
+- id: q-roadmap-002
+  topic: roadmap
+  type: fill
+  prompt: 'Сколько последних ответов учитывается при расчёте уровня владения темой? Впишите число.'
+  answer: ['10']
+  explanation: 'Учитываются последние 10 ответов: старые ошибки не тянут результат вниз вечно.'
+  difficulty: 2
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }
+
+- id: q-roadmap-003
+  topic: roadmap
+  type: single
+  prompt: 'Как считается готовность к экзамену?'
+  options:
+    - { id: a, text: 'Доля confirmed-тем на уровне «Уверенно» и выше' }
+    - { id: b, text: 'Количество прочитанных уроков' }
+    - { id: c, text: 'Время, проведённое на платформе' }
+  answer: a
+  explanation: 'Готовность растёт только от правильных ответов по подтверждённым темам.'
+  difficulty: 2
+  review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }

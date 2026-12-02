@@ -1,0 +1,12 @@
+# Глоссарий курса. Один источник для поповеров, страницы «Глоссарий» и карточек.
+# Термин в уроке: [Текст](term:slug). Перевод на ru/uz/en — где полезно (D4).
+[]
+# - slug: example-term
+#   term: 'Термин на языке экзамена'
+#   definition: 'Определение из источника, своими словами'
+#   translations: { ru: '', uz: '', en: '' }
+#   origin: ai-assisted # human | ai-assisted
+#   review: { status: draft, reviewer: null, reviewedAt: null }
+#   sources:
+#     - sourceId: 'sha256:<64 hex из sources/manifest.yaml>'
+#       pages: '4'
