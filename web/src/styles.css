@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+/* Дизайн-токены (утверждённая палитра, WCAG AA). Тёмная тема позже — через эти же переменные. */
+@theme {
+  --color-canvas: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-navy: #173b70;
+  --color-action: #1d5fb8;
+  --color-action-hover: #174c93;
+  --color-accent: #dcebf8;
+  --color-ink: #202d3d;
+  --color-muted: #5a6474;
+  --color-divider: #e8edf2;
+  --color-control: #8a95a3;
+  --color-success: #237b69;
+  --color-success-soft: #eaf6f2;
+  --color-error: #b42318;
+  --color-error-soft: #fdeceb;
+  --color-warning: #b54708;
+  --color-warning-soft: #fef3e7;
+
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Типографика урока (чтение в духе GitBook) */
+.lesson {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+.lesson > * + * {
+  margin-top: 1rem;
+}
+.lesson h2 {
+  margin-top: 2.25rem;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+.lesson h3 {
+  margin-top: 1.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.lesson ul,
+.lesson ol {
+  padding-left: 1.4rem;
+}
+.lesson ul {
+  list-style: disc;
+}
+.lesson ol {
+  list-style: decimal;
+}
+.lesson li + li {
+  margin-top: 0.35rem;
+}
+.lesson li::marker {
+  color: var(--color-control);
+}
+.lesson strong {
+  font-weight: 600;
+}
+.lesson a.ext {
+  color: var(--color-action);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lesson code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-divider);
+  border-radius: 4px;
+  padding: 0.05em 0.35em;
+}
+.lesson pre {
+  background: #f7f9fb;
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.lesson pre code {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.lesson table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.lesson th,
+.lesson td {
+  border: 1px solid var(--color-divider);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.lesson th {
+  background: var(--color-canvas);
+  font-weight: 600;
+}
+.lesson .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
