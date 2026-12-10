@@ -1,0 +1,111 @@
+# Questions: ca-splay-trees · source: Slides 14 (sha256:0408e07d…) · AI-assisted drafts, need review
+- id: q-ca-splay-trees-001
+  topic: ca-splay-trees
+  type: single
+  prompt: 'Node x is the **left child of its parent P**, and P is the **left child of the grandparent G**. Which splay step applies and how is it performed?'
+  options:
+    - { id: a, text: 'Zig: one rotation at P' }
+    - { id: b, text: 'Zig-zig: rotate at G first, then at P' }
+    - { id: c, text: 'Zig-zag: rotate at P first, then at G' }
+    - { id: d, text: 'Move-to-root: rotate at P, then at G' }
+  answer: b
+  explanation: 'Both links go the same direction, so it is zig-zig. Splaying rotates the grandparent first, then the parent — unlike move-to-root, which would rotate at P first.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0408e07dad226267ca9a77d0c86a595fe725839df8758cfec762405877831166', pages: '5-13' }]
+
+- id: q-ca-splay-trees-002
+  topic: ca-splay-trees
+  type: single
+  prompt: 'What performance guarantee does a splay tree give?'
+  options:
+    - { id: a, text: 'Worst-case O(lg n) for every single operation' }
+    - { id: b, text: 'Amortized O(lg n) per operation: M operations take O(M lg n), though one operation may take O(n)' }
+    - { id: c, text: 'O(1) for every search' }
+    - { id: d, text: 'O(n) per operation always' }
+  answer: b
+  explanation: 'Splay trees store no balance information, so a single access can walk a long path, but the total over any sequence of M operations is O(M lg n).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0408e07dad226267ca9a77d0c86a595fe725839df8758cfec762405877831166', pages: '2, 4' }]
+
+- id: q-ca-splay-trees-003
+  topic: ca-splay-trees
+  type: single
+  prompt: 'You search a splay tree for key 53, which is **not** in the tree; the search stops at node 54. What happens?'
+  options:
+    - { id: a, text: 'Nothing changes because the key was not found' }
+    - { id: b, text: 'Node 54 — the last node on the search path — is splayed to the root' }
+    - { id: c, text: 'Key 53 is inserted and splayed' }
+    - { id: d, text: 'The root is splayed' }
+  answer: b
+  explanation: 'For an unsuccessful search (and for deleting a missing key) the last node reached is splayed, so the work of the search still improves the tree.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0408e07dad226267ca9a77d0c86a595fe725839df8758cfec762405877831166', pages: '20, 25' }]
+
+- id: q-ca-splay-trees-004
+  topic: ca-splay-trees
+  type: multi
+  prompt: 'Which statements about splay-tree operations are correct? Select all that apply.'
+  options:
+    - { id: a, text: 'Insert places the key at a leaf as in a BST and then splays the new node' }
+    - { id: b, text: 'In delete-by-join, the maximum of the left tree L is splayed and the right tree R is attached as its right child' }
+    - { id: c, text: 'Splaying may break the binary-search-tree ordering' }
+    - { id: d, text: 'Splay trees suit workloads where a few keys are accessed much more often than others' }
+  answer: [a, b, d]
+  explanation: 'Rotations preserve BST order, so (c) is false. After splaying, the maximum of L has no right child, so R can be attached there. Locality of access is exactly what splay trees exploit.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0408e07dad226267ca9a77d0c86a595fe725839df8758cfec762405877831166', pages: '3-4, 18-31' }]
+
+- id: q-ca-splay-trees-005
+  topic: ca-splay-trees
+  type: open
+  prompt: 'Compare a splay tree with a red-black tree: what does each store, what guarantee does each give, and when would you prefer a splay tree?'
+  rubric:
+    - 'Red-black tree stores a colour per node and guarantees worst-case O(lg n) per operation'
+    - 'Splay tree stores no balance information; it self-adjusts by splaying the accessed node to the root'
+    - 'Splay tree gives amortized O(lg n) (M operations in O(M lg n)), not worst-case per operation'
+    - 'Prefer a splay tree when accesses have locality (a small set of hot keys: caches, routing tables)'
+  sampleAnswer: 'A red-black tree stores a colour bit per node and keeps the tree balanced with recolouring and rotations, so every operation is worst-case O(lg n). A splay tree stores nothing extra; after every access it splays the node to the root using zig, zig-zig and zig-zag steps. Its guarantee is amortized: any M operations cost O(M lg n), but a single one may cost O(n). Because recently used keys end up near the root, a splay tree is preferable when the access pattern has strong locality, such as a cache or a router''s table of recently used addresses.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0408e07dad226267ca9a77d0c86a595fe725839df8758cfec762405877831166', pages: '2-4' }]
+
+- id: q-ca-splay-trees-006
+  topic: ca-splay-trees
+  type: single
+  prompt: 'Node x is the **right child** of its parent P, and P is the **left child** of the grandparent G. Which splay step applies?'
+  options:
+    - { id: a, text: 'Zig-zig: rotate at G, then at P' }
+    - { id: b, text: 'Zig-zag: rotate at P, then at G, so x ends up above both' }
+    - { id: c, text: 'A single simple rotation at the root' }
+    - { id: d, text: 'No rotation; x is only recoloured' }
+  answer: b
+  explanation: 'A left child of a right child (or the reverse) is the zig-zag case. x is rotated up twice, P and G become its children, and the resulting subtree is lower than before, which improves balance.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0408e07dad226267ca9a77d0c86a595fe725839df8758cfec762405877831166', pages: '6-8' }]
+
+- id: q-ca-splay-trees-007
+  topic: ca-splay-trees
+  type: multi
+  prompt: 'For which situations does the lecture recommend splay trees?'
+  options:
+    - { id: a, text: 'A cache where recently used items are likely to be used again' }
+    - { id: b, text: 'Network routing, where an IP address that was used once is likely to be used again' }
+    - { id: c, text: 'Workloads where every key is equally likely and a strict O(log n) bound is needed for each single operation' }
+    - { id: d, text: 'Adaptive data compression such as adaptive Huffman coding' }
+  answer: [a, b, d]
+  explanation: 'Splay trees exploit locality of reference: frequently accessed keys move near the root. They give an amortized O(log n) bound, not a per-operation one, so c is better served by AVL or red-black trees.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0408e07dad226267ca9a77d0c86a595fe725839df8758cfec762405877831166', pages: '2-4' }]

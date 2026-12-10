@@ -1,0 +1,81 @@
+# Questions: ca-dp-knapsack · source: Slides 20 (sha256:41faedba…) · AI-assisted drafts, need review
+- id: q-ca-dp-knapsack-001
+  topic: ca-dp-knapsack
+  type: fill
+  prompt: '0/1 knapsack by DP, capacity W = 5. Items (weight, value): 1 (2, 12), 2 (1, 10), 3 (3, 20), 4 (2, 15). What is V[4, 5]? Enter a number.'
+  answer: ['37']
+  explanation: 'Last row: V[4,5] = max(V[3,5] = 32, 15 + V[3,3] = 15 + 22 = 37) = 37. Items 1, 2, 4.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41faedba6217f12b53dc3ede2f23e308a7b7ae5082dab9c46c688bdafb76dcb0', pages: '19-20' }]
+
+- id: q-ca-dp-knapsack-002
+  topic: ca-dp-knapsack
+  type: single
+  prompt: 'Which recurrence fills the 0/1 knapsack table when item i fits (j − w_i ≥ 0)?'
+  options:
+    - { id: a, text: 'V[i, j] = V[i−1, j] + v_i' }
+    - { id: b, text: 'V[i, j] = max{V[i−1, j], v_i + V[i−1, j − w_i]}' }
+    - { id: c, text: 'V[i, j] = max{V[i, j−1], v_i + V[i, j − w_i]}' }
+    - { id: d, text: 'V[i, j] = min{V[i−1, j], v_i + V[i−1, j − w_i]}' }
+  answer: b
+  explanation: 'Either skip item i (V[i−1, j]) or take it once (v_i plus the best of the first i−1 items with the remaining capacity). Option c lets an item be reused, which is the unbounded knapsack.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41faedba6217f12b53dc3ede2f23e308a7b7ae5082dab9c46c688bdafb76dcb0', pages: '21' }]
+
+- id: q-ca-dp-knapsack-003
+  topic: ca-dp-knapsack
+  type: fill
+  prompt: 'Slide exercise: capacity 5 kg, weights ⟨2, 3, 4, 5⟩, values ⟨3, 7, 2, 9⟩. What is the optimal 0/1 knapsack value? Enter a number.'
+  answer: ['10']
+  explanation: 'Items 1 and 2 weigh 2 + 3 = 5 with value 3 + 7 = 10, which beats item 4 alone (9). No other subset fits with more value.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41faedba6217f12b53dc3ede2f23e308a7b7ae5082dab9c46c688bdafb76dcb0', pages: '17' }]
+
+- id: q-ca-dp-knapsack-004
+  topic: ca-dp-knapsack
+  type: single
+  prompt: 'What are the time and space of the DP knapsack algorithm for n items and capacity W?'
+  options:
+    - { id: a, text: 'O(n log n)' }
+    - { id: b, text: 'O(2ⁿ)' }
+    - { id: c, text: 'O(nW)' }
+    - { id: d, text: 'O(n + W)' }
+  answer: c
+  explanation: 'The table has (n + 1)(W + 1) cells, each filled in O(1).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41faedba6217f12b53dc3ede2f23e308a7b7ae5082dab9c46c688bdafb76dcb0', pages: '15' }]
+
+- id: q-ca-dp-knapsack-005
+  topic: ca-dp-knapsack
+  type: single
+  prompt: 'Why does computing Fibonacci numbers with a memo dictionary turn exponential time into linear time?'
+  options:
+    - { id: a, text: 'It uses a faster formula' }
+    - { id: b, text: 'Each F(k) is computed once and later calls look it up, so the overlapping subproblems are not recomputed' }
+    - { id: c, text: 'It removes the recursion depth limit' }
+    - { id: d, text: 'It sorts the subproblems first' }
+  answer: b
+  explanation: 'Memoization trades space for speed: n stored values, each computed once.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41faedba6217f12b53dc3ede2f23e308a7b7ae5082dab9c46c688bdafb76dcb0', pages: '8-12' }]
+
+- id: q-ca-dp-knapsack-006
+  topic: ca-dp-knapsack
+  type: fill
+  prompt: 'Capacity 13; weights ⟨5, 6, 8, 4⟩, values ⟨5, 4, 7, 7⟩. What optimal value does the DP table give? Enter a number.'
+  answer: ['14']
+  explanation: 'I3 + I4 weigh 12 with value 14. Greedy by ratio picks I4, I1 for only 12.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41faedba6217f12b53dc3ede2f23e308a7b7ae5082dab9c46c688bdafb76dcb0', pages: '14,16' }]

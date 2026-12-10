@@ -1,0 +1,627 @@
+# Реестр оригинальных документов курса. Заполняется командой:
+#   npm run ingest -- add <файл или папка> --course <course-id>
+# Здесь только метаданные. Сами файлы и извлечённый текст лежат в storage/ (не в Git).
+# После добавления проверьте вручную: title, kind (+ kindConfirmed: true), publishable.
+sources:
+  - id: sha256:31768e2e547c5aa616652efe5d393610b3f5dceed36ff4c6bfa945e5efa8a056
+    title: 01- Fundamentals of Computer Algorithms
+    fileName: 01- Fundamentals of Computer Algorithms.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 2213928
+    parts: 30
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 15
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.584Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:1937f56bd1c26991908c00f553043cc40f9f198542fcea701c59cf30513f6f94
+    title: 02 -ADT and its specification
+    fileName: 02 -ADT and its specification.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 87407
+    parts: 16
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.591Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:d7f6f5668e8c723f3c92b0b291366182771d94f16d3c121d9e6dee5230223481
+    title: 03 -Asymptotic notations (v2)
+    fileName: 03 -Asymptotic notations (v2).pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 821002
+    parts: 29
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.596Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:123a4073d5475551a955d478f0f54999028069ad290ad1d7008156042b516ee6
+    title: 03 -Asymptotic notations
+    fileName: 03 -Asymptotic notations.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 811439
+    parts: 29
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.601Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:7ec78ad43df86eb0cdd0972fefcbd8225ee7eed987f123f393af43f00a39b926
+    title: 04 -Analyzing Running Times of recursive Programs
+    fileName: 04 -Analyzing Running Times of recursive Programs.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 64865
+    parts: 14
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.603Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:6798f5f55e63bf111a1c786c913ef7f86ecbd4a57ade24b9cbfa6d5364e88bc5
+    title: 05 -Masters Theorem
+    fileName: 05 -Masters_Theorem.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 50830
+    parts: 7
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.606Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:542e420a9c1602a9210bc97c1f1070673ef5e698bf92efb96fd119e8e59e47a9
+    title: 06 -Insertion Sort-IUT
+    fileName: 06 -Insertion Sort-IUT.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 146195
+    parts: 10
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 4
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.608Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:3f5dba715262655e5d9bd9c204be3d6c8937e62a707ad3af31db0029d97318d7
+    title: 07 -quicksort
+    fileName: 07 -quicksort.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 295306
+    parts: 22
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.612Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:f9a38dc657c05413412552aac76f69f0b7419d44bd5c5a26d57c01527dcc0565
+    title: 08 -merge sort
+    fileName: 08 -merge sort.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 1532826
+    parts: 20
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.617Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:bd319e162faf022b7cf6c03bda07ea67e5f636d7324020d094d48caeede4ab55
+    title: 09 -Heap sort
+    fileName: 09 -Heap sort.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 459680
+    parts: 24
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 5
+      - 6
+      - 18
+      - 23
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.623Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:fe30fa5dc672429dfa1a600b122ba1c625b32a4476d3a48029828c2773314e28
+    title: 10 -bucket n radix sort
+    fileName: 10 -bucket n radix sort.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 197807
+    parts: 31
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 2
+      - 30
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.630Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:ddb7f12ceaba9a8f025b44a245f9073eda5f05d2477f04c76344f5b14422a8b3
+    title: 11 -Amortized Analysis
+    fileName: 11 -Amortized Analysis.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 1895456
+    parts: 11
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 9
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.634Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:a2398e051f0543ee22b8895e1cf14f7bfd8c5a1997349df11a2999d65a818bb4
+    title: 12 -RED BLACK TREES
+    fileName: 12 -RED BLACK TREES.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 2784376
+    parts: 27
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 7
+      - 9
+      - 12
+      - 13
+      - 14
+      - 15
+      - 22
+      - 23
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.640Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:ea498a3cba37fcb1899fb38e34709584402d8492cb47034c8a6bd2c37a4a3654
+    title: 13 -RB Tree Deletion
+    fileName: 13 -RB Tree Deletion.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 296871
+    parts: 20
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 1
+      - 19
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.643Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:0408e07dad226267ca9a77d0c86a595fe725839df8758cfec762405877831166
+    title: 14 -Splay Trees
+    fileName: 14 -Splay Trees.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 7916318
+    parts: 34
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 1
+      - 9
+      - 14
+      - 15
+      - 16
+      - 17
+      - 28
+      - 30
+      - 32
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.653Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:b2020442ee1be12bcce041614d2d480798748e542bfa01d48a33b4c981f2a202
+    title: 15 -AUGMENTING DS
+    fileName: 15 -AUGMENTING DS.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 549786
+    parts: 30
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 19
+      - 24
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.659Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:1b79f5592847b8502b498fee1813d8b9922baf95e8475e7021ad7c1caa0ca478
+    title: 16 -Minimum Spanning Tree
+    fileName: 16 -Minimum Spanning Tree.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 1203899
+    parts: 31
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.666Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:fa8f43f9ac05b1d990b4c15dcbdd9bc5236a780621558b4e78ff0b97e69cb3eb
+    title: 17 -Greedy Method -Solving Knapsack Problem
+    fileName: 17 -Greedy Method -Solving Knapsack Problem.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 51511
+    parts: 8
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.670Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:05e017f343444f288402bec1ad4c04a6b32eab7d56fb41286145f59482e357ee
+    title: 18 -Shortest Paths - Djikstra Algorothm
+    fileName: 18 -Shortest Paths - Djikstra Algorothm.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 384481
+    parts: 26
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 8
+      - 23
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.675Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:390a4615b0bba0dff8894e5a412e715606b3f3bec7e8572067abcf29754a2d93
+    title: 19 -Bellman Ford Algorithm
+    fileName: 19 -Bellman Ford Algorithm.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 160702
+    parts: 22
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.682Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:41faedba6217f12b53dc3ede2f23e308a7b7ae5082dab9c46c688bdafb76dcb0
+    title: 20 -Dynamic Programming
+    fileName: 20 -Dynamic Programming.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 382432
+    parts: 23
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.687Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:605f0db599189df797a3658a1f56ec8d465da7cc5398ef5794c9ca6c730dafc5
+    title: 21 -Matrix Multiplication
+    fileName: 21 -Matrix Multiplication.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 3857187
+    parts: 28
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 21
+      - 23
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.694Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:354e3de278bede585a657510d305627c90ac50d7f1aa4c1dfde38d10776dad3b
+    title: syllabus-eclass-SOC3030-002
+    fileName: syllabus-eclass-SOC3030-002.md
+    mime: text/markdown
+    bytes: 4181
+    parts: 1
+    locator: file
+    kind: syllabus
+    kindConfidence: 0.85
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.699Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:1803c7cf48e103987ec2245b733eebd63e674ac0dff8ae0cd3f45ff2b5e809ad
+    title: 'Slides 26 — Floyd Warshall, all-pairs shortest path (text extracted from .ppt)'
+    fileName: 26-floyd-warshall-text-extracted-from-ppt.txt
+    mime: text/plain
+    bytes: 6218
+    parts: 1
+    locator: file
+    kind: slides
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:26:20.259Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33
+    title: 'Slides 23 — String matching: naive algorithm and KMP'
+    fileName: 23 -String matching - Naive  KMP.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 1251757
+    parts: 27
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: true
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 1
+      - 20
+      - 21
+      - 23
+    origin: local-inbox
+    addedAt: 2026-12-07T09:44:36.072Z
+    publishable: false
+    permissionNote: ""
+    notes: 'E-class 74604, downloaded 2026-12-07. Slides 1, 20, 21, 23 are images (pseudocode and worked examples); read from the embedded pictures.'
+  - id: sha256:2edf16a7d14d568de292361ce63cf2c763dd0e3222600cbb90c78d677bd76620
+    title: 'Assignment #4 (Fall 2026)'
+    fileName: "CA-Assignment #4 -Fall2026.docx"
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 37677
+    parts: 1
+    locator: section
+    kind: assignment
+    kindConfidence: 0.7
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-07T09:44:36.089Z
+    publishable: false
+    permissionNote: ""
+    notes: 'E-class 74525. Q1 Bellman-Ford on the slide graph, Q2 0/1 knapsack by dynamic programming. Used only as a signal of emphasis; its problems are not copied.'
+  - id: sha256:ab15b7e889bf8ef54f246f1f6108387c91b2b6c8f2ee3a6dc516ed20e4e6fddb
+    title: 'Final exam format — instructor whiteboard (photo by the student, 2026-12-07)'
+    fileName: Final exam format - whiteboard photo 2026-12-07.jpg
+    mime: image/jpeg
+    bytes: 262942
+    parts: 1
+    locator: image
+    kind: exam-requirements
+    kindConfidence: 0.2
+    kindConfirmed: true
+    extraction: needs-ocr
+    partsNeedingOcr:
+      - 1
+    origin: local-inbox
+    addedAt: 2026-12-07T09:48:30.261Z
+    publishable: false
+    permissionNote: ""
+    notes: 'Transcription: Final exam 25 marks, 60 min. Sec A (10 M): MCQ, 20 × 0.5 = 10. Sec B (9 M): 3 × 1 = 3 and 3 × 2 = 6. Sec C (6 M): partly hidden, appears to be 2 × 3. The labels to the left of Sec B and Sec C are cut off in the photo.'
+  - id: sha256:1203e64a5f78d144300d347aaceeb5495cc9a9617a53532f7dd24d6813b97815
+    title: "Textbook — Algorithms: Design Techniques and Analysis (Alsuwaiyel, 1999)"
+    fileName: ebook -DAA.pdf
+    mime: application/pdf
+    bytes: 2919978
+    parts: 537
+    locator: page
+    kind: textbook
+    kindConfidence: 1
+    kindConfirmed: true
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 5
+      - 16
+      - 18
+      - 74
+      - 116
+      - 152
+      - 154
+      - 174
+      - 242
+      - 244
+      - 270
+      - 288
+      - 290
+      - 292
+      - 348
+      - 362
+      - 364
+      - 384
+      - 428
+      - 430
+      - 432
+      - 472
+      - 474
+      - 476
+    origin: local-inbox
+    addedAt: 2026-12-10T03:18:04.810Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:bb1b7bbb20b70d898076fe14dc221f58eb2809873a3b28bacdb09107617ed35d
+    title: "Textbook — Introduction to Algorithms, 3rd ed. (Cormen et al.)"
+    fileName: Cormen Introduction to Algorithms.pdf
+    mime: application/pdf
+    bytes: 5726585
+    parts: 1313
+    locator: page
+    kind: textbook
+    kindConfidence: 1
+    kindConfirmed: true
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 3
+      - 13
+      - 21
+      - 23
+      - 500
+      - 788
+      - 1162
+      - 1251
+    origin: local-inbox
+    addedAt: 2026-12-10T03:18:07.892Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:00295b82ff725c52a71351a0bb1ee1bdb1584e594a62395d3fb382aefd0f4d42
+    title: "Textbook — Algorithms (Jeff Erickson, 2019; CC BY 4.0)"
+    fileName: Algorithms-JeffE.pdf
+    mime: application/pdf
+    bytes: 25055430
+    parts: 472
+    locator: page
+    kind: textbook
+    kindConfidence: 1
+    kindConfirmed: true
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 4
+      - 12
+      - 88
+      - 176
+      - 242
+      - 326
+      - 344
+      - 370
+      - 468
+      - 472
+    origin: local-inbox
+    addedAt: 2026-12-10T03:18:09.797Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:1074f5a12b4bff80f02428e29f011425cebee49f2dbef582ff297c31fa82c3b6
+    title: "Textbook — Fundamentals of Computer Algorithms (Horowitz, Sahni, Rajasekaran)"
+    fileName: fundamentalsof-computer-algorithms-by-ellis-horowitz-sartaz sahni.pdf
+    mime: application/pdf
+    bytes: 32452164
+    parts: 777
+    locator: page
+    kind: textbook
+    kindConfidence: 1
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-10T03:18:12.146Z
+    publishable: false
+    permissionNote: ""
+    notes: ""

@@ -1,0 +1,86 @@
+# Questions: ca-minimum-spanning-trees · source: Slides 16 (sha256:1b79f559…) · AI-assisted drafts, need review
+- id: q-ca-minimum-spanning-trees-001
+  topic: ca-minimum-spanning-trees
+  type: fill
+  prompt: 'Undirected graph on vertices 1–6 with edges 1–2:6, 1–3:1, 1–4:5, 2–3:5, 2–5:3, 3–4:5, 3–5:6, 3–6:4, 4–6:2, 5–6:6. What is the total weight of its minimum spanning tree? Enter a number.'
+  answer: ['15']
+  explanation: 'Kruskal: take 1–3 (1), 4–6 (2), 2–5 (3), 3–6 (4); 1–4 and 3–4 would close cycles; take 2–3 (5). 1 + 2 + 3 + 4 + 5 = 15. Prim from vertex 1 gives the same tree.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b79f5592847b8502b498fee1813d8b9922baf95e8475e7021ad7c1caa0ca478', pages: '24, 27-28' }]
+
+- id: q-ca-minimum-spanning-trees-002
+  topic: ca-minimum-spanning-trees
+  type: single
+  prompt: 'In the same graph, Prim''s algorithm starts at vertex 1. In which order are vertices extracted from the priority queue?'
+  options:
+    - { id: a, text: '1, 3, 6, 4, 2, 5' }
+    - { id: b, text: '1, 2, 3, 4, 5, 6' }
+    - { id: c, text: '1, 3, 2, 5, 6, 4' }
+    - { id: d, text: '1, 4, 6, 3, 2, 5' }
+  answer: a
+  explanation: 'After 1: keys 2:6, 3:1, 4:5 → extract 3. From 3: key[2]=5, key[5]=6, key[6]=4 → extract 6. From 6: key[4]=2 → extract 4. Then 2 (key 5), which lowers key[5] to 3 → extract 5.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b79f5592847b8502b498fee1813d8b9922baf95e8475e7021ad7c1caa0ca478', pages: '23-24' }]
+
+- id: q-ca-minimum-spanning-trees-003
+  topic: ca-minimum-spanning-trees
+  type: single
+  prompt: 'What is the running time of Kruskal''s algorithm with sorting and a union-find structure (union by rank)?'
+  options:
+    - { id: a, text: 'O(V²)' }
+    - { id: b, text: 'O(E log E), which equals O(E log V)' }
+    - { id: c, text: 'O(VE)' }
+    - { id: d, text: 'O(E + V)' }
+  answer: b
+  explanation: 'Sorting the edges costs O(E log E); the O(E) find/union operations cost O(E log V). Since E ≤ V², log E = O(log V), so the total is O(E log V).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b79f5592847b8502b498fee1813d8b9922baf95e8475e7021ad7c1caa0ca478', pages: '19' }]
+
+- id: q-ca-minimum-spanning-trees-004
+  topic: ca-minimum-spanning-trees
+  type: multi
+  prompt: 'Which statements about Kruskal and Prim are correct? Select all that apply.'
+  options:
+    - { id: a, text: 'Both are greedy algorithms' }
+    - { id: b, text: 'In Prim''s algorithm the chosen edges always form a single tree' }
+    - { id: c, text: 'Kruskal''s algorithm keeps a forest and adds the cheapest edge joining two different trees' }
+    - { id: d, text: 'Prim''s algorithm works unchanged on directed graphs' }
+  answer: [a, b, c]
+  explanation: 'Both are greedy. Prim grows one tree; Kruskal merges trees of a forest. Prim assumes a connected undirected graph; with directed edges some vertices may be unreachable from the tree.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b79f5592847b8502b498fee1813d8b9922baf95e8475e7021ad7c1caa0ca478', pages: '15-16, 20-21, 29-30' }]
+
+- id: q-ca-minimum-spanning-trees-005
+  topic: ca-minimum-spanning-trees
+  type: fill
+  prompt: 'Prim''s algorithm on a 7-vertex graph (vertices 0–6, root 0) ends with key values: key[1]=16, key[2]=12, key[3]=22, key[4]=25, key[5]=10, key[6]=14. What is the MST weight? Enter a number.'
+  answer: ['99']
+  explanation: 'Each non-root vertex''s final key is the weight of the tree edge connecting it: 16 + 12 + 22 + 25 + 10 + 14 = 99.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b79f5592847b8502b498fee1813d8b9922baf95e8475e7021ad7c1caa0ca478', pages: '25-26' }]
+
+- id: q-ca-minimum-spanning-trees-006
+  topic: ca-minimum-spanning-trees
+  type: open
+  prompt: 'Define a greedy algorithm and explain its possible drawback. Then name the graph problems from week 10–11 where greedy choices give an optimal answer.'
+  rubric:
+    - 'Greedy: a sequence of choices, each best by a short-term criterion, never undone'
+    - 'Drawback: locally cheap choices can lead to situations with unavoidable large costs, so greedy is not always optimal (e.g. 0/1 knapsack)'
+    - 'Optimal greedy examples: minimum spanning tree (Kruskal, Prim), single-source shortest paths with non-negative weights (Dijkstra), fractional knapsack'
+  sampleAnswer: 'A greedy algorithm builds a solution step by step, each time taking the option that looks best by a cheap short-term criterion, and never revisits a choice. Its risk is that a locally cheap step can force expensive steps later, so it does not always find the optimum — for example 0/1 knapsack. Greedy choices are optimal for minimum spanning trees (Kruskal and Prim), for single-source shortest paths with non-negative edge weights (Dijkstra), and for the fractional knapsack problem.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources:
+    - { sourceId: 'sha256:1b79f5592847b8502b498fee1813d8b9922baf95e8475e7021ad7c1caa0ca478', pages: '11-12' }
+    - { sourceId: 'sha256:fa8f43f9ac05b1d990b4c15dcbdd9bc5236a780621558b4e78ff0b97e69cb3eb', pages: '1-6' }

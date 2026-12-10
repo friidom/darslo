@@ -1,0 +1,338 @@
+# Glossary — Computer Algorithm (SOC3030). Definitions are AI-assisted paraphrases of the lecture slides (drafts, need review).
+# Translations: ru and uz (AI-assisted drafts, need review).
+
+- slug: asymptotic-notation
+  term: 'Asymptotic notation'
+  definition: 'Describing running time by its growth rate for large n, keeping only the highest-order term: O (upper bound), Ω (lower bound), Θ (tight bound), o and ω (strict).'
+  translations: { ru: 'асимптотическая нотация', uz: 'asimptotik notatsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d7f6f5668e8c723f3c92b0b291366182771d94f16d3c121d9e6dee5230223481', pages: '7-21' }]
+
+- slug: big-o-notation
+  term: 'Big-O notation'
+  definition: 'f(n) = O(g(n)) if there are constants c > 0 and n₀ with 0 ≤ f(n) ≤ c·g(n) for all n ≥ n₀: g is an asymptotic upper bound of f.'
+  translations: { ru: 'нотация «O большое»', uz: '«Katta O» notatsiyasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d7f6f5668e8c723f3c92b0b291366182771d94f16d3c121d9e6dee5230223481', pages: '10-11' }]
+
+- slug: master-theorem
+  term: 'Master theorem'
+  definition: 'Solves T(n) = aT(n/b) + Θ(nᵏ logᵖ n) by comparing a with bᵏ: a > bᵏ gives Θ(n^log_b a); a = bᵏ adds a log factor; a < bᵏ gives Θ(nᵏ logᵖ n) when p ≥ 0.'
+  translations: { ru: 'основная теорема (мастер-теорема)', uz: 'asosiy teorema (master-teorema)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6798f5f55e63bf111a1c786c913ef7f86ecbd4a57ade24b9cbfa6d5364e88bc5', pages: '2-6' }]
+
+- slug: divide-and-conquer
+  term: 'Divide and conquer'
+  definition: 'Design technique: split a problem into smaller instances of the same problem, solve them recursively, and combine their solutions (quicksort, merge sort, Strassen).'
+  translations: { ru: '«разделяй и властвуй»', uz: '«boʻlib tashla va hukmronlik qil» usuli' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:3f5dba715262655e5d9bd9c204be3d6c8937e62a707ad3af31db0029d97318d7', pages: '2-3' }]
+
+- slug: quicksort
+  term: 'Quicksort'
+  definition: 'Divide-and-conquer sort: PARTITION the array around a pivot, then sort both sides recursively. Θ(n log n) for balanced splits, Θ(n²) worst case (e.g. sorted input with the last element as pivot).'
+  translations: { ru: 'быстрая сортировка', uz: 'tez saralash (quicksort)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:3f5dba715262655e5d9bd9c204be3d6c8937e62a707ad3af31db0029d97318d7', pages: '4-14' }]
+
+- slug: merge-sort
+  term: 'Merge sort'
+  definition: 'Divide-and-conquer sort: split the array in halves, sort each recursively, and merge the two sorted halves in O(n). Θ(n log n) time in every case, O(n) extra space.'
+  translations: { ru: 'сортировка слиянием', uz: 'birlashtirib saralash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:f9a38dc657c05413412552aac76f69f0b7419d44bd5c5a26d57c01527dcc0565', pages: '5-11' }]
+
+- slug: heapsort
+  term: 'Heapsort'
+  definition: 'Build a max-heap in O(n), then repeatedly swap the root (maximum) with the last heap element, shrink the heap and MAX-HEAPIFY. O(n log n) time, in place.'
+  translations: { ru: 'пирамидальная сортировка', uz: 'uyum boʻyicha saralash (heapsort)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd319e162faf022b7cf6c03bda07ea67e5f636d7324020d094d48caeede4ab55', pages: '18-22' }]
+
+- slug: bucket-sort
+  term: 'Bucket sort'
+  definition: 'Non-comparison sort for keys in a known range 0..m−1: place each element into the bucket for its key, then read the buckets in order. O(m + n) time.'
+  translations: { ru: 'блочная (карманная) сортировка', uz: 'chelaklar boʻyicha saralash (bucket sort)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fe30fa5dc672429dfa1a600b122ba1c625b32a4476d3a48029828c2773314e28', pages: '7-14' }]
+
+- slug: radix-sort
+  term: 'Radix sort'
+  definition: 'Sorts by repeated stable bucket sorts on one digit at a time, starting from the rightmost digit. O(p·n) for p digits, i.e. O(n) when p is fixed.'
+  translations: { ru: 'поразрядная сортировка', uz: 'razryadli saralash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fe30fa5dc672429dfa1a600b122ba1c625b32a4476d3a48029828c2773314e28', pages: '15-26' }]
+
+- slug: stable-sort
+  term: 'Stable sort'
+  definition: 'A sort that keeps the relative order of elements with equal keys. Radix sort needs every pass to be stable.'
+  translations: { ru: 'устойчивая сортировка', uz: 'barqaror saralash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fe30fa5dc672429dfa1a600b122ba1c625b32a4476d3a48029828c2773314e28', pages: '23' }]
+
+- slug: amortized-analysis
+  term: 'Amortized analysis'
+  definition: 'Bounding the average cost per operation over a worst-case sequence of operations, without probability. Methods: aggregate, accounting, potential.'
+  translations: { ru: 'амортизационный анализ', uz: 'amortizatsion tahlil' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ddb7f12ceaba9a8f025b44a245f9073eda5f05d2477f04c76344f5b14422a8b3', pages: '2-5' }]
+
+- slug: red-black-tree
+  term: 'Red-black tree'
+  definition: 'Self-balancing BST whose nodes are red or black: the root and NIL leaves are black, a red node has black children, and every root-to-NIL path has the same number of black nodes. Height O(log n).'
+  translations: { ru: 'красно-чёрное дерево', uz: 'qizil-qora daraxt' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a2398e051f0543ee22b8895e1cf14f7bfd8c5a1997349df11a2999d65a818bb4', pages: '2,6' }]
+
+- slug: black-height
+  term: 'Black height'
+  definition: 'bh(v): the number of black (non-NIL) nodes on any downward path from node v to a NIL leaf; in a red-black tree it is the same for every such path.'
+  translations: { ru: 'чёрная высота', uz: 'qora balandlik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a2398e051f0543ee22b8895e1cf14f7bfd8c5a1997349df11a2999d65a818bb4', pages: '6' }]
+
+- slug: tree-rotation
+  term: 'Rotation (tree)'
+  definition: 'A local left or right restructuring of a BST around a node that keeps the in-order (BST) order; used to rebalance red-black, AVL and splay trees.'
+  translations: { ru: 'поворот (вращение) дерева', uz: 'daraxtni burish (rotatsiya)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a2398e051f0543ee22b8895e1cf14f7bfd8c5a1997349df11a2999d65a818bb4', pages: '8' }]
+
+- slug: augmenting-data-structure
+  term: 'Augmenting a data structure'
+  definition: 'Adding extra information to an existing data structure (e.g. a red-black tree) so it supports new operations, while keeping that information up to date during updates.'
+  translations: { ru: 'расширение (аугментация) структуры данных', uz: 'maʼlumotlar tuzilmasini kengaytirish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b2020442ee1be12bcce041614d2d480798748e542bfa01d48a33b4c981f2a202', pages: '1-30' }]
+
+- slug: order-statistic-tree
+  term: 'Order-statistic tree'
+  definition: 'A red-black tree where every node also stores the size of its subtree, so the i-th smallest element and the rank of a node can be found in O(log n).'
+  translations: { ru: 'дерево порядковой статистики', uz: 'tartib statistikasi daraxti' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b2020442ee1be12bcce041614d2d480798748e542bfa01d48a33b4c981f2a202', pages: '1-30' }]
+
+- slug: interval-tree
+  term: 'Interval tree'
+  definition: 'An augmented red-black tree of intervals keyed by their low endpoint; each node also stores the maximum high endpoint in its subtree, which lets an overlap search run in O(log n).'
+  translations: { ru: 'дерево интервалов', uz: 'intervallar daraxti' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b2020442ee1be12bcce041614d2d480798748e542bfa01d48a33b4c981f2a202', pages: '1-30' }]
+
+- slug: splay-tree
+  term: 'Splay tree'
+  definition: 'A self-adjusting BST: every access moves the accessed node to the root by rotations. Operations cost O(log n) amortized, though a single one can cost O(n).'
+  translations: { ru: 'косое (splay) дерево', uz: 'splay daraxti' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0408e07dad226267ca9a77d0c86a595fe725839df8758cfec762405877831166', pages: '1-34' }]
+
+- slug: splaying
+  term: 'Splaying'
+  definition: 'Moving the accessed node to the root of a splay tree by a series of rotation steps (zig, zig-zig, zig-zag).'
+  translations: { ru: 'операция splay (подъём узла в корень)', uz: 'splay amali (tugunni ildizga koʻtarish)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0408e07dad226267ca9a77d0c86a595fe725839df8758cfec762405877831166', pages: '1-34' }]
+
+- slug: greedy-algorithm
+  term: 'Greedy algorithm'
+  definition: 'Builds a solution by a sequence of choices, each the best by a short-term criterion, and never undoes a choice. Optimal for MST, Dijkstra and fractional knapsack, but not in general (0/1 knapsack).'
+  translations: { ru: 'жадный алгоритм', uz: 'ochkoʻz (greedy) algoritm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b79f5592847b8502b498fee1813d8b9922baf95e8475e7021ad7c1caa0ca478', pages: '1-31' }]
+
+- slug: minimum-spanning-tree
+  term: 'Minimum spanning tree (MST)'
+  definition: 'A spanning tree of a connected, weighted, undirected graph (a tree containing all vertices) with the minimum total edge weight.'
+  translations: { ru: 'минимальное остовное дерево', uz: 'minimal qamrovchi daraxt (MST)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b79f5592847b8502b498fee1813d8b9922baf95e8475e7021ad7c1caa0ca478', pages: '1-31' }]
+
+- slug: kruskal-algorithm
+  term: 'Kruskal''s algorithm'
+  definition: 'MST algorithm that keeps a forest and repeatedly adds the cheapest remaining edge that joins two different trees, skipping edges that would form a cycle.'
+  translations: { ru: 'алгоритм Краскала', uz: 'Kruskal algoritmi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b79f5592847b8502b498fee1813d8b9922baf95e8475e7021ad7c1caa0ca478', pages: '1-31' }]
+
+- slug: prim-algorithm
+  term: 'Prim''s algorithm'
+  definition: 'MST algorithm that grows a single tree from a root, always adding the cheapest edge leaving the current tree (key[v] = cheapest edge from v to the tree).'
+  translations: { ru: 'алгоритм Прима', uz: 'Prim algoritmi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b79f5592847b8502b498fee1813d8b9922baf95e8475e7021ad7c1caa0ca478', pages: '1-31' }]
+
+- slug: fractional-knapsack
+  term: 'Fractional knapsack'
+  definition: 'Knapsack problem where items may be split. Taking items greedily by value/weight ratio, and a fraction of the last one, is optimal.'
+  translations: { ru: 'дробный (непрерывный) рюкзак', uz: 'kasrli ryukzak masalasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fa8f43f9ac05b1d990b4c15dcbdd9bc5236a780621558b4e78ff0b97e69cb3eb', pages: '1-8' }]
+
+- slug: zero-one-knapsack
+  term: '0/1 knapsack'
+  definition: 'Knapsack problem where each item is taken whole or not at all. Greedy by ratio can fail; dynamic programming solves it in O(nW).'
+  translations: { ru: 'рюкзак 0/1', uz: '0/1 ryukzak masalasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41faedba6217f12b53dc3ede2f23e308a7b7ae5082dab9c46c688bdafb76dcb0', pages: '13-22' }]
+
+- slug: relaxation
+  term: 'Relaxation (edge)'
+  definition: 'RELAX(u, v, w): if d[v] > d[u] + w(u, v), set d[v] = d[u] + w(u, v) and π[v] = u. Shortest-path algorithms differ in how often and in what order they relax edges.'
+  translations: { ru: 'релаксация ребра', uz: 'qirrani relaksatsiya qilish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:05e017f343444f288402bec1ad4c04a6b32eab7d56fb41286145f59482e357ee', pages: '9-11' }]
+
+- slug: dijkstra-algorithm
+  term: 'Dijkstra''s algorithm'
+  definition: 'Single-source shortest paths for non-negative edge weights: repeatedly extract the vertex with the smallest estimate, finalize it and relax its outgoing edges. O(V²) with an array.'
+  translations: { ru: 'алгоритм Дейкстры', uz: 'Deykstra algoritmi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:05e017f343444f288402bec1ad4c04a6b32eab7d56fb41286145f59482e357ee', pages: '12-25' }]
+
+- slug: optimal-substructure
+  term: 'Optimal substructure'
+  definition: 'An optimal solution contains optimal solutions to its subproblems (e.g. every subpath of a shortest path is a shortest path). Required by greedy algorithms and dynamic programming.'
+  translations: { ru: 'оптимальная подструктура', uz: 'optimal quyi tuzilma' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:05e017f343444f288402bec1ad4c04a6b32eab7d56fb41286145f59482e357ee', pages: '7-8' }]
+
+- slug: bellman-ford-algorithm
+  term: 'Bellman-Ford algorithm'
+  definition: 'Single-source shortest paths that allows negative edges: relax every edge |V| − 1 times, then one more pass detects a negative cycle. O(VE).'
+  translations: { ru: 'алгоритм Беллмана — Форда', uz: 'Bellman — Ford algoritmi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:390a4615b0bba0dff8894e5a412e715606b3f3bec7e8572067abcf29754a2d93', pages: '2,5-6' }]
+
+- slug: negative-cycle
+  term: 'Negative cycle'
+  definition: 'A cycle whose total weight is negative. If one is reachable from the source, shortest paths are undefined because each extra loop lowers the cost.'
+  translations: { ru: 'цикл отрицательного веса', uz: 'manfiy vaznli sikl' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:390a4615b0bba0dff8894e5a412e715606b3f3bec7e8572067abcf29754a2d93', pages: '3' }]
+
+- slug: dynamic-programming
+  term: 'Dynamic programming'
+  definition: 'Solving a problem defined by a recurrence with overlapping subproblems by solving each subproblem once and storing the result (memo table or bottom-up table). "Programming" means planning.'
+  translations: { ru: 'динамическое программирование', uz: 'dinamik dasturlash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41faedba6217f12b53dc3ede2f23e308a7b7ae5082dab9c46c688bdafb76dcb0', pages: '6-9' }]
+
+- slug: memoization
+  term: 'Memoization'
+  definition: 'Top-down DP: store each subproblem''s result in a dictionary and look it up before making a recursive call, trading space for speed.'
+  translations: { ru: 'мемоизация', uz: 'memoizatsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41faedba6217f12b53dc3ede2f23e308a7b7ae5082dab9c46c688bdafb76dcb0', pages: '8,12' }]
+
+- slug: matrix-chain-multiplication
+  term: 'Matrix-chain multiplication'
+  definition: 'Choosing the parenthesization of A₁…Aₙ that minimizes scalar multiplications, by DP over M[i, j] = min over k of M[i, k] + M[k+1, j] + p_{i−1}p_k p_j. O(n³).'
+  translations: { ru: 'задача о порядке перемножения матриц', uz: 'matritsalar zanjirini koʻpaytirish masalasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:605f0db599189df797a3658a1f56ec8d465da7cc5398ef5794c9ca6c730dafc5', pages: '2,17-20' }]
+
+- slug: strassen-algorithm
+  term: 'Strassen''s algorithm'
+  definition: 'Multiplies n×n matrices with 7 recursive block multiplications and 18 additions instead of 8 multiplications: O(n^log₂7) ≈ O(n^2.807).'
+  translations: { ru: 'алгоритм Штрассена', uz: 'Shtrassen algoritmi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:605f0db599189df797a3658a1f56ec8d465da7cc5398ef5794c9ca6c730dafc5', pages: '26-27' }]
+
+- slug: all-pairs-shortest-paths
+  term: 'All-pairs shortest paths'
+  definition: 'Finding the shortest path between every pair of vertices of a graph, e.g. with Floyd-Warshall.'
+  translations: { ru: 'кратчайшие пути между всеми парами вершин', uz: 'barcha juft choʻqqilar orasidagi eng qisqa yoʻllar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1803c7cf48e103987ec2245b733eebd63e674ac0dff8ae0cd3f45ff2b5e809ad', pages: '1' }]
+
+- slug: floyd-warshall-algorithm
+  term: 'Floyd-Warshall algorithm'
+  definition: 'All-pairs shortest paths by DP: D(k)[i,j] = min(D(k−1)[i,j], D(k−1)[i,k] + D(k−1)[k,j]) for k = 1..n. Negative edges allowed, no negative cycles. O(V³) time, O(V²) space.'
+  translations: { ru: 'алгоритм Флойда — Уоршелла', uz: 'Floyd — Uorshell algoritmi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1803c7cf48e103987ec2245b733eebd63e674ac0dff8ae0cd3f45ff2b5e809ad', pages: '1' }]
+
+- slug: string-matching
+  term: 'String matching'
+  definition: 'Finding every occurrence of a pattern P[1..m] in a text T[1..n] (m ≤ n), both drawn from a finite alphabet Σ.'
+  translations: { ru: 'поиск подстроки (сопоставление строк)', uz: 'satr ichidan qidirish (satrlarni moslashtirish)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '2-3' }]
+
+- slug: valid-shift
+  term: 'Valid shift'
+  definition: 'A shift s (0 ≤ s ≤ n − m) is valid if P occurs with shift s in T, i.e. T[s+1..s+m] = P[1..m]; otherwise it is an invalid shift.'
+  translations: { ru: 'допустимый сдвиг', uz: 'yaroqli siljish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '5' }]
+
+- slug: string-prefix-suffix
+  term: 'Prefix and suffix of a string'
+  definition: 'w is a prefix of x (w ⊏ x) if x = wy for some string y; w is a suffix of x (w ⊐ x) if x = yw. A proper prefix or suffix is shorter than x.'
+  translations: { ru: 'префикс и суффикс строки', uz: 'satr prefiksi va suffiksi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '6,8' }]
+
+- slug: naive-string-matcher
+  term: 'Naive (brute-force) string matcher'
+  definition: 'Tries every shift s = 0..n − m and compares P with T[s+1..s+m]; O((n − m + 1)·m) time, because what it learns at one shift is ignored at the next.'
+  translations: { ru: 'наивный алгоритм поиска подстроки (полный перебор)', uz: 'sodda (toʻliq saralash) satr qidirish algoritmi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '9-11' }]
+
+- slug: prefix-function
+  term: 'Prefix function π'
+  definition: 'For a pattern P, π[q] is the length of the longest prefix of P that is a proper suffix of P[1..q]. Computed by COMPUTE-PREFIX-FUNCTION in Θ(m).'
+  translations: { ru: 'префикс-функция π', uz: 'prefiks funksiyasi π' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '14-23,26' }]
+
+- slug: kmp-algorithm
+  term: 'Knuth-Morris-Pratt (KMP) algorithm'
+  definition: 'String matching that never moves back in the text: on a mismatch after q matched characters it continues with q = π[q]. Θ(m) to build π plus Θ(n) to scan the text.'
+  translations: { ru: 'алгоритм Кнута — Морриса — Пратта (KMP)', uz: 'Knut — Morris — Pratt (KMP) algoritmi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '14,20-26' }]

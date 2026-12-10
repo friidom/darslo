@@ -1,0 +1,123 @@
+# Questions: ca-red-black-trees · sources: Slides 12–13 · AI-assisted drafts, need review
+- id: q-ca-red-black-trees-001
+  topic: ca-red-black-trees
+  type: single
+  prompt: 'A new red node x is inserted; its parent is red and its uncle is red. What is the fix?'
+  options:
+    - { id: a, text: 'Rotate at the grandparent and swap the colours of parent and grandparent' }
+    - { id: b, text: 'Recolour parent and uncle black and the grandparent red, then continue from the grandparent' }
+    - { id: c, text: 'Colour x black and stop' }
+    - { id: d, text: 'Rotate at the parent, then stop' }
+  answer: b
+  explanation: 'A red uncle is fixed by recolouring only; the problem may move up to the grandparent. Rotations are needed only when the uncle is black.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a2398e051f0543ee22b8895e1cf14f7bfd8c5a1997349df11a2999d65a818bb4', pages: '11,16-18' }]
+
+- id: q-ca-red-black-trees-002
+  topic: ca-red-black-trees
+  type: single
+  prompt: 'Which of these is NOT a red-black tree property?'
+  options:
+    - { id: a, text: 'The root is black' }
+    - { id: b, text: 'Both children of a red node are black' }
+    - { id: c, text: 'Every path from a node down to a NIL has the same number of black nodes' }
+    - { id: d, text: 'The heights of the two subtrees of every node differ by at most 1' }
+  answer: d
+  explanation: 'That is the AVL balance condition. Red-black trees are less strictly balanced; their height is still O(log n).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a2398e051f0543ee22b8895e1cf14f7bfd8c5a1997349df11a2999d65a818bb4', pages: '3,6' }]
+
+- id: q-ca-red-black-trees-003
+  topic: ca-red-black-trees
+  type: single
+  prompt: 'After the BST deletion step, the removed node was red. What else must be done?'
+  options:
+    - { id: a, text: 'Nothing — removing a red node breaks no property' }
+    - { id: b, text: 'Mark its replacement double black' }
+    - { id: c, text: 'Rotate at its parent' }
+    - { id: d, text: 'Recolour the root red' }
+  answer: a
+  explanation: 'Removing a red node changes no black height and cannot create two reds in a row. Double black appears only when a black node is removed without a red child to recolour.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ea498a3cba37fcb1899fb38e34709584402d8492cb47034c8a6bd2c37a4a3654', pages: '8' }]
+
+- id: q-ca-red-black-trees-004
+  topic: ca-red-black-trees
+  type: single
+  prompt: 'When would you prefer an AVL tree over a red-black tree?'
+  options:
+    - { id: a, text: 'When writes (inserts/deletes) far outnumber reads' }
+    - { id: b, text: 'When reads (searches) far outnumber writes, since AVL trees are more strictly balanced' }
+    - { id: c, text: 'When the keys are strings' }
+    - { id: d, text: 'Never; red-black trees are always faster' }
+  answer: b
+  explanation: 'AVL trees are shorter, so searches are a bit faster, but they need more rotations on updates. Red-black trees rebalance more cheaply.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a2398e051f0543ee22b8895e1cf14f7bfd8c5a1997349df11a2999d65a818bb4', pages: '3-4' }]
+
+- id: q-ca-red-black-trees-005
+  topic: ca-red-black-trees
+  type: fill
+  prompt: 'The keys 30, 20, 25 are inserted in this order into an empty red-black tree. Which key ends up at the root? Enter a number.'
+  answer: ['25']
+  explanation: '25 is a red right child of the red node 20, and 20 is the left child of 30; the uncle is NIL (black). This is the Left-Right case: rotate anticlockwise at 20, then clockwise at 30 and exchange the colours. 25 becomes the black root with red children 20 and 30.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a2398e051f0543ee22b8895e1cf14f7bfd8c5a1997349df11a2999d65a818bb4', pages: '16-21' }]
+
+- id: q-ca-red-black-trees-006
+  topic: ca-red-black-trees
+  type: single
+  prompt: 'Insertion fix-up: the uncle of x is black, the parent p is the left child of the grandparent g, and x is the right child of p. What is the first step?'
+  options:
+    - { id: a, text: 'Recolour p and the uncle black and g red' }
+    - { id: b, text: 'Rotate anticlockwise (left) at p and treat p as the new x' }
+    - { id: c, text: 'Rotate clockwise (right) at g and stop' }
+    - { id: d, text: 'Colour x black and stop' }
+  answer: b
+  explanation: 'This is the Left-Right (triangle) case. A left rotation at the parent turns it into the Left-Left (line) case, which is then fixed by a right rotation at the grandparent and a colour exchange. Recolouring alone is only for a red uncle.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a2398e051f0543ee22b8895e1cf14f7bfd8c5a1997349df11a2999d65a818bb4', pages: '17,19-21' }]
+
+- id: q-ca-red-black-trees-007
+  topic: ca-red-black-trees
+  type: multi
+  prompt: 'Which statements about left and right rotations are true?'
+  options:
+    - { id: a, text: 'A rotation keeps the BST property: the in-order sequence of the subtrees and keys stays the same' }
+    - { id: b, text: 'Left-Rotate(T, x) makes the right child y of x the new root of that subtree, with x as the left child of y' }
+    - { id: c, text: 'A rotation recolours the two nodes it moves' }
+    - { id: d, text: 'A rotation can remove a key from the tree' }
+  answer: [a, b]
+  explanation: 'Rotations only rearrange pointers; the order A x B y C is preserved. Colours are changed by separate steps of the fix-up, and no key is added or removed.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a2398e051f0543ee22b8895e1cf14f7bfd8c5a1997349df11a2999d65a818bb4', pages: '8' }]
+
+- id: q-ca-red-black-trees-008
+  topic: ca-red-black-trees
+  type: single
+  prompt: 'Deletion: a double-black (DB) node has a black sibling, and both children of the sibling are black. What does the lecture say to do?'
+  options:
+    - { id: a, text: 'Swap the colours of the parent and the sibling and rotate the parent towards DB' }
+    - { id: b, text: 'Remove DB, add the extra black to the parent (red becomes black, black becomes double black) and colour the sibling red' }
+    - { id: c, text: 'Rotate the sibling away from DB' }
+    - { id: d, text: 'Nothing; the tree is already valid' }
+  answer: b
+  explanation: 'This is case 3(3). The extra black moves up to the parent. If the parent was black it becomes double black, and the cases are applied again from there. Option a is the red-sibling case 3(2).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ea498a3cba37fcb1899fb38e34709584402d8492cb47034c8a6bd2c37a4a3654', pages: '8' }]

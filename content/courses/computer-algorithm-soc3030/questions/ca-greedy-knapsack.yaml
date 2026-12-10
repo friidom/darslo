@@ -1,0 +1,92 @@
+# Questions: ca-greedy-knapsack · source: Slides 17 (sha256:fa8f43f9…) · AI-assisted drafts, need review
+- id: q-ca-greedy-knapsack-001
+  topic: ca-greedy-knapsack
+  type: fill
+  prompt: 'Fractional knapsack, capacity 60 kg. Items (weight, value): I1 (5, 30), I2 (10, 20), I3 (20, 100), I4 (30, 90), I5 (40, 160). What is the maximum total value? Enter a number.'
+  answer: ['270']
+  explanation: 'Ratios: I1 6, I3 5, I5 4, I4 3, I2 2. Take I1 and I3 (25 kg, value 130), then 35/40 of I5 (value 140): 270. Greedy by ratio is optimal for fractional knapsack.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fa8f43f9ac05b1d990b4c15dcbdd9bc5236a780621558b4e78ff0b97e69cb3eb', pages: '6' }]
+
+- id: q-ca-greedy-knapsack-002
+  topic: ca-greedy-knapsack
+  type: single
+  prompt: 'Same items, but **0/1** knapsack (capacity 60). Greedy by value/weight picks I1, I3, I4 for value 220. What is the optimal value?'
+  options:
+    - { id: a, text: '220 — greedy is optimal' }
+    - { id: b, text: '260 (I3 + I5)' }
+    - { id: c, text: '270' }
+    - { id: d, text: '250 (I1 + I4 + I2 + I3)' }
+  answer: b
+  explanation: 'I3 + I5 weigh exactly 60 kg with value 260 > 220. Items cannot be split, so the greedy ratio rule is not optimal for 0/1 knapsack. (270 needs a fraction of I5; option d weighs 65 kg.)'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fa8f43f9ac05b1d990b4c15dcbdd9bc5236a780621558b4e78ff0b97e69cb3eb', pages: '5' }]
+
+- id: q-ca-greedy-knapsack-003
+  topic: ca-greedy-knapsack
+  type: fill
+  prompt: 'Fractional knapsack, capacity 50 kg. Items (weight, value): I1 (5, 20), I2 (15, 20), I3 (20, 10), I4 (30, 90), I5 (20, 100). What is the maximum total value? Enter a number.'
+  answer: ['195']
+  explanation: 'Ratios: I5 5, I1 4, I4 3, I2 1.33, I3 0.5. Take I5 and I1 (25 kg, value 120), then 25/30 of I4 (value 75): 195.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fa8f43f9ac05b1d990b4c15dcbdd9bc5236a780621558b4e78ff0b97e69cb3eb', pages: '7' }]
+
+- id: q-ca-greedy-knapsack-004
+  topic: ca-greedy-knapsack
+  type: fill
+  prompt: 'Same items as the previous question (capacity 50), but **0/1** knapsack. What is the optimal value? Enter a number.'
+  answer: ['190']
+  explanation: 'Greedy takes I5, I1, skips I4 (55 kg), takes I2 → value 140. The optimum is I4 + I5: exactly 50 kg, value 190.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fa8f43f9ac05b1d990b4c15dcbdd9bc5236a780621558b4e78ff0b97e69cb3eb', pages: '7' }]
+
+- id: q-ca-greedy-knapsack-005
+  topic: ca-greedy-knapsack
+  type: fill
+  prompt: 'Fractional knapsack, capacity 25 kg. Items (weight, value): A (10, 60), B (20, 100), C (15, 45). What is the maximum total value? Enter a number.'
+  answer: ['135']
+  explanation: 'Ratios: A = 6, B = 5, C = 3. Take all of A (10 kg, 60). 15 kg are left, so take 15/20 of B for 0.75 · 100 = 75. Total 60 + 75 = 135.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fa8f43f9ac05b1d990b4c15dcbdd9bc5236a780621558b4e78ff0b97e69cb3eb', pages: '4,6' }]
+
+- id: q-ca-greedy-knapsack-006
+  topic: ca-greedy-knapsack
+  type: single
+  prompt: 'In the previous question (capacity 25; A (10, 60), B (20, 100), C (15, 45)), which item is taken only partly?'
+  options:
+    - { id: a, text: 'A, half of it' }
+    - { id: b, text: 'B, three quarters of it' }
+    - { id: c, text: 'C, all of it' }
+    - { id: d, text: 'No item is split' }
+  answer: b
+  explanation: 'Greedy takes items by decreasing value/weight. A fits completely; B is next but only 15 of its 20 kg fit, so 3/4 of B is taken. C is never reached.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fa8f43f9ac05b1d990b4c15dcbdd9bc5236a780621558b4e78ff0b97e69cb3eb', pages: '4,6' }]
+
+- id: q-ca-greedy-knapsack-007
+  topic: ca-greedy-knapsack
+  type: multi
+  prompt: 'Which statements describe the greedy method as presented in the lecture?'
+  options:
+    - { id: a, text: 'At each step it makes the choice that is best by a short-term criterion' }
+    - { id: b, text: 'Once a choice is made, it is not undone' }
+    - { id: c, text: 'It always finds the optimal solution of the 0/1 knapsack problem' }
+    - { id: d, text: 'Cheap short-term choices can lead to a situation where large costs later cannot be avoided' }
+  answer: [a, b, d]
+  explanation: 'Greedy never revisits a choice, which is also its drawback. For fractional knapsack the ratio rule is optimal; for 0/1 knapsack it can miss the best answer (in the lecture example greedy gets 220 while 260 is possible).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fa8f43f9ac05b1d990b4c15dcbdd9bc5236a780621558b4e78ff0b97e69cb3eb', pages: '2,5-6' }]

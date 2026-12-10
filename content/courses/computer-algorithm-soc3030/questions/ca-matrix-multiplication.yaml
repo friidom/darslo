@@ -1,0 +1,81 @@
+# Questions: ca-matrix-multiplication · source: Slides 21 (sha256:605f0db5…) · AI-assisted drafts, need review
+- id: q-ca-matrix-multiplication-001
+  topic: ca-matrix-multiplication
+  type: fill
+  prompt: 'A is 10×100, B is 100×5, C is 5×50. What is the minimum number of scalar multiplications needed to compute ABC? Enter a number.'
+  answer: ['7500']
+  explanation: '(AB)C = 10·100·5 + 10·5·50 = 5000 + 2500 = 7500. A(BC) = 100·5·50 + 10·100·50 = 75 000.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:605f0db599189df797a3658a1f56ec8d465da7cc5398ef5794c9ca6c730dafc5', pages: '2' }]
+
+- id: q-ca-matrix-multiplication-002
+  topic: ca-matrix-multiplication
+  type: fill
+  prompt: 'Sizes 2×3, 3×2, 2×2, 2×3, 3×2, 2×2 for A1…A6. The optimal sequence is (A1((A2A3)A4))(A5A6). What is its total cost in scalar multiplications? Enter a number.'
+  answer: ['72']
+  explanation: 'A2A3: 3·2·2 = 12 (3×2). (A2A3)A4: 3·2·3 = 18 (3×3). A1(…): 2·3·3 = 18 (2×3). A5A6: 3·2·2 = 12 (3×2). Final: 2·3·2 = 12. Total 72.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:605f0db599189df797a3658a1f56ec8d465da7cc5398ef5794c9ca6c730dafc5', pages: '19-20' }]
+
+- id: q-ca-matrix-multiplication-003
+  topic: ca-matrix-multiplication
+  type: single
+  prompt: 'A is 2×3, B is 3×2, C is 2×4. Which order is optimal and what does it cost?'
+  options:
+    - { id: a, text: '(AB)C, 28 multiplications' }
+    - { id: b, text: 'A(BC), 48 multiplications' }
+    - { id: c, text: '(AB)C, 48 multiplications' }
+    - { id: d, text: 'Both orders cost the same' }
+  answer: a
+  explanation: '(AB)C = 2·3·2 + 2·2·4 = 12 + 16 = 28. A(BC) = 3·2·4 + 2·3·4 = 24 + 24 = 48.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:605f0db599189df797a3658a1f56ec8d465da7cc5398ef5794c9ca6c730dafc5', pages: '17' }]
+
+- id: q-ca-matrix-multiplication-004
+  topic: ca-matrix-multiplication
+  type: fill
+  prompt: 'The optimal sequence for A1…A5 is (A1(A2A3))(A4A5). What is the split point k stored for M[1, 5]? Enter a number.'
+  answer: ['3']
+  explanation: 'The outermost split is (A1 A2 A3)(A4 A5), i.e. after A3, so k = 3.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:605f0db599189df797a3658a1f56ec8d465da7cc5398ef5794c9ca6c730dafc5', pages: '18-19' }]
+
+- id: q-ca-matrix-multiplication-005
+  topic: ca-matrix-multiplication
+  type: single
+  prompt: 'How many block multiplications does Strassen''s method use per level, and what is its running time?'
+  options:
+    - { id: a, text: '8 multiplications, O(n³)' }
+    - { id: b, text: '7 multiplications, O(n^2.807)' }
+    - { id: c, text: '7 multiplications, O(n² log n)' }
+    - { id: d, text: '6 multiplications, O(n^2.5)' }
+  answer: b
+  explanation: 'Strassen trades one multiplication for more additions (18): T(n) = 7T(n/2) + cn² = O(n^log₂7) ≈ O(n^2.807).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:605f0db599189df797a3658a1f56ec8d465da7cc5398ef5794c9ca6c730dafc5', pages: '26-27' }]
+
+- id: q-ca-matrix-multiplication-006
+  topic: ca-matrix-multiplication
+  type: single
+  prompt: 'Plain divide and conquer splits n×n matrices into four n/2 × n/2 blocks and recursively computes 8 block products. What is its running time?'
+  options:
+    - { id: a, text: 'O(n²)' }
+    - { id: b, text: 'O(n² log n)' }
+    - { id: c, text: 'O(n³)' }
+    - { id: d, text: 'O(n^2.807)' }
+  answer: c
+  explanation: 'T(n) = 8T(n/2) + cn² solves to O(n^log₂8) = O(n³) — no better than the standard method.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:605f0db599189df797a3658a1f56ec8d465da7cc5398ef5794c9ca6c730dafc5', pages: '22-25' }]

@@ -1,0 +1,128 @@
+# Questions: ca-linear-sorting-amortized · sources: Slides 10–11 · AI-assisted drafts, need review
+- id: q-ca-linear-sorting-amortized-001
+  topic: ca-linear-sorting-amortized
+  type: single
+  prompt: 'Radix sort on 12 58 37 64 52 36 99 63 18 9 20 88 47. Which number is first in the list after the first pass?'
+  options:
+    - { id: a, text: '9 — the smallest number' }
+    - { id: b, text: '12 — the first input number' }
+    - { id: c, text: '20 — the only number whose units digit is 0' }
+    - { id: d, text: '18 — the smallest tens digit with a one' }
+  answer: c
+  explanation: 'Pass 1 buckets by the rightmost (units) digit. Bucket 0 holds only 20, so the list starts 20 12 52 63 64 … Pass 2 (tens digit) then gives the sorted list starting with 9.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fe30fa5dc672429dfa1a600b122ba1c625b32a4476d3a48029828c2773314e28', pages: '17-22' }]
+
+- id: q-ca-linear-sorting-amortized-002
+  topic: ca-linear-sorting-amortized
+  type: single
+  prompt: 'Why must every bucket-sort pass inside radix sort be stable?'
+  options:
+    - { id: a, text: 'To keep memory use at 10 buckets' }
+    - { id: b, text: 'So that elements with equal current digits keep the order produced by the earlier (less significant) passes' }
+    - { id: c, text: 'Because unstable sorts are slower than O(n)' }
+    - { id: d, text: 'It does not need to be stable' }
+  answer: b
+  explanation: 'Ties on the current digit must stay ordered by the lower digits sorted earlier; an unstable pass would undo that work.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fe30fa5dc672429dfa1a600b122ba1c625b32a4476d3a48029828c2773314e28', pages: '23' }]
+
+- id: q-ca-linear-sorting-amortized-003
+  topic: ca-linear-sorting-amortized
+  type: single
+  prompt: 'A stack supports PUSH, POP and MULTIPOP(S, k). What is the amortized cost per operation over any sequence of n operations?'
+  options:
+    - { id: a, text: 'O(1)' }
+    - { id: b, text: 'O(log n)' }
+    - { id: c, text: 'O(n), because MULTIPOP can pop n elements' }
+    - { id: d, text: 'O(n²)' }
+  answer: a
+  explanation: 'Each element can be popped at most once after being pushed. Charging PUSH 2 and POP/MULTIPOP 0 covers the actual cost: total ≤ 2n, so 2n / n = O(1) per operation.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ddb7f12ceaba9a8f025b44a245f9073eda5f05d2477f04c76344f5b14422a8b3', pages: '11' }]
+
+- id: q-ca-linear-sorting-amortized-004
+  topic: ca-linear-sorting-amortized
+  type: single
+  prompt: 'How does amortized analysis differ from average-case analysis?'
+  options:
+    - { id: a, text: 'Amortized analysis averages over random inputs' }
+    - { id: b, text: 'Amortized analysis bounds the average cost per operation over a worst-case sequence, with no probability involved' }
+    - { id: c, text: 'Amortized analysis only applies to sorting' }
+    - { id: d, text: 'They are the same thing' }
+  answer: b
+  explanation: 'Average-case analysis averages over possible inputs with a probability distribution; amortized analysis guarantees the average over a sequence even in the worst case.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ddb7f12ceaba9a8f025b44a245f9073eda5f05d2477f04c76344f5b14422a8b3', pages: '2-3' }]
+
+- id: q-ca-linear-sorting-amortized-005
+  topic: ca-linear-sorting-amortized
+  type: single
+  prompt: 'Bucket sort is used on n values that are integers in the range 0..m − 1. What is its running time?'
+  options:
+    - { id: a, text: 'O(n log n), like any comparison sort' }
+    - { id: b, text: 'O(n + m): m buckets to initialise and scan, n elements in and n elements out' }
+    - { id: c, text: 'O(n · m)' }
+    - { id: d, text: 'O(m log n)' }
+  answer: b
+  explanation: 'Initialising the buckets is O(m), placing the elements is O(n), and emptying the buckets back is O(n) in total. When m is small compared with n this is O(n). The O(n log n) lower bound applies only to comparison-based sorts, and bucket sort makes no comparisons.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fe30fa5dc672429dfa1a600b122ba1c625b32a4476d3a48029828c2773314e28', pages: '5-7,13' }]
+
+- id: q-ca-linear-sorting-amortized-006
+  topic: ca-linear-sorting-amortized
+  type: single
+  prompt: 'In aggregate analysis, how is the amortized cost per operation found?'
+  options:
+    - { id: a, text: 'Take the most expensive single operation' }
+    - { id: b, text: 'Find an upper bound T(n) on the total cost of a sequence of n operations and divide by n' }
+    - { id: c, text: 'Average the cost over all possible random inputs' }
+    - { id: d, text: 'Overcharge early operations and store potential' }
+  answer: b
+  explanation: 'Aggregate analysis bounds the whole sequence and spreads the cost evenly: T(n)/n. Option d is the potential method, and option c is average-case analysis, which uses probability.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ddb7f12ceaba9a8f025b44a245f9073eda5f05d2477f04c76344f5b14422a8b3', pages: '3-4' }]
+
+- id: q-ca-linear-sorting-amortized-007
+  topic: ca-linear-sorting-amortized
+  type: single
+  prompt: 'A storage area doubles its size when it is full and copies all N items into the new space. Adding to a non-full area costs O(1). What is the amortized cost of one add?'
+  options:
+    - { id: a, text: 'O(N), because a copy can happen' }
+    - { id: b, text: 'O(log N)' }
+    - { id: c, text: 'O(1), because many cheap adds follow each expensive copy' }
+    - { id: d, text: 'O(N²)' }
+  answer: c
+  explanation: 'A copy is expensive only when the area is full, and after doubling there is room for many O(1) adds. Spread over those adds, the cost per operation is constant.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ddb7f12ceaba9a8f025b44a245f9073eda5f05d2477f04c76344f5b14422a8b3', pages: '8-10' }]
+
+- id: q-ca-linear-sorting-amortized-008
+  topic: ca-linear-sorting-amortized
+  type: single
+  prompt: 'find_kth_smallest(A, n, k) sorts A on its first call (O(n log n)) and afterwards just returns A[k] in O(1). It is called n times. What is the amortized cost per call?'
+  options:
+    - { id: a, text: 'O(1)' }
+    - { id: b, text: 'O(log n)' }
+    - { id: c, text: 'O(n log n)' }
+    - { id: d, text: 'O(n² log n)' }
+  answer: b
+  explanation: 'The total cost is n log n for the first call plus about n for the rest, so (n log n + n) / n = O(log n). The worst case of a single call is still O(n log n).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ddb7f12ceaba9a8f025b44a245f9073eda5f05d2477f04c76344f5b14422a8b3', pages: '6-7' }]

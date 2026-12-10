@@ -1,0 +1,128 @@
+# Questions: ca-asymptotic-analysis · sources: Slides 03–05 · AI-assisted drafts, need review
+- id: q-ca-asymptotic-analysis-001
+  topic: ca-asymptotic-analysis
+  type: single
+  prompt: 'Which bound is correct for f(n) = 27n² + 16n + 25?'
+  options:
+    - { id: a, text: 'f(n) = O(n)' }
+    - { id: b, text: 'f(n) = Θ(n²)' }
+    - { id: c, text: 'f(n) = Ω(n³)' }
+    - { id: d, text: 'f(n) = Θ(n)' }
+  answer: b
+  explanation: 'The leading term is 27n², so f is both O(n²) and Ω(n²). O(n) is one of the slides'' "incorrect bounds".'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d7f6f5668e8c723f3c92b0b291366182771d94f16d3c121d9e6dee5230223481', pages: '22-27' }]
+
+- id: q-ca-asymptotic-analysis-002
+  topic: ca-asymptotic-analysis
+  type: single
+  prompt: 'Use the master theorem: T(n) = 8T(n/2) + n².'
+  options:
+    - { id: a, text: 'Θ(n²)' }
+    - { id: b, text: 'Θ(n² log n)' }
+    - { id: c, text: 'Θ(n³)' }
+    - { id: d, text: 'Θ(n⁸)' }
+  answer: c
+  explanation: 'a = 8, b = 2, k = 2: a > b^k = 4, so T(n) = Θ(n^log₂8) = Θ(n³). This is the divide-and-conquer matrix product.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6798f5f55e63bf111a1c786c913ef7f86ecbd4a57ade24b9cbfa6d5364e88bc5', pages: '5-6' }]
+
+- id: q-ca-asymptotic-analysis-003
+  topic: ca-asymptotic-analysis
+  type: single
+  prompt: 'demo(n): if n > 0 { print; demo(n − 1); demo(n − 1) }. What is its running time?'
+  options:
+    - { id: a, text: 'O(n)' }
+    - { id: b, text: 'O(n²)' }
+    - { id: c, text: 'O(n log n)' }
+    - { id: d, text: 'O(2ⁿ)' }
+  answer: d
+  explanation: 'T(n) = 2T(n − 1) + c: each call makes two calls on n − 1, so the call tree has 2ⁿ nodes.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7ec78ad43df86eb0cdd0972fefcbd8225ee7eed987f123f393af43f00a39b926', pages: '5,11' }]
+
+- id: q-ca-asymptotic-analysis-004
+  topic: ca-asymptotic-analysis
+  type: single
+  prompt: 'Use the master theorem: T(n) = 2T(n/2) + n.'
+  options:
+    - { id: a, text: 'Θ(n)' }
+    - { id: b, text: 'Θ(n log n)' }
+    - { id: c, text: 'Θ(n²)' }
+    - { id: d, text: 'Θ(log n)' }
+  answer: b
+  explanation: 'a = 2, b = 2, k = 1, p = 0: a = b^k and p > −1, so Θ(n^log₂2 · log n) = Θ(n log n). This is merge sort.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6798f5f55e63bf111a1c786c913ef7f86ecbd4a57ade24b9cbfa6d5364e88bc5', pages: '5-6' }]
+
+- id: q-ca-asymptotic-analysis-005
+  topic: ca-asymptotic-analysis
+  type: single
+  prompt: 'Use the master theorem: T(n) = 3T(n/3) + n log n.'
+  options:
+    - { id: a, text: 'Θ(n log n)' }
+    - { id: b, text: 'Θ(n log² n)' }
+    - { id: c, text: 'Θ(n²)' }
+    - { id: d, text: 'The master theorem does not apply' }
+  answer: b
+  explanation: 'a = 3, b = 3, k = 1, p = 1. Since a = bᵏ and p > −1, T(n) = Θ(n^(log_b a) · log^(p+1) n) = Θ(n log² n).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6798f5f55e63bf111a1c786c913ef7f86ecbd4a57ade24b9cbfa6d5364e88bc5', pages: '5-6' }]
+
+- id: q-ca-asymptotic-analysis-006
+  topic: ca-asymptotic-analysis
+  type: single
+  prompt: 'Use the master theorem for decreasing functions: T(n) = T(n − 2) + n.'
+  options:
+    - { id: a, text: 'O(n)' }
+    - { id: b, text: 'O(n log n)' }
+    - { id: c, text: 'O(n²)' }
+    - { id: d, text: 'O(2ⁿ)' }
+  answer: c
+  explanation: 'The form is T(n) = aT(n − b) + O(nᵏ) with a = 1, b = 2, k = 1. For a = 1 the result is O(nᵏ⁺¹) = O(n²): about n/2 levels, each costing up to n.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6798f5f55e63bf111a1c786c913ef7f86ecbd4a57ade24b9cbfa6d5364e88bc5', pages: '3-4' }]
+
+- id: q-ca-asymptotic-analysis-007
+  topic: ca-asymptotic-analysis
+  type: multi
+  prompt: 'Which statements are true?'
+  options:
+    - { id: a, text: 'f(n) = Θ(g(n)) if and only if f(n) = O(g(n)) and f(n) = Ω(g(n))' }
+    - { id: b, text: '"The running time is O(f(n))" is a statement about the worst case' }
+    - { id: c, text: '6n³ + 2n = O(n²)' }
+    - { id: d, text: 'f(n) = O(g(n)) if and only if g(n) = Ω(f(n))' }
+  answer: [a, b, d]
+  explanation: 'a is the theorem relating Θ, O and Ω; d is complementarity. An O bound on the running time bounds the worst case. c is an incorrect bound: the n³ term grows faster than any c·n².'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d7f6f5668e8c723f3c92b0b291366182771d94f16d3c121d9e6dee5230223481', pages: '17-18,21,23' }]
+
+- id: q-ca-asymptotic-analysis-008
+  topic: ca-asymptotic-analysis
+  type: single
+  prompt: 'Use the master theorem: T(n) = 9T(n/3) + n.'
+  options:
+    - { id: a, text: 'Θ(n)' }
+    - { id: b, text: 'Θ(n log n)' }
+    - { id: c, text: 'Θ(n²)' }
+    - { id: d, text: 'Θ(n³)' }
+  answer: c
+  explanation: 'a = 9, b = 3, k = 1, p = 0. Since a = 9 > bᵏ = 3, T(n) = Θ(n^(log₃ 9)) = Θ(n²): the leaves of the recursion dominate.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6798f5f55e63bf111a1c786c913ef7f86ecbd4a57ade24b9cbfa6d5364e88bc5', pages: '5-6' }]

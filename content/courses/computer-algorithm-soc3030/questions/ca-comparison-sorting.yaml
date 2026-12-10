@@ -1,0 +1,123 @@
+# Questions: ca-comparison-sorting · sources: Slides 06–09 · AI-assisted drafts, need review
+- id: q-ca-comparison-sorting-001
+  topic: ca-comparison-sorting
+  type: single
+  prompt: 'Quicksort with PARTITION using the last element as pivot is run on an already sorted array of n elements. What is its running time?'
+  options:
+    - { id: a, text: 'Θ(n)' }
+    - { id: b, text: 'Θ(n log n)' }
+    - { id: c, text: 'Θ(n²)' }
+    - { id: d, text: 'Θ(2ⁿ)' }
+  answer: c
+  explanation: 'Every partition is unbalanced (n − 1 and 0 elements): T(n) = T(n − 1) + Θ(n) = Θ(n²).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:3f5dba715262655e5d9bd9c204be3d6c8937e62a707ad3af31db0029d97318d7', pages: '11-12,19-20' }]
+
+- id: q-ca-comparison-sorting-002
+  topic: ca-comparison-sorting
+  type: single
+  prompt: 'What are the time and extra space of merge sort on n elements?'
+  options:
+    - { id: a, text: 'Θ(n log n) time, O(1) extra space' }
+    - { id: b, text: 'Θ(n log n) time, O(n) extra space' }
+    - { id: c, text: 'Θ(n²) time, O(n) extra space' }
+    - { id: d, text: 'Θ(n) time, O(log n) extra space' }
+  answer: b
+  explanation: 'T(n) = 2T(n/2) + O(n) = Θ(n log n) in every case; MERGE needs the arrays L and R, O(n), plus O(log n) recursion stack.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:f9a38dc657c05413412552aac76f69f0b7419d44bd5c5a26d57c01527dcc0565', pages: '10-11' }]
+
+- id: q-ca-comparison-sorting-003
+  topic: ca-comparison-sorting
+  type: single
+  prompt: 'What is the total running time of BUILD-MAX-HEAP on n elements?'
+  options:
+    - { id: a, text: 'O(log n)' }
+    - { id: b, text: 'O(n)' }
+    - { id: c, text: 'O(n log n), and this bound is tight' }
+    - { id: d, text: 'O(n²)' }
+  answer: b
+  explanation: 'There are at most ⌈n/2^(h+1)⌉ nodes of height h and MAX-HEAPIFY costs O(h) there; the sum is O(n). Heapsort as a whole is O(n log n) because of the n − 1 extract steps.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd319e162faf022b7cf6c03bda07ea67e5f636d7324020d094d48caeede4ab55', pages: '16-17' }]
+
+- id: q-ca-comparison-sorting-004
+  topic: ca-comparison-sorting
+  type: single
+  prompt: 'When does insertion sort run in Ω(n) (its best case)?'
+  options:
+    - { id: a, text: 'When the input is in reverse order' }
+    - { id: b, text: 'When the input is already sorted' }
+    - { id: c, text: 'When all keys are distinct' }
+    - { id: d, text: 'Never; it is always Θ(n²)' }
+  answer: b
+  explanation: 'On sorted input the inner while loop never moves anything, so each key costs one comparison. Reversed input is the O(n²) worst case.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:542e420a9c1602a9210bc97c1f1070673ef5e698bf92efb96fd119e8e59e47a9', pages: '7-8' }]
+
+- id: q-ca-comparison-sorting-005
+  topic: ca-comparison-sorting
+  type: multi
+  prompt: 'According to the lecture, which of these sorting algorithms are stable?'
+  options:
+    - { id: a, text: 'Merge sort' }
+    - { id: b, text: 'Insertion sort' }
+    - { id: c, text: 'Quicksort' }
+    - { id: d, text: 'Heapsort' }
+  answer: [a, b]
+  explanation: 'A stable sort keeps equal keys in their original order. Merge sort and insertion sort are stable; quicksort and heapsort are not.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:542e420a9c1602a9210bc97c1f1070673ef5e698bf92efb96fd119e8e59e47a9', pages: '3' }]
+
+- id: q-ca-comparison-sorting-006
+  topic: ca-comparison-sorting
+  type: fill
+  prompt: 'A heap is stored in A[1..n] (indices from 1). What is the index of the parent of the node at index 13? Enter a number.'
+  answer: ['6']
+  explanation: 'With 1-based indices, Parent(i) = ⌊i / 2⌋ = ⌊13 / 2⌋ = 6. The children of i are 2i and 2i + 1, and 12 and 13 are indeed the children of 6.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd319e162faf022b7cf6c03bda07ea67e5f636d7324020d094d48caeede4ab55', pages: '9' }]
+
+- id: q-ca-comparison-sorting-007
+  topic: ca-comparison-sorting
+  type: single
+  prompt: 'BUILD-MAX-HEAP is run on A = [4, 10, 3, 5, 1, 8]. What is the resulting array?'
+  options:
+    - { id: a, text: '[10, 5, 8, 4, 1, 3]' }
+    - { id: b, text: '[10, 8, 5, 4, 3, 1]' }
+    - { id: c, text: '[10, 4, 8, 5, 1, 3]' }
+    - { id: d, text: '[8, 10, 4, 5, 1, 3]' }
+  answer: a
+  explanation: 'i = 3: 3 < 8, swap → [4, 10, 8, 5, 1, 3]. i = 2: 10 is larger than 5 and 1, no change. i = 1: swap 4 with 10 → [10, 4, 8, 5, 1, 3], then MAX-HEAPIFY at 2 swaps 4 with 5 → [10, 5, 8, 4, 1, 3]. Option c forgets the recursive MAX-HEAPIFY call.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd319e162faf022b7cf6c03bda07ea67e5f636d7324020d094d48caeede4ab55', pages: '10' }]
+
+- id: q-ca-comparison-sorting-008
+  topic: ca-comparison-sorting
+  type: single
+  prompt: 'Why does heapsort run in O(n log n)?'
+  options:
+    - { id: a, text: 'BUILD-MAX-HEAP takes O(n log n) and the extraction loop is O(n)' }
+    - { id: b, text: 'BUILD-MAX-HEAP takes O(n), then n − 1 extractions each call MAX-HEAPIFY in O(log n)' }
+    - { id: c, text: 'Each of the log n levels is merged in O(n)' }
+    - { id: d, text: 'It splits the array around a pivot in O(n) at each of log n levels' }
+  answer: b
+  explanation: 'Building the heap is O(n). Each extraction swaps the root to the end and calls MAX-HEAPIFY, which is O(log n), so the total is O(n) + O(n log n) = O(n log n). Options c and d describe merge sort and balanced quicksort.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd319e162faf022b7cf6c03bda07ea67e5f636d7324020d094d48caeede4ab55', pages: '17,21' }]

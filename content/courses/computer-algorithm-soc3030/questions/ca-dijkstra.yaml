@@ -1,0 +1,116 @@
+# Questions: ca-dijkstra · source: Slides 18 (sha256:05e017f3…) · AI-assisted drafts, need review
+- id: q-ca-dijkstra-001
+  topic: ca-dijkstra
+  type: single
+  prompt: 'Dijkstra from s on the graph s→u 10, s→x 5, u→v 1, u→x 2, x→u 3, x→v 9, x→y 2, y→s 7, y→v 6, v→y 4. After extracting s and then x, what are d[u], d[v], d[y]?'
+  options:
+    - { id: a, text: 'd[u] = 10, d[v] = ∞, d[y] = ∞' }
+    - { id: b, text: 'd[u] = 8, d[v] = 14, d[y] = 7' }
+    - { id: c, text: 'd[u] = 8, d[v] = 9, d[y] = 7' }
+    - { id: d, text: 'd[u] = 10, d[v] = 14, d[y] = 7' }
+  answer: b
+  explanation: 'Extracting x (d = 5) relaxes x→u: 5 + 3 = 8 < 10; x→v: 5 + 9 = 14; x→y: 5 + 2 = 7. d[v] drops to 9 only later, when u is extracted.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:05e017f343444f288402bec1ad4c04a6b32eab7d56fb41286145f59482e357ee', pages: '17-22' }]
+
+- id: q-ca-dijkstra-002
+  topic: ca-dijkstra
+  type: fill
+  prompt: 'Same graph. What is the final shortest distance from s to v? Enter a number.'
+  answer: ['9']
+  explanation: 's → x (5) → u (8) → v (9). The order of extraction is s, x, y, u, v; extracting u lowers d[v] from 13 to 9.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:05e017f343444f288402bec1ad4c04a6b32eab7d56fb41286145f59482e357ee', pages: '19-22' }]
+
+- id: q-ca-dijkstra-003
+  topic: ca-dijkstra
+  type: single
+  prompt: 'Which condition must hold for Dijkstra''s algorithm to be correct?'
+  options:
+    - { id: a, text: 'The graph is undirected' }
+    - { id: b, text: 'All edge weights are non-negative' }
+    - { id: c, text: 'The graph has no cycles' }
+    - { id: d, text: 'All edge weights are distinct' }
+  answer: b
+  explanation: 'Dijkstra finalizes the vertex with the minimum estimate. With a negative edge, a finalized vertex could later be reached more cheaply, so the greedy choice breaks. Bellman-Ford handles negative weights.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:05e017f343444f288402bec1ad4c04a6b32eab7d56fb41286145f59482e357ee', pages: '14' }]
+
+- id: q-ca-dijkstra-004
+  topic: ca-dijkstra
+  type: single
+  prompt: 'What is the running time of Dijkstra''s algorithm when the queue Q is a plain array and EXTRACT-MIN is a linear search?'
+  options:
+    - { id: a, text: 'O(V + E)' }
+    - { id: b, text: 'O(|E| + |V|²) = O(|V|²)' }
+    - { id: c, text: 'O(VE)' }
+    - { id: d, text: 'O(E log E)' }
+  answer: b
+  explanation: 'There are |V| extractions, each a linear scan of O(|V|), plus O(1) per relaxation of each of the |E| edges.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:05e017f343444f288402bec1ad4c04a6b32eab7d56fb41286145f59482e357ee', pages: '25' }]
+
+- id: q-ca-dijkstra-005
+  topic: ca-dijkstra
+  type: single
+  prompt: 'RELAX(u, v, w) is called with d[u] = 6, w(u, v) = 2 and d[v] = 9. What happens?'
+  options:
+    - { id: a, text: 'Nothing, because d[v] is already finite' }
+    - { id: b, text: 'd[v] becomes 8 and π[v] becomes u' }
+    - { id: c, text: 'd[u] becomes 7' }
+    - { id: d, text: 'd[v] becomes 11' }
+  answer: b
+  explanation: 'd[v] = 9 > d[u] + w = 8, so the estimate improves to 8 and v''s predecessor becomes u.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:05e017f343444f288402bec1ad4c04a6b32eab7d56fb41286145f59482e357ee', pages: '9-11' }]
+
+- id: q-ca-dijkstra-006
+  topic: ca-dijkstra
+  type: fill
+  prompt: 'Dijkstra from P. Directed edges: P→Q 6, P→R 2, R→Q 3, Q→T 1, R→T 7, T→U 2, Q→U 6. What is the final shortest distance from P to U? Enter a number.'
+  answer: ['8']
+  explanation: 'R = 2; Q = min(6, 2 + 3) = 5; T = min(2 + 7, 5 + 1) = 6; U = min(5 + 6, 6 + 2) = 8. Path P → R → Q → T → U.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:05e017f343444f288402bec1ad4c04a6b32eab7d56fb41286145f59482e357ee', pages: '14-16' }]
+
+- id: q-ca-dijkstra-007
+  topic: ca-dijkstra
+  type: single
+  prompt: 'Same graph as above (P→Q 6, P→R 2, R→Q 3, Q→T 1, R→T 7, T→U 2, Q→U 6). In which order does EXTRACT-MIN remove the vertices from Q?'
+  options:
+    - { id: a, text: 'P, Q, R, T, U' }
+    - { id: b, text: 'P, R, Q, T, U' }
+    - { id: c, text: 'P, R, T, Q, U' }
+    - { id: d, text: 'P, R, Q, U, T' }
+  answer: b
+  explanation: 'Each time the vertex with the smallest estimate leaves Q: P (0), R (2), Q (5), T (6), U (8). T is not taken before Q because after R its estimate is 9, which drops to 6 only once Q is extracted.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:05e017f343444f288402bec1ad4c04a6b32eab7d56fb41286145f59482e357ee', pages: '14' }]
+
+- id: q-ca-dijkstra-008
+  topic: ca-dijkstra
+  type: open
+  prompt: 'Edges: S→A 2, S→B 5, B→A −4, A→C 1. Run Dijkstra from S and explain why the distance it reports for C is wrong.'
+  rubric:
+    - 'Shows the extraction order S, A (d = 2), C (d = 3), B (d = 5)'
+    - 'Notes that A is already finished when B is extracted, so the edge A→C is never relaxed again and C keeps 3'
+    - 'Gives the true distance δ(S, C) = 5 − 4 + 1 = 2 and names the cause: Dijkstra assumes no negative-weight edges (Bellman-Ford handles this case)'
+  sampleAnswer: 'Dijkstra extracts S, then A with d = 2, then C with d = 3, and only then B with d = 5. The cheaper path S → B → A (weight 1) is found too late: A is already in S, so A→C is not relaxed again and C stays at 3. The real shortest distance is 5 − 4 + 1 = 2. Dijkstra assumes no negative-weight edges; Bellman-Ford gives the right answer here.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:05e017f343444f288402bec1ad4c04a6b32eab7d56fb41286145f59482e357ee', pages: '14' }, { sourceId: 'sha256:390a4615b0bba0dff8894e5a412e715606b3f3bec7e8572067abcf29754a2d93', pages: '2' }]

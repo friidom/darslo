@@ -1,0 +1,144 @@
+# Questions: ca-string-matching · source: Slides 23 (sha256:85a90bcc…) · AI-assisted drafts, need review
+# Patterns and texts are new instances (not the slide examples); every π table and shift was checked with a script.
+- id: q-ca-string-matching-001
+  topic: ca-string-matching
+  type: single
+  prompt: 'What is the prefix table π[1..8] of the pattern P = abcabcab?'
+  options:
+    - { id: a, text: '[0, 0, 0, 1, 2, 3, 4, 5]' }
+    - { id: b, text: '[0, 0, 0, 1, 1, 1, 1, 1]' }
+    - { id: c, text: '[0, 0, 0, 0, 1, 2, 3, 4]' }
+    - { id: d, text: '[0, 1, 2, 3, 4, 5, 6, 7]' }
+  answer: a
+  explanation: 'π[1..3] = 0 because a, b and c do not repeat the start of P. From q = 4 the pattern repeats itself, so π grows by one at each step: 1, 2, 3, 4, 5. For q = 8, abcabcab ends with abcab, which is P[1..5].'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '14-21' }]
+
+- id: q-ca-string-matching-002
+  topic: ca-string-matching
+  type: fill
+  prompt: 'Compute the prefix function of P = ababbaba. What is π[8]? Enter a number.'
+  answer: ['3']
+  explanation: 'π = [0, 0, 1, 2, 0, 1, 2, 3]. At q = 5 the b breaks the abab pattern and k falls back to 0. Then a, b, a match P[1], P[2], P[3] again, so π[8] = 3: ababbaba ends with aba, which is a prefix of P.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '14-21' }]
+
+- id: q-ca-string-matching-003
+  topic: ca-string-matching
+  type: single
+  prompt: 'KMP is run on T = xabcabcabcaby with P = abcabcab. Which shifts does it report?'
+  options:
+    - { id: a, text: 'Only 1' }
+    - { id: b, text: '1 and 4' }
+    - { id: c, text: '1 and 9' }
+    - { id: d, text: 'None' }
+  answer: b
+  explanation: 'T[2..9] = abcabcab gives shift 1. After the match q ← π[8] = 5, so KMP keeps the overlapping abcab and finds T[5..12] = abcabcab at shift 4. The two occurrences overlap, which is why the line q ← π[q] after a match matters.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '20,23' }]
+
+- id: q-ca-string-matching-004
+  topic: ca-string-matching
+  type: fill
+  prompt: 'The naive string matcher is run on a text of length n = 20 with a pattern of length m = 6. How many shifts s does it try? Enter a number.'
+  answer: ['15']
+  explanation: 'The loop runs for s = 0 to n − m = 14, which is n − m + 1 = 15 shifts.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '10-11' }]
+
+- id: q-ca-string-matching-005
+  topic: ca-string-matching
+  type: single
+  prompt: 'Why is the naive string matcher not optimal?'
+  options:
+    - { id: a, text: 'It can miss valid shifts' }
+    - { id: b, text: 'What it learns about the text at one shift is ignored at the next, so it goes back in the text after a mismatch' }
+    - { id: c, text: 'It needs Θ(m) extra memory for a prefix table' }
+    - { id: d, text: 'It only works on binary alphabets' }
+  answer: b
+  explanation: 'The naive matcher is correct but slow: O((n − m + 1)·m). After several characters match and one fails, it restarts one position later and re-reads text it has already seen. KMP uses the prefix function to avoid exactly this.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '11,13' }]
+
+- id: q-ca-string-matching-006
+  topic: ca-string-matching
+  type: single
+  prompt: 'KMP with P = abaab (π = [0, 0, 1, 1, 2]). Four characters have matched (q = 4) and the next text character differs from P[5]. What does KMP do?'
+  options:
+    - { id: a, text: 'Moves back 3 positions in the text and sets q = 0' }
+    - { id: b, text: 'Sets q ← π[4] = 1 and compares the same text character with P[2]' }
+    - { id: c, text: 'Sets q ← 0 and moves to the next text character' }
+    - { id: d, text: 'Reports a shift' }
+  answer: b
+  explanation: 'The matched text abaa ends with a, which is the prefix P[1..1], so KMP continues as if one character had matched. The text index stays where it is; only q falls back. If P[2] also differs, q ← π[1] = 0.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '20,22-25' }]
+
+- id: q-ca-string-matching-007
+  topic: ca-string-matching
+  type: single
+  prompt: 'What is the total running time of KMP (computing π and then matching) on a text of length n and a pattern of length m?'
+  options:
+    - { id: a, text: 'Θ(m + n)' }
+    - { id: b, text: 'Θ(m · n)' }
+    - { id: c, text: 'Θ(n log m)' }
+    - { id: d, text: 'O((n − m + 1) · m)' }
+  answer: a
+  explanation: 'COMPUTE-PREFIX-FUNCTION is Θ(m) and KMP-MATCHER is Θ(n). Option d is the naive matcher.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '11,26' }]
+
+- id: q-ca-string-matching-008
+  topic: ca-string-matching
+  type: open
+  prompt: 'Run KMP on T = aaaa with P = aa and list the shifts it reports. Then explain why the line q ← π[q] after a full match is needed.'
+  rubric:
+    - 'Gives π = [0, 1] for P = aa'
+    - 'Reports the shifts 0, 1 and 2'
+    - 'Explains that after a match q falls back to π[m] = 1 so the overlapping occurrence is found; without that line the next step would compare P[m + 1], which does not exist, and overlapping matches would be missed'
+  sampleAnswer: 'π = [0, 1]. At i = 2, q = 2 = m, so shift 0 is reported and q ← π[2] = 1. At i = 3, T[3] = a = P[2], q = 2, shift 1; q ← 1 again. At i = 4 the same gives shift 2. The line q ← π[q] keeps the part of the match that is also a prefix of P. Without it, q would stay at m and the next comparison would read P[m + 1], which is outside the pattern, so overlapping occurrences such as these would be lost.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '20,23' }]
+
+- id: q-ca-string-matching-009
+  topic: ca-string-matching
+  type: multi
+  prompt: 'Which statements are true?'
+  options:
+    - { id: a, text: 'For x = abba, the string ab is a prefix of x and ba is a suffix of x' }
+    - { id: b, text: 'The empty string ε is a member of Σ*' }
+    - { id: c, text: 'The length of the concatenation xy is |x| · |y|' }
+    - { id: d, text: 'A shift s is valid if T[s+1..s+m] = P[1..m]' }
+  answer: [a, b, d]
+  explanation: 'abba = ab·ba, so ab is a prefix and ba a suffix. Σ* holds all finite strings, ε included. |xy| = |x| + |y|, not the product.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '3-6,8' }]
+
+- id: q-ca-string-matching-010
+  topic: ca-string-matching
+  type: fill
+  prompt: 'Compute the prefix function of P = aabaaab. What is π[6]? Enter a number.'
+  answer: ['2']
+  explanation: 'π = [0, 1, 0, 1, 2, 2, 3]. P[1..6] = aabaaa ends with aa, which is the prefix P[1..2]; aaa is not a prefix (P starts with aab), so π[6] = 2.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33', pages: '14-21' }]

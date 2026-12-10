@@ -1,0 +1,86 @@
+# Questions: ca-floyd-warshall · source: Floyd-Warshall slides, text extracted from .ppt (sha256:1803c7cf…) · AI-assisted drafts, need review
+- id: q-ca-floyd-warshall-001
+  topic: ca-floyd-warshall
+  type: fill
+  prompt: 'Weights: 1→2 = 4, 1→3 = 5, 2→1 = 2, 3→2 = −3, all other pairs ∞. After Floyd-Warshall finishes (k = 3), what is D[1, 2]? Enter a number.'
+  answer: ['2']
+  explanation: 'D3[1,2] = min(D2[1,2], D2[1,3] + D2[3,2]) = min(4, 5 + (−3)) = 2, via the path 1 → 3 → 2.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1803c7cf48e103987ec2245b733eebd63e674ac0dff8ae0cd3f45ff2b5e809ad', pages: '1' }]
+
+- id: q-ca-floyd-warshall-002
+  topic: ca-floyd-warshall
+  type: single
+  prompt: 'Which recurrence does Floyd-Warshall use?'
+  options:
+    - { id: a, text: 'D(k)[i,j] = min{D(k−1)[i,j], D(k−1)[i,k] + D(k−1)[k,j]}' }
+    - { id: b, text: 'D(k)[i,j] = D(k−1)[i,k] + D(k−1)[k,j]' }
+    - { id: c, text: 'D(k)[i,j] = min over edges (u, j) of D(k−1)[i,u] + w(u, j)' }
+    - { id: d, text: 'D(k)[i,j] = max{D(k−1)[i,j], D(k−1)[i,k] + D(k−1)[k,j]}' }
+  answer: a
+  explanation: 'A shortest path with intermediates from {v1..vk} either avoids vk (keep the old value) or goes through vk once (sum of the two halves).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1803c7cf48e103987ec2245b733eebd63e674ac0dff8ae0cd3f45ff2b5e809ad', pages: '1' }]
+
+- id: q-ca-floyd-warshall-003
+  topic: ca-floyd-warshall
+  type: single
+  prompt: 'What are the time and space complexity of Floyd-Warshall on V vertices?'
+  options:
+    - { id: a, text: 'O(V²) time, O(V) space' }
+    - { id: b, text: 'O(V³) time, O(V²) space' }
+    - { id: c, text: 'O(VE) time, O(V) space' }
+    - { id: d, text: 'O(V³) time, O(V³) space' }
+  answer: b
+  explanation: 'Three nested loops over k, i, j; one V×V matrix (plus P) is enough.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1803c7cf48e103987ec2245b733eebd63e674ac0dff8ae0cd3f45ff2b5e809ad', pages: '1' }]
+
+- id: q-ca-floyd-warshall-004
+  topic: ca-floyd-warshall
+  type: fill
+  prompt: 'Same graph as the first question. What is D(2)[3, 1], i.e. the shortest 3 → 1 distance using only vertices 1 and 2 as intermediates? Enter a number.'
+  answer: ['-1', '−1']
+  explanation: 'D2[3,1] = min(D1[3,1], D1[3,2] + D1[2,1]) = min(∞, −3 + 2) = −1.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1803c7cf48e103987ec2245b733eebd63e674ac0dff8ae0cd3f45ff2b5e809ad', pages: '1' }]
+
+- id: q-ca-floyd-warshall-005
+  topic: ca-floyd-warshall
+  type: single
+  prompt: 'Which graphs can Floyd-Warshall handle correctly?'
+  options:
+    - { id: a, text: 'Only graphs with non-negative edge weights' }
+    - { id: b, text: 'Graphs with negative edges, as long as there are no negative cycles' }
+    - { id: c, text: 'Any graph, including ones with negative cycles' }
+    - { id: d, text: 'Only acyclic graphs' }
+  answer: b
+  explanation: 'The slides state the graph may contain negative edges but no negative cycles.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1803c7cf48e103987ec2245b733eebd63e674ac0dff8ae0cd3f45ff2b5e809ad', pages: '1' }]
+
+- id: q-ca-floyd-warshall-006
+  topic: ca-floyd-warshall
+  type: single
+  prompt: 'What does the pointer array entry P[i, j] store, and what does P[i, j] = 0 mean?'
+  options:
+    - { id: a, text: 'The length of the path; 0 means unreachable' }
+    - { id: b, text: 'The highest-index intermediate vertex k on the shortest i → j path; 0 means no intermediate vertex (direct edge)' }
+    - { id: c, text: 'The first vertex after i; 0 means i = j' }
+    - { id: d, text: 'The number of edges on the path; 0 means a self-loop' }
+  answer: b
+  explanation: 'Each time a shorter path through k is found, P[i,j] = k. The path is printed recursively through P[q,r]; check D[q,r] < ∞ first for reachability.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1803c7cf48e103987ec2245b733eebd63e674ac0dff8ae0cd3f45ff2b5e809ad', pages: '1' }]

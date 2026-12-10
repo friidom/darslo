@@ -1,0 +1,111 @@
+# Questions: ca-bellman-ford · source: Slides 19 (sha256:390a4615…) · AI-assisted drafts, need review
+- id: q-ca-bellman-ford-001
+  topic: ca-bellman-ford
+  type: fill
+  prompt: 'Bellman-Ford from A. Edges: A→D 8, A→B 4, A→C 5, B→C −3, C→E 4, D→E 2, E→D 1. What is the final shortest distance from A to D? Enter a number.'
+  answer: ['6']
+  explanation: 'C = min(5, 4 − 3) = 1, E = 1 + 4 = 5, D = min(8, 5 + 1) = 6. Path A → B → C → E → D. The 5th (check) pass changes nothing, so there is no negative cycle.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:390a4615b0bba0dff8894e5a412e715606b3f3bec7e8572067abcf29754a2d93', pages: '14' }]
+
+- id: q-ca-bellman-ford-002
+  topic: ca-bellman-ford
+  type: single
+  prompt: 'After the |V| − 1 passes, Bellman-Ford runs one more pass over all edges and some d[v] still decreases. What does this mean?'
+  options:
+    - { id: a, text: 'More passes are needed; repeat until nothing changes' }
+    - { id: b, text: 'A negative cycle is reachable from the source, so shortest paths are not defined' }
+    - { id: c, text: 'The graph has a negative edge, so Dijkstra should be used' }
+    - { id: d, text: 'The graph is disconnected' }
+  answer: b
+  explanation: 'Without negative cycles, all shortest paths are final after |V| − 1 passes. A change in the |V|-th pass proves a negative cycle.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:390a4615b0bba0dff8894e5a412e715606b3f3bec7e8572067abcf29754a2d93', pages: '12-13' }]
+
+- id: q-ca-bellman-ford-003
+  topic: ca-bellman-ford
+  type: single
+  prompt: 'What is the running time of Bellman-Ford?'
+  options:
+    - { id: a, text: 'O(V + E)' }
+    - { id: b, text: 'O(E log V)' }
+    - { id: c, text: 'O(VE)' }
+    - { id: d, text: 'O(V²)' }
+  answer: c
+  explanation: '|V| − 1 passes, each relaxing all |E| edges. On a complete graph this is O(V³).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:390a4615b0bba0dff8894e5a412e715606b3f3bec7e8572067abcf29754a2d93', pages: '5-6' }]
+
+- id: q-ca-bellman-ford-004
+  topic: ca-bellman-ford
+  type: fill
+  prompt: 'A graph has 6 vertices. How many relaxation passes over all edges does Bellman-Ford make before the extra negative-cycle check? Enter a number.'
+  answer: ['5']
+  explanation: '|V| − 1 = 5 passes, because a simple shortest path has at most |V| − 1 edges.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:390a4615b0bba0dff8894e5a412e715606b3f3bec7e8572067abcf29754a2d93', pages: '5,12' }]
+
+- id: q-ca-bellman-ford-005
+  topic: ca-bellman-ford
+  type: open
+  prompt: 'Edges: 0→1 5, 0→2 4, 1→3 3, 2→1 −6, 3→2 2. Explain why Bellman-Ford reports that no shortest paths from 0 exist.'
+  rubric:
+    - 'Identifies the cycle 1 → 3 → 2 → 1'
+    - 'Computes its weight 3 + 2 − 6 = −1 < 0'
+    - 'States that the |V|-th (4th) pass still lowers some d value, which signals the negative cycle'
+  sampleAnswer: 'The cycle 1 → 3 → 2 → 1 has weight −1, so going around it again always lowers the cost. After the 3 regular passes, the 4th check pass still decreases a distance, so Bellman-Ford reports a negative cycle and no shortest paths.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:390a4615b0bba0dff8894e5a412e715606b3f3bec7e8572067abcf29754a2d93', pages: '12-13' }]
+
+- id: q-ca-bellman-ford-006
+  topic: ca-bellman-ford
+  type: fill
+  prompt: 'Bellman-Ford from A. Edges: A→B 3, A→C 6, B→C −2, C→D 2, B→D 5. What is the final shortest distance from A to D? Enter a number.'
+  answer: ['3']
+  explanation: 'B = 3; C = min(6, 3 − 2) = 1; D = min(3 + 5, 1 + 2) = 3. Path A → B → C → D. The check pass changes nothing, so there is no negative cycle.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:390a4615b0bba0dff8894e5a412e715606b3f3bec7e8572067abcf29754a2d93', pages: '5-6' }]
+
+- id: q-ca-bellman-ford-007
+  topic: ca-bellman-ford
+  type: multi
+  prompt: 'Which statements about Bellman-Ford are true?'
+  options:
+    - { id: a, text: 'Each of the |V| − 1 passes relaxes every edge of the graph' }
+    - { id: b, text: 'It requires all edge weights to be non-negative' }
+    - { id: c, text: 'It can report that the graph contains a negative cycle' }
+    - { id: d, text: 'It is faster than Dijkstra on every graph' }
+  answer: [a, c]
+  explanation: 'Bellman-Ford relaxes all edges |V| − 1 times and then runs one more pass to detect a negative cycle. It works with negative edges, which is why it is used instead of Dijkstra there, but it is slower: O(V·E).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:390a4615b0bba0dff8894e5a412e715606b3f3bec7e8572067abcf29754a2d93', pages: '2,5-6' }]
+
+- id: q-ca-bellman-ford-008
+  topic: ca-bellman-ford
+  type: single
+  prompt: 'The cycle X → Y → Z → X has edge weights 4, −3 and −2. What does this mean for shortest paths that can reach this cycle?'
+  options:
+    - { id: a, text: 'Nothing; only single negative edges matter' }
+    - { id: b, text: 'The cycle weight is −1, a negative cycle, so these shortest paths are not defined and Bellman-Ford reports it' }
+    - { id: c, text: 'The cycle weight is 9, so the cycle is never used' }
+    - { id: d, text: 'Dijkstra must be used instead' }
+  answer: b
+  explanation: 'The weight of a cycle is the sum of its edges: 4 − 3 − 2 = −1 < 0. Going around it again always lowers the cost, so no shortest path exists. Bellman-Ford detects this in its extra pass.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:390a4615b0bba0dff8894e5a412e715606b3f3bec7e8572067abcf29754a2d93', pages: '2-3' }]

@@ -1,0 +1,85 @@
+# Questions: ca-augmenting-ds · source: Slides 15 (sha256:b2020442…) · AI-assisted drafts, need review
+- id: q-ca-augmenting-ds-001
+  topic: ca-augmenting-ds
+  type: single
+  prompt: 'OS-SELECT(root, 17) is called. The root''s left subtree has size 12. What is the next call?'
+  options:
+    - { id: a, text: 'OS-SELECT(left[root], 17)' }
+    - { id: b, text: 'OS-SELECT(right[root], 4)' }
+    - { id: c, text: 'OS-SELECT(right[root], 5)' }
+    - { id: d, text: 'The root is returned' }
+  answer: b
+  explanation: 'r = size[left] + 1 = 13. Since i = 17 > r, search the right subtree for the (17 − 13) = 4th smallest key.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b2020442ee1be12bcce041614d2d480798748e542bfa01d48a33b4c981f2a202', pages: '6-7' }]
+
+- id: q-ca-augmenting-ds-002
+  topic: ca-augmenting-ds
+  type: fill
+  prompt: 'OS-RANK(T, x): size[left[x]] = 2. x is the **right** child of p1, and size[left[p1]] = 4. p1 is the **left** child of p2. p2 is the **right** child of the root, and size[left[root]] = 12. What rank is returned? Enter a number.'
+  answer: ['21']
+  explanation: 'Start r = 2 + 1 = 3. x is a right child → r = 3 + 4 + 1 = 8. p1 is a left child → no change. p2 is a right child of the root → r = 8 + 12 + 1 = 21.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b2020442ee1be12bcce041614d2d480798748e542bfa01d48a33b4c981f2a202', pages: '11-12' }]
+
+- id: q-ca-augmenting-ds-003
+  topic: ca-augmenting-ds
+  type: single
+  prompt: 'Why does an order-statistic tree store the **subtree size** in each node rather than the node''s **rank**?'
+  options:
+    - { id: a, text: 'Ranks cannot be computed for red-black trees' }
+    - { id: b, text: 'Inserting a new minimum would change the stored rank of every node, while sizes change only along one path' }
+    - { id: c, text: 'Sizes use less memory than ranks' }
+    - { id: d, text: 'OS-SELECT would be slower with ranks' }
+  answer: b
+  explanation: 'Step 3 of augmentation requires that the extra information be maintainable cheaply. Sizes change only on the insertion path (O(lg n)) plus O(1) per rotation; stored ranks would need O(n) updates.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b2020442ee1be12bcce041614d2d480798748e542bfa01d48a33b4c981f2a202', pages: '14-18' }]
+
+- id: q-ca-augmenting-ds-004
+  topic: ca-augmenting-ds
+  type: single
+  prompt: 'INTERVAL-SEARCH(T, [22, 24]): the current node holds [16, 21] (no overlap), and max[left[x]] = 23. Where does the search go?'
+  options:
+    - { id: a, text: 'Left, because max[left[x]] = 23 ≥ low[i] = 22' }
+    - { id: b, text: 'Right, because 22 > 16' }
+    - { id: c, text: 'It returns NIL' }
+    - { id: d, text: 'It returns [16, 21]' }
+  answer: a
+  explanation: 'The rule is: if the left child exists and max[left[x]] ≥ low[i], go left; otherwise go right. Here 23 ≥ 22.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b2020442ee1be12bcce041614d2d480798748e542bfa01d48a33b4c981f2a202', pages: '26-27' }]
+
+- id: q-ca-augmenting-ds-005
+  topic: ca-augmenting-ds
+  type: fill
+  prompt: 'LEFT-ROTATE(T, x) in an order-statistic tree. Before the rotation: size[left[x]] = 2; y = right[x] has size[left[y]] = 3 and size[right[y]] = 1. What is size[x] after the rotation? Enter a number.'
+  answer: ['6']
+  explanation: 'After the rotation x keeps its left subtree and gets y''s old left subtree: size[x] = size[left[x]] + size[left[y]] + 1 = 2 + 3 + 1 = 6. y takes x''s old size, 8.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b2020442ee1be12bcce041614d2d480798748e542bfa01d48a33b4c981f2a202', pages: '15' }]
+
+- id: q-ca-augmenting-ds-006
+  topic: ca-augmenting-ds
+  type: open
+  prompt: 'Explain the four steps of augmenting a data structure, using the **interval tree** as the example.'
+  rubric:
+    - 'Step 1: underlying structure — red-black tree keyed by the low endpoint'
+    - 'Step 2: extra information — max[x], the largest high endpoint in the subtree of x'
+    - 'Step 3: maintenance — max[x] = max(high[int[x]], max[left[x]], max[right[x]]), O(1) per rotation, so insert/delete stay O(lg n)'
+    - 'Step 4: new operation — INTERVAL-SEARCH, O(lg n), going left iff max[left] ≥ low[i]'
+  sampleAnswer: '(1) Choose a red-black tree whose key is the low endpoint of each interval. (2) Store in each node max[x], the maximum high endpoint in its subtree. (3) max[x] can be recomputed from the node''s interval and its children''s max values, so updating it costs O(1) per rotation and insertion/deletion remain O(lg n). (4) Add INTERVAL-SEARCH: starting at the root, while the current interval does not overlap i, go left if max[left] ≥ low[i], otherwise go right; it runs in O(lg n).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b2020442ee1be12bcce041614d2d480798748e542bfa01d48a33b4c981f2a202', pages: '2, 21-26' }]
