@@ -69,6 +69,54 @@ const maxPage = (pages: string) =>
   Math.max(...pages.split(',').flatMap((p) => p.split('-').map(Number)))
 const short = (id: string) => id.slice(0, 19) + '…'
 
+/** Стабильный 32-битный хэш строки (FNV-1a) и генератор mulberry32: порядок вариантов зависит только от id. */
+function hash32(s: string): number {
+  let h = 0x811c9dc5
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193)
+  return h >>> 0
+}
+function mulberry32(seed: number): () => number {
+  let a = seed
+  return () => {
+    a = (a + 0x6d2b79f5) | 0
+    let t = Math.imul(a ^ (a >>> 15), 1 | a)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+/**
+ * Объяснение ссылается на буквы вариантов («Option c», «(b)», «c and d are…»): после перемешивания
+ * эти ссылки стали бы неверными, поэтому такие вопросы не перемешиваем.
+ */
+export function explainsByLetter(explanation: string): boolean {
+  return (
+    /\b(option|choice|answer)s?\b/i.test(explanation) ||
+    /\([a-d]\)/.test(explanation) ||
+    /(^|[\s,;])[a-d](\s+(is|are|and|or|describes|contradicts|swaps|weighs)\b|,)/.test(explanation)
+  )
+}
+
+/**
+ * Перемешивает варианты single/multi детерминированно по id вопроса.
+ * Без этого правильный ответ стоял первым примерно в 60% вопросов. Подписи (a, b, c…) идут по порядку, ответ пересчитывается.
+ */
+export function shuffleOptions<T extends Question>(q: T): T {
+  if (q.type !== 'single' && q.type !== 'multi') return q
+  if (explainsByLetter(q.explanation)) return q
+  const rnd = mulberry32(hash32(q.id))
+  const labels = q.options.map((o) => o.id)
+  const order = [...q.options]
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1))
+    ;[order[i], order[j]] = [order[j]!, order[i]!]
+  }
+  const newId = new Map(order.map((o, k) => [o.id, labels[k]!] as const))
+  const options = order.map((o, k) => ({ ...o, id: labels[k]! }))
+  const answer = q.type === 'single' ? newId.get(q.answer)! : q.answer.map((a) => newId.get(a)!)
+  return { ...q, options, answer } as T
+}
+
 export function buildContent(opts: BuildOptions) {
   const issues: Issue[] = []
   const rel = (f: string) => relative(opts.contentDir, f) || f
@@ -347,7 +395,7 @@ export function buildContent(opts: BuildOptions) {
       ...course,
       units,
       topics: compiledTopics,
-      questions: questions.map(({ file: _f, ...q }) => q as Question),
+      questions: questions.map(({ file: _f, ...q }) => shuffleOptions(q as Question)),
       glossary,
       sources: l.sources,
       blueprint: l.blueprint,
