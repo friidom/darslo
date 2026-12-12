@@ -17,10 +17,11 @@
 | `TopicProgress` | Открытие урока и отметка «изучено» | PK (`userId`, `courseId`, `topicId`), `readAt?`, `updatedAt` (для «Продолжить») |
 | `Attempt` | Попытка: практика, чекпоинты, экзамен, диагностика | `mode` (`practice / checkpoint / exam / diagnostic`), `plan` (JSON: `questionIds`, `sections`), `contentVersion`, `startedAt`, `finishedAt?`, `score?`, `maxScore?` |
 | `Answer` | Ответ на вопрос в попытке | `attemptId`, `userId`, `courseId`, `questionId`, `topicId`, `response` (JSON), `score?` (0 / 0.5 / 1; `null` — развёрнутый ответ без самооценки), `timeMs?`; unique (`attemptId`, `questionId`) |
+| `Note` | Заметка или выделение в уроке | `userId`, `courseId`, `topicId`, `quote` (выделенный фрагмент, ≤ 1000; пусто — заметка ко всему уроку), `occurrence` (какое по счёту вхождение `quote` в тексте урока), `text` (≤ 5000; пусто — просто выделение), `createdAt`, `updatedAt` |
 | `Report` | «Сообщить об ошибке» | `userId?`, `courseId`, `targetType` (`topic / question / term`), `targetId`, `message`, `contentVersion`, `status` (`open / resolved / dismissed`) |
 
-Индексы: `TopicProgress(userId, updatedAt)`, `Attempt(userId, courseId, startedAt)`, `Answer(userId, courseId, topicId, createdAt)` (освоение), `Answer(courseId, questionId)` (статистика), `Report(status, createdAt)`, `Report(courseId, targetType, targetId)`.
-При удалении `User` удаляются его прогресс, попытки и ответы (cascade). У его сообщений об ошибках обнуляется автор (`SetNull`).
+Индексы: `TopicProgress(userId, updatedAt)`, `Attempt(userId, courseId, startedAt)`, `Answer(userId, courseId, topicId, createdAt)` (освоение), `Answer(courseId, questionId)` (статистика), `Report(status, createdAt)`, `Report(courseId, targetType, targetId)`, `Note(userId, courseId, createdAt)`.
+При удалении `User` удаляются его прогресс, попытки, ответы и заметки (cascade). У его сообщений об ошибках обнуляется автор (`SetNull`).
 
 ## 3. Как считается освоение
 
@@ -33,7 +34,8 @@ npm run db:migrate                          # dev: prisma migrate dev (созд�
 npm run migrate:deploy -w server            # prod: только применяет готовые миграции
 ```
 
-- `20261202132756_init` — начальная схема (проверена на `prisma dev`/PGlite 2026-12-02).
+- `20261202132756_init` — начальная схема (проверена на `prisma dev`/PGlite 2026-12-02 и на PostgreSQL 17 в Docker 2026-12-04).
+- `20261204094144_notes` — таблица `Note` (заметки и выделения в уроках); применена к dev-базе 2026-12-04.
 - Правило: миграции в `main` не редактируются. Исправление — новой миграцией.
 
 ## 5. Допущения

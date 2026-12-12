@@ -7,7 +7,7 @@
 ```bash
 npm install
 cp .env.example .env                  # SESSION_SECRET — любая случайная строка ≥ 16 символов
-docker compose up -d postgres         # или без Docker: npm run db:dev (скопируйте DATABASE_URL в .env)
+docker compose up -d postgres         # только БД (127.0.0.1:54329); весь стек — docker compose up --build
 npm run db:migrate
 brew install tesseract tesseract-lang poppler   # по желанию: OCR для сканов
 ```

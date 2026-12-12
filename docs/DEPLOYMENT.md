@@ -8,38 +8,42 @@
 - CI только проверяет код, деплоя в нём нет.
 - Секреты в репозиторий не попадают: `.env` в `.gitignore`, в Git только `.env.example`.
 
-## 2. Локально
+## 2. Локально — одна команда
 
 ```bash
-cp .env.example .env              # задайте SESSION_SECRET (≥ 16 символов)
-npm install
-docker compose up -d postgres     # или: npm run db:dev (без Docker, печатает DATABASE_URL)
-npm run db:migrate
-npm run dev                       # content:build + API :4000 + web :5173
+docker compose up --build         # postgres + server + web(nginx) → http://localhost:8080
 ```
 
-## 3. Полный стек в Docker (как на сервере)
-
-```bash
-docker compose --profile app up -d --build    # postgres + server + web(nginx) → http://127.0.0.1:8080
-```
-
-- `deploy/server.Dockerfile`: Node 24, `content:prod` (только одобренный контент, без демо), `prisma generate`. При старте — `prisma migrate deploy`.
+- Порядок старта по healthcheck: `postgres` (healthy) → `server` (healthy, `/api/health`) → `web`.
+- `deploy/server.Dockerfile`: Node 24, `content:build --no-demo` (все курсы, кроме демо, вместе с черновиками — в интерфейсе они помечены), `prisma generate`. Старт — `deploy/server-entrypoint.sh`: `SESSION_SECRET` (генерируется один раз и хранится в volume `serverdata`; compose его намеренно не передаёт, чтобы dev-значение из `.env` не подменило секрет и не разлогинило пользователей) → `prisma migrate deploy` (только новые миграции, без сброса данных) → API.
 - `deploy/web.Dockerfile`: `vite build` → nginx. nginx отдаёт SPA и проксирует `/api` на `server:4000`.
-- Порты открыты только на `127.0.0.1`.
+- Данные: volume `pgdata` (Postgres) и `serverdata` (секрет cookie). `docker compose down` их сохраняет, `docker compose down -v` удаляет.
+- Порты открыты только на `127.0.0.1`: web `8080`, Postgres `54329` (для `npm run dev` и psql).
 
-**Не проверено:** Docker не был запущен на машине разработки 2026-12-02.
+**Проверено 2026-12-04** (Docker Desktop, macOS arm64): чистый старт с применением миграции, повторный старт с «No pending migrations», прогресс и cookie-сессия после `down` → `up --build` сохраняются.
+
+Разработка с hot reload (необязательно): `docker compose up -d postgres`, `cp .env.example .env`, `npm run db:migrate`, `npm run dev` (API :4000, web :5173, виден и демо-курс).
+
+## 3. Сборка для публичного продакшена
+
+В Docker по умолчанию попадают черновики — это локальный MVP для команды. Для публичного сервера контент собирается только из одобренного:
+
+```bash
+docker compose build --build-arg CONTENT_FLAGS=--prod server
+```
 
 ## 4. Переменные окружения
 
-| Переменная | Обязательна | Назначение |
+В Docker все необязательны (значения по умолчанию в `docker-compose.yml`); их можно задать в `.env` рядом с ним.
+
+| Переменная | Где | Назначение |
 | --- | --- | --- |
-| `DATABASE_URL` | да | строка подключения PostgreSQL |
-| `SESSION_SECRET` | да | ключ подписи cookie, ≥ 16 символов, случайный |
-| `ADMIN_PASSWORD` | нет | пароль admin API. Не задан — админка выключена |
-| `PORT` | нет | порт API (4000) |
-| `CONTENT_BUNDLE` | нет | путь к bundle (по умолчанию `content/.build/bundle.json`) |
-| `POSTGRES_PASSWORD` | для compose | пароль БД в docker compose |
+| `POSTGRES_PASSWORD` | compose | пароль БД (`darslo`). Задавать до первого запуска: после создания `pgdata` смена ломает вход в БД (нужен `down -v`, данные сотрутся) |
+| `SESSION_SECRET` | dev | ключ подписи cookie, ≥ 16 символов, для `npm run dev`. В Docker не задаётся: генерируется и хранится в `serverdata` (удаление volume = новый секрет, все сессии сбрасываются) |
+| `ADMIN_PASSWORD` | оба | пароль admin API. Не задан — админка выключена |
+| `WEB_PORT` / `POSTGRES_PORT` | compose | порты на хосте (`8080` / `54329`) |
+| `DATABASE_URL` | dev | строка подключения PostgreSQL (в Docker задаётся compose) |
+| `PORT`, `CONTENT_BUNDLE` | dev | порт API (4000), путь к bundle |
 
 ## 5. Предлагаемый production (требует одобрения)
 

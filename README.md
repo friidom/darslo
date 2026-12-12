@@ -2,18 +2,47 @@
 
 Платформа подготовки к финальным экзаменам университета: roadmap курса, короткие уроки с терминами и чекпоинтами, практика с мгновенным разбором и симулятор экзамена в реальном формате.
 
-> **Статус (2026-12-02):** основа проекта готова и работает локально на **демо-данных**. Реальных курсов пока нет: они добавляются по [docs/FIRST_COURSE_GUIDE.md](docs/FIRST_COURSE_GUIDE.md). В production ничего не развёрнуто.
+> **Статус (2026-12-04):** MVP работает локально. Курсы: **System Analysis (SOC3070)**, **Database (SOC3020)**, **Computer Algorithm (SOC3030)**. Весь учебный контент — **AI-assisted черновики** по материалам E-class: в интерфейсе они помечены как непроверенные, ничего не одобрено. Даты экзаменов не подтверждены. В production ничего не развёрнуто.
 
-## Быстрый старт
+## Запуск
 
-Нужно: Node.js 24 LTS (`.nvmrc`), npm 10+, Docker (или `prisma dev` без Docker).
+Нужен только [Docker Desktop](https://www.docker.com/products/docker-desktop/) (запущенный). Из корня репозитория:
+
+```bash
+docker compose up --build
+```
+
+Откройте **http://localhost:8080**. Первая сборка — несколько минут, потом быстрее.
+
+- Поднимаются три контейнера: `postgres` → `server` (API) → `web` (nginx + фронтенд). Каждый ждёт, пока предыдущий станет healthy.
+- Миграции БД применяются автоматически при старте `server` (`prisma migrate deploy`: только новые миграции, данные не сбрасываются).
+- Прогресс и попытки хранятся в Docker volume `pgdata` и **сохраняются между перезапусками**.
+- Файл `.env` не нужен. Чтобы сменить порт или пароли — см. `.env.example`.
+
+| Действие | Команда |
+| --- | --- |
+| Остановить | `Ctrl+C` или `docker compose down` (данные остаются) |
+| Запустить в фоне | `docker compose up --build -d` |
+| Логи | `docker compose logs -f server` |
+| Обновить после правки контента или кода | `docker compose up --build` |
+| **Стереть все данные** (прогресс, попытки) | `docker compose down -v` |
+
+Порт занят? `WEB_PORT=3000 docker compose up --build` → http://localhost:3000.
+
+Первая сборка упала с сетевой/DNS-ошибкой (`DNS: transient error`, `unable to select packages`) сразу после запуска Docker Desktop? Просто запустите команду ещё раз.
+
+## Разработка (необязательно)
+
+Для hot reload фронтенда и API на хосте — Node.js 24 LTS (`.nvmrc`), npm 10+. Postgres берётся из того же `docker compose` (порт `127.0.0.1:54329`).
+
+Менеджер пакетов — **только npm** (workspaces: `shared`, `ingest`, `server`, `web`). Один `package-lock.json` в корне; `npm install` запускать только из корня; зависимость в пакет — `npm install <pkg> -w <пакет>`. Подробнее — [TECHNICAL_ARCHITECTURE](docs/TECHNICAL_ARCHITECTURE.md#менеджер-пакетов-npm-workspaces-утверждено-2026-12-02).
 
 ```bash
 npm install
 cp .env.example .env                 # задайте SESSION_SECRET (≥ 16 символов)
-docker compose up -d postgres        # без Docker: npm run db:dev и DATABASE_URL из его вывода — в .env
+docker compose up -d postgres        # только БД
 npm run db:migrate
-npm run dev                          # API http://localhost:4000 · web http://localhost:5173
+npm run dev                          # API http://localhost:4000 · web http://localhost:5173 (виден и демо-курс)
 ```
 
 ## Команды

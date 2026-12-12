@@ -23,7 +23,6 @@
     "content:prod": "tsx scripts/content-build.ts --prod",
     "course:new": "tsx scripts/new-course.ts",
     "ingest": "tsx ingest/src/cli.ts",
-    "db:dev": "prisma dev --name darslo --detach --config server/prisma.config.ts",
     "db:migrate": "npm run migrate -w server",
     "format": "prettier --write ."
   },

@@ -36,10 +36,11 @@ curl -s -c jar -b jar -X POST localhost:4000/api/attempts -H 'content-type: appl
 # далее POST /attempts/:id/answers, POST /attempts/:id/finish, GET /courses/:id/progress
 ```
 
+**Docker, 2026-12-04** (`docker compose up --build`, Docker Desktop macOS arm64, Chromium встроенного браузера на http://localhost:8080): сборка образов; миграция на PostgreSQL 17 (чистый старт и повторный — «No pending migrations»); главная, roadmap, урок с KaTeX и чекпоинтами (single, open с самооценкой), «изучено», практика до итогов, глоссарий, материалы, «Сообщить об ошибке»; после `down` → `up --build` cookie-сессия, прогресс и «Продолжить» сохраняются.
+
 ## 5. Не проверено (честно)
 
-- `docker compose` (Docker на машине разработки не был запущен) и сборка Docker-образов.
-- Миграции на настоящем PostgreSQL 17. Проверены на `prisma dev` (PGlite).
+- Симулятор экзамена на реальных курсах: формат экзаменов не объявлен, blueprint у всех трёх курсов пуст, вкладка показывает пояснение (проверялся только на демо-курсе).
 - OCR (tesseract не установлен).
 - Нагрузка, разные браузеры (проверен Chromium встроенного браузера).
 

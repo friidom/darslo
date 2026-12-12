@@ -1,5 +1,6 @@
-# Локальная разработка:      docker compose up -d postgres
-# Полный стек, как на сервере: docker compose --profile app up -d --build
+# Весь стек одной командой:  docker compose up --build   →  http://localhost:8080
+# Postgres-данные живут в volume pgdata и переживают перезапуски (`docker compose down` их не трогает;
+# удаляет только `docker compose down -v`). Миграции применяются автоматически при старте server.
 # Production-деплой на AWS — только после явного одобрения (docs/DEPLOYMENT.md).
 services:
   postgres:
@@ -9,33 +10,49 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-darslo}
       POSTGRES_DB: darslo
     ports:
-      - '127.0.0.1:5432:5432'
+      # Только для локальной разработки (npm run dev, psql). Нестандартный порт — чтобы не конфликтовать с локальным Postgres.
+      - '127.0.0.1:${POSTGRES_PORT:-54329}:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U darslo']
-      interval: 5s
-      retries: 10
+      test: ['CMD-SHELL', 'pg_isready -U darslo -d darslo']
+      interval: 3s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
 
   server:
-    profiles: [app]
-    build: { context: ., dockerfile: deploy/server.Dockerfile }
+    build:
+      context: .
+      dockerfile: deploy/server.Dockerfile
     environment:
       DATABASE_URL: postgresql://darslo:${POSTGRES_PASSWORD:-darslo}@postgres:5432/darslo?schema=public
-      SESSION_SECRET: ${SESSION_SECRET:?задайте SESSION_SECRET в .env}
+      # SESSION_SECRET сюда намеренно не передаётся: entrypoint генерирует его один раз и хранит в volume serverdata,
+      # поэтому dev-значение из .env не может подменить его и разлогинить пользователей.
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
-      NODE_ENV: production
+    volumes:
+      - serverdata:/data
     depends_on:
       postgres: { condition: service_healthy }
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:4000/api/health > /dev/null || exit 1']
+      interval: 3s
+      timeout: 5s
+      retries: 40
+      start_period: 15s
+    init: true
     restart: unless-stopped
 
   web:
-    profiles: [app]
-    build: { context: ., dockerfile: deploy/web.Dockerfile }
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
     ports:
-      - '127.0.0.1:8080:80'
-    depends_on: [server]
+      - '127.0.0.1:${WEB_PORT:-8080}:80'
+    depends_on:
+      server: { condition: service_healthy }
     restart: unless-stopped
 
 volumes:
   pgdata: {}
+  serverdata: {}

@@ -9,3 +9,6 @@ server/src/generated
 .local
 .claude
 .git
+**/.DS_Store
+docs
+ingest/test/.tmp
