@@ -25,6 +25,10 @@ export function grade(q: Question, raw: unknown): Graded {
       const r = parse(Responses.single, raw)
       return { score: r.choice === q.answer ? 1 : 0, response: r }
     }
+    case 'tf': {
+      const r = parse(Responses.single, raw)
+      return { score: r.choice === (q.answer ? 'true' : 'false') ? 1 : 0, response: r }
+    }
     case 'multi': {
       const r = parse(Responses.multi, raw)
       const picked = new Set(r.choices)
@@ -57,6 +61,8 @@ export function grade(q: Question, raw: unknown): Graded {
 /** Правильный ответ и разбор — показываются после ответа (практика) или после попытки (экзамен). */
 export function solution(q: Question) {
   switch (q.type) {
+    case 'tf':
+      return { answer: q.answer ? 'true' : 'false', explanation: q.explanation }
     case 'single':
     case 'multi':
     case 'fill':

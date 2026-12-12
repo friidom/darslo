@@ -5,6 +5,7 @@ import { errorHandler, HttpError } from './http.ts'
 import { adminRoutes } from './modules/admin.ts'
 import { attemptRoutes } from './modules/attempts.ts'
 import { contentRoutes } from './modules/content.ts'
+import { noteRoutes } from './modules/notes.ts'
 import { progressRoutes } from './modules/progress.ts'
 import { reportRoutes } from './modules/reports.ts'
 import { session } from './session.ts'
@@ -23,7 +24,7 @@ export function createApp() {
     const b = content()
     res.status(up ? 200 : 503).json({ ok: up, db: up ? 'up' : 'down', contentVersion: b.contentVersion, mode: b.mode })
   })
-  api.use(contentRoutes, progressRoutes, attemptRoutes, reportRoutes)
+  api.use(contentRoutes, progressRoutes, attemptRoutes, reportRoutes, noteRoutes)
   api.use('/admin', adminRoutes)
   api.use(() => {
     throw new HttpError(404, 'не найдено')

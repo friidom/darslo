@@ -1,6 +1,6 @@
 import { Router, type Response } from 'express'
 import { z } from 'zod'
-import { Slug, toPublicQuestion, type Question } from '@darslo/shared'
+import { sectionPool, Slug, toPublicQuestion, type Question } from '@darslo/shared'
 import { content, course, question } from '../content.ts'
 import { db } from '../db.ts'
 import { grade, solution } from '../grading.ts'
@@ -42,10 +42,7 @@ attemptRoutes.post('/attempts', async (req, res) => {
     if (!bp?.sections.length) throw new HttpError(409, 'формат экзамена ещё не задан (exam-blueprint.yaml)')
     const used = new Set<string>()
     const sections: Section[] = bp.sections.map((s) => {
-      const allowed = s.units.length ? new Set(c.units.filter((u) => s.units.includes(u.id)).flatMap((u) => u.topics)) : null
-      const picked = shuffle(
-        c.questions.filter((q) => s.types.includes(q.type) && !used.has(q.id) && (!allowed || allowed.has(q.topic))),
-      ).slice(0, s.count)
+      const picked = shuffle(sectionPool(s, c.questions, c.units).filter((q) => !used.has(q.id))).slice(0, s.count)
       picked.forEach((q) => used.add(q.id))
       return { id: s.id, title: s.title, points: s.points ?? null, requested: s.count, questionIds: picked.map((q) => q.id) }
     })

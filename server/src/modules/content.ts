@@ -79,6 +79,8 @@ contentRoutes.get('/courses/:courseId/topics/:topicId', (req, res) => {
       reviewStatus: t.review.status,
       origin: t.origin,
       body: t.body,
+      summary: t.summary ?? null,
+      resources: t.resources,
     },
     unit: brief(c.units.find((u) => u.id === t.unitId)),
     terms: c.glossary.filter((g) => slugs.has(g.slug)).map(publicTerm),

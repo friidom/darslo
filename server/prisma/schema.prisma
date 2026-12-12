@@ -22,6 +22,7 @@ model User {
   attempts    Attempt[]
   answers     Answer[]
   reports     Report[]
+  notes       Note[]
 }
 
 model TopicProgress {
@@ -104,4 +105,22 @@ model Report {
 
   @@index([status, createdAt])
   @@index([courseId, targetType, targetId])
+}
+
+/// Заметка или выделение в уроке. quote пусто — заметка к уроку целиком; text пусто — просто выделение.
+model Note {
+  id         String   @id @default(cuid())
+  userId     String
+  courseId   String
+  topicId    String
+  /// Выделенный фрагмент текста урока (пробелы схлопнуты)
+  quote      String   @default("")
+  /// Какое по счёту вхождение quote в тексте урока подсвечивать
+  occurrence Int      @default(0)
+  text       String   @default("")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, courseId, createdAt])
 }

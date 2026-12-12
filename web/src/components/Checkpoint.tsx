@@ -5,6 +5,7 @@ import type { PublicQuestion } from '@darslo/shared'
 import { post, type Feedback } from '../api.ts'
 import { isAnswered, QuestionView, toResponse, type Draft } from './QuestionView.tsx'
 import { Button } from './ui.tsx'
+import { tr } from '../i18n.ts'
 
 /** Вопрос внутри урока: мгновенная проверка, результат идёт в прогресс темы. */
 export function Checkpoint({ courseId, question }: { courseId: string; question: PublicQuestion }) {
@@ -21,9 +22,9 @@ export function Checkpoint({ courseId, question }: { courseId: string; question:
   })
 
   return (
-    <section className="not-prose my-6 rounded-lg border border-action/20 bg-surface p-4 sm:p-5" aria-label="Чекпоинт">
+    <section className="not-prose my-6 rounded-lg border border-action/20 bg-surface p-4 sm:p-5" aria-label={tr('Чекпоинт')}>
       <p className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-action">
-        <Target size={16} aria-hidden /> Чекпоинт
+        <Target size={16} aria-hidden /> {tr('Чекпоинт')}
       </p>
       <div className="text-base leading-normal">
         <QuestionView
@@ -39,7 +40,7 @@ export function Checkpoint({ courseId, question }: { courseId: string; question:
       <div className="mt-4 flex gap-2">
         {!feedback ? (
           <Button onClick={() => check.mutate(undefined)} disabled={!isAnswered(question, draft) || check.isPending}>
-            {question.type === 'open' ? 'Показать критерии' : 'Проверить'}
+            {question.type === 'open' ? tr('Показать критерии') : tr('Проверить')}
           </Button>
         ) : (
           <Button
@@ -49,7 +50,7 @@ export function Checkpoint({ courseId, question }: { courseId: string; question:
               setDraft({})
             }}
           >
-            Ещё раз
+            {tr('Ещё раз')}
           </Button>
         )}
       </div>

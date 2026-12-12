@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import type { ExamBlueprint, Mastery, PublicQuestion } from '@darslo/shared'
+import type { ExamBlueprint, Mastery, PublicQuestion, Resource } from '@darslo/shared'
+import { tr } from './i18n.ts'
 
 export class ApiError extends Error {
   constructor(
@@ -17,13 +18,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     ...init,
   })
   const body = await res.json().catch(() => ({}))
-  if (!res.ok) throw new ApiError(res.status, body.error ?? `Ошибка ${res.status}`)
+  // сервер отвечает русской строкой — она же ключ перевода (словарь в i18n-dict.ts)
+  if (!res.ok) throw new ApiError(res.status, body.error ? tr(body.error) : tr('Ошибка {n}', { n: res.status }))
   return body as T
 }
 
 export const get = <T>(path: string) => request<T>(path)
 export const post = <T>(path: string, data?: unknown) =>
   request<T>(path, { method: 'POST', body: JSON.stringify(data ?? {}) })
+export const patch = <T>(path: string, data: unknown) => request<T>(path, { method: 'PATCH', body: JSON.stringify(data) })
+export const del = <T>(path: string) => request<T>(path, { method: 'DELETE' })
 
 /* ---------- Типы ответов API ---------- */
 
@@ -80,7 +84,7 @@ export type Term = {
 
 export type TopicDetail = {
   course: { id: string; title: string; demo: boolean }
-  topic: Omit<TopicSummary, 'questionsCount'> & { body: string }
+  topic: Omit<TopicSummary, 'questionsCount'> & { body: string; summary: { en?: string; ru?: string; uz?: string } | null; resources: Resource[] }
   unit: { id: string; title: string } | null
   terms: Term[]
   checkpoints: PublicQuestion[]
@@ -145,6 +149,18 @@ export type AttemptResults = {
   items: ResultItem[]
 }
 
+export type Note = {
+  id: string
+  topicId: string
+  /** Выделенный фрагмент; пусто — заметка к уроку целиком */
+  quote: string
+  occurrence: number
+  /** Мысль пользователя; пусто — просто выделение */
+  text: string
+  createdAt: string
+  updatedAt: string
+}
+
 /* ---------- Хуки ---------- */
 
 export const useMeta = () =>
@@ -165,3 +181,5 @@ export const useMe = () =>
     queryKey: ['me'],
     queryFn: () => get<{ lastVisited: { courseId: string; topicId: string } | null }>('/me'),
   })
+export const useNotes = (courseId: string) =>
+  useQuery({ queryKey: ['notes', courseId], queryFn: () => get<Note[]>(`/courses/${courseId}/notes`) })

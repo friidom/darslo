@@ -7,6 +7,7 @@ import { useCourseCtx } from '../components/CourseLayout.tsx'
 import { isAnswered, QuestionView, toResponse, type Draft } from '../components/QuestionView.tsx'
 import { ResultsSummary } from '../components/Results.tsx'
 import { Button, Card, Chip, EmptyState, PageTitle, ProgressBar, cx } from '../components/ui.tsx'
+import { count, tr } from '../i18n.ts'
 
 const COUNTS = [5, 10, 20]
 
@@ -17,7 +18,7 @@ export function Practice() {
   const topics = course.topics.filter((t) => t.questionsCount > 0)
 
   const [picked, setPicked] = useState<Set<string>>(new Set())
-  const [count, setCount] = useState(10)
+  const [qty, setQty] = useState(10)
   const [attempt, setAttempt] = useState<AttemptStart | null>(null)
   const [i, setI] = useState(0)
   const [drafts, setDrafts] = useState<Record<string, Draft>>({})
@@ -25,7 +26,7 @@ export function Practice() {
   const [results, setResults] = useState<AttemptResults | null>(null)
 
   const start = useMutation({
-    mutationFn: () => post<AttemptStart>('/attempts', { courseId: course.id, mode: 'practice', topicIds: [...picked], count }),
+    mutationFn: () => post<AttemptStart>('/attempts', { courseId: course.id, mode: 'practice', topicIds: [...picked], count: qty }),
     onSuccess: (a) => {
       setAttempt(a)
       setI(0)
@@ -49,8 +50,8 @@ export function Practice() {
 
   if (!topics.length)
     return (
-      <EmptyState title="Вопросов для практики пока нет" icon={<PencilLine size={20} aria-hidden />}>
-        Вопросы появятся после того, как команда подготовит и проверит их по материалам курса.
+      <EmptyState title={tr('Вопросов для практики пока нет')} icon={<PencilLine size={20} aria-hidden />}>
+        {tr('Вопросы появятся после того, как команда подготовит и проверит их по материалам курса.')}
       </EmptyState>
     )
 
@@ -58,14 +59,14 @@ export function Practice() {
   if (attempt && results)
     return (
       <div className="mx-auto max-w-3xl">
-        <PageTitle sub="Ответы засчитаны в прогресс тем.">Практика завершена</PageTitle>
+        <PageTitle sub={tr('Ответы засчитаны в прогресс тем.')}>{tr('Практика завершена')}</PageTitle>
         <ResultsSummary r={results} />
         <div className="mt-5 flex flex-wrap gap-2">
           <Button onClick={() => start.mutate()} disabled={start.isPending}>
-            Ещё раз
+            {tr('Ещё раз')}
           </Button>
           <Button variant="secondary" onClick={() => setAttempt(null)}>
-            Выбрать темы
+            {tr('Выбрать темы')}
           </Button>
         </div>
       </div>
@@ -78,16 +79,16 @@ export function Practice() {
     const last = i === attempt.questions.length - 1
     const next = () => (last ? finish.mutate() : setI(i + 1))
     return (
-      <div className="mx-auto max-w-3xl">
+      <div data-unsaved className="mx-auto max-w-3xl">
         <div className="mb-3 flex items-center justify-between text-sm text-muted">
           <span>
-            Вопрос {i + 1} из {attempt.questions.length}
+            {tr('Вопрос {i} из {n}', { i: i + 1, n: attempt.questions.length })}
           </span>
           <button type="button" className="rounded-md px-2 py-1 hover:text-ink" onClick={() => finish.mutate()}>
-            Завершить
+            {tr('Завершить')}
           </button>
         </div>
-        <ProgressBar value={(i + (f ? 1 : 0)) / attempt.questions.length} label="Прогресс практики" />
+        <ProgressBar value={(i + (f ? 1 : 0)) / attempt.questions.length} label={tr('Прогресс практики')} />
         <Card className="mt-4 p-4 sm:p-6">
           <QuestionView
             key={q.id}
@@ -103,15 +104,15 @@ export function Practice() {
             {!f ? (
               <>
                 <Button variant="ghost" onClick={next}>
-                  Пропустить
+                  {tr('Пропустить')}
                 </Button>
                 <Button onClick={() => answer.mutate({ q })} disabled={!isAnswered(q, drafts[q.id]) || answer.isPending}>
-                  {q.type === 'open' ? 'Показать критерии' : 'Проверить'}
+                  {q.type === 'open' ? tr('Показать критерии') : tr('Проверить')}
                 </Button>
               </>
             ) : (
               <Button onClick={next} disabled={finish.isPending}>
-                {last ? 'Посмотреть итоги' : 'Дальше'}
+                {last ? tr('Посмотреть итоги') : tr('Дальше')}
               </Button>
             )}
           </div>
@@ -132,17 +133,17 @@ export function Practice() {
     })
   return (
     <div className="mx-auto max-w-3xl">
-      <PageTitle sub="Сразу после ответа — правильный вариант и разбор. Результаты влияют на уровень освоения тем.">Практика</PageTitle>
+      <PageTitle sub={tr('Сразу после ответа — правильный вариант и разбор. Результаты влияют на уровень освоения тем.')}>{tr('Практика')}</PageTitle>
       <Card className="p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-semibold">Темы</p>
+          <p className="font-semibold">{tr('Темы')}</p>
           <div className="flex gap-1">
             <button type="button" onClick={() => setPicked(new Set())} className={cx('rounded-md px-2.5 py-1.5 text-sm', all ? 'bg-accent font-medium text-navy' : 'text-action hover:bg-accent/50')}>
-              Все темы
+              {tr('Все темы')}
             </button>
             {weak.size > 0 && (
               <button type="button" onClick={() => setPicked(new Set(weak))} className="rounded-md px-2.5 py-1.5 text-sm text-action hover:bg-accent/50">
-                Только слабые
+                {tr('Только слабые')}
               </button>
             )}
           </div>
@@ -153,22 +154,22 @@ export function Practice() {
               <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-divider px-3.5 py-2.5 hover:border-action/40">
                 <input type="checkbox" className="size-[18px] accent-action" checked={all || picked.has(t.id)} onChange={() => toggle(t.id)} />
                 <span className="flex-1 text-[15px]">{t.title}</span>
-                {weak.has(t.id) && <Chip tone="warning">слабая</Chip>}
-                <span className="text-xs text-muted">{t.questionsCount} вопр.</span>
+                {weak.has(t.id) && <Chip tone="warning">{tr('слабая')}</Chip>}
+                <span className="text-xs text-muted">{count(t.questionsCount, 'question')}</span>
               </label>
             </li>
           ))}
         </ul>
-        <p className="mb-2 mt-5 font-semibold">Сколько вопросов</p>
-        <div className="inline-flex rounded-lg border border-divider p-1" role="radiogroup" aria-label="Количество вопросов">
+        <p className="mb-2 mt-5 font-semibold">{tr('Сколько вопросов')}</p>
+        <div className="inline-flex rounded-lg border border-divider p-1" role="radiogroup" aria-label={tr('Количество вопросов')}>
           {COUNTS.map((c) => (
             <button
               key={c}
               type="button"
               role="radio"
-              aria-checked={count === c}
-              onClick={() => setCount(c)}
-              className={cx('min-h-10 min-w-14 rounded-md px-3 text-[15px] font-medium', count === c ? 'bg-action text-white' : 'text-ink hover:bg-canvas')}
+              aria-checked={qty === c}
+              onClick={() => setQty(c)}
+              className={cx('min-h-10 min-w-14 rounded-md px-3 text-[15px] font-medium', qty === c ? 'bg-action text-white' : 'text-ink hover:bg-canvas')}
             >
               {c}
             </button>
@@ -177,7 +178,7 @@ export function Practice() {
         {start.isError && <p className="mt-3 text-sm text-error">{start.error.message}</p>}
         <div className="mt-6">
           <Button onClick={() => start.mutate()} disabled={start.isPending} className="w-full sm:w-auto">
-            Начать практику
+            {tr('Начать практику')}
           </Button>
         </div>
       </Card>

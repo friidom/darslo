@@ -3,15 +3,16 @@ import type { PublicQuestion } from '@darslo/shared'
 import type { Feedback } from '../api.ts'
 import { Md } from './Md.tsx'
 import { cx } from './ui.tsx'
+import { tr } from '../i18n.ts'
 
 export type Draft = { choice?: string; choices?: string[]; text?: string }
 
 export const isAnswered = (q: PublicQuestion, d: Draft = {}) =>
-  q.type === 'single' ? Boolean(d.choice) : q.type === 'multi' ? Boolean(d.choices?.length) : Boolean(d.text?.trim())
+  q.type === 'single' || q.type === 'tf' ? Boolean(d.choice) : q.type === 'multi' ? Boolean(d.choices?.length) : Boolean(d.text?.trim())
 
 /** Черновик → тело запроса, как его ждёт server/src/grading.ts. */
 export function toResponse(q: PublicQuestion, d: Draft = {}, selfScore?: 0 | 0.5 | 1) {
-  if (q.type === 'single') return { choice: d.choice ?? '' }
+  if (q.type === 'single' || q.type === 'tf') return { choice: d.choice ?? '' }
   if (q.type === 'multi') return { choices: d.choices ?? [] }
   if (q.type === 'fill') return { text: d.text ?? '' }
   return { text: d.text ?? '', ...(selfScore !== undefined ? { selfScore } : {}) }
@@ -20,7 +21,7 @@ export function toResponse(q: PublicQuestion, d: Draft = {}, selfScore?: 0 | 0.5
 /** Ответ из сохранённой попытки → черновик (для разбора). */
 export const fromResponse = (r: unknown): Draft => (r && typeof r === 'object' ? (r as Draft) : {})
 
-const TYPE_HINT = { single: 'Один вариант', multi: 'Несколько вариантов', fill: 'Короткий ответ', open: 'Развёрнутый ответ' }
+const TYPE_HINT = { get single() { return tr('Один вариант') }, get multi() { return tr('Несколько вариантов') }, get fill() { return tr('Короткий ответ') }, get open() { return tr('Развёрнутый ответ') }, get tf() { return tr('верно / неверно') } }
 
 type Props = {
   q: PublicQuestion
@@ -47,10 +48,10 @@ export function QuestionView({ q, draft, onDraft, feedback, disabled, label, onS
         <Md className="mt-1.5 text-[17px] font-medium leading-snug text-ink">{q.prompt}</Md>
       </legend>
 
-      {(q.type === 'single' || q.type === 'multi') && (
+      {(q.type === 'single' || q.type === 'tf' || q.type === 'multi') && (
         <div className="mt-4 grid gap-2">
           {q.options.map((o) => {
-            const picked = q.type === 'single' ? draft.choice === o.id : Boolean(draft.choices?.includes(o.id))
+            const picked = q.type !== 'multi' ? draft.choice === o.id : Boolean(draft.choices?.includes(o.id))
             const isRight = feedback && right.has(o.id)
             const isWrong = feedback && picked && !right.has(o.id)
             return (
@@ -66,12 +67,12 @@ export function QuestionView({ q, draft, onDraft, feedback, disabled, label, onS
                 )}
               >
                 <input
-                  type={q.type === 'single' ? 'radio' : 'checkbox'}
+                  type={q.type !== 'multi' ? 'radio' : 'checkbox'}
                   name={q.id}
                   className="mt-[3px] size-[18px] shrink-0 accent-action"
                   checked={picked}
                   onChange={(e) => {
-                    if (q.type === 'single') onDraft?.({ choice: o.id })
+                    if (q.type !== 'multi') onDraft?.({ choice: o.id })
                     else {
                       const set = new Set(draft.choices ?? [])
                       if (e.target.checked) set.add(o.id)
@@ -81,8 +82,8 @@ export function QuestionView({ q, draft, onDraft, feedback, disabled, label, onS
                   }}
                 />
                 <Md className="min-w-0 flex-1">{o.text}</Md>
-                {isRight && <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-success" aria-label="Правильный вариант" />}
-                {isWrong && <XCircle size={18} className="mt-0.5 shrink-0 text-error" aria-label="Неверный выбор" />}
+                {isRight && <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-success" aria-label={tr('Правильный вариант')} />}
+                {isWrong && <XCircle size={18} className="mt-0.5 shrink-0 text-error" aria-label={tr('Неверный выбор')} />}
               </label>
             )
           })}
@@ -93,8 +94,8 @@ export function QuestionView({ q, draft, onDraft, feedback, disabled, label, onS
         <input
           value={draft.text ?? ''}
           onChange={(e) => onDraft?.({ text: e.target.value })}
-          placeholder="Ваш ответ"
-          aria-label="Ваш ответ"
+          placeholder={tr('Ваш ответ')}
+          aria-label={tr('Ваш ответ')}
           autoComplete="off"
           className={cx(
             'mt-4 min-h-11 w-full rounded-lg border bg-surface px-3.5 text-[16px] outline-none focus:border-action',
@@ -109,8 +110,8 @@ export function QuestionView({ q, draft, onDraft, feedback, disabled, label, onS
           onChange={(e) => onDraft?.({ text: e.target.value })}
           readOnly={locked}
           rows={6}
-          placeholder="Напишите ответ своими словами"
-          aria-label="Развёрнутый ответ"
+          placeholder={tr('Напишите ответ своими словами')}
+          aria-label={tr('Развёрнутый ответ')}
           className="mt-4 w-full resize-y rounded-lg border border-divider bg-surface px-3.5 py-3 text-[16px] leading-relaxed outline-none focus:border-action read-only:bg-canvas"
         />
       )}
@@ -121,37 +122,37 @@ export function QuestionView({ q, draft, onDraft, feedback, disabled, label, onS
 }
 
 const SELF = [
-  { v: 0, label: 'Не раскрыл' },
-  { v: 0.5, label: 'Частично' },
-  { v: 1, label: 'Полностью' },
+  { v: 0, get label() { return tr('Не раскрыл') } },
+  { v: 0.5, get label() { return tr('Частично') } },
+  { v: 1, get label() { return tr('Полностью') } },
 ] as const
 
 export function FeedbackPanel({ q, feedback, onSelfScore, busy }: { q: PublicQuestion; feedback: Feedback; onSelfScore?: (s: 0 | 0.5 | 1) => void; busy?: boolean }) {
   const s = feedback.score
   const verdict =
     s === null
-      ? { text: 'Сравните ответ с критериями и оцените себя', icon: CircleDashed, cls: 'border-action/20 bg-accent/40 text-navy' }
+      ? { text: tr('Сравните ответ с критериями и оцените себя'), icon: CircleDashed, cls: 'border-action/20 bg-accent/40 text-navy' }
       : s === 1
-        ? { text: 'Верно', icon: CheckCircle2, cls: 'border-success/25 bg-success-soft text-success' }
+        ? { text: tr('Верно'), icon: CheckCircle2, cls: 'border-success/25 bg-success-soft text-success' }
         : s > 0
-          ? { text: 'Частично верно', icon: CircleDashed, cls: 'border-warning/25 bg-warning-soft text-warning' }
-          : { text: 'Неверно', icon: XCircle, cls: 'border-error/20 bg-error-soft text-error' }
+          ? { text: tr('Частично верно'), icon: CircleDashed, cls: 'border-warning/25 bg-warning-soft text-warning' }
+          : { text: tr('Неверно'), icon: XCircle, cls: 'border-error/20 bg-error-soft text-error' }
 
   return (
-    <div className="mt-4 rounded-lg border border-divider bg-surface" role="status">
+    <div className="feedback-in mt-4 rounded-lg border border-divider bg-surface" role="status">
       <p className={cx('flex items-center gap-2 rounded-t-lg border-b px-4 py-2.5 text-[15px] font-semibold', verdict.cls)}>
-        <verdict.icon size={18} aria-hidden /> {verdict.text}
+        <verdict.icon size={18} className={s === 1 ? 'verdict-pop' : undefined} aria-hidden /> {verdict.text}
       </p>
       <div className="space-y-3 px-4 py-3 text-[15px] leading-relaxed">
         {q.type === 'fill' && feedback.answer && (
           <p>
-            <span className="text-muted">Правильный ответ: </span>
+            <span className="text-muted">{tr('Правильный ответ:')} </span>
             <strong className="font-semibold">{([] as string[]).concat(feedback.answer).join(' / ')}</strong>
           </p>
         )}
         {feedback.rubric && feedback.rubric.length > 0 && (
           <div>
-            <p className="text-sm font-semibold text-muted">Критерии</p>
+            <p className="text-sm font-semibold text-muted">{tr('Критерии')}</p>
             <ul className="mt-1 list-disc space-y-1 pl-5">
               {feedback.rubric.map((r) => (
                 <li key={r}>{r}</li>
@@ -161,19 +162,19 @@ export function FeedbackPanel({ q, feedback, onSelfScore, busy }: { q: PublicQue
         )}
         {feedback.sampleAnswer && (
           <div>
-            <p className="text-sm font-semibold text-muted">Пример ответа</p>
+            <p className="text-sm font-semibold text-muted">{tr('Пример ответа')}</p>
             <Md className="mt-1">{feedback.sampleAnswer}</Md>
           </div>
         )}
         {feedback.explanation && (
           <div>
-            <p className="text-sm font-semibold text-muted">Разбор</p>
+            <p className="text-sm font-semibold text-muted">{tr('Разбор')}</p>
             <Md className="mt-1">{feedback.explanation}</Md>
           </div>
         )}
         {q.type === 'open' && onSelfScore && (
           <div>
-            <p className="text-sm font-semibold text-muted">Насколько ваш ответ покрывает критерии?</p>
+            <p className="text-sm font-semibold text-muted">{tr('Насколько ваш ответ покрывает критерии?')}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {SELF.map((o) => (
                 <button

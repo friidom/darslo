@@ -1,4 +1,5 @@
 import { StrictMode, type ComponentType } from 'react'
+import { useLang } from './i18n.ts'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -39,18 +40,26 @@ const router = createBrowserRouter([
           { path: 'exam', lazy: page(() => import('./pages/Exam.tsx'), 'Exam') },
           { path: 'glossary', lazy: page(() => import('./pages/Glossary.tsx'), 'Glossary') },
           { path: 'materials', element: <Materials /> },
+          { path: 'notes', lazy: page(() => import('./pages/Notes.tsx'), 'Notes') },
         ],
       },
+      { path: 'lab', lazy: page(() => import('./pages/Lab.tsx'), 'Lab') },
       { path: 'courses/:courseId/learn/:topicId', lazy: page(() => import('./pages/Lesson.tsx'), 'Lesson') },
       { path: '*', element: <NotFound /> },
     ],
   },
 ])
 
+// Строки интерфейса считаются при рендере, а элементы маршрутов созданы один раз — поэтому смена языка
+// перемонтирует дерево. ponytail: теряется локальное состояние страниц; LangSwitch предупреждает, если идёт попытка.
+function Root() {
+  return <RouterProvider key={useLang()} router={router} />
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
+      <Root />
     </QueryClientProvider>
   </StrictMode>,
 )

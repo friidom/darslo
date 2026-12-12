@@ -74,15 +74,26 @@ export const CourseFile = z.object({
     .default([]),
 })
 
+/** Внешний материал для самостоятельных занятий (видео, статья, курс). Не источник урока — источник в `sources`. */
+export const Resource = z.object({
+  title: z.string().min(1),
+  url: z.url({ protocol: /^https$/, error: 'нужна https-ссылка' }),
+  kind: z.enum(['video', 'article', 'course', 'interactive']).default('article'),
+  author: z.string().optional(),
+})
+
 export const TopicMeta = z.object({
   id: Slug,
   title: z.string().min(1),
   examStatus: ExamStatus.default('unverified'),
   estMinutes: z.number().int().positive().optional(),
+  /** Короткий конспект урока на языках интерфейса (урок — на языке экзамена). */
+  summary: z.object({ en: z.string().min(1), ru: z.string().min(1), uz: z.string().min(1) }).partial().optional(),
   terms: z.array(Slug).default([]),
   origin: Origin.default('human'),
   review: Review,
   sources: z.array(SourceRef).default([]),
+  resources: z.array(Resource).max(8).default([]),
 })
 
 const OptionId = z.string().regex(/^[a-z0-9]+$/, 'option id: a, b, c… или 1, 2, 3…')
@@ -99,7 +110,7 @@ const questionBase = {
   sources: z.array(SourceRef).default([]),
 }
 
-export const QuestionType = z.enum(['single', 'multi', 'fill', 'open'])
+export const QuestionType = z.enum(['single', 'multi', 'fill', 'open', 'tf'])
 
 export const Question = z.discriminatedUnion('type', [
   z.object({
@@ -107,6 +118,12 @@ export const Question = z.discriminatedUnion('type', [
     type: z.literal('single'),
     options: z.array(QuestionOption).min(2),
     answer: OptionId,
+  }),
+  z.object({
+    ...questionBase,
+    /** Верно / неверно. В API отдаётся как single с вариантами true / false. */
+    type: z.literal('tf'),
+    answer: z.boolean(),
   }),
   z.object({
     ...questionBase,
@@ -205,6 +222,8 @@ export const ExamBlueprint = z.object({
         points: z.number().nonnegative().optional(),
         /** Пусто = все юниты. */
         units: z.array(Slug).default([]),
+        /** Пусто = все источники. Иначе годится вопрос, у которого ВСЕ источники входят в этот список. */
+        sourceIds: z.array(SourceId).default([]),
       }),
     )
     .default([]),
@@ -217,6 +236,7 @@ export type Lang = z.infer<typeof Lang>
 export type Review = z.infer<typeof Review>
 export type ReviewStatus = z.infer<typeof ReviewStatus>
 export type SourceRef = z.infer<typeof SourceRef>
+export type Resource = z.infer<typeof Resource>
 export type ExamStatus = z.infer<typeof ExamStatus>
 export type CourseFile = z.infer<typeof CourseFile>
 export type TopicMeta = z.infer<typeof TopicMeta>
@@ -251,12 +271,35 @@ export type ContentBundle = {
 /* ---------- Публичные DTO API (вопросы без ответов) ---------- */
 
 export type PublicQuestion =
-  | { id: string; topic: string; type: 'single' | 'multi'; prompt: string; options: { id: string; text: string }[] }
+  | { id: string; topic: string; type: 'single' | 'multi' | 'tf'; prompt: string; options: { id: string; text: string }[] }
   | { id: string; topic: string; type: 'fill'; prompt: string }
   | { id: string; topic: string; type: 'open'; prompt: string; rubric: string[] }
 
+const TF_OPTIONS = [
+  { id: 'true', text: 'True' },
+  { id: 'false', text: 'False' },
+]
+
+/** Вопросы, подходящие секции экзамена: тип, юниты и источники. Пустой фильтр = без ограничения. */
+export function sectionPool<Q extends { type: string; topic: string; sources: { sourceId: string }[] }>(
+  s: { types: string[]; units: string[]; sourceIds: string[] },
+  questions: Q[],
+  units: { id: string; topics: string[] }[],
+): Q[] {
+  const topics = s.units.length ? new Set(units.filter((u) => s.units.includes(u.id)).flatMap((u) => u.topics)) : null
+  const sources = s.sourceIds.length ? new Set(s.sourceIds) : null
+  return questions.filter(
+    (q) =>
+      s.types.includes(q.type) &&
+      (!topics || topics.has(q.topic)) &&
+      (!sources || (q.sources.length > 0 && q.sources.every((r) => sources.has(r.sourceId)))),
+  )
+}
+
 export function toPublicQuestion(q: Question): PublicQuestion {
   switch (q.type) {
+    case 'tf':
+      return { id: q.id, topic: q.topic, type: 'tf', prompt: q.prompt, options: TF_OPTIONS }
     case 'single':
     case 'multi':
       return { id: q.id, topic: q.topic, type: q.type, prompt: q.prompt, options: q.options }

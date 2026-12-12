@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { Request, RequestHandler, Response } from 'express'
 import { db } from './db.ts'
-import { env, isProd } from './env.ts'
+import { env } from './env.ts'
 
 /** Анонимная сессия: подписанный httpOnly cookie с id пользователя. Без паролей и email (D3). */
 const COOKIE = 'darslo_uid'
@@ -45,7 +45,8 @@ export async function requireUser(res: Response): Promise<string> {
   res.cookie(COOKIE, `${user.id}.${sign(user.id)}`, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: isProd,
+    // по фактическому протоколу (trust proxy + X-Forwarded-Proto): локальный Docker по http, прод за TLS
+    secure: res.req.secure,
     maxAge: YEAR,
     path: '/',
   })

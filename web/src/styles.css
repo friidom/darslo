@@ -1,5 +1,13 @@
 @import 'tailwindcss';
 
+/* У IBM Plex знак ʻ/ʼ (U+02BB/U+02BC, узбекская латиница) с широкими полями — «bo ʻ yicha».
+   Берём только эти два символа из системного шрифта, где они узкие. */
+@font-face {
+  font-family: 'Uz Apostrophe';
+  src: local('Helvetica Neue'), local('Arial'), local('Segoe UI'), local('Roboto');
+  unicode-range: U+02BB-02BC;
+}
+
 /* Дизайн-токены (утверждённая палитра, WCAG AA). Тёмная тема позже — через эти же переменные. */
 @theme {
   --color-canvas: #f4f6f8;
@@ -19,7 +27,7 @@
   --color-warning: #b54708;
   --color-warning-soft: #fef3e7;
 
-  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Uz Apostrophe', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
@@ -51,45 +59,104 @@
   }
 }
 
-/* Типографика урока (чтение в духе GitBook) */
+/* ---------- Урок: типографика в духе GitBook + акценты ---------- */
 .lesson {
   font-size: 1.0625rem;
   line-height: 1.7;
+  animation: rise-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.lesson > * + * {
+.lesson > * + *,
+.lesson-box > * + * {
   margin-top: 1rem;
 }
 .lesson h2 {
-  margin-top: 2.25rem;
+  margin-top: 2.5rem;
   font-size: 1.375rem;
   line-height: 1.3;
   font-weight: 600;
   color: var(--color-navy);
+  scroll-margin-top: 5rem;
+}
+/* маленький ромб-маркер у заголовка раздела */
+.lesson h2::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.65rem;
+  border-radius: 2px;
+  background: var(--tone, var(--color-action));
+  transform: translateY(-0.18em) rotate(45deg);
 }
 .lesson h3 {
   margin-top: 1.75rem;
   font-size: 1.125rem;
   font-weight: 600;
+  color: var(--color-navy);
 }
-.lesson ul,
-.lesson ol {
-  padding-left: 1.4rem;
-}
-.lesson ul {
-  list-style: disc;
-}
-.lesson ol {
-  list-style: decimal;
-}
-.lesson li + li {
-  margin-top: 0.35rem;
-}
-.lesson li::marker {
-  color: var(--color-control);
+.lesson :is(p, li) > strong {
+  font-weight: 600;
+  background: linear-gradient(transparent 64%, rgb(245 176 65 / 0.26) 64%);
+  border-radius: 2px;
 }
 .lesson strong {
   font-weight: 600;
 }
+
+/* списки из markdown (у списков компонентов есть class — их не трогаем) */
+.lesson ul:not([class]),
+.lesson ol:not([class]) {
+  list-style: none;
+  padding-left: 1.5rem;
+}
+.lesson li + li {
+  margin-top: 0.4rem;
+}
+.lesson ul:not([class]) > li {
+  position: relative;
+}
+.lesson ul:not([class]) > li::before {
+  content: '';
+  position: absolute;
+  left: -1.1rem;
+  top: 0.68em;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--color-action);
+  opacity: 0.8;
+}
+.lesson ul:not([class]) ul:not([class]) > li::before {
+  background: transparent;
+  border: 1.5px solid var(--color-action);
+}
+/* нумерованный список = шаги с бейджами */
+.lesson ol:not([class]) {
+  counter-reset: step;
+  padding-left: 2.4rem;
+}
+.lesson ol:not([class]) > li {
+  position: relative;
+  counter-increment: step;
+}
+.lesson ol:not([class]) > li::before {
+  content: counter(step);
+  position: absolute;
+  left: -2.3rem;
+  top: 0.12em;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  border: 1px solid rgb(29 95 184 / 0.25);
+  color: var(--color-navy);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
 .lesson a.ext {
   color: var(--color-action);
   text-decoration: underline;
@@ -98,7 +165,8 @@
 .lesson code {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  background: var(--color-canvas);
+  color: #1c4f8f;
+  background: #f1f5fa;
   border: 1px solid var(--color-divider);
   border-radius: 4px;
   padding: 0.05em 0.35em;
@@ -106,7 +174,7 @@
 .lesson pre {
   background: #f7f9fb;
   border: 1px solid var(--color-divider);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 1rem;
   overflow-x: auto;
   font-size: 0.875rem;
@@ -116,27 +184,977 @@
   border: 0;
   background: none;
   padding: 0;
+  color: inherit;
 }
+
+/* таблицы: цветная шапка, зебра, подсветка строки */
 .lesson table {
   display: block;
+  width: fit-content;
+  max-width: 100%;
   overflow-x: auto;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-divider);
+  border-radius: 10px;
   font-size: 0.9375rem;
   line-height: 1.5;
 }
 .lesson th,
 .lesson td {
-  border: 1px solid var(--color-divider);
-  padding: 0.5rem 0.75rem;
+  padding: 0.55rem 0.8rem;
   text-align: left;
   vertical-align: top;
+  border-bottom: 1px solid var(--color-divider);
 }
-.lesson th {
-  background: var(--color-canvas);
+.lesson :is(th, td) + :is(th, td) {
+  border-left: 1px solid var(--color-divider);
+}
+.lesson tbody tr:last-child td {
+  border-bottom: 0;
+}
+.lesson thead th {
+  background: var(--color-accent);
+  color: var(--color-navy);
   font-weight: 600;
+}
+.lesson tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+.lesson tbody tr:hover td {
+  background: #eef5fc;
 }
 .lesson .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25rem 0;
+}
+.lesson .callout {
+  border-left-width: 4px;
+}
+
+/* «Key points» и «Why it matters for the exam» — карточки */
+.lesson > .lesson-box {
+  margin-top: 2.5rem;
+}
+.lesson-box {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(29 95 184 / 0.2);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+.lesson-box > h2 {
+  margin-top: 0;
+  font-size: 1.125rem;
+}
+.lesson-box > h2::before {
+  display: none;
+}
+.lesson-box__icon {
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  color: var(--color-action);
+  opacity: 0.09;
+  pointer-events: none;
+}
+.lesson-box--key {
+  background: linear-gradient(135deg, #eef5fc, #f1f9f6);
+}
+.lesson-box--key ul:not([class]) > li::before {
+  content: '✓';
+  top: 0;
+  left: -1.25rem;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--color-success);
+  font-weight: 700;
+  opacity: 1;
+}
+.lesson-box--exam {
+  background: linear-gradient(135deg, #fff8ef, #fdf1e3);
+  border-color: rgb(181 71 8 / 0.22);
+}
+.lesson-box--exam > h2 {
+  color: var(--color-warning);
+}
+.lesson-box--exam .lesson-box__icon {
+  color: var(--color-warning);
+}
+
+/* термин: цветной, с пунктиром; клик — карточка с определением */
+.term {
+  color: var(--color-action);
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: rgb(29 95 184 / 0.45);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  border-radius: 4px;
+  padding: 0 2px;
+  margin: 0 -2px;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+.term:hover,
+.term[data-state='open'] {
+  background: var(--color-accent);
+  color: var(--color-navy);
+  text-decoration-style: solid;
+  text-decoration-color: var(--color-action);
+}
+.term-pop {
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+.term-pop[data-state='open'] {
+  animation: pop-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.term-pop[data-state='closed'] {
+  animation: pop-out 0.1s ease-in forwards;
+}
+
+/* диаграммы */
+.lesson > .diagram {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.diagram-svg svg {
+  display: block;
+  margin: 0 auto;
+  height: auto;
+}
+/* у слоёв пошаговой схемы своя прозрачность — анимация появления только у обычных схем и у сцены целиком */
+.diagram-svg:not(.steps-layer),
+.steps-stage {
+  animation: rise-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.diagram-svg--full svg {
+  max-width: none !important;
+  min-width: min(100%, 900px);
+}
+.diagram-dialog[open] {
+  animation: pop-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* обратная связь на ответ */
+.feedback-in {
+  animation: rise-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.verdict-pop {
+  animation: verdict-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.reading-progress {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* полоса прогресса чтения и плавное появление блоков при прокрутке — где браузер умеет scroll-driven animations */
+  @supports (animation-timeline: scroll()) {
+    .reading-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      height: 3px;
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, var(--tone, var(--color-action)), var(--color-success));
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+    .lesson > :is(.diagram, .lesson-box, .callout, table) {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes verdict-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Раскладка урока: меню тем сворачивается в полоску, справа оглавление ---------- */
+@media (min-width: 64rem) {
+  .lesson-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    transition: grid-template-columns 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .lesson-layout[data-nav='closed'] {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+}
+@media (min-width: 80rem) {
+  .lesson-layout {
+    grid-template-columns: 260px minmax(0, 1fr) 200px;
+  }
+  .lesson-layout[data-nav='closed'] {
+    grid-template-columns: 40px minmax(0, 1fr) 200px;
+  }
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  color: var(--color-muted);
+  transition-property: color, background-color, transform;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+.icon-btn:hover {
+  color: var(--color-action);
+  background: var(--color-surface);
+}
+.icon-btn:active {
+  transform: scale(0.94);
+}
+.toc-link {
+  display: block;
+  margin-left: -1px;
+  padding: 0.3rem 0 0.3rem 0.85rem;
+  border-left: 2px solid transparent;
+  color: var(--color-muted);
+  line-height: 1.35;
+  text-wrap: pretty;
+  transition-property: color, border-color;
+  transition-duration: 150ms;
+}
+.toc-link:hover {
+  color: var(--color-ink);
+}
+.toc-link[aria-current] {
+  color: var(--color-action);
+  border-left-color: var(--color-action);
+  font-weight: 500;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Диаграммы и пошаговые схемы ---------- */
+.diagram-expand {
+  position: absolute;
+  right: 0.5rem;
+  top: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-divider);
+  background: rgb(255 255 255 / 0.92);
+  color: var(--color-muted);
+  transition-property: color, border-color, transform;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+.diagram-expand:hover {
+  color: var(--color-action);
+  border-color: rgb(29 95 184 / 0.35);
+}
+.diagram-expand:active {
+  transform: scale(0.94);
+}
+.diagram--steps {
+  border-radius: 0.9rem;
+  outline-offset: 4px;
+}
+.steps-stage {
+  display: grid;
+}
+.steps-layer {
+  grid-area: 1 / 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.steps-layer[data-active] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.steps-layer .ghost {
+  opacity: 0;
+}
+.steps-layer .edgeLabel.dim {
+  opacity: 0.35;
+}
+.steps-layer[data-active] .node.now > :is(rect, circle, polygon, path) {
+  animation: node-pulse 1.3s ease-out 2;
+}
+.steps-controls {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.9rem 0.9rem;
+  border: 1px solid var(--color-divider);
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+}
+.steps-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 0.6rem;
+  background: var(--color-action);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition-property: background-color, transform;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+.steps-play:hover {
+  background: var(--color-action-hover);
+}
+.steps-play:active,
+.icon-btn:active {
+  transform: scale(0.96);
+}
+.icon-btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.steps-track {
+  display: flex;
+  gap: 4px;
+  margin-top: 0.35rem;
+}
+/* кнопка высотой 20px (удобно попасть), полоска внутри — 6px */
+.steps-seg {
+  position: relative;
+  flex: 1;
+  height: 1.25rem;
+}
+.steps-seg::before,
+.steps-seg::after {
+  content: '';
+  position: absolute;
+  inset: 7px 0;
+  border-radius: 99px;
+}
+.steps-seg::before {
+  background: var(--color-divider);
+  transition: background-color 150ms;
+}
+.steps-seg:hover::before {
+  background: #d3dce6;
+}
+.steps-seg::after {
+  background: var(--color-action);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.steps-seg:is([data-state='done'], [data-state='current'])::after {
+  transform: scaleX(1);
+}
+.steps-seg[data-state='playing']::after {
+  animation: grow-x var(--step-ms, 3s) linear forwards;
+}
+.steps-narration {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  animation: rise-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.steps-badge {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 0.45rem;
+  background: var(--color-accent);
+  color: var(--color-navy);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes node-pulse {
+  0% {
+    filter: drop-shadow(0 0 0 rgb(181 71 8 / 0.6));
+  }
+  55% {
+    filter: drop-shadow(0 0 8px rgb(181 71 8 / 0.35));
+  }
+  100% {
+    filter: drop-shadow(0 0 0 rgb(181 71 8 / 0));
+  }
+}
+
+/* ---------- Заметки и выделения ---------- */
+
+::highlight(note-mark) {
+  background-color: #fde7c8;
+}
+::highlight(note-text) {
+  background-color: #fde7c8;
+  text-decoration: underline 2px #e08a3c;
+  text-underline-offset: 3px;
+}
+::highlight(note-active) {
+  background-color: #f9c784;
+}
+
+.sel-toolbar {
+  position: absolute;
+  z-index: 60;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--color-navy);
+  color: #fff;
+  transform: translateX(-50%);
+  box-shadow:
+    0 1px 2px rgb(16 24 40 / 0.14),
+    0 10px 28px rgb(16 24 40 / 0.24);
+  animation: toolbar-in 0.16s ease-out both;
+}
+.sel-toolbar button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition-property: background-color, transform;
+  transition-duration: 0.15s;
+}
+.sel-toolbar button:hover {
+  background: rgb(255 255 255 / 0.13);
+}
+.sel-toolbar button:active {
+  transform: scale(0.96);
+}
+@keyframes toolbar-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px) scale(0.97);
+  }
+}
+
+.notes-panel {
+  position: fixed;
+  z-index: 35;
+  top: 3.5rem;
+  right: 0;
+  bottom: 0;
+  width: min(400px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-divider);
+  box-shadow: -16px 0 40px rgb(16 24 40 / 0.09);
+  outline: none;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 0.32s;
+}
+.notes-panel[data-open] {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.notes-composer {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--color-canvas);
+}
+
+.note-card {
+  padding: 12px;
+  border: 1px solid var(--color-divider);
+  border-radius: 12px;
+  background: var(--color-surface);
+  transition-property: border-color, box-shadow;
+  transition-duration: 0.2s;
+}
+.note-card--active {
+  border-color: #f0b27a;
+  box-shadow: 0 0 0 3px rgb(240 163 91 / 0.18);
+}
+.note-quote {
+  display: -webkit-box;
+  width: 100%;
+  padding: 6px 10px;
+  border-left: 3px solid #f0a35b;
+  border-radius: 0 8px 8px 0;
+  background: var(--color-warning-soft);
+  color: var(--color-ink);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: pretty;
+  transition: background-color 0.15s;
+}
+:is(a, button).note-quote:hover {
+  background: #fde7c8;
+}
+.note-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 32px;
+  height: 32px;
+  justify-content: center;
+  padding: 0 6px;
+  border-radius: 8px;
+  color: var(--color-muted);
+  transition-property: background-color, color;
+  transition-duration: 0.15s;
+}
+.note-action:hover {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+.note-action--danger,
+.note-action--danger:hover {
+  background: var(--color-error-soft);
+  color: var(--color-error);
+  font-weight: 500;
+}
+.note-link {
+  font-weight: 500;
+  color: var(--color-action);
+}
+.note-link:hover {
+  text-decoration: underline;
+}
+
+.notes-fab {
+  position: fixed;
+  z-index: 30;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: var(--color-action);
+  color: #fff;
+  box-shadow:
+    0 2px 4px rgb(16 24 40 / 0.12),
+    0 10px 24px rgb(29 95 184 / 0.32);
+  transition-property: transform, background-color;
+  transition-duration: 0.15s;
+  animation: pop-in 0.25s ease-out both;
+}
+.notes-fab:hover {
+  background: var(--color-action-hover);
+}
+@media (min-width: 80rem) {
+  .notes-fab {
+    display: none; /* на xl — кнопка в правой колонке */
+  }
+}
+.notes-fab:active {
+  transform: scale(0.94);
+}
+.notes-fab__count {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: var(--color-warning);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.notes-rail-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-divider);
+  border-radius: 10px;
+  background: var(--color-surface);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-navy);
+  transition-property: border-color, background-color, transform;
+  transition-duration: 0.15s;
+}
+.notes-rail-btn:hover {
+  border-color: rgb(29 95 184 / 0.35);
+  background: var(--color-accent);
+}
+.notes-rail-btn:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notes-panel,
+  .notes-panel[data-open] {
+    transition: none;
+  }
+  .sel-toolbar,
+  .notes-fab {
+    animation: none;
+  }
+}
+
+/* ---------- Цвет курса: обложки, карточки, «Продолжить» ---------- */
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+.course-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--tone, var(--color-navy));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+.course-mark--lg {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  font-size: 18px;
+}
+.course-mark--glass {
+  background: rgb(255 255 255 / 0.95);
+  color: var(--tone);
+  box-shadow: 0 4px 12px rgb(16 24 40 / 0.18);
+}
+
+.course-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.04);
+  transition-property: transform, box-shadow, border-color;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
+}
+.course-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--tone) 30%, var(--color-divider));
+  box-shadow:
+    0 2px 4px rgb(16 24 40 / 0.04),
+    0 12px 28px rgb(16 24 40 / 0.09);
+}
+.course-card:active {
+  transform: translateY(0) scale(0.995);
+}
+.course-card:has(.stretched-link:focus-visible) {
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
+}
+.course-card {
+  --dot: rgb(255 255 255 / 0.16);
+}
+.course-cover {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 92px;
+  padding: 16px 18px;
+  background:
+    radial-gradient(var(--dot) 1px, transparent 1.6px) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--tone), color-mix(in oklab, var(--tone) 68%, #0b1220));
+}
+.cover-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgb(11 18 32 / 0.24); /* тёмная подложка: белый текст ≥ 5:1 на любом тоне */
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  backdrop-filter: blur(4px);
+}
+.stretched-link {
+  outline: none;
+}
+.stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.course-card:hover .stretched-link {
+  color: var(--tone-ink);
+}
+
+.continue-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-divider);
+  border-left: 4px solid var(--tone);
+  border-radius: 14px;
+  background: linear-gradient(90deg, var(--tone-soft), var(--color-surface) 55%);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.04);
+  transition-property: transform, box-shadow;
+  transition-duration: 0.2s;
+}
+.continue-card:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 2px 4px rgb(16 24 40 / 0.04),
+    0 10px 24px rgb(16 24 40 / 0.08);
+}
+.continue-card__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--tone);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  transition: transform 0.15s;
+}
+.continue-card:active .continue-card__go {
+  transform: scale(0.97);
+}
+
+.course-header {
+  background: linear-gradient(180deg, var(--tone-soft), var(--color-surface) 70%);
+}
+
+/* ---------- Roadmap: путь через темы раздела ---------- */
+.unit-num {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 24px;
+  height: 24px;
+  align-self: center;
+  border-radius: 8px;
+  background: var(--tone-soft, var(--color-accent));
+  color: var(--tone-ink, var(--color-navy));
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.roadmap-list > li {
+  position: relative;
+}
+.roadmap-list > li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24px;
+  width: 2px;
+  background: var(--color-divider);
+}
+@media (min-width: 40rem) {
+  .roadmap-list > li::before {
+    left: 28px;
+  }
+}
+.roadmap-list > li:first-child::before {
+  top: 50%;
+}
+.roadmap-list > li:last-child::before {
+  bottom: 50%;
+}
+.roadmap-list > li:only-child::before {
+  display: none;
+}
+.roadmap-list a {
+  position: relative;
+}
+.roadmap-dot {
+  display: grid;
+  padding: 3px 0;
+  background: var(--color-surface);
+  transition: background-color 0.15s;
+}
+.roadmap-list a:hover .roadmap-dot {
+  background: var(--color-canvas);
+}
+
+/* ---------- Сборка схем при появлении и подсветка изменений в шагах ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .diagram-svg.build :is(g.node, g.cluster, g.edgeLabel, path.flowchart-link) {
+    opacity: 0;
+  }
+  .diagram-svg.play :is(g.node, g.cluster, g.edgeLabel) {
+    animation: svg-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+  .diagram-svg.play path.flowchart-link {
+    animation: edge-draw 0.65s ease-out backwards;
+    animation-delay: var(--d, 0ms);
+  }
+  .steps-layer[data-active] g.node.changed {
+    animation: node-glow 1.2s ease-out;
+  }
+  .steps-layer[data-active] path.changed {
+    animation: edge-draw 0.7s ease-out 0.12s backwards;
+  }
+}
+.steps-narration strong {
+  font-weight: 600;
+  color: var(--color-navy);
+}
+@keyframes svg-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+@keyframes edge-draw {
+  from {
+    stroke-dasharray: var(--len);
+    stroke-dashoffset: var(--len);
+  }
+  to {
+    stroke-dasharray: var(--len);
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes node-glow {
+  0% {
+    filter: drop-shadow(0 0 0 rgb(29 95 184 / 0));
+  }
+  30% {
+    filter: drop-shadow(0 0 8px rgb(29 95 184 / 0.55));
+  }
+  100% {
+    filter: drop-shadow(0 0 0 rgb(29 95 184 / 0));
+  }
+}
+
+/* Доска: точечная сетка как в тетради; в PNG не попадает (рисуется фоном блока, а не на холсте) */
+.board-grid {
+  background-color: #fff;
+  background-image: radial-gradient(circle, #d3dbe5 1px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+/* Кнопка доски в уроке: слева от кнопки заметок (на xl заметки уходят в колонку — доска встаёт в угол) */
+.board-fab {
+  position: fixed;
+  z-index: 30;
+  right: 80px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 52px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-divider);
+  background: var(--color-surface);
+  color: var(--color-navy);
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow:
+    0 2px 4px rgb(16 24 40 / 0.08),
+    0 10px 24px rgb(16 24 40 / 0.14);
+  transition-property: transform, border-color, color;
+  transition-duration: 0.15s;
+}
+.board-fab:hover {
+  border-color: color-mix(in srgb, var(--color-action) 40%, transparent);
+  color: var(--color-action);
+}
+.board-fab:active {
+  transform: scale(0.96);
+}
+@media (min-width: 80rem) {
+  .board-fab {
+    right: 24px;
+  }
+}
+@media print {
+  .board-fab {
+    display: none;
+  }
 }

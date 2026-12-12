@@ -10,6 +10,8 @@ import {
   QuestionFile,
   SourceManifest,
   TopicMeta,
+  sectionPool,
+  stepsProblems,
   type CompiledCourse,
   type CompiledTopic,
   type ContentBundle,
@@ -239,6 +241,8 @@ export function buildContent(opts: BuildOptions) {
       for (const m of t.body.matchAll(/```question\s+([a-z0-9-]+)/g))
         if (!questionIds.has(m[1]!))
           err(t.file, `чекпоинт "${m[1]}" — нет такого вопроса в questions/`)
+      for (const m of t.body.matchAll(/```mermaid-steps[^\n]*\n([\s\S]*?)```/g))
+        for (const problem of stepsProblems(m[1]!)) err(t.file, `пошаговая диаграмма: ${problem}`)
     }
 
     for (const q of l.questions) {
@@ -271,9 +275,18 @@ export function buildContent(opts: BuildOptions) {
       checkRefs(l.blueprint.sources, bpFile, 'blueprint')
       if (!demo && l.blueprint.status === 'confirmed' && !l.blueprint.sources.length)
         err(bpFile, 'blueprint confirmed без источника')
-      for (const s of l.blueprint.sections)
+      for (const s of l.blueprint.sections) {
         for (const u of s.units)
           if (!unitIds.has(u)) err(bpFile, `секция "${s.id}": юнит "${u}" не найден`)
+        checkRefs(
+          s.sourceIds.map((sourceId) => ({ sourceId, pages: '1' })),
+          bpFile,
+          `секция "${s.id}"`,
+        )
+        const pool = sectionPool(s, l.questions, course.units).length
+        if (pool < s.count)
+          warn(bpFile, `секция "${s.id}": в банке ${pool} подходящих вопросов из ${s.count}`)
+      }
     }
   }
 
@@ -321,7 +334,8 @@ export function buildContent(opts: BuildOptions) {
 
     const units = course.units
       .map((u) => ({ ...u, topics: u.topics.filter((id) => topicSet.has(id)) }))
-      .filter((u) => u.topics.length > 0)
+      // пустой уже в course.yaml юнит — план недели по силлабусу, оставляем; опустевший после фильтра черновиков — убираем
+      .filter((u, i) => u.topics.length > 0 || course.units[i]!.topics.length === 0)
     const unitOf = new Map(units.flatMap((u) => u.topics.map((t) => [t, u.id] as const)))
     const order = units.flatMap((u) => u.topics)
     const rank = (id: string) => (order.includes(id) ? order.indexOf(id) : Number.MAX_SAFE_INTEGER)
