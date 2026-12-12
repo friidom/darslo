@@ -1,12 +1,13 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
-import { FlaskConical } from 'lucide-react'
+import { FlaskConical, Moon, Sun } from 'lucide-react'
 import { useMeta } from '../api.ts'
 import { LANGS, setLang, tr, useLang, type Lang } from '../i18n.ts'
+import { toggleTheme, useTheme } from '../theme.ts'
 import { cx } from './ui.tsx'
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 rounded-md text-navy" aria-label={tr('Darslo — на главную')}>
+    <Link to="/" className="flex items-center gap-2 rounded-md text-solid" aria-label={tr('Darslo — на главную')}>
       <svg viewBox="0 0 32 32" className="size-8" aria-hidden>
         <rect width="32" height="32" rx="8" fill="currentColor" />
         <circle cx="14" cy="18.5" r="5.5" fill="none" stroke="#fff" strokeWidth="3" />
@@ -15,6 +16,16 @@ export function Logo() {
       </svg>
       <span className="text-[19px] font-semibold tracking-tight">Darslo</span>
     </Link>
+  )
+}
+
+function ThemeToggle() {
+  const dark = useTheme() === 'dark'
+  const label = dark ? tr('Светлая тема') : tr('Тёмная тема')
+  return (
+    <button type="button" onClick={toggleTheme} className="icon-btn" aria-label={label} title={label}>
+      {dark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
+    </button>
   )
 }
 
@@ -38,7 +49,7 @@ function LangSwitch() {
           onClick={() => pick(l.id)}
           className={cx(
             'min-h-8 min-w-9 rounded-md px-2 text-xs font-semibold tracking-wide transition-colors',
-            lang === l.id ? 'bg-navy text-white' : 'text-muted hover:text-ink',
+            lang === l.id ? 'bg-solid text-white' : 'text-muted hover:text-ink',
           )}
         >
           {l.short}
@@ -69,6 +80,7 @@ export function AppShell() {
               <FlaskConical size={17} aria-hidden />
               <span className="max-sm:sr-only">{tr('Лаборатория')}</span>
             </NavLink>
+            <ThemeToggle />
             <LangSwitch />
           </div>
         </div>

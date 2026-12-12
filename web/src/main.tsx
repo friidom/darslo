@@ -1,5 +1,6 @@
 import { StrictMode, type ComponentType } from 'react'
 import { useLang } from './i18n.ts'
+import { initTheme } from './theme.ts'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -59,6 +60,7 @@ function Root() {
   return <RouterProvider key={useLang()} router={router} />
 }
 
+initTheme() // до первого рендера: тема уже стоит на <html>, без вспышки светлой
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>

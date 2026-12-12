@@ -42,7 +42,12 @@ const TONES = [
 export function courseTone(id: string, demo = false): CSSProperties {
   const h = [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7)
   const [tone, soft, ink] = demo ? DEMO_TONE : TONES[h % TONES.length]!
-  return { '--tone': tone, '--tone-soft': soft, '--tone-ink': ink } as CSSProperties
+  // light-dark(): светлая пара на светлой теме, осветлённая — на тёмной (color-scheme задаёт data-theme в styles.css)
+  return {
+    '--tone': tone,
+    '--tone-soft': `light-dark(${soft}, color-mix(in oklab, ${tone} 22%, var(--color-surface)))`,
+    '--tone-ink': `light-dark(${ink}, color-mix(in oklab, ${tone} 35%, white))`,
+  } as CSSProperties
 }
 
 /** Монограмма курса: «Computer Algorithm» → CA, «Database» → DA. */
@@ -94,10 +99,10 @@ export function ExamStatusChip({ status }: { status: ExamStatus }) {
 /* ---------- Уровни освоения (идея со страницы прогресса Khan Academy, своя графика) ---------- */
 
 export const MASTERY: Record<Mastery, { label: string; box: string }> = {
-  not_started: { get label() { return tr('Не начато') }, box: 'bg-[#dfe5ec]' },
+  not_started: { get label() { return tr('Не начато') }, box: 'bg-divider' },
   studied: { get label() { return tr('Изучено') }, box: 'border-2 border-action/50 bg-accent' },
   proficient: { get label() { return tr('Уверенно') }, box: 'border-2 border-action bg-action/70' },
-  mastered: { get label() { return tr('Освоено') }, box: 'border-2 border-navy bg-navy' },
+  mastered: { get label() { return tr('Освоено') }, box: 'border-2 border-solid bg-solid' },
 }
 
 export function MasteryIcon({ mastery, size = 18 }: { mastery: Mastery; size?: number }) {

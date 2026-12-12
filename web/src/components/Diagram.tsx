@@ -126,7 +126,7 @@ function Dialog({ dialog, title, children }: { dialog: React.RefObject<HTMLDialo
   return (
     <dialog
       ref={dialog}
-      className="diagram-dialog m-auto max-h-[92dvh] w-[min(1200px,96vw)] rounded-xl bg-surface p-0 shadow-2xl backdrop:bg-navy/40"
+      className="diagram-dialog m-auto max-h-[92dvh] w-[min(1200px,96vw)] rounded-xl bg-surface p-0 shadow-2xl backdrop:bg-solid/40"
       onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
     >
       <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-divider bg-surface px-4 py-2.5">

@@ -13,6 +13,9 @@
   --color-canvas: #f4f6f8;
   --color-surface: #ffffff;
   --color-navy: #173b70;
+  /* заливка с белым текстом (выбранный чип, значок «освоено», плашка языка) — в тёмной теме отдельный тон.
+     Импортёры: styles.css (@theme), компоненты через классы bg-solid/text-solid/border-solid. */
+  --color-solid: #173b70;
   --color-action: #1d5fb8;
   --color-action-hover: #174c93;
   --color-accent: #dcebf8;
@@ -29,6 +32,33 @@
 
   --font-sans: 'Uz Apostrophe', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-callout-from: #fff8ef;
+  --color-callout-to: #fdf1e3;
+}
+
+/* Тёмная тема: те же токены, другие значения. Атрибут data-theme="dark" на <html> ставит theme.ts (по умолчанию — как в системе). */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-canvas: #0e1620;
+  --color-surface: #172230;
+  --color-navy: #dce8f7;
+  --color-solid: #2f6bb5;
+  --color-action: #3c7bcc;
+  --color-action-hover: #4f8ad6;
+  --color-accent: #1e3654;
+  --color-ink: #e7edf4;
+  --color-muted: #9dabbb;
+  --color-divider: #2a3848;
+  --color-control: #7f8ea1;
+  --color-success: #4fc3a5;
+  --color-success-soft: #123a33;
+  --color-error: #ff8f85;
+  --color-error-soft: #3d1d1b;
+  --color-warning: #ffb86b;
+  --color-warning-soft: #3d2c15;
+  --color-callout-from: #2a2216;
+  --color-callout-to: #1f1a12;
 }
 
 @layer base {
@@ -274,7 +304,7 @@
   opacity: 1;
 }
 .lesson-box--exam {
-  background: linear-gradient(135deg, #fff8ef, #fdf1e3);
+  background: linear-gradient(135deg, var(--color-callout-from), var(--color-callout-to));
   border-color: rgb(181 71 8 / 0.22);
 }
 .lesson-box--exam > h2 {
@@ -497,7 +527,7 @@ html {
   height: 2.25rem;
   border-radius: 0.5rem;
   border: 1px solid var(--color-divider);
-  background: rgb(255 255 255 / 0.92);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
   color: var(--color-muted);
   transition-property: color, border-color, transform;
   transition-duration: 150ms;
@@ -662,7 +692,7 @@ html {
   gap: 2px;
   padding: 4px;
   border-radius: 12px;
-  background: var(--color-navy);
+  background: var(--color-solid);
   color: #fff;
   transform: translateX(-50%);
   box-shadow:
@@ -883,7 +913,7 @@ h3 {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: var(--tone, var(--color-navy));
+  background: var(--tone, var(--color-solid));
   color: #fff;
   font-size: 15px;
   font-weight: 700;

@@ -53,7 +53,7 @@ function Chips<T extends string>({ value, options, onChange, name }: { value: T;
           onClick={() => onChange(o.id)}
           className={cx(
             'min-h-9 rounded-full border px-3.5 text-sm font-medium transition-colors',
-            value === o.id ? 'border-navy bg-navy text-white' : 'border-divider bg-surface text-ink hover:border-action/40',
+            value === o.id ? 'border-solid bg-solid text-white' : 'border-divider bg-surface text-ink hover:border-action/40',
           )}
         >
           {o.label}

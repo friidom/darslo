@@ -63,7 +63,7 @@ export function TermTrainer({ course, mode, onChange }: { course: string | null;
             onClick={() => onChange({ course: c.id })}
             className={cx(
               'min-h-9 rounded-full border px-3.5 text-sm font-medium transition-colors',
-              course === c.id ? 'border-navy bg-navy text-white' : 'border-divider bg-surface text-ink hover:border-action/40',
+              course === c.id ? 'border-solid bg-solid text-white' : 'border-divider bg-surface text-ink hover:border-action/40',
             )}
           >
             {c.title} <span className={cx('tabular-nums', course === c.id ? 'text-white/70' : 'text-muted')}>{c.n}</span>
