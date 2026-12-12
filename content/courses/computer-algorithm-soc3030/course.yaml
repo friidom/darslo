@@ -33,6 +33,9 @@ exam:
       note: 'Grading table and weekly plan; E-class course page notes'
 
 units:
+  - id: foundations-review
+    title: 'Foundations review (weeks 1–7, midterm material)'
+    topics: [ca-asymptotic-analysis, ca-comparison-sorting, ca-linear-sorting-amortized, ca-red-black-trees]
   - id: advanced-data-structures
     title: 'Advanced data structures (week 9)'
     topics: [ca-augmenting-ds, ca-splay-trees]
@@ -48,6 +51,3 @@ units:
   - id: pending-topics
     title: 'Syllabus topic without uploaded lecture slides (week 14)'
     topics: [ca-np-completeness]
-  - id: foundations-review
-    title: 'Foundations review (weeks 1–7, midterm material)'
-    topics: [ca-asymptotic-analysis, ca-comparison-sorting, ca-linear-sorting-amortized, ca-red-black-trees]

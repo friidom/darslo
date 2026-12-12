@@ -37,6 +37,12 @@ exam:
       note: 'Past final CIE 2220 (2025), provided by the student on 2026-12-09: format only, no items copied'
 
 units:
+  - id: foundations-review
+    title: 'Foundations review (weeks 1–4, midterm material)'
+    topics: [sa-sdlc-methodologies, sa-agile-scrum, sa-project-initiation]
+  - id: planning-requirements
+    title: 'Project management and requirements determination (weeks 4–6, midterm material)'
+    topics: [sa-project-management-tools, sa-scope-schedule-risk, sa-staffing-environment, sa-requirements-analysis-strategies, sa-requirements-gathering]
   - id: functional-modeling
     title: 'Requirements and functional modeling (week 9)'
     topics: [sa-requirements, sa-use-cases, sa-activity-diagrams]
@@ -52,9 +58,3 @@ units:
   - id: implementation
     title: 'Implementation, testing and transition (week 14)'
     topics: [sa-implementation-transition]
-  - id: planning-requirements
-    title: 'Project management and requirements determination (weeks 4–6, midterm material)'
-    topics: [sa-project-management-tools, sa-scope-schedule-risk, sa-staffing-environment, sa-requirements-analysis-strategies, sa-requirements-gathering]
-  - id: foundations-review
-    title: 'Foundations review (weeks 1–4, midterm material)'
-    topics: [sa-sdlc-methodologies, sa-agile-scrum, sa-project-initiation]
