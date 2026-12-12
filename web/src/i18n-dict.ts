@@ -283,6 +283,7 @@ export const EN: Dict = {
   'Язык интерфейса': 'Interface language',
   // ошибки сервера
   'не найдено': 'Not found',
+  'Сохранено только в этом браузере: в статической версии отчёт команда не получит.': 'Saved in this browser only: in the static version the team does not receive the report.',
   'не хватает места в браузере для сохранения': 'Not enough browser storage to save',
   'не удалось загрузить материалы': 'Could not load the materials',
   'некорректный ответ': 'Invalid answer',
@@ -751,6 +752,7 @@ export const UZ: Dict = {
   'Язык интерфейса': 'Interfeys tili',
   // ошибки сервера
   'не найдено': 'Topilmadi',
+  'Сохранено только в этом браузере: в статической версии отчёт команда не получит.': 'Faqat shu brauzerda saqlandi: statik versiyada xabarni jamoa olmaydi.',
   'не хватает места в браузере для сохранения': 'Saqlash uchun brauzerda joy yetarli emas',
   'не удалось загрузить материалы': 'Materiallarni yuklab boʻlmadi',
   'некорректный ответ': 'Notoʻgʻri javob',

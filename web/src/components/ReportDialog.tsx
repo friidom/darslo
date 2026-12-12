@@ -41,7 +41,7 @@ export function ReportDialog(t: Target) {
           </div>
           <Dialog.Description className="mt-1 text-sm text-muted">{t.label}</Dialog.Description>
           {send.isSuccess ? (
-            <p className="mt-4 rounded-lg bg-success-soft px-4 py-3 text-[15px] text-success">{tr('Спасибо! Команда проверит и исправит.')}</p>
+            <p className="mt-4 rounded-lg bg-success-soft px-4 py-3 text-[15px] text-success">{tr('Сохранено только в этом браузере: в статической версии отчёт команда не получит.')}</p>
           ) : (
             <form
               onSubmit={(e) => {
