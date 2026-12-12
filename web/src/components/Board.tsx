@@ -315,7 +315,7 @@ export function BoardButton({ id, title }: { id: string; title: string }) {
           type="button"
           className="board-fab"
         >
-          <PenLine size={18} aria-hidden /> {tr('Доска')}
+          <PenLine size={16} aria-hidden /> {tr('Доска')}
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>

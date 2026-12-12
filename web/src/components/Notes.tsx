@@ -286,7 +286,7 @@ export function LessonNotes({ courseId, topicId, open, setOpen }: { courseId: st
 
       {!open && (
         <button type="button" className="notes-fab" onClick={() => setOpen(true)} aria-controls="notes-panel" aria-expanded={false}>
-          <NotebookPen size={22} aria-hidden />
+          <NotebookPen size={18} aria-hidden />
           <span className="sr-only">{tr('Мои заметки')}</span>
           {notes.length > 0 && <span className="notes-fab__count">{notes.length}</span>}
         </button>
