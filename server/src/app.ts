@@ -1,6 +1,9 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import express from 'express'
 import { content } from './content.ts'
 import { db } from './db.ts'
+import { env } from './env.ts'
 import { errorHandler, HttpError } from './http.ts'
 import { adminRoutes } from './modules/admin.ts'
 import { attemptRoutes } from './modules/attempts.ts'
@@ -31,6 +34,23 @@ export function createApp() {
   })
 
   app.use('/api', api)
+
+  // Один домен (Render): собранный web отдаём с того же сервера. Без WEB_DIST поведение прежнее.
+  const dist = env.WEB_DIST
+  if (dist && existsSync(join(dist, 'index.html'))) {
+    app.use((_req, res, next) => {
+      res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin' })
+      next()
+    })
+    app.use('/assets', express.static(join(dist, 'assets'), { immutable: true, maxAge: '1y' }))
+    app.use('/assets', (_req, res) => void res.status(404).end())
+    app.use(express.static(dist, { index: false }))
+    app.use((req, res, next) => {
+      if (req.method !== 'GET' && req.method !== 'HEAD') return next()
+      res.set('Cache-Control', 'no-cache')
+      res.sendFile(join(dist, 'index.html'), (err) => err && next(err))
+    })
+  }
   app.use(errorHandler)
   return app
 }

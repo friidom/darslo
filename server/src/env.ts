@@ -12,6 +12,8 @@ const Env = z.object({
   ADMIN_PASSWORD: z.string().default(''),
   PORT: z.coerce.number().int().default(4000),
   CONTENT_BUNDLE: z.string().default('content/.build/bundle.json'),
+  /** Если задан и существует — API раздаёт собранный web (один домен на Render). */
+  WEB_DIST: z.string().default(''),
   NODE_ENV: z.string().default('development'),
 })
 
