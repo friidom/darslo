@@ -47,7 +47,7 @@ A [sorted run](term:sorted-run) is a sorted list of key/value pairs; the value i
 2. **Passes 1, 2, … (merging):** merge $B-1$ runs at a time (one buffer page is kept for output) until one run is left.
 
 $$
-\text{passes} = 1 + \left\lceil \log_{B-1} \lceil N/B \rceil \right\rceil \qquad \text{I/O cost} = 2N \cdot \text{passes}
+\text{passes} = 1 + \left\lceil \log_{B-1} \lceil N/B \rceil \right\rceil \\ \text{I/O cost} = 2N \cdot \text{passes}
 $$
 
 Each pass reads and writes every page, hence the factor $2N$. The simple 2-way version needs only 3 buffer pages, but it wastes memory when more is available.

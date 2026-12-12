@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, type ComponentProps, type ReactNode } from 'react'
+import { createContext, useContext, useLayoutEffect, useMemo, useRef, type ComponentProps, type ReactNode } from 'react'
 import ReactMarkdown, { defaultUrlTransform, type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
@@ -248,9 +248,25 @@ export function LessonBody({ body, courseId, terms, checkpoints }: { body: strin
     () => ({ courseId, terms: all, checkpoints: new Map(checkpoints.map((q) => [q.id, q])) }),
     [courseId, all, checkpoints],
   )
+  const ref = useRef<HTMLDivElement>(null)
+  // Что не влезло в колонку, ужимаем, а не прячем за прокруткой (на телефоне её не видно — кажется, что текст обрезан):
+  // таблица переносит слова, формула уменьшается до 60 %. ponytail: меряется один раз, поворот экрана не пересчитывает.
+  useLayoutEffect(() => {
+    const over = (el: HTMLElement) => el.scrollWidth > el.clientWidth + 1
+    const fit = () => {
+      ref.current?.querySelectorAll<HTMLElement>('table').forEach((t) => over(t) && t.classList.add('table--wrap'))
+      ref.current?.querySelectorAll<HTMLElement>('.katex-display').forEach((d) => {
+        const k = d.firstElementChild as HTMLElement // .katex
+        k.style.fontSize = '' // второй замер (после загрузки шрифтов) — с исходного размера
+        if (over(d)) k.style.fontSize = `${Math.max(0.6, d.clientWidth / d.scrollWidth).toFixed(3)}em`
+      })
+    }
+    fit()
+    document.fonts.ready.then(fit)
+  }, [body])
   return (
     <LessonCtx.Provider value={value}>
-      <div className="lesson">
+      <div className="lesson" ref={ref}>
         <ReactMarkdown
           remarkPlugins={[remarkGfm, remarkMath, [remarkAutoTerms, matcher], remarkLesson]}
           rehypePlugins={[rehypeKatex]}

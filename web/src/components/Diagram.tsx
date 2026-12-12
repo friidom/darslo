@@ -16,7 +16,10 @@ let seq = 0
 const FONT = "'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif"
 
 function loadMermaid() {
-  loading ??= import('mermaid').then(({ default: m }) => {
+  loading ??= import('mermaid').then(async ({ default: m }) => {
+    // Mermaid меряет подписи текущим шрифтом: при холодном заходе IBM Plex ещё не загружен, меряется запасной
+    // (уже), а потом настоящий шрифт не влезает в рамку подписи. Ждём оба начертания, что использует Mermaid.
+    await Promise.all([document.fonts.load(`15px ${FONT}`), document.fonts.load(`600 15px ${FONT}`)]).catch(() => {})
     // цвета — из дизайн-токенов (styles.css @theme)
     m.initialize({
       startOnLoad: false,
@@ -55,6 +58,9 @@ function loadMermaid() {
       // при вписывании в колонку), а длинные ломаются в узкие столбики. Подписи в уроках рассчитаны на перенос около 200 px.
       flowchart: { curve: 'basis', minNodeWidth: 0, wrappingWidth: 200 },
       quadrantChart: { chartWidth: 560, chartHeight: 420, pointRadius: 6, pointLabelFontSize: 14, quadrantLabelFontSize: 15 },
+      // ширину Gantt берёт у контейнера отрисовки (renderSvg — шириной с колонку); шрифт по умолчанию 11 px — мелко
+      gantt: { fontSize: 13, sectionFontSize: 13, barHeight: 24, leftPadding: 90 },
+      usecase: { actorFontSize: 14 },
     })
     return m
   })
@@ -63,15 +69,69 @@ function loadMermaid() {
 
 // Рендер строго по одному: параллельные render() в Mermaid мешают друг другу
 let queue: Promise<unknown> = Promise.resolve()
-function renderSvg(code: string) {
+function renderSvg(code: string, width: number) {
   const job = queue.then(async () => {
     const m = await loadMermaid()
     await m.parse(code) // синтаксическая ошибка — до render, иначе mermaid оставляет мусор в body
     const id = `diagram-${++seq}`
-    return { id, svg: (await m.render(id, code)).svg }
+    // невидимый контейнер шириной с колонку урока: от его ширины Gantt считает свою (иначе — от body)
+    const host = document.createElement('div')
+    host.style.cssText = `position:absolute;left:-10000px;top:0;visibility:hidden;width:${width || 800}px`
+    document.body.append(host)
+    try {
+      return { id, svg: (await m.render(id, code, host)).svg }
+    } finally {
+      host.remove()
+    }
   })
   queue = job.catch(() => {})
   return job
+}
+
+/** Размер схемы по viewBox из SVG, который вернул Mermaid. */
+function box(svg: string) {
+  const m = /viewBox="\S+ \S+ ([\d.]+) ([\d.]+)/.exec(svg)
+  return { w: Number(m?.[1]) || 0, h: Number(m?.[2]) || 0 }
+}
+const vbWidth = (svg: string) => box(svg).w
+type Rendered = { id: string; svg: string }
+/** Во сколько раз схемы ужмутся в колонку шириной avail (1 — не ужмутся). */
+const shrink = (rs: Rendered[], avail: number) => Math.min(1, avail / Math.max(...rs.map((r) => box(r.svg).w)))
+/** Высота на странице после ужатия. */
+const shown = (rs: Rendered[], avail: number) => Math.max(...rs.map((r) => box(r.svg).h)) * shrink(rs, avail)
+const DIR = /^(\s*(?:%%\{[\s\S]*?\}%%\s*)?(?:(?:flowchart|graph)[ \t]+|usecase-beta\s*\n\s*direction[ \t]+))(LR|RL|TB|TD|BT)\b/
+/** flowchart / usecase в другой ориентации: длинная цепочка встаёт столбиком, плоский веер — колонкой. */
+const turn = (code: string) => code.replace(DIR, (_, head: string, dir: string) => head + (dir === 'LR' || dir === 'RL' ? 'TB' : 'LR'))
+
+/**
+ * Схема, которая в колонке ужимается сильнее чем до 0.75 (подписи мельче ~11 px), пробуется в другой ориентации;
+ * берётся та, что ужимается меньше, если она не выше 1100 px. Вертикальная схема кладётся набок, только если она
+ * плоская (ширина ≥ 3 высоты — веер понятий): у деревьев «левый/правый потомок» из пояснений должен остаться слева/справа.
+ * Слои пошаговой схемы поворачиваются все вместе, иначе они не совпадут.
+ * ponytail: ширина колонки меряется один раз при монтировании — поворот телефона схему не перестраивает.
+ */
+async function renderFit(codes: string[], avail: number) {
+  const a = await Promise.all(codes.map((c) => renderSvg(c, avail)))
+  const dir = DIR.exec(codes[0] ?? '')?.[2]
+  if (!avail || !dir || shrink(a, avail) >= 0.75) return a
+  const { w, h } = box(a[0]!.svg)
+  if (dir !== 'LR' && dir !== 'RL' && w < 3 * h) return a
+  const b = await Promise.all(codes.map((c) => renderSvg(turn(c), avail)))
+  return shrink(b, avail) > shrink(a, avail) + 0.05 && shown(b, avail) <= 1100 ? b : a
+}
+
+/** Окно «Развернуть»: натуральная ширина схемы (styles.css увеличивает её в 1.25 раза, окно прокручивается). */
+function naturalWidth(svgs: string[]) {
+  const w = Math.max(...svgs.map(vbWidth))
+  return w ? ({ '--w': `${w}px` } as React.CSSProperties) : undefined
+}
+
+/** Ширина, доступная схеме: внутренняя ширина рамки без отступов. */
+function frameWidth(root: HTMLElement | null) {
+  const el = root?.querySelector('.diagram-frame')
+  if (!el) return 0
+  const cs = getComputedStyle(el)
+  return el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
 }
 
 const errText = (e: unknown) => (e instanceof Error ? e.message : String(e))
@@ -91,7 +151,7 @@ const withStepClasses = (code: string) => (/^\s*(%%\{.*?\}%%\s*)?(flowchart|grap
 function Frame({ children, onExpand }: { children: ReactNode; onExpand?: () => void }) {
   return (
     // ponytail: сверху резервируем полосу под кнопку «развернуть», иначе она закрывает подписи в углу схемы
-    <div className={cx('diagram-frame relative overflow-x-auto rounded-xl border border-divider bg-surface p-4 sm:p-5', onExpand && 'pt-12 sm:pt-12')}>
+    <div className={cx('diagram-frame relative overflow-x-auto rounded-xl border border-divider bg-diagram p-4 sm:p-5', onExpand && 'pt-12 sm:pt-12')}>
       {children}
       {onExpand && (
         <button type="button" onClick={onExpand} className="diagram-expand" aria-label={tr('Развернуть диаграмму')} title={tr('Развернуть')}>
@@ -192,8 +252,8 @@ export function Diagram({ code, caption }: { code: string; caption?: string }) {
 
   useEffect(() => {
     let alive = true
-    renderSvg(code)
-      .then((r) => alive && setSvg(r.svg))
+    renderFit([code], frameWidth(fig.current))
+      .then(([r]) => alive && setSvg(r!.svg))
       .catch((e: unknown) => alive && setError(errText(e)))
     return () => {
       alive = false
@@ -209,7 +269,7 @@ export function Diagram({ code, caption }: { code: string; caption?: string }) {
       <Caption caption={caption} />
       {svg && (
         <Dialog dialog={dialog} title={caption ?? tr('Диаграмма')}>
-          <div className="diagram-svg diagram-svg--full overflow-auto p-5" dangerouslySetInnerHTML={{ __html: svg }} />
+          <div className="diagram-svg diagram-svg--full overflow-auto bg-diagram p-5" style={naturalWidth([svg])} dangerouslySetInnerHTML={{ __html: svg }} />
         </Dialog>
       )}
     </figure>
@@ -286,7 +346,10 @@ export function StepDiagram({ code, caption }: { code: string; caption?: string 
 
   useEffect(() => {
     let alive = true
-    Promise.all(steps.map((s) => renderSvg(withStepClasses(s.code))))
+    renderFit(
+      steps.map((s) => withStepClasses(s.code)),
+      frameWidth(root.current),
+    )
       .then((r) => alive && setLayers(r))
       .catch((e: unknown) => alive && setError(errText(e)))
     return () => {
@@ -349,7 +412,7 @@ export function StepDiagram({ code, caption }: { code: string; caption?: string 
 
   const stage = (full?: boolean) =>
     layers && (
-      <div className={cx('steps-stage', full && 'p-5')}>
+      <div className={cx('steps-stage', full && 'p-5')} style={full ? naturalWidth(layers.map((l) => l.svg)) : undefined}>
         {layers.map((l, k) => (
           <div
             key={l.id}
@@ -384,7 +447,7 @@ export function StepDiagram({ code, caption }: { code: string; caption?: string 
       {layers && (
         <Dialog dialog={dialog} title={caption ?? tr('Пошаговая схема')}>
           <div onKeyDown={onKey}>
-            <div className="overflow-auto">{stage(true)}</div>
+            <div className="overflow-auto bg-diagram">{stage(true)}</div>
             <div className="border-t border-divider px-4 pb-4">{controls}</div>
           </div>
         </Dialog>

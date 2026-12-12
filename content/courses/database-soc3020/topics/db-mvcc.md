@@ -129,11 +129,11 @@ sequenceDiagram
   Note over DB: checking = 100, savings = 200
   T36->>DB: read both (snapshot sum = 300)
   T37->>DB: read both (snapshot sum = 300)
-  Note over T36: withdraw 200 from checking: own view sum = 100 ≥ 0
-  Note over T37: withdraw 200 from savings: own view sum = 100 ≥ 0
+  Note over T36: withdraw 200 from checking:<br/>own view sum = 100 ≥ 0
+  Note over T37: withdraw 200 from savings:<br/>own view sum = 100 ≥ 0
   T36->>DB: write checking = −100, commit
   T37->>DB: write savings = 0, commit
-  Note over DB: different items, so no SI rule fires: final sum = −100
+  Note over DB: different items, so no SI rule fires:<br/>final sum = −100
 ```
 
 ```question q-db-mvcc-003

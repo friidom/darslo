@@ -45,18 +45,18 @@ flowchart TB
   GS["Markets for goods<br/>and services"]
   FIN["Financial markets"]
   W["Rest of the world"]
-  F -- "wages, profit, interest, rent" --> FAC
-  FAC -- "wages, profit, interest, rent" --> H
-  H -- "consumer spending" --> GS
+  F -- "wages, profit,<br/>interest, rent" --> FAC
+  FAC -- "wages, profit,<br/>interest, rent" --> H
+  H -- "consumer<br/>spending" --> GS
   GS -- "GDP" --> F
   H -- "taxes" --> G
-  G -- "government transfers" --> H
-  G -- "government purchases" --> GS
-  H -- "private savings" --> FIN
-  FIN -- "government borrowing" --> G
-  FIN -- "borrowing and stock issues by firms" --> F
-  W -- "foreign lending and purchases of stock" --> FIN
-  FIN -- "foreign borrowing and sales of stock" --> W
+  G -- "government<br/>transfers" --> H
+  G -- "government<br/>purchases" --> GS
+  H -- "private<br/>savings" --> FIN
+  FIN -- "government<br/>borrowing" --> G
+  FIN -- "borrowing and stock<br/>issues by firms" --> F
+  W -- "foreign lending and<br/>purchases of stock" --> FIN
+  FIN -- "foreign borrowing and<br/>sales of stock" --> W
   W -- "exports" --> GS
   GS -- "imports" --> W
 ```
@@ -170,7 +170,9 @@ The [aggregate price level](term:aggregate-price-level) is the overall level of 
 
 $$
 \text{price index}_t = \frac{\text{cost of the basket in year } t}{\text{cost of the basket in the base year}} \times 100
-\qquad
+$$
+
+$$
 \text{inflation rate} = \frac{\text{index}_t - \text{index}_{t-1}}{\text{index}_{t-1}} \times 100
 $$
 

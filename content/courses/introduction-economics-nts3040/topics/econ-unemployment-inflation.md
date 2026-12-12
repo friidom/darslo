@@ -37,7 +37,9 @@ These are the week 12 slides. The syllabus lists week 12 as "determination of ec
 
 $$
 \text{unemployment rate} = \frac{\text{unemployed}}{\text{employed} + \text{unemployed}} \times 100
-\qquad
+$$
+
+$$
 \text{participation rate} = \frac{\text{labor force}}{\text{population aged 16+}} \times 100
 $$
 
@@ -115,7 +117,9 @@ The [natural rate of unemployment](term:natural-rate-of-unemployment) is the nor
 
 $$
 \text{natural} = \text{frictional} + \text{structural}
-\qquad
+$$
+
+$$
 \text{actual} = \text{natural} + \text{cyclical}
 $$
 

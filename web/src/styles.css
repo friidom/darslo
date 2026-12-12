@@ -46,6 +46,9 @@
   --color-mark-strong: #f9c784;
   --color-term: #1d5fb8;
   --color-term-line: rgb(29 95 184 / 0.45);
+  /* панель схемы: Mermaid рисует под светлый фон (подписи осей, текст задач Gantt, подписи связей лежат прямо на нём),
+     поэтому и в тёмной теме панель светлая, только приглушённая. Импортёры: Diagram.tsx (bg-diagram). */
+  --color-diagram: #ffffff;
 }
 
 /* Тёмная тема: те же токены, другие значения. Атрибут data-theme="dark" на <html> ставит theme.ts (по умолчанию — как в системе). */
@@ -80,6 +83,7 @@
   --color-mark-strong: #7a5a1f;
   --color-term: #82b6f2;
   --color-term-line: rgb(130 182 242 / 0.6);
+  --color-diagram: #dde4ec;
 }
 
 @layer base {
@@ -228,6 +232,9 @@
   border-radius: 10px;
   padding: 1rem;
   overflow-x: auto;
+  /* длинная строка кода переносится, а не уезжает за край */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font-size: 0.875rem;
   line-height: 1.6;
 }
@@ -257,6 +264,16 @@
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--color-divider);
+}
+/* таблица шире колонки (Markdown.tsx ставит класс): слова переносятся, шрифт и ячейки плотнее */
+.lesson table.table--wrap {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.lesson .table--wrap :is(th, td) {
+  padding: 0.4rem 0.45rem;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 .lesson :is(th, td) + :is(th, td) {
   border-left: 1px solid var(--color-divider);
@@ -386,9 +403,11 @@
 .steps-stage {
   animation: rise-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+/* «Развернуть»: натуральная ширина схемы ×1.25 (--w ставит Diagram.tsx), окно прокручивается.
+   Раньше растягивалось минимум до 900 px — узкая вертикальная схема становилась огромной. */
 .diagram-svg--full svg {
   max-width: none !important;
-  min-width: min(100%, 900px);
+  width: calc(var(--w, 720px) * 1.25);
 }
 .diagram-dialog[open] {
   animation: pop-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);

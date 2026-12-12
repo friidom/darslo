@@ -91,10 +91,10 @@ flowchart TD
   B --> C["3. Identify where the conflict truly originates"]
   C --> D["4. Establish common ground"]
   D --> E{"5. Choose a strategy"}
-  E --> E1["Avoidance: avoid the circumstances that cause it"]
-  E --> E2["Accommodation: one side gives way for the common good"]
-  E --> E3["Compromise: both sides give something up"]
-  E --> E4["Collaboration: a new solution that satisfies everyone (win-win)"]
+  E --> E1["Avoidance:<br/>avoid the circumstances<br/>that cause it"]
+  E --> E2["Accommodation:<br/>one side gives way<br/>for the common good"]
+  E --> E3["Compromise:<br/>both sides give<br/>something up"]
+  E --> E4["Collaboration:<br/>a new solution that<br/>satisfies everyone (win-win)"]
 ```
 
 Whatever the strategy, keep the discussion calm and respectful and use **active listening** to understand the other side. Avoidance does not solve the underlying conflict but is sometimes the most efficient choice.
