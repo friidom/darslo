@@ -1,0 +1,152 @@
+# Questions: os-semaphore-patterns · sources: Slide 12 Semaphore Patterns, Slide 13 Examples on Paper · AI-assisted, new instances in the instructor's style, outputs enumerated by script, need review
+- id: q-os-semaphore-patterns-001
+  topic: os-semaphore-patterns
+  type: single
+  prompt: '`stools = Semaphore(2)`; every customer does `wait(stools); eat; post(stools)`. The operations happen in this order: C1 wait, C2 wait, C3 wait, C1 post, C4 wait, C2 post. Who is inside (sitting) after the last step?'
+  options:
+    - { id: a, text: 'C3 and C4' }
+    - { id: b, text: 'C1 and C4' }
+    - { id: c, text: 'C2 and C3' }
+    - { id: d, text: 'Only C3; C4 is still asleep by the door' }
+  answer: a
+  explanation: 'S: 2 → 1 (C1) → 0 (C1, C2); C3 sleeps. C1 posts: the flag goes straight to C3 (C2, C3 inside, S stays 0). C4 sleeps. C2 posts: the flag goes to C4 (C3, C4 inside). Never more than two inside; S ends at 0 with nobody asleep.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e55c87f0026c8465d59899b93f6ed27799e6cd352e99744dad625af9dde8c4e3', pages: '4' }, { sourceId: 'sha256:ef6d63fc8b4b4444fb6214418dec197467f4d536fa5201111cc3faca478cbd94', pages: '3-4' }]
+
+- id: q-os-semaphore-patterns-002
+  topic: os-semaphore-patterns
+  type: single
+  prompt: |-
+    A rendezvous written the other way round (both semaphores start at 0):
+
+    ```text
+    Process P1:            Process P2:
+      print("drink1")        print("drink2")
+      wait(doneP2)           wait(doneP1)
+      post(doneP1)           post(doneP2)
+      print("leave1")        print("leave2")
+    ```
+
+    What happens?
+  options:
+    - { id: a, text: 'Both drinks are printed, then both processes sleep for ever' }
+    - { id: b, text: 'It works like the correct rendezvous' }
+    - { id: c, text: 'Either leave1 or leave2 is printed, never both' }
+    - { id: d, text: 'Nothing is printed' }
+  answer: a
+  explanation: 'Each process waits for the other''s flag before posting its own. Both flags start at 0, so both sleep in their wait and nobody ever posts: a deadlock right after drink1 and drink2. The rule of the rendezvous: announce first (post your own), then wait.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e55c87f0026c8465d59899b93f6ed27799e6cd352e99744dad625af9dde8c4e3', pages: '5' }]
+
+- id: q-os-semaphore-patterns-003
+  topic: os-semaphore-patterns
+  type: single
+  prompt: 'In the barrier for N = 3 tourists (shadow counter `arrived` under `mutex`, the last arrival does `post(gate)`, gate starts at 0), the programmer deletes the `post(gate)` that follows `wait(gate)`. All three tourists arrive. What happens?'
+  options:
+    - { id: a, text: 'Exactly one tourist leaves; the other two sleep at the gate for ever' }
+    - { id: b, text: 'All three leave, because the last one opened the gate' }
+    - { id: c, text: 'Nobody leaves' }
+    - { id: d, text: 'The tourists leave one by one, in arrival order' }
+  answer: a
+  explanation: 'The gate receives exactly one flag, from the last arrival. Three processes wait on it: one takes the flag and passes; without the turnstile''s post(gate) nobody re-opens the gate for the next, so two sleep for ever.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e55c87f0026c8465d59899b93f6ed27799e6cd352e99744dad625af9dde8c4e3', pages: '6' }]
+
+- id: q-os-semaphore-patterns-004
+  topic: os-semaphore-patterns
+  type: multi
+  prompt: |-
+    `mutex = Semaphore(1)`, `s = Semaphore(0)`. Which outputs are possible? Select all that apply.
+
+    ```text
+    P1: wait(mutex); print X; print Y; post(mutex)
+    P2: print Z; post(s)
+    P3: wait(s); wait(mutex); print W; post(mutex)
+    ```
+  options:
+    - { id: a, text: 'X Y Z W' }
+    - { id: b, text: 'Z X Y W' }
+    - { id: c, text: 'Z W X Y' }
+    - { id: d, text: 'X Z Y W' }
+    - { id: e, text: 'Z X W Y' }
+    - { id: f, text: 'X W Z Y' }
+  answer: [a, b, c, d]
+  explanation: 'Two rules. The key: W and the pair X Y are both under mutex, so W never falls between X and Y (e, f impossible). The signal: W only after Z (f breaks this too). Z is not under the key, so it can fall between X and Y (d). Exactly four outputs survive: X Y Z W, X Z Y W, Z X Y W, Z W X Y.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ef6d63fc8b4b4444fb6214418dec197467f4d536fa5201111cc3faca478cbd94', pages: '9-10' }]
+
+- id: q-os-semaphore-patterns-005
+  topic: os-semaphore-patterns
+  type: fill
+  prompt: 'A pass shelf with N = 4 runs the trio (empty = 4, full = 0, mutex = 1). The cook completes 3 plates, a waiter completes 1. Then the cook has done wait(empty) and wait(mutex) and is in the middle of putting the next plate. What is the value of full right now? Enter a number.'
+  answer: ['2']
+  explanation: '3 plates posted to full, 1 taken by the waiter: full = 2. The plate being put is not counted yet — post(full) comes only after the cook puts it and gives back the key. (empty = 4 − 3 + 1 − 1 = 1: the place for it is already reserved.)'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e55c87f0026c8465d59899b93f6ed27799e6cd352e99744dad625af9dde8c4e3', pages: '9-10' }]
+
+- id: q-os-semaphore-patterns-006
+  topic: os-semaphore-patterns
+  type: single
+  prompt: '`stools = Semaphore(3)`. By mistake every customer runs `wait(stools); eat; post(stools); post(stools)`. What happens as the day goes on?'
+  options:
+    - { id: a, text: 'The limit grows: soon more than three customers eat at the same time' }
+    - { id: b, text: 'Nothing changes: a semaphore never goes above its start value' }
+    - { id: c, text: 'The café deadlocks after three customers' }
+    - { id: d, text: 'Customers have to leave in the order they arrived' }
+  answer: a
+  explanation: 'Each customer takes one flag and returns two, so every visit adds a stool that does not exist: 3, 4, 5 … A semaphore has no upper bound. Fix: exactly one post per wait.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e55c87f0026c8465d59899b93f6ed27799e6cd352e99744dad625af9dde8c4e3', pages: '12' }]
+
+- id: q-os-semaphore-patterns-007
+  topic: os-semaphore-patterns
+  type: single
+  prompt: 'Three processes loop for ever: PA does `wait(sCA); print A; post(sAB)`, PB does `wait(sAB); print B; post(sBC)`, PC does `wait(sBC); print C; post(sCA)`. Which start values make the output A B C A B C … for ever?'
+  options:
+    - { id: a, text: 'sCA = 1, sAB = 0, sBC = 0' }
+    - { id: b, text: 'sAB = 1, sBC = 0, sCA = 0' }
+    - { id: c, text: 'all three 0' }
+    - { id: d, text: 'all three 1' }
+  answer: a
+  explanation: 'In a cycle exactly one semaphore starts at 1 — it says who goes first. A goes first, so its incoming arrow C → A (sCA) holds the single flag. With sAB = 1 the cycle starts at B (B C A B C A …); all 0 is a deadlock (nothing printed); all 1 lets everyone start, so the order is not forced.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ef6d63fc8b4b4444fb6214418dec197467f4d536fa5201111cc3faca478cbd94', pages: '5-8' }]
+
+- id: q-os-semaphore-patterns-008
+  topic: os-semaphore-patterns
+  type: fill
+  prompt: 'P1 prints A and C, P2 prints B and D, and the output must be A B C D A B C D … for ever. The arrows are A → B, B → C, C → D, D → A. Arrows with the same sender and the same receiver, used strictly in turn, may share one semaphore. What is the smallest number of semaphores? Enter a number.'
+  answer: ['2']
+  explanation: 'A → B and C → D both go from P1 to P2 and alternate, so they may share one semaphore; B → C and D → A both go from P2 to P1 and may share another. It is ping-pong: x = 1, y = 0; P1: wait(x); A; post(y); wait(x); C; post(y). P2: wait(y); B; post(x); wait(y); D; post(x). Trying every interleaving gives only ABCDABCD. (One semaphore per arrow — 4 — is always correct; fewer needs this argument.)'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ef6d63fc8b4b4444fb6214418dec197467f4d536fa5201111cc3faca478cbd94', pages: '7-8' }]
+
+- id: q-os-semaphore-patterns-009
+  topic: os-semaphore-patterns
+  type: open
+  prompt: 'Write the cook and the waiter of a pass shelf with N places using semaphores. Give every start value, explain the job of each semaphore, and explain what goes wrong if the cook takes the key before waiting for a free place.'
+  rubric:
+    - 'empty = N (free places), full = 0 (plates), mutex = 1 (the key guarding in/out)'
+    - 'Cook: wait(empty); wait(mutex); put; post(mutex); post(full). Waiter: wait(full); wait(mutex); take; post(mutex); post(empty). Cooking and serving outside the key'
+    - 'Wrong order: with a full shelf the cook sleeps on empty while holding mutex; the waiter then sleeps on mutex — nobody can post: deadlock'
+  sampleAnswer: 'empty = Semaphore(N) counts free places, full = Semaphore(0) counts plates, mutex = Semaphore(1) is the key so two cooks (or waiters) never use the same place. Cook: cook a plate; wait(empty); wait(mutex); put the plate; post(mutex); post(full). Waiter: wait(full); wait(mutex); take a plate; post(mutex); post(empty); serve. If the cook does wait(mutex) first and the shelf is full, he sleeps on empty holding the key; the waiter takes a plate token from full and sleeps on mutex. Only the waiter could post empty and only the cook can post mutex: a circle of waiting, a deadlock. Rule: wait for a place first, then the key; post in the mirror order.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e55c87f0026c8465d59899b93f6ed27799e6cd352e99744dad625af9dde8c4e3', pages: '7-12' }, { sourceId: 'sha256:ef6d63fc8b4b4444fb6214418dec197467f4d536fa5201111cc3faca478cbd94', pages: '11-14' }]

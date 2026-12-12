@@ -1,0 +1,41 @@
+# Basics of Philosophy (NTS3032-001), Inha University in Tashkent, Fall 2026.
+# Built from E-class materials downloaded 2026-12-04 (syllabus .doc, Theme 1–13 notes and slides, explanatory remark).
+# Rule: nothing invented. Exam date and format are not announced → null / unverified.
+
+id: philosophy-nts3032 # immutable after publishing
+title: 'Basics of Philosophy'
+shortTitle: 'Philosophy'
+description: 'History of philosophical thought from the ancient East and West through Central Asian thinkers and the Temurids to modern times; ontology, laws and categories, epistemology, social philosophy, spirituality, globalization and reforms in Uzbekistan.'
+language: en # exam language (D4)
+demo: false
+status: draft
+instructors: []
+
+exam:
+  date: null
+  dateStatus: unverified
+  formats: []
+  durationMinutes: null
+  notes: >-
+    Final exam in week 15; the date, format and scope are not announced. Weeks 1–7 cover the history of
+    philosophical thought, weeks 9–14 the branches of philosophy and social philosophy. Quizzes in weeks 4, 7, 10 and 14.
+    The two course documents give different weights: the syllabus says final 30%, midterm 20%, quizzes 20%,
+    project 20%, attendance 10%; the "Explanatory remark" says midterm 30%, final 40%, attendance 10%, quiz 20%.
+    Ask the instructor which one applies. The Explanatory remark also says attendance is counted through weekly
+    multiple-choice sessions (MCQS: 5 questions, 10 minutes, on eclass, Monday to Friday; missing more than 3 means
+    failing the course) and that a quiz follows every 3 lectures.
+  sources:
+    - sourceId: 'sha256:b41c5acb39438f8ff6406e88d6db54b5108852071920cb812216f5260ef7bbea'
+      pages: '1'
+      note: 'Syllabus: grading criteria and weekly topics'
+    - sourceId: 'sha256:4be1e5a074dc46433cad410ca87d7225951a75525a4453ed0ce61775bb667f68'
+      pages: '2-3'
+      note: 'Explanatory remark: MCQS rules and a different set of grading weights'
+
+units:
+  - id: history
+    title: 'History of philosophical thought (weeks 1–7, before the midterm)'
+    topics: [phil-introduction, phil-ancient-east-west, phil-central-asia-early-middle-ages, phil-temurids, phil-western-middle-ages, phil-modern-contemporary, phil-ontology]
+  - id: branches-society
+    title: 'Branches of philosophy and social philosophy (weeks 9–14, after the midterm)'
+    topics: [phil-laws-categories-methods, phil-epistemology, phil-society-uzbek-model, phil-spirituality, phil-culture-civilization, phil-globalization]

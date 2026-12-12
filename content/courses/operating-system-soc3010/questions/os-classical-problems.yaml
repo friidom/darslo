@@ -1,0 +1,185 @@
+# Questions: os-classical-problems · sources: Slide 14 Readers and Writers / The Barber, Slide 15 The Round Table · AI-assisted, new instances in the instructor's style, deadlock/sharing claims enumerated by script, need review
+- id: q-os-classical-problems-001
+  topic: os-classical-problems
+  type: single
+  prompt: 'Lightswitch version (no turnstile): `board = mutex = Semaphore(1)`, `readers = 0`. R1 is reading. Then the writer W calls `wait(board)`, and after that R2 arrives. What happens to R2?'
+  options:
+    - { id: a, text: 'R2 reads at once, next to R1: readers is already 1, so R2 never touches board' }
+    - { id: b, text: 'R2 sleeps on board behind W, because W asked first' }
+    - { id: c, text: 'R2 sleeps on mutex until W has written' }
+    - { id: d, text: 'R2 wakes W up by posting board' }
+  answer: a
+  explanation: 'Only the first reader (readers becomes 1) does wait(board). R2 takes mutex, makes readers = 2, skips the board and posts mutex. So R2 reads although W asked first. Readers who keep arriving can starve the writer this way.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b', pages: '5-7' }]
+
+- id: q-os-classical-problems-002
+  topic: os-classical-problems
+  type: fill
+  prompt: |-
+    Lightswitch version (no turnstile), `board = mutex = Semaphore(1)`, `readers = 0`. "Enters" means the reader's lines down to `read the menu`; "leaves" means the lines after it.
+
+    ```text
+    step 1  R1 enters        step 6  R2 leaves
+    step 2  R2 enters        step 7  R4 enters
+    step 3  W  wait(board)   step 8  R3 leaves
+    step 4  R1 leaves        step 9  R4 leaves
+    step 5  R3 enters        step 10 W  rewrites the menu
+    ```
+
+    At which step is W woken up? (a step number)
+  answer: ['9']
+  explanation: 'W sleeps at step 3 (R1 holds board for the readers). After that readers goes 2 → 1 (step 4) → 2 (R3) → 1 (step 6) → 2 (R4) → 1 (step 8). It reaches 0 only when R4 leaves at step 9, and R4 then posts board, which wakes W. R3 and R4 started reading after W fell asleep.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b', pages: '5-6' }]
+
+- id: q-os-classical-problems-003
+  topic: os-classical-problems
+  type: single
+  prompt: |-
+    The turnstile version, but the reader keeps the gate until it has left the room (turnstile, board and mutex start at 1, readers = 0):
+
+    ```text
+    Writer:                 Reader:
+      wait(turnstile)         wait(turnstile)
+      wait(board)             (lightswitch enter)
+      rewrite the menu        read the menu
+      post(turnstile)         (lightswitch leave)
+      post(board)             post(turnstile)
+    ```
+
+    With two readers and one writer, what is true?
+  options:
+    - { id: a, text: 'It can deadlock' }
+    - { id: b, text: 'A reader and the writer can be at the board at the same time' }
+    - { id: c, text: 'No deadlock and never a reader with the writer, but two readers never read at the same time' }
+    - { id: d, text: 'It behaves exactly like the correct turnstile version' }
+  answer: c
+  explanation: 'A reader now holds the turnstile for its whole visit, so the next reader (and the writer) sleep at the gate. The board still keeps the writer alone, and nobody waits in a circle. But readers are served one by one: the reason for the lightswitch is gone. Checked over every interleaving of R, R, W: no deadlock, no overlap, at most one reader at the board.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b', pages: '8-10' }]
+
+- id: q-os-classical-problems-004
+  topic: os-classical-problems
+  type: multi
+  prompt: 'Which statements about the readers–writers solution with a turnstile are true?'
+  options:
+    - { id: a, text: 'A writer waiting for the board holds the turnstile, so readers who arrive after it sleep at the gate' }
+    - { id: b, text: 'When no writer is waiting, readers still read together' }
+    - { id: c, text: 'The turnstile was needed because the lightswitch version could deadlock' }
+    - { id: d, text: 'Starvation means the program gives a wrong result' }
+    - { id: e, text: 'A reader does wait(turnstile) and post(turnstile) right after each other, so it never holds the gate while reading' }
+  answer: [a, b, e]
+  explanation: 'The lightswitch version never deadlocks. Its problem is starvation: the writer may never be chosen while readers overlap. Starvation is a fairness problem; the result is still correct. The writer keeps the gate locked while it waits (a), and readers only pass through the gate (e), so they share whenever no writer waits (b).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b', pages: '7-10' }]
+
+- id: q-os-classical-problems-005
+  topic: os-classical-problems
+  type: single
+  prompt: |-
+    Sleeping barber with `CHAIRS = 3` (customers = barber = 0, mutex = 1, waiting = 0); a woken semaphore wakes the longest sleeper. "Arrives" means the customer's lines down to `wait(barber)` (or leave); "next!" means the barber's lines after `wait(customers)`.
+
+    ```text
+    1 Barber wait(customers)      6 C4 arrives          11 Barber wait(customers), next!
+    2 C1 arrives                  7 C5 arrives          12 Barber wait(customers), next!
+    3 Barber next!                8 Barber wait(customers), next!
+    4 C2 arrives                  9 C6 arrives
+    5 C3 arrives                 10 Barber wait(customers), next!
+    ```
+
+    Who leaves without a haircut?
+  options:
+    - { id: a, text: 'C5' }
+    - { id: b, text: 'C4 and C5' }
+    - { id: c, text: 'C5 and C6' }
+    - { id: d, text: 'Nobody' }
+  answer: a
+  explanation: 'After step 3 C1 is in the chair and waiting = 0. C2, C3 and C4 sit down: waiting = 3. C5 finds waiting == CHAIRS and leaves. At step 8 the barber calls C2 (waiting = 2), so C6 finds a free chair at step 9. The haircut order is C1, C2, C3, C4, C6.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b', pages: '12-15' }]
+
+- id: q-os-classical-problems-006
+  topic: os-classical-problems
+  type: single
+  prompt: 'A sleeping-barber program (CHAIRS = 2) with one line missing behaves the same way on every run: exactly one customer gets a haircut, then the barber and the next customer sleep for ever, and `ps` shows them in state S. Which line is missing?'
+  options:
+    - { id: a, text: 'The barber''s post(mutex) after waiting = waiting - 1' }
+    - { id: b, text: 'The customer''s post(mutex) after waiting = waiting + 1' }
+    - { id: c, text: 'The barber''s post(barber)' }
+    - { id: d, text: 'The customer''s post(customers)' }
+  answer: a
+  explanation: 'Without the barber''s post(mutex), the first "next!" still wakes a customer (one haircut), but the key is never given back. The next customer then sleeps on mutex, or the barber himself does on his next round: he waits for a key he holds. Each other option gives zero haircuts. Without the customer''s post(mutex), the barber sleeps on mutex before any "next!". Without post(barber), the customer is never called. Without post(customers), the barber never wakes. Checked over every interleaving of two customers and two rounds of the barber.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b', pages: '12-13, 16' }]
+
+- id: q-os-classical-problems-007
+  topic: os-classical-problems
+  type: single
+  prompt: 'Six philosophers P0–P5 sit at a round table with forks 0–5. Philosopher i''s left fork is i and his right fork is (i+1) % 6. With "number the forks" (take min first, then max), which philosopher takes his right fork first?'
+  options:
+    - { id: a, text: 'P5' }
+    - { id: b, text: 'P0' }
+    - { id: c, text: 'P3 and P5' }
+    - { id: d, text: 'Nobody: everybody takes the left fork first' }
+  answer: a
+  explanation: 'For P0 to P4 the left fork i is lower than the right fork i+1. P5''s right fork is (5+1) % 6 = 0, lower than his left fork 5, so P5 takes fork 0 first. One philosopher reaching the other way is enough to make a circle impossible.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:f575cbe192bbf6701b6081228cd86f86e3ff423149d6011b09efea12b1fefe4f', pages: '2, 4' }]
+
+- id: q-os-classical-problems-008
+  topic: os-classical-problems
+  type: fill
+  prompt: 'Seven philosophers and seven forks, each taking the left fork first. A doorman semaphore `seats` lets philosophers sit down. What is the largest start value of `seats` that still makes a deadlock impossible?'
+  answer: ['6']
+  explanation: 'A circle of waiting needs all seven philosophers, each holding one fork. With at most N − 1 = 6 at the table and 7 forks, at least one of them can always get both forks and eat. With seats = 7 the plain deadlock is back. The same rule was checked by script for 3, 4 and 5 philosophers: N − 1 seats never deadlock, N seats can.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:f575cbe192bbf6701b6081228cd86f86e3ff423149d6011b09efea12b1fefe4f', pages: '5' }]
+
+- id: q-os-classical-problems-009
+  topic: os-classical-problems
+  type: multi
+  prompt: 'Which statements about the dining-philosophers fixes are true?'
+  options:
+    - { id: a, text: 'Numbering the forks and the doorman both break circular wait' }
+    - { id: b, text: 'The doorman also removes hold and wait' }
+    - { id: c, text: 'Putting the fork back with trywait can livelock: everybody runs (R in ps) and nobody eats' }
+    - { id: d, text: 'With numbered forks nobody freezes, so every philosopher eats about equally often' }
+    - { id: e, text: 'A livelock is cured by retrying immediately' }
+  answer: [a, c]
+  explanation: 'Fixes 1 and 2 break only circular wait. A seated philosopher still holds one fork while it waits for the other, so hold and wait stays. Numbered forks are correct but unfair: on the slide P3 ate 93–95 % of all meals. A livelock is cured by waiting a different, random time before retrying, not by retrying at once.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:f575cbe192bbf6701b6081228cd86f86e3ff423149d6011b09efea12b1fefe4f', pages: '4-6' }]
+
+- id: q-os-classical-problems-010
+  topic: os-classical-problems
+  type: open
+  prompt: 'A library catalogue is searched by many students at once and updated by one librarian. A student must never search while the librarian is updating, students should search together, and the librarian must not wait for ever while students keep coming. Write the semaphores (with start values) and the code for a student and for the librarian, and explain why the librarian cannot starve.'
+  rubric:
+    - 'Semaphores: catalogue = 1, mutex = 1 (guards the counter), turnstile = 1, students = 0 (a counter)'
+    - 'Student: wait(turnstile); post(turnstile); lightswitch: under mutex, students + 1 and the first does wait(catalogue); search; under mutex, students − 1 and the last does post(catalogue)'
+    - 'Librarian: wait(turnstile); wait(catalogue); update; post(turnstile); post(catalogue)'
+    - 'Why no starvation: the waiting librarian holds the turnstile, so new students sleep at the gate; the students inside finish, the last posts catalogue, the librarian goes next. Students still share when no librarian waits'
+  sampleAnswer: 'catalogue = Semaphore(1), mutex = Semaphore(1), turnstile = Semaphore(1), students = 0. Student: wait(turnstile); post(turnstile); wait(mutex); students = students + 1; if students == 1: wait(catalogue); post(mutex); search; wait(mutex); students = students - 1; if students == 0: post(catalogue); post(mutex). Librarian: wait(turnstile); wait(catalogue); update; post(turnstile); post(catalogue). Students share: only the first one takes the catalogue for the group, and the last one gives it back. The librarian waiting for the catalogue keeps the turnstile, so no new student can enter. The students already inside leave, the last posts catalogue, and the librarian updates next. Without the turnstile, overlapping students would keep the counter above 0 for ever: correct, but unfair (starvation).'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b', pages: '5, 8' }]

@@ -1,0 +1,101 @@
+# Questions: os-malloc-oom · source: Slide 24 · AI-assisted, new instances in the instructor's style, need review
+- id: q-os-malloc-oom-001
+  topic: os-malloc-oom
+  type: fill
+  prompt: 'The free holes, in address order, in KB: **10, 25, 7, 18, 12**. Requests come in this order: **9, 16, 11, 6, 15**. With **first fit**, which request is the first one that fails? Enter its size.'
+  answer: ['15']
+  explanation: 'First fit: 9 → 10 (1 left); 16 → 25 (9 left); 11 → 18 (7 left); 6 → the 9 left in the 25 (3 left); holes are now 1, 3, 7, 7, 12 — 30 KB free, but the largest hole is 12, so the 15 fails: external fragmentation. Best fit (9 → 10, 16 → 18, 11 → 12, 6 → 7, 15 → 25) fits all five.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '4-6' }]
+
+- id: q-os-malloc-oom-002
+  topic: os-malloc-oom
+  type: single
+  prompt: 'Holes **10, 25, 7, 18, 12** KB in address order; requests **9, 16, 11, 6** with **worst fit**. Which holes are left afterwards?'
+  options:
+    - { id: a, text: '10, 5, 7, 2, 6' }
+    - { id: b, text: '1, 3, 7, 7, 12' }
+    - { id: c, text: '1, 25, 1, 2, 1' }
+    - { id: d, text: '10, 9, 7, 2, 12' }
+  answer: a
+  explanation: 'Worst fit takes the largest hole each time: 9 → 25 (16 left); 16 → 18 (2 left); 11 → the 16 left in the 25 (5 left); 6 → 12 (6 left). Holes: 10, 5, 7, 2, 6. Option b is first fit, option c best fit.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '4' }]
+
+- id: q-os-malloc-oom-003
+  topic: os-malloc-oom
+  type: single
+  prompt: 'A program mallocs 50 000 blocks of 2 000 bytes, then frees all of them except the last one. What happens to the memory in use (VmRSS)?'
+  options:
+    - { id: a, text: 'It stays about the same: the freed blocks become holes in malloc''s free list inside the process, until malloc_trim or reuse' }
+    - { id: b, text: 'It drops to almost zero at once: free returns every block to the OS' }
+    - { id: c, text: 'It doubles, because free copies the blocks' }
+    - { id: d, text: 'The program is killed by the OOM killer' }
+  answer: a
+  explanation: 'free gives the hole back to malloc, not to the OS. Small blocks live in the heap, and the last block keeps the top of the heap in use, so nothing goes back by itself; malloc_trim(0) can hand whole free pages back. Only mmap''d big blocks (≥ 128 KiB) go back at once.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '8' }]
+
+- id: q-os-malloc-oom-004
+  topic: os-malloc-oom
+  type: single
+  prompt: 'A program runs `p = malloc(64); free(p); free(p);`. What do you see with glibc?'
+  options:
+    - { id: a, text: '"double free detected", the program is aborted (SIGABRT), exit code 134' }
+    - { id: b, text: 'Nothing: the second free is ignored' }
+    - { id: c, text: 'Segmentation fault, exit 139, at once' }
+    - { id: d, text: 'The OOM killer sends SIGKILL, exit 137' }
+  answer: a
+  explanation: 'The block would be on the free list twice and could be handed to two owners. glibc checks and stops the program: free(): double free detected … Aborted, exit 134 = 128 + 6 (SIGABRT). Free exactly once.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '7' }]
+
+- id: q-os-malloc-oom-005
+  topic: os-malloc-oom
+  type: single
+  prompt: |-
+    A machine with **8 000 MB** runs out of memory. Score = 1000 × memory ÷ all memory + oom_score_adj.
+
+    | process | memory | oom_score_adj |
+    | --- | --- | --- |
+    | api | 2 000 MB | 0 |
+    | cache | 2 400 MB | −1000 |
+    | batch | 800 MB | +300 |
+    | ide | 1 600 MB | 0 |
+
+    Who is killed, and what does the shell print for `0` of that process?
+  options:
+    - { id: a, text: 'batch (score 400); 137' }
+    - { id: b, text: 'cache (the biggest); 137' }
+    - { id: c, text: 'api (score 250); 139' }
+    - { id: d, text: 'batch (score 400); 143' }
+  answer: a
+  explanation: 'api 1000 × 2000 ÷ 8000 = 250; cache: −1000, never chosen; batch 100 + 300 = 400; ide 200. The highest score, batch, gets SIGKILL: exit 128 + 9 = 137 (143 would be SIGTERM). With batch''s adj = 0 it would score 100 and api would die.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '10-11' }]
+
+- id: q-os-malloc-oom-006
+  topic: os-malloc-oom
+  type: single
+  prompt: '`free -h` shows total 16 Gi, free 0.9 Gi, buff/cache 9 Gi, available 10 Gi, and swap is not growing. Is the machine short of memory?'
+  options:
+    - { id: a, text: 'No: most of the cache is given back on demand, so 10 Gi is available to new programs' }
+    - { id: b, text: 'Yes: only 0.9 Gi is free, the OOM killer is about to act' }
+    - { id: c, text: 'Yes: buff/cache is a memory leak' }
+    - { id: d, text: 'It cannot be told without rebooting' }
+  answer: a
+  explanation: 'buff/cache is the page cache — file data kept in spare frames and given back at once when a program needs a frame. Watch available; worry when it is small and swap keeps growing. Free memory is wasted memory.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '12' }]

@@ -1,0 +1,188 @@
+# Questions: phil-epistemology · sources: Theme 9 notes and slides · AI-assisted, need review
+- id: q-phil-epistemology-001
+  topic: phil-epistemology
+  type: single
+  prompt: 'Which philosopher first used the term "epistemology", designating it as a branch that aims to discover the meaning of knowledge?'
+  options:
+    - { id: a, text: 'James Frederick Ferrier' }
+    - { id: b, text: 'Alexander Baumgarten' }
+    - { id: c, text: 'Jacob Lorhard' }
+    - { id: d, text: 'John Locke' }
+  answer: a
+  explanation: 'The Scottish philosopher James Frederick Ferrier (1808–1864) introduced "epistemology". Alexander Baumgarten first used "gnosiology"; Jacob Lorhard first used "ontology".'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }, { sourceId: 'sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0', pages: '5' }]
+
+- id: q-phil-epistemology-002
+  topic: phil-epistemology
+  type: single
+  prompt: 'Which trend holds that the world is unknowable in principle, and that a person builds a virtual world on the basis of sensory perception?'
+  options:
+    - { id: a, text: 'Agnosticism' }
+    - { id: b, text: 'Gnoseological optimism' }
+    - { id: c, text: 'Skepticism' }
+    - { id: d, text: 'Empiricism' }
+  answer: a
+  explanation: 'Agnosticism: the world is unknowable in principle. Gnoseological optimism: the world is cognized and knowledge has no boundary. Skepticism: we know the phenomenal world, but knowing the real world is problematic.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }, { sourceId: 'sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0', pages: '7' }]
+
+- id: q-phil-epistemology-003
+  topic: phil-epistemology
+  type: single
+  prompt: '"The world is cognized; there is no boundary of knowledge, only time and means are needed." Which trend is this?'
+  options:
+    - { id: a, text: 'Gnoseological optimism' }
+    - { id: b, text: 'Agnosticism' }
+    - { id: c, text: 'Skepticism' }
+    - { id: d, text: 'Sophism' }
+  answer: a
+  explanation: 'This is gnoseological optimism, one of the three answers to the question "Do we know the world?", along with agnosticism and skepticism.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }, { sourceId: 'sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0', pages: '7' }]
+
+- id: q-phil-epistemology-004
+  topic: phil-epistemology
+  type: multi
+  prompt: 'Which of these are forms of rational knowledge, according to the course?'
+  options:
+    - { id: a, text: 'Concept (idea)' }
+    - { id: b, text: 'Judgment' }
+    - { id: c, text: 'Reasoning' }
+    - { id: d, text: 'Imagination' }
+    - { id: e, text: 'Intellectual intuition' }
+  answer: [a, b, c]
+  explanation: 'The forms of rational knowledge are concept or idea, judgment and reasoning. Imagination is a form of sensory ("emotional") cognition; intellectual intuition is supersensible knowledge.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }, { sourceId: 'sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0', pages: '8-9' }]
+
+- id: q-phil-epistemology-005
+  topic: phil-epistemology
+  type: single
+  prompt: 'Which form of cognition is intellectual intuition, direct knowledge drawn by the subject from its own depth, common in the mystical currents of traditional religions?'
+  options:
+    - { id: a, text: 'Supersensible knowledge' }
+    - { id: b, text: 'Sensual cognition' }
+    - { id: c, text: 'Rational cognition' }
+    - { id: d, text: 'Experimental knowledge' }
+  answer: a
+  explanation: 'Supersensible knowledge is intellectual intuition, metaphysics, direct knowledge from the depth of the subject. Sensual cognition is sensations, perceptions and notions; rational cognition is abstractions such as hypotheses, theories and laws.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }, { sourceId: 'sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0', pages: '8' }]
+
+- id: q-phil-epistemology-006
+  topic: phil-epistemology
+  type: single
+  prompt: 'In classical formal logic, what is a judgment?'
+  options:
+    - { id: a, text: 'The form of thought by which the agreement of concepts is confirmed or denied' }
+    - { id: b, text: 'A targeted study of an object through the senses' }
+    - { id: c, text: 'A phenomenon that the researcher recreates and controls exactly' }
+    - { id: d, text: 'A virtual world built from sensory perception' }
+  answer: a
+  explanation: 'A judgment confirms or denies that concepts agree; conclusions drawn from concepts and judgments produce new statements. Option b is observation, option c the experiment, option d the agnostic view.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }, { sourceId: 'sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0', pages: '10' }]
+
+- id: q-phil-epistemology-007
+  topic: phil-epistemology
+  type: single
+  prompt: 'In which science did the experimental style first arise, according to the course?'
+  options:
+    - { id: a, text: 'Physics' }
+    - { id: b, text: 'Biology' }
+    - { id: c, text: 'Chemistry' }
+    - { id: d, text: 'Physiology' }
+  answer: a
+  explanation: 'The experimental style arose on the basis of physics and was then widely used in chemistry, biology, physiology and other natural sciences.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }, { sourceId: 'sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0', pages: '10' }]
+
+- id: q-phil-epistemology-008
+  topic: phil-epistemology
+  type: single
+  prompt: 'According to the starting point of Ibn Sina''s logic, all knowledge is either...'
+  options:
+    - { id: a, text: 'forming concepts by definitions (tasawwur) or acknowledging the truth of a statement by syllogisms (tasdiq)' }
+    - { id: b, text: 'wujud wajib or wujud mumkin' }
+    - { id: c, text: 'natural, forced or accidental' }
+    - { id: d, text: 'revealed through dhikr or learned from books' }
+  answer: a
+  explanation: 'For Ibn Sina all knowledge is either tasawwur, forming concepts by definitions, or tasdiq, acknowledging the truth of a categorical statement by syllogisms. Wajib and mumkin are kinds of being; natural, forced and accidental are his forms of motion.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0', pages: '13' }]
+
+- id: q-phil-epistemology-009
+  topic: phil-epistemology
+  type: fill
+  prompt: 'According to the course, Ibn Sina''s scientific works number more than how many titles? (a number)'
+  answer: ['280']
+  explanation: 'Ibn Sina''s scientific works number more than 280, on medicine, philosophy, logic, psychology, ethics, music, pharmacology and other fields.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }, { sourceId: 'sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0', pages: '12' }]
+
+- id: q-phil-epistemology-010
+  topic: phil-epistemology
+  type: multi
+  prompt: 'Which statements about John Locke are true, according to the course?'
+  options:
+    - { id: a, text: 'His works lie at the foundation of modern empiricism and political liberalism' }
+    - { id: b, text: 'He held that all knowledge comes, directly or indirectly, from experience acquired through the senses' }
+    - { id: c, text: 'He saw the corpuscular theory as the best explanation of the world as we experience it' }
+    - { id: d, text: 'His major work on rationalism was the "Monadology"' }
+    - { id: e, text: 'He invented the infinitesimal calculus' }
+  answer: [a, b, c]
+  explanation: 'Locke (1632–1704), an English empiricist, is linked with empiricism, political liberalism and the corpuscular theory. The Monadology and the infinitesimal calculus belong to Leibniz.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0', pages: '14-15' }]
+
+- id: q-phil-epistemology-011
+  topic: phil-epistemology
+  type: single
+  prompt: 'What was Leibniz''s position on the sources of knowledge, according to the course?'
+  options:
+    - { id: a, text: 'In principle everything can be reached by rational reflection, but because our rational faculties are imperfect we must also rely on experience' }
+    - { id: b, text: 'All knowledge comes from the senses alone' }
+    - { id: c, text: 'The world is unknowable in principle' }
+    - { id: d, text: 'Knowledge comes only from mystical intuition' }
+  answer: a
+  explanation: 'Leibniz, a rationalist and author of the Monadology, held that everything can in principle be accessed by rational reflection, but shortcomings in our rational faculties make experience necessary too.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0', pages: '15' }]
+
+- id: q-phil-epistemology-012
+  topic: phil-epistemology
+  type: open
+  prompt: 'Describe the three forms of cognition named in the course and the role of observation and experiment.'
+  rubric:
+    - 'Sensual cognition: sensations, perceptions, notions; the five senses carry information from the physical world to the mind'
+    - 'Rational cognition: abstractions (hypotheses, theories, laws, cause and effect); forms: concept, judgment, reasoning; a judgment confirms or denies the agreement of concepts'
+    - 'Supersensible knowledge: intellectual intuition, direct knowledge from the depth of the subject, common in mystical currents'
+    - 'Observation: the starting point of experimental knowledge (observer, object, commentary, tools); experiment: phenomena recreated and controlled by the researcher, arose in physics'
+  sampleAnswer: 'The course names three forms of cognition. Sensual cognition is the level of sensations, perceptions and notions: vision, hearing, touch, taste and smell carry information from the physical world to the mind, which interprets it. Rational cognition is the level of abstractions, expressed in hypotheses, theories, laws and cause-and-effect relations; its forms are concept, judgment and reasoning, and a judgment confirms or denies that concepts agree. Supersensible knowledge is intellectual intuition, direct knowledge that the subject draws from its own depth, common in the mystical currents of traditional religions. Observation is the starting point of experimental knowledge: a targeted study through the senses, made up of the observer, the object, the commentary and the tools. The experiment studies phenomena that the researcher can recreate and control exactly; it arose in physics and spread to the other natural sciences.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }, { sourceId: 'sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0', pages: '8-10' }]

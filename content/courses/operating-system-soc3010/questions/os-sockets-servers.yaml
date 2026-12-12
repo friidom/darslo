@@ -1,0 +1,156 @@
+# Questions: os-sockets-servers · sources: Slide 10 Sockets, Slide 11 Concurrent Servers · AI-assisted, new instances in the instructor's style, need review
+- id: q-os-sockets-servers-001
+  topic: os-sockets-servers
+  type: multi
+  prompt: |-
+    Over one TCP connection the client runs `write(C, "AB"); write(C, "CD"); write(C, "EF"); close(C)`. The server runs a single `n = read(C, buf, 100)` and prints the n bytes it got. Which outputs are possible? Select all that apply.
+  options:
+    - { id: a, text: 'ABCDEF' }
+    - { id: b, text: 'AB' }
+    - { id: c, text: 'A' }
+    - { id: d, text: 'ABCD' }
+    - { id: e, text: 'CDAB' }
+    - { id: f, text: 'ABEF' }
+  answer: [a, b, c, d]
+  explanation: 'A socket is a stream of bytes: one read returns whatever has arrived so far, from 1 byte up to everything, regardless of where the writes ended (a, b, c, d). TCP is reliable and in order, so bytes are never swapped (e) and never skipped (f). That is why messages need framing, such as one line per message.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:286b9d6e1ee91bbd3cfac1bc72c1674cba16609421b67d94431dc9dad31c5fec', pages: '13-14' }]
+
+- id: q-os-sockets-servers-002
+  topic: os-sockets-servers
+  type: fill
+  prompt: 'A server starts with only descriptors 0, 1, 2 open. It runs `L = server_listen(5000)`, then `C1 = server_accept(L)`, serves the client and calls `close(C1)`, then `C2 = server_accept(L)` for the next client. Which descriptor number is C2? Enter a number.'
+  answer: ['4']
+  explanation: 'The OS hands out the lowest free number: L = 3, C1 = 4. After close(C1), 4 is free again, so the next accept returns 4. (If the server forgot close(C1), C2 would be 5 — the leak of the broken server X.)'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:286b9d6e1ee91bbd3cfac1bc72c1674cba16609421b67d94431dc9dad31c5fec', pages: '8' }]
+
+- id: q-os-sockets-servers-003
+  topic: os-sockets-servers
+  type: fill
+  prompt: 'A one-at-a-time server (Design 1: accept, serve, close) needs 3 seconds per request. Four clients connect at the same moment. After how many seconds does the last client get its reply? Enter a number.'
+  answer: ['12']
+  explanation: 'Each client waits for everyone in front of it: replies after 3, 6, 9 and 12 seconds. The waiting clients are already connected — the OS keeps them in the listen queue until the server calls accept.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4854c2ef8fb27d7c7750f0017df3bc91e418a96dd5a30b676dcef7f3a210183e', pages: '2-3' }]
+
+- id: q-os-sockets-servers-004
+  topic: os-sockets-servers
+  type: fill
+  prompt: 'A pool of 2 worker processes (Design 3), each request takes 3 seconds. Clients A, B, C, D, E connect at the same moment, in that order. After how many seconds does E get its reply? Enter a number.'
+  answer: ['9']
+  explanation: 'Two workers sleep in accept; the OS wakes one per caller. A and B finish at 3, C and D at 6, E — client N + 1 waits — at 9. At the busiest moment there are 1 + 2 = 3 server processes.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4854c2ef8fb27d7c7750f0017df3bc91e418a96dd5a30b676dcef7f3a210183e', pages: '11-12' }]
+
+- id: q-os-sockets-servers-005
+  topic: os-sockets-servers
+  type: single
+  prompt: |-
+    A process-per-client server keeps a global counter, but this time the **parent** updates it:
+
+    ```text
+    served = 0
+    loop forever:
+        C = accept(L)
+        if fork() == 0:
+            close(L)
+            write(C, "you are number " + (served + 1))
+            close(C)
+            exit
+        served = served + 1
+        close(C)
+    ```
+
+    Three clients connect one after another. What numbers do they see?
+  options:
+    - { id: a, text: '1, 2, 3' }
+    - { id: b, text: '1, 1, 1' }
+    - { id: c, text: '0, 0, 0' }
+    - { id: d, text: 'Different on every run' }
+  answer: a
+  explanation: 'Each child gets a copy of the parent''s memory at the moment of fork. The parent increments its own served after every fork, so the next child is born with the bigger value: 0 + 1, 1 + 1, 2 + 1. When the child increments its copy (as on the slide), the parent never sees it and everybody is visitor 1.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4854c2ef8fb27d7c7750f0017df3bc91e418a96dd5a30b676dcef7f3a210183e', pages: '9-10' }]
+
+- id: q-os-sockets-servers-006
+  topic: os-sockets-servers
+  type: single
+  prompt: 'In a process-per-client server, the parent forgets `close(C)` after fork; everything else is correct. What do you observe?'
+  options:
+    - { id: a, text: 'Clients never see the end of the call, and after about a thousand clients accept fails with Too many open files' }
+    - { id: b, text: 'ps shows a growing number of <defunct> zombie processes' }
+    - { id: c, text: 'The children start calling accept themselves and the number of servers grows' }
+    - { id: d, text: 'Nothing: the child closes C, so the call ends normally' }
+  answer: a
+  explanation: 'A call ends only when everyone holding it has closed it, so the client''s read never returns 0. And the parent leaks one descriptor per client (4, 5, 6 …) until the OS refuses more. Zombies (b) come from not reaping children; servers multiplying (c) from a child that never exits.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4854c2ef8fb27d7c7750f0017df3bc91e418a96dd5a30b676dcef7f3a210183e', pages: '5-7' }]
+
+- id: q-os-sockets-servers-007
+  topic: os-sockets-servers
+  type: single
+  prompt: '`./echo_server` is running in terminal 1. You start a second `./echo_server` (same port 5000) in terminal 2. What happens?'
+  options:
+    - { id: a, text: 'The second one stops with bind: Address already in use' }
+    - { id: b, text: 'The second one stops with connect: Connection refused' }
+    - { id: c, text: 'Both run and the OS gives clients to them in turn' }
+    - { id: d, text: 'The first server is killed and the second takes over the port' }
+  answer: a
+  explanation: 'The OS keeps the table port → process, and two processes cannot own the same port: bind fails with Address already in use. Connection refused is the client''s error when no server listens on that port. (A pool shares one port only because the workers inherit one listening socket from the same parent.)'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:286b9d6e1ee91bbd3cfac1bc72c1674cba16609421b67d94431dc9dad31c5fec', pages: '5, 10, 13' }]
+
+- id: q-os-sockets-servers-008
+  topic: os-sockets-servers
+  type: multi
+  prompt: 'Which statements are true? Select all that apply.'
+  options:
+    - { id: a, text: 'With a pool of N worker processes, client N + 1 waits until a worker is free' }
+    - { id: b, text: 'In a process-per-client server, a global variable changed by one child is seen by the others' }
+    - { id: c, text: 'In a select/poll server, one slow step blocks all clients' }
+    - { id: d, text: 'A one-at-a-time server keeps the CPU at 100 % while the queued clients wait' }
+    - { id: e, text: 'With a Unix domain socket the bytes never leave the OS, and file permissions decide who may connect' }
+  answer: [a, c, e]
+  explanation: 'a: N workers, N clients at a time. b: false — fork gives each child private memory; sharing needs shared memory and a semaphore. c: true — one process serves everyone, so it must never block for long. d: false — the server mostly sleeps (waiting for I/O) and the waiting clients just sit in the listen queue. e: true.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4854c2ef8fb27d7c7750f0017df3bc91e418a96dd5a30b676dcef7f3a210183e', pages: '13-14' }, { sourceId: 'sha256:286b9d6e1ee91bbd3cfac1bc72c1674cba16609421b67d94431dc9dad31c5fec', pages: '15' }]
+
+- id: q-os-sockets-servers-009
+  topic: os-sockets-servers
+  type: open
+  prompt: 'Write the pseudo-code (or C) of a process-per-client server for port 5000. For each of these three lines — the parent''s close(C), the child''s exit, and the SIGCHLD handler — say what goes wrong without it.'
+  rubric:
+    - 'Correct loop: L = listen(5000); loop: C = accept(L); if fork() == 0 { close(L); serve(C); close(C); exit } close(C)'
+    - 'Without the parent''s close(C): descriptors leak (Too many open files after ~1000 clients) and clients never see the end of the call; without exit: the child returns to the loop, calls accept and forks too — the servers multiply'
+    - 'Without the SIGCHLD handler (while (waitpid(-1, NULL, WNOHANG) > 0);, a while because signals are not queued): finished children stay zombies (<defunct>, state Z)'
+  sampleAnswer: |-
+    install SIGCHLD handler: while (waitpid(-1, NULL, WNOHANG) > 0);   (sigaction with SA_RESTART)
+    L = listen(5000)
+    loop forever:
+        C = accept(L)
+        if fork() == 0:          /* child */
+            close(L); serve(C); close(C); exit
+        close(C)                 /* parent */
+
+    No close(C) in the parent: every client costs the parent a descriptor until accept fails (Too many open files), and the client never reads 0 because the parent still holds the call. No exit in the child: it goes back to accept and becomes a receptionist that forks too. No handler: every served child stays a zombie, because nobody collects its exit status; the loop is a while because several children may die with one SIGCHLD.
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4854c2ef8fb27d7c7750f0017df3bc91e418a96dd5a30b676dcef7f3a210183e', pages: '4-8' }]

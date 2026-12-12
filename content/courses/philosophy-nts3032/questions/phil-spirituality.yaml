@@ -1,0 +1,171 @@
+# Questions: phil-spirituality · sources: Theme 11 notes and slides · AI-assisted, need review
+- id: q-phil-spirituality-001
+  topic: phil-spirituality
+  type: single
+  prompt: 'The word "spirit" comes, through Old French espirit, from which Latin word?'
+  options:
+    - { id: a, text: 'Spiritus (soul, vigour, breath)' }
+    - { id: b, text: 'Indulgentia (mercy)' }
+    - { id: c, text: 'Methodos (the way)' }
+    - { id: d, text: 'Christos (the anointed one)' }
+  answer: a
+  explanation: '"Spirit", the animating or vital principle in man, comes from Old French espirit and Latin spiritus: soul, vigour, breath. Indulgentia gives "indulgence"; methodos (Greek) gives "method"; Christos (Greek) gives "Christianity".'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0', pages: '1' }, { sourceId: 'sha256:0f42089bc81435796c52980ccfb5f8177c9e1569160f9689b91854d213a0a4d7', pages: '3' }]
+
+- id: q-phil-spirituality-002
+  topic: phil-spirituality
+  type: single
+  prompt: 'Within which tradition did the concept of "spirituality" originally develop, according to the course?'
+  options:
+    - { id: a, text: 'Early Christianity' }
+    - { id: b, text: 'Ancient Greek atomism' }
+    - { id: c, text: 'Confucianism' }
+    - { id: d, text: 'Soviet ideology' }
+  answer: a
+  explanation: '"Spirituality" originally developed within early Christianity; in the late Middle Ages its meaning broadened to include the mental aspects of life.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0', pages: '1' }, { sourceId: 'sha256:0f42089bc81435796c52980ccfb5f8177c9e1569160f9689b91854d213a0a4d7', pages: '4' }]
+
+- id: q-phil-spirituality-003
+  topic: phil-spirituality
+  type: multi
+  prompt: 'Through which processes, according to the course, is spirituality strengthened?'
+  options:
+    - { id: a, text: 'Preaching (exhortation)' }
+    - { id: b, text: 'Enlightenment' }
+    - { id: c, text: 'Patriotic work' }
+    - { id: d, text: '"Shock therapy"' }
+    - { id: e, text: 'Mass privatization' }
+  answer: [a, b, c]
+  explanation: 'Spirituality is strengthened through preaching, enlightenment and ideological-educational or patriotic work. Shock therapy and privatization belong to the economic reforms of week 11.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0', pages: '1' }, { sourceId: 'sha256:0f42089bc81435796c52980ccfb5f8177c9e1569160f9689b91854d213a0a4d7', pages: '4' }]
+
+- id: q-phil-spirituality-004
+  topic: phil-spirituality
+  type: single
+  prompt: 'In which year was the 550th anniversary of Alisher Navoi widely celebrated, with the Institute of Literature and a State Prize named after him?'
+  options:
+    - { id: a, text: '1991' }
+    - { id: b, text: '1994' }
+    - { id: c, text: '1996' }
+    - { id: d, text: '1997' }
+  answer: a
+  explanation: 'Navoi''s 550th anniversary was in 1991; a monument and a national park named after him opened in Tashkent on 28 September 1991. 1994 was Ulugbek''s 600th anniversary, 1996 the Year of Amir Temur, 1997 the 2,500th anniversary of Bukhara and Khiva.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0', pages: '1' }, { sourceId: 'sha256:0f42089bc81435796c52980ccfb5f8177c9e1569160f9689b91854d213a0a4d7', pages: '8' }]
+
+- id: q-phil-spirituality-005
+  topic: phil-spirituality
+  type: single
+  prompt: '1996 was declared the year of which historical figure, marking his 660th anniversary?'
+  options:
+    - { id: a, text: 'Amir Temur' }
+    - { id: b, text: 'Mirzo Ulugbek' }
+    - { id: c, text: 'Alisher Navoi' }
+    - { id: d, text: 'Jaloliddin Manguberdi' }
+  answer: a
+  explanation: 'By presidential decree 1996 was the Year of Amir Temur, his 660th anniversary: a UNESCO week in Paris, a monument in Tashkent and the State Museum of the History of the Temurids. Manguberdi''s 800th anniversary was in 1999.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0', pages: '1' }, { sourceId: 'sha256:0f42089bc81435796c52980ccfb5f8177c9e1569160f9689b91854d213a0a4d7', pages: '11' }]
+
+- id: q-phil-spirituality-006
+  topic: phil-spirituality
+  type: fill
+  prompt: 'In 1990 the government of Uzbekistan declared which date the national holiday Navruz? (day and month)'
+  answer: ['21 March', 'March 21', '21.03', '21 march', 'march 21']
+  explanation: 'Navruz, forbidden under Soviet rule, was declared a national holiday on 21 March in 1990.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0', pages: '1' }, { sourceId: 'sha256:0f42089bc81435796c52980ccfb5f8177c9e1569160f9689b91854d213a0a4d7', pages: '17' }]
+
+- id: q-phil-spirituality-007
+  topic: phil-spirituality
+  type: single
+  prompt: 'The memorial complex "Shahidlar xotirasi" ("Memory of Martyrs"), erected in Tashkent on 12 May 2000, commemorates whom?'
+  options:
+    - { id: a, text: 'The victims of repression' }
+    - { id: b, text: 'The soldiers who died in World War II' }
+    - { id: c, text: 'Jaloliddin Manguberdi' }
+    - { id: d, text: 'The scholars of the Temurid era' }
+  answer: a
+  explanation: '"Shahidlar xotirasi" commemorates the victims of repression; the museum under it opened on 27 August 2002. The World War II dead are commemorated by the Memorial Square (1999); Manguberdi''s memorial is in Urgench.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0', pages: '1' }, { sourceId: 'sha256:0f42089bc81435796c52980ccfb5f8177c9e1569160f9689b91854d213a0a4d7', pages: '15' }]
+
+- id: q-phil-spirituality-008
+  topic: phil-spirituality
+  type: single
+  prompt: 'What was celebrated in 1997, according to the course?'
+  options:
+    - { id: a, text: 'The 2,500th anniversary of Bukhara and Khiva' }
+    - { id: b, text: 'The 600th anniversary of Mirzo Ulugbek' }
+    - { id: c, text: 'The 800th anniversary of Jaloliddin Manguberdi' }
+    - { id: d, text: 'The 580th anniversary of Alisher Navoi' }
+  answer: a
+  explanation: 'The 2,500th anniversary of Bukhara and Khiva was in 1997. Ulugbek''s 600th was in 1994, Manguberdi''s 800th in 1999, and Navoi''s 580th was set for 2021.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0', pages: '1' }, { sourceId: 'sha256:0f42089bc81435796c52980ccfb5f8177c9e1569160f9689b91854d213a0a4d7', pages: '11' }]
+
+- id: q-phil-spirituality-009
+  topic: phil-spirituality
+  type: single
+  prompt: 'Where was the international conference "Ulugbek and the Temurid era" held on 24 October 1994?'
+  options:
+    - { id: a, text: 'In the UNESCO hall in Paris' }
+    - { id: b, text: 'In Oxford' }
+    - { id: c, text: 'In Samarkand' }
+    - { id: d, text: 'In Herat' }
+  answer: a
+  explanation: 'For Ulugbek''s 600th anniversary the conference and the exhibition "Ulugbek and Traditional Art" took place in Paris, in the UNESCO conference hall; the Ulugbek madrasa in Samarkand was reconstructed.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0', pages: '1' }, { sourceId: 'sha256:0f42089bc81435796c52980ccfb5f8177c9e1569160f9689b91854d213a0a4d7', pages: '10' }]
+
+- id: q-phil-spirituality-010
+  topic: phil-spirituality
+  type: single
+  prompt: 'Who prepared and commented on the partial publication of Ulugbek''s Zij in Oxford in 1648?'
+  options:
+    - { id: a, text: 'John Greaves, professor of astronomy at Oxford' }
+    - { id: b, text: 'Roger Bacon' }
+    - { id: c, text: 'John Locke' }
+    - { id: d, text: 'Nicolaus Copernicus' }
+  answer: a
+  explanation: 'In 1648 John Greaves (1602–1652), professor of astronomy at the University of Oxford, prepared part of the Zij for publication and commented on it.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0f42089bc81435796c52980ccfb5f8177c9e1569160f9689b91854d213a0a4d7', pages: '19' }]
+
+- id: q-phil-spirituality-011
+  topic: phil-spirituality
+  type: open
+  prompt: 'Define spirituality and explain where the concept comes from. Then give three examples of how, according to the course, national and religious values were restored after independence.'
+  rubric:
+    - 'Definition: the totality of manifestations of the spirit in the world and in man; the unifying moral values and traditions of society'
+    - 'Etymology: Old French espirit, Latin spiritus (soul, vigour, breath); developed in early Christianity, broadened in the late Middle Ages'
+    - 'Strengthened through preaching, enlightenment and patriotic work; the course sees it as a guarantee of stability'
+    - 'Three correct examples with dates, e.g. Navruz on 21 March (1990), Navoi 550 (1991), Ramadan holiday (1992), Ulugbek 600 (1994), the Year of Amir Temur (1996), Shahidlar xotirasi (2000)'
+  sampleAnswer: 'Spirituality is the totality of manifestations of the spirit in the world and in man; in sociology and culture it means the unifying principles of society, the moral values and traditions concentrated in religious teachings and practices and in art. The word "spirit", the vital principle in man, comes from Old French espirit and Latin spiritus, "soul, vigour, breath". The concept first developed in early Christianity and in the late Middle Ages came to include the mental side of life; it is strengthened through preaching, enlightenment and patriotic work, and the course presents it as a guarantee of a country''s stability. After independence, according to the course, national and religious values were restored: in 1990 Navruz was declared a national holiday on 21 March; in 1991 Navoi''s 550th anniversary was celebrated with an institute, a State Prize and a monument in Tashkent; and in 1996, the Year of Amir Temur, a monument and the State Museum of the History of the Temurids were created.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0', pages: '1' }, { sourceId: 'sha256:0f42089bc81435796c52980ccfb5f8177c9e1569160f9689b91854d213a0a4d7', pages: '3-17' }]

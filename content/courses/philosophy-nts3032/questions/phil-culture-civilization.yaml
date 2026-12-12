@@ -1,0 +1,172 @@
+# Questions: phil-culture-civilization · sources: Theme 12 notes and slides · AI-assisted, need review
+- id: q-phil-culture-civilization-001
+  topic: phil-culture-civilization
+  type: single
+  prompt: 'Who introduced the term "philosophy of culture" (Kulturphilosophie) in the early 19th century?'
+  options:
+    - { id: a, text: 'The German romanticist Adam Müller' }
+    - { id: b, text: 'Adam Ferguson' }
+    - { id: c, text: 'Arnold Toynbee' }
+    - { id: d, text: 'Alfred Kroeber' }
+  answer: a
+  explanation: 'Adam Müller (1779–1829) introduced Kulturphilosophie. Ferguson brought "civilization" into science, Toynbee described the stages of civilizations, Kroeber counted definitions of culture.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }, { sourceId: 'sha256:906ee98f8c1269aa998341527e3f3d6808086b76ac093d0fcc85176b22e8bd05', pages: '3' }]
+
+- id: q-phil-culture-civilization-002
+  topic: phil-culture-civilization
+  type: single
+  prompt: 'What did the Latin word cultura, the root of "culture", originally mean?'
+  options:
+    - { id: a, text: 'The tilling of land, cultivating, agriculture' }
+    - { id: b, text: 'Civil, citizen, city, state' }
+    - { id: c, text: 'Soul, vigour, breath' }
+    - { id: d, text: 'The collective customs and achievements of a people' }
+  answer: a
+  explanation: 'Cultura meant tilling the land and agriculture; "cultivation through education" came in the 16th century, and "the collective customs and achievements of a people" from 1867. Civilis gives "civilization"; spiritus gives "spirit".'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }, { sourceId: 'sha256:906ee98f8c1269aa998341527e3f3d6808086b76ac093d0fcc85176b22e8bd05', pages: '4' }]
+
+- id: q-phil-culture-civilization-003
+  topic: phil-culture-civilization
+  type: fill
+  prompt: 'How many definitions of culture did Kroeber and Kluckhohn count for the period 1920–1950? (a number)'
+  answer: ['157']
+  explanation: 'They counted only 7 definitions for 1871–1919 and 157 for 1920–1950; today scholars count more than 400.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }, { sourceId: 'sha256:906ee98f8c1269aa998341527e3f3d6808086b76ac093d0fcc85176b22e8bd05', pages: '5' }]
+
+- id: q-phil-culture-civilization-004
+  topic: phil-culture-civilization
+  type: multi
+  prompt: 'Which are the three components of the common understanding of culture?'
+  options:
+    - { id: a, text: 'Life values' }
+    - { id: b, text: 'Norms of behaviour' }
+    - { id: c, text: 'Artifacts (material production)' }
+    - { id: d, text: 'Genetic inheritance' }
+    - { id: e, text: 'Nomadic invasions' }
+  answer: [a, b, c]
+  explanation: 'Culture consists of life values (its basis), norms of behaviour (morality and laws) and artifacts, which usually derive from the first two. Culture is not inherited genetically; nomadic invasions are Ibn Khaldun''s cause of collapse.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }, { sourceId: 'sha256:906ee98f8c1269aa998341527e3f3d6808086b76ac093d0fcc85176b22e8bd05', pages: '6' }]
+
+- id: q-phil-culture-civilization-005
+  topic: phil-culture-civilization
+  type: single
+  prompt: 'How is culture passed on, according to the course?'
+  options:
+    - { id: a, text: 'Only by learning; unlike biological properties, it is not inherited genetically' }
+    - { id: b, text: 'Genetically, like biological properties' }
+    - { id: c, text: 'Only through the laws of the state' }
+    - { id: d, text: 'It is not passed on: each generation invents it anew' }
+  answer: a
+  explanation: 'Culture is a set of "rules of the game" of collective existence; it is not inherited genetically and is acquired only by learning.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }, { sourceId: 'sha256:906ee98f8c1269aa998341527e3f3d6808086b76ac093d0fcc85176b22e8bd05', pages: '7' }]
+
+- id: q-phil-culture-civilization-006
+  topic: phil-culture-civilization
+  type: single
+  prompt: 'What periodization of world history did Adam Ferguson propose?'
+  options:
+    - { id: a, text: 'Savagery, barbarity, civilization' }
+    - { id: b, text: 'Emergence, formation, flowering, breaking, decomposition' }
+    - { id: c, text: 'Early modern, late modern, contemporary' }
+    - { id: d, text: 'Antiquity, Middle Ages, Renaissance' }
+  answer: a
+  explanation: 'Ferguson, author of the Essay on the History of Civil Society, proposed savagery, barbarity, civilization; civilization was the stage with social strata, cities and writing. Option b is Toynbee''s cycle of a civilization.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }, { sourceId: 'sha256:906ee98f8c1269aa998341527e3f3d6808086b76ac093d0fcc85176b22e8bd05', pages: '8-9' }]
+
+- id: q-phil-culture-civilization-007
+  topic: phil-culture-civilization
+  type: single
+  prompt: 'Following Arnold Toynbee, through which stages does each civilization pass?'
+  options:
+    - { id: a, text: 'Emergence, formation, flowering, breaking and decomposition' }
+    - { id: b, text: 'Savagery, barbarity and civilization' }
+    - { id: c, text: 'Life values, norms of behaviour and artifacts' }
+    - { id: d, text: 'Thesis, antithesis and synthesis' }
+  answer: a
+  explanation: 'Toynbee''s civilization, like a living organism, passes through emergence, formation, flowering, breaking and decomposition (collapse).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }, { sourceId: 'sha256:906ee98f8c1269aa998341527e3f3d6808086b76ac093d0fcc85176b22e8bd05', pages: '10' }]
+
+- id: q-phil-culture-civilization-008
+  topic: phil-culture-civilization
+  type: multi
+  prompt: 'Which of these are features of the early civilizations, according to the slides?'
+  options:
+    - { id: a, text: 'Large agricultural surpluses' }
+    - { id: b, text: 'Writing' }
+    - { id: c, text: 'Cities and trade' }
+    - { id: d, text: 'Printing and newspapers' }
+    - { id: e, text: 'A market economy regulated by the state' }
+  answer: [a, b, c]
+  explanation: 'The early civilizations (about 3500–1000 BCE) had large agricultural surpluses, a formal state, cities, trade and writing. Printing and newspapers belong to the early modern West (week 6).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:906ee98f8c1269aa998341527e3f3d6808086b76ac093d0fcc85176b22e8bd05', pages: '12' }]
+
+- id: q-phil-culture-civilization-009
+  topic: phil-culture-civilization
+  type: single
+  prompt: 'Which was the first specific civilization to emerge in Mesopotamia, according to the slides?'
+  options:
+    - { id: a, text: 'Sumer' }
+    - { id: b, text: 'Ancient Egypt' }
+    - { id: c, text: 'The Maya' }
+    - { id: d, text: 'The Western Roman Empire' }
+  answer: a
+  explanation: 'The first specific civilization in Mesopotamia was Sumer ("Sumeria"). Egypt, India and China are the other early civilization areas; the Maya and Western Rome are examples of social collapse.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:906ee98f8c1269aa998341527e3f3d6808086b76ac093d0fcc85176b22e8bd05', pages: '11' }]
+
+- id: q-phil-culture-civilization-010
+  topic: phil-culture-civilization
+  type: single
+  prompt: 'According to Ibn Khaldun''s "Muqaddima", what limited the development of Islamic civilization and led to its social collapse?'
+  options:
+    - { id: a, text: 'Invasions by nomadic peoples' }
+    - { id: b, text: 'The trade in indulgences' }
+    - { id: c, text: 'Absorption into Roman civilization' }
+    - { id: d, text: 'The rise of heliocentrism' }
+  answer: a
+  explanation: 'Ibn Khaldun analysed the growth and decline of Islamic civilization and held that invasions by nomadic peoples limited its development and led to social collapse.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }, { sourceId: 'sha256:906ee98f8c1269aa998341527e3f3d6808086b76ac093d0fcc85176b22e8bd05', pages: '13' }]
+
+- id: q-phil-culture-civilization-011
+  topic: phil-culture-civilization
+  type: open
+  prompt: 'Explain the concepts of culture and civilization as the course defines them, and describe the two ways in which civilizations usually ended.'
+  rubric:
+    - 'Culture: social behaviour and norms of human societies; Latin cultura; three components (life values, norms of behaviour, artifacts); learned, not inherited'
+    - 'Civilization: Latin civilis; a long-existing, self-sufficient community of countries and peoples; Ferguson''s stage after savagery and barbarity (social strata, cities, writing)'
+    - 'Toynbee''s stages: emergence, formation, flowering, breaking, decomposition'
+    - 'Endings: absorption into an expanding civilization (Ancient Egypt into Hellenistic and Roman) or collapse into a simpler form (the Dark Ages)'
+  sampleAnswer: 'Culture is the social behaviour and norms that arise and develop in human societies; the word comes from Latin cultura, "tilling the land". It has three components: life values, which are its basis, norms of behaviour, reflected in morality and in laws, and artifacts of material culture. Culture is a set of "rules of the game" of collective existence and is acquired only by learning, not inherited genetically. Civilization, from Latin civilis, is a long-existing, self-sufficient community of countries and peoples. Adam Ferguson used the word for the stage after savagery and barbarity, marked by social strata, cities and writing, and Toynbee described each civilization as passing through emergence, formation, flowering, breaking and decomposition. Civilizations usually ended either by being absorbed into another expanding civilization, as Ancient Egypt became part of the Hellenistic and then the Roman world, or by collapsing into a simpler form, as in the Dark Ages.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }, { sourceId: 'sha256:906ee98f8c1269aa998341527e3f3d6808086b76ac093d0fcc85176b22e8bd05', pages: '4-13' }]

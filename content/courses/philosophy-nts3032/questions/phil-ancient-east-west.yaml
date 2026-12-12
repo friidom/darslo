@@ -1,0 +1,144 @@
+# Questions: phil-ancient-east-west · sources: Theme 2 notes and slides · AI-assisted, need review
+- id: q-phil-ancient-east-west-001
+  topic: phil-ancient-east-west
+  type: single
+  prompt: 'Which group of ancient Indian schools does NOT accept the holiness of the Vedas?'
+  options:
+    - { id: a, text: 'Charvaka-Lokayata, Buddhism and Jainism (nastika)' }
+    - { id: b, text: 'Vedanta, Yoga, Vaisheshika and Mimamsa (astika)' }
+    - { id: c, text: 'Confucianism and Daoism' }
+    - { id: d, text: 'All Indian schools accept the Vedas' }
+  answer: a
+  explanation: 'Hindu philosophers split the schools into astika and nastika. Astika schools (Vedanta, Yoga, Vaisheshika, Mimamsa) accept the Vedas as the only truth; the nastika group (Charvaka-Lokayata, the materialists, Buddhism and Jainism) does not.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c37d1868d713bfed23d50ad91f332bded51521ef77f0888eae8070033ba60d64', pages: '1' }, { sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '9' }]
+
+- id: q-phil-ancient-east-west-002
+  topic: phil-ancient-east-west
+  type: single
+  prompt: 'According to Confucius, the essence of the order of the world is defined by which concept?'
+  options:
+    - { id: a, text: 'Li' }
+    - { id: b, text: 'Dao' }
+    - { id: c, text: 'Tsi' }
+    - { id: d, text: 'Yin and Yang' }
+  answer: a
+  explanation: 'For Confucius the universe is ruled by heaven, whose will is destiny, and the essence of the order it sends is "Li". The Dao, the five elements "Tsi" and the struggle of Yin and Yang belong to Lao-Tzu and Daoism.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c37d1868d713bfed23d50ad91f332bded51521ef77f0888eae8070033ba60d64', pages: '1' }, { sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '10-11' }]
+
+- id: q-phil-ancient-east-west-003
+  topic: phil-ancient-east-west
+  type: single
+  prompt: 'Which Pre-Socratic philosopher regarded fire as the foundation of the universe and founded cognitive dialectics?'
+  options:
+    - { id: a, text: 'Heraclitus' }
+    - { id: b, text: 'Thales' }
+    - { id: c, text: 'Anaximenes' }
+    - { id: d, text: 'Pythagoras' }
+  answer: a
+  explanation: 'Heraclitus of Ephesus took fire as the foundation and taught that everything moves and changes through opposites. Thales chose water, Anaximenes air, Pythagoras numbers.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c37d1868d713bfed23d50ad91f332bded51521ef77f0888eae8070033ba60d64', pages: '1' }, { sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '12-13' }]
+
+- id: q-phil-ancient-east-west-004
+  topic: phil-ancient-east-west
+  type: single
+  prompt: 'What did Socrates put in first place, according to the course?'
+  options:
+    - { id: a, text: 'Ethics, not physics: the philosophy of man is the key to the philosophy of nature' }
+    - { id: b, text: 'Physics: the first principle of the universe' }
+    - { id: c, text: 'Numbers as the basis of all things' }
+    - { id: d, text: 'The law of the Dao' }
+  answer: a
+  explanation: 'Seeing that natural philosophy is largely indifferent to man, Socrates put ethics, not physics, first: the philosophy of man must be the key to the philosophy of nature. The essence of man is the soul, realized in knowledge.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c37d1868d713bfed23d50ad91f332bded51521ef77f0888eae8070033ba60d64', pages: '1' }, { sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '15' }]
+
+- id: q-phil-ancient-east-west-005
+  topic: phil-ancient-east-west
+  type: single
+  prompt: 'In Aristotle''s doctrine of the four causes, which cause is the source of movement?'
+  options:
+    - { id: a, text: 'The creative cause' }
+    - { id: b, text: 'The material cause' }
+    - { id: c, text: 'The form (shape) cause' }
+    - { id: d, text: 'The purpose cause' }
+  answer: a
+  explanation: 'Aristotle names the material, form, creative and purpose causes; in his interpretation the creative cause is the source of movement. Motion is as eternal as the universe.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c37d1868d713bfed23d50ad91f332bded51521ef77f0888eae8070033ba60d64', pages: '1' }, { sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '17' }]
+
+- id: q-phil-ancient-east-west-006
+  topic: phil-ancient-east-west
+  type: single
+  prompt: 'Which of these is NOT one of the four forms of the state that the course attributes to Plato?'
+  options:
+    - { id: a, text: 'Monarchy' }
+    - { id: b, text: 'Oligarchy' }
+    - { id: c, text: 'Democracy' }
+    - { id: d, text: 'Tyranny' }
+  answer: a
+  explanation: 'The course lists Plato''s four forms as theocracy, oligarchy, democracy and tyranny. Monarchy is not among them. His ideal state rests on the idea of justice.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c37d1868d713bfed23d50ad91f332bded51521ef77f0888eae8070033ba60d64', pages: '1' }, { sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '16' }]
+
+- id: q-phil-ancient-east-west-007
+  topic: phil-ancient-east-west
+  type: multi
+  prompt: 'Which of these are among the four collections (samhitas) of the Vedas?'
+  options:
+    - { id: a, text: 'Rigveda' }
+    - { id: b, text: 'Samaveda' }
+    - { id: c, text: 'Upanishads' }
+    - { id: d, text: 'Yajurveda' }
+    - { id: e, text: 'Organon' }
+  answer: [a, b, d]
+  explanation: 'The four samhitas are Rigveda, Samaveda, Yajurveda and Atharvaveda. The Upanishads are the philosophical part of the Vedas, not one of the four collections; the Organon is Aristotle''s collection of works on logic.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c37d1868d713bfed23d50ad91f332bded51521ef77f0888eae8070033ba60d64', pages: '1' }, { sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '7-8' }]
+
+- id: q-phil-ancient-east-west-008
+  topic: phil-ancient-east-west
+  type: multi
+  prompt: 'Which statements about Epicurus are true, according to the course?'
+  options:
+    - { id: a, text: 'He developed the atomism first introduced by Democritus' }
+    - { id: b, text: 'He taught that the universe consists of body and emptiness' }
+    - { id: c, text: 'He held that the state should rest on mutual understanding and social agreement' }
+    - { id: d, text: 'He taught that numbers lie at the basis of the universe' }
+    - { id: e, text: 'He collected his writings on logic in the Organon' }
+  answer: [a, b, c]
+  explanation: 'Epicurus (341–270 BC) advanced Democritus'' atomism: the universe is material, eternal and infinite atoms, body and emptiness; the state should rest on mutual understanding and social agreement. Numbers as the basis is Pythagoras; the Organon is Aristotle''s.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c37d1868d713bfed23d50ad91f332bded51521ef77f0888eae8070033ba60d64', pages: '1' }, { sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '18' }]
+
+- id: q-phil-ancient-east-west-009
+  topic: phil-ancient-east-west
+  type: open
+  prompt: 'Explain how philosophical thought grew out of mythology, and name the first principle of the universe proposed by Thales, Anaximander, Anaximenes, Heraclitus and Pythagoras.'
+  rubric:
+    - 'Mythology is the first form of social consciousness; it explains the world by gods and heroes and first asks how the world arose and what existence and death are'
+    - 'The first philosophical question: what is the universe made of, then what is the nature of whatever exists'
+    - 'Thales water; Anaximander the infinite apeiron; Anaximenes air; Heraclitus fire (everything moves, dialectics); Pythagoras numbers'
+  sampleAnswer: 'In the East and the West philosophy grew out of mythology, the first form of social consciousness. Mythology explained the world by the actions of gods and heroes, but it already asked philosophical questions: how the world came into being and develops, what existence and death are. The early philosophers asked "What is the universe made of?", which grew into "What is the nature of whatever exists?". Thales answered water, his disciple Anaximander the infinite apeiron, Anaximenes air, Heraclitus fire (everything moves and changes through opposites), and Pythagoras numbers, idealized figures rather than matter.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c37d1868d713bfed23d50ad91f332bded51521ef77f0888eae8070033ba60d64', pages: '1' }]

@@ -1,0 +1,145 @@
+# Questions: os-pipes-fifos · sources: Slide 6 Pipes and dup2, Slide 7 FIFO and pipeline · AI-assisted, new instances in the instructor's style, need review
+- id: q-os-pipes-fifos-001
+  topic: os-pipes-fifos
+  type: single
+  prompt: |-
+    The parent writes, the child reads until EOF:
+
+    ```c
+    int fd[2]; char c;
+    pipe(fd);
+    if (fork() == 0) {
+        while (read(fd[0], &c, 1) > 0) putchar(c);
+        exit(0);
+    }
+    close(fd[0]);
+    write(fd[1], "hi\n", 3);
+    close(fd[1]);
+    wait(NULL);
+    ```
+
+    What happens?
+  options:
+    - { id: a, text: 'hi is printed, then both processes hang forever' }
+    - { id: b, text: 'hi is printed and both processes exit normally' }
+    - { id: c, text: 'Nothing is printed: the child''s read fails at once' }
+    - { id: d, text: 'The parent is killed by SIGPIPE' }
+  answer: a
+  explanation: 'The child never closed its own copy of fd[1]. After the parent closes its write end, one write end is still open — in the reader itself — so the child''s read blocks instead of returning 0 (EOF). The parent waits in wait() for a child that never exits: a silent deadlock. The fix is close(fd[1]) in the child right after fork.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:20ff21b9c911aab2a814a7c29cf9e585616f0993b4316304fc9c55a4fcc90c66', pages: '9-11' }]
+
+- id: q-os-pipes-fifos-002
+  topic: os-pipes-fifos
+  type: fill
+  prompt: 'In bash, `yes | head -1` prints one y. `yes` keeps writing after `head` has exited and closed the read end, and it does not handle SIGPIPE (signal 13). What exit status does `yes` die with? Enter a number.'
+  answer: ['141']
+  explanation: 'Writing to a pipe with no read end left makes the kernel send SIGPIPE to the writer; the default action terminates it. Killed by signal N → 128 + N = 128 + 13 = 141 (bash shows it in ${PIPESTATUS[0]}).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:20ff21b9c911aab2a814a7c29cf9e585616f0993b4316304fc9c55a4fcc90c66', pages: '11' }]
+
+- id: q-os-pipes-fifos-003
+  topic: os-pipes-fifos
+  type: single
+  prompt: 'A child must run `ls` with its standard output going into the pipe `p`. Which call belongs before `execlp("ls", "ls", NULL)` (followed by closing both pipe ends)?'
+  options:
+    - { id: a, text: 'dup2(p[1], 1)' }
+    - { id: b, text: 'dup2(1, p[1])' }
+    - { id: c, text: 'dup2(p[0], 1)' }
+    - { id: d, text: 'dup2(p[1], 0)' }
+  answer: a
+  explanation: 'dup2(srcfd, dstfd) makes dstfd refer to what srcfd refers to. Stdout is fd 1 and the write end is p[1], so dup2(p[1], 1). exec keeps the descriptor table, so ls writes to "stdout" and the bytes go into the pipe. dup2(p[0], 0) is what the reading child (e.g. wc) does.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:20ff21b9c911aab2a814a7c29cf9e585616f0993b4316304fc9c55a4fcc90c66', pages: '15-17' }]
+
+- id: q-os-pipes-fifos-004
+  topic: os-pipes-fifos
+  type: fill
+  prompt: 'A process calls `pipe(a)` and `pipe(b)`, then `fork()`. Before anyone closes anything, how many file descriptors refer to pipe ends, counting both processes? Enter a number.'
+  answer: ['8']
+  explanation: 'Each pipe has 2 ends, so the parent holds 4 descriptors. fork copies the whole descriptor table, so the child holds the same 4: 8 descriptors on 2 kernel buffers. That is why each process must close the 2 ends it will not use.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:20ff21b9c911aab2a814a7c29cf9e585616f0993b4316304fc9c55a4fcc90c66', pages: '9, 12' }]
+
+- id: q-os-pipes-fifos-005
+  topic: os-pipes-fifos
+  type: single
+  prompt: '`/tmp/f` was created with `mkfifo` and no process has it open. Process A calls `open("/tmp/f", O_WRONLY | O_NONBLOCK)`. What happens?'
+  options:
+    - { id: a, text: 'open returns −1 with errno = ENXIO, because there is no reader' }
+    - { id: b, text: 'open blocks until a reader opens the FIFO' }
+    - { id: c, text: 'open succeeds and the first write raises SIGPIPE' }
+    - { id: d, text: 'open succeeds and writes go to a file on disk' }
+  answer: a
+  explanation: 'Without O_NONBLOCK, open for writing would block until a reader arrives (open is the handshake). With O_NONBLOCK and no reader, it fails at once: −1, ENXIO. A non-blocking open for reading, by contrast, succeeds even with no writer. A FIFO never stores data on disk — its size is always 0.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0ca1ec7beafe52f597422896aa81944532ffa375ac666db055757846156f7502', pages: '4-5' }]
+
+- id: q-os-pipes-fifos-006
+  topic: os-pipes-fifos
+  type: fill
+  prompt: 'For the command `cat log.txt | grep ERR | sort | uniq -c | head -5`, how many pipes does the shell create? Enter a number.'
+  answer: ['4']
+  explanation: 'Five commands run as five concurrent processes, and each adjacent pair is joined by one pipe: n commands → n − 1 pipes = 4.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0ca1ec7beafe52f597422896aa81944532ffa375ac666db055757846156f7502', pages: '9' }]
+
+- id: q-os-pipes-fifos-007
+  topic: os-pipes-fifos
+  type: single
+  prompt: 'On Linux, two processes write to the same pipe; each sends 100-byte messages, every message with a single `write()` call. Can the bytes of two messages be mixed together in the pipe?'
+  options:
+    - { id: a, text: 'No: a write of at most PIPE_BUF bytes (4096 on Linux) to a pipe is atomic' }
+    - { id: b, text: 'Yes: a pipe has no message boundaries, so any two writes can interleave' }
+    - { id: c, text: 'No, but only because the second writer blocks until the reader has read the first message' }
+    - { id: d, text: 'Yes, unless both writers use O_NONBLOCK' }
+  answer: a
+  explanation: 'Writes of up to PIPE_BUF bytes are atomic: each 100-byte message lands in one piece. Larger writes may be split and interleaved. The reader still sees a byte stream, so it must know the message size to split messages.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:20ff21b9c911aab2a814a7c29cf9e585616f0993b4316304fc9c55a4fcc90c66', pages: '2, 11' }]
+
+- id: q-os-pipes-fifos-008
+  topic: os-pipes-fifos
+  type: open
+  prompt: 'Write the C code a shell runs for `ls | wc -l`: create the pipe, start the two children, wire them with dup2, run the programs with exec, and wait. Point out every close and explain what goes wrong if one of them is missing.'
+  rubric:
+    - 'pipe(p) before the forks; child 1: dup2(p[1], 1), close both ends, execlp("ls", …); child 2: dup2(p[0], 0), close both ends, execlp("wc", "wc", "-l", NULL)'
+    - 'The parent closes both p[0] and p[1] and waits for both children'
+    - 'Explains: if any process (the parent or the wc child) keeps p[1] open, wc never sees EOF and hangs; exec keeps the descriptor table, so the programs do not know about the pipe'
+  sampleAnswer: |-
+    int p[2];
+    pipe(p);
+    if (fork() == 0) {            /* ls: stdout -> pipe */
+        dup2(p[1], 1);
+        close(p[0]); close(p[1]);
+        execlp("ls", "ls", NULL);
+        _exit(127);
+    }
+    if (fork() == 0) {            /* wc: stdin <- pipe */
+        dup2(p[0], 0);
+        close(p[0]); close(p[1]);
+        execlp("wc", "wc", "-l", NULL);
+        _exit(127);
+    }
+    close(p[0]); close(p[1]);     /* the parent uses neither end */
+    wait(NULL); wait(NULL);
+
+    wc reads until EOF, and EOF comes only when every write end is closed. If the parent or the wc child forgets close(p[1]), a write end stays open after ls exits and wc waits forever (and the shell with it). exec keeps the descriptor table, so ls and wc just use fds 0 and 1.
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:20ff21b9c911aab2a814a7c29cf9e585616f0993b4316304fc9c55a4fcc90c66', pages: '10, 13-17' }, { sourceId: 'sha256:0ca1ec7beafe52f597422896aa81944532ffa375ac666db055757846156f7502', pages: '9' }]

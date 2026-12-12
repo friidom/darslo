@@ -1,0 +1,47 @@
+# Questions: os-containers-bridged-network · source: Slide 27 (sha256:f5a33ceb…) · AI-assisted new items, need review
+- id: q-os-containers-bridged-network-001
+  topic: os-containers-bridged-network
+  type: single
+  prompt: 'The lecture defines a container as "an ordinary process that the OS shows less, and gives less". Which statement matches this definition?'
+  options:
+    - { id: a, text: 'A small separate computer with its own operating system kernel' }
+    - { id: b, text: 'An ordinary process whose view of the system and share of the machine are limited' }
+    - { id: c, text: 'A thread inside the shell that runs the Makefile' }
+    - { id: d, text: 'A disk image that holds the files of the program' }
+  answer: b
+  explanation: 'The slide says a container is an ordinary process, not a small computer: the OS restricts what it sees and what it is given. The other options describe a virtual machine, a thread and a disk image, which the slide does not say.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:f5a33cebac1ef8a0b2a39e23993ab6aad75aaf2938adfee3bb3cc0650974d7ec', pages: '1' }]
+
+- id: q-os-containers-bridged-network-002
+  topic: os-containers-bridged-network
+  type: single
+  prompt: 'The slide compares a Dockerfile with a Makefile. Which statement is correct?'
+  options:
+    - { id: a, text: 'A Makefile builds the whole box; a Dockerfile builds only the programs' }
+    - { id: b, text: 'A Dockerfile says how to build the whole box around the programs; both rebuild only what has changed' }
+    - { id: c, text: 'Both always rebuild everything from the start' }
+    - { id: d, text: 'Neither is used when a program is built on a laptop' }
+  answer: b
+  explanation: 'A Makefile says how to build the programs and a Dockerfile says how to build the whole box around them; both rebuild only what changed. Option a swaps the two, and option c contradicts "rebuild only what has changed".'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:f5a33cebac1ef8a0b2a39e23993ab6aad75aaf2938adfee3bb3cc0650974d7ec', pages: '8' }]
+
+- id: q-os-containers-bridged-network-003
+  topic: os-containers-bridged-network
+  type: multi
+  prompt: 'The slide runs docker run -p 8089:3000 welcome. Which statements are true? Select all that apply.'
+  options:
+    - { id: a, text: 'The browser opens localhost:8089 on the host machine' }
+    - { id: b, text: 'Port 3000 is the port used inside the container' }
+    - { id: c, text: 'The host must install the web program libraries before running it' }
+  answer: [a, b]
+  explanation: '-p host:container maps port 8089 on the host to port 3000 in the container, and the slide opens localhost:8089. The slide says nothing had to be installed for the web program ("no tools, no libraries").'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:f5a33cebac1ef8a0b2a39e23993ab6aad75aaf2938adfee3bb3cc0650974d7ec', pages: '8' }]

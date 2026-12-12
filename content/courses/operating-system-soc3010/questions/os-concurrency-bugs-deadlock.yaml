@@ -1,0 +1,131 @@
+# Questions: os-concurrency-bugs-deadlock · sources: Slide 19 pp. 7–13, Slide 20 · AI-assisted, new instances in the instructor's style, need review
+- id: q-os-concurrency-bugs-deadlock-001
+  topic: os-concurrency-bugs-deadlock
+  type: single
+  prompt: |-
+    Two threads run this function on the same account. Each line is protected by its own `lock(L)` … `unlock(L)`:
+
+    ```text
+    withdraw():
+      lock(L); ok = (balance >= 10); unlock(L)
+      lock(L); if ok: balance = balance - 10; unlock(L)
+    ```
+
+    With balance = 10 at the start, the balance sometimes ends at −10. What is the bug called?
+  options:
+    - { id: a, text: 'Atomicity violation' }
+    - { id: b, text: 'Lost update' }
+    - { id: c, text: 'Order violation' }
+    - { id: d, text: 'Deadlock' }
+  answer: a
+  explanation: 'The check and the use must happen together, and the other thread gets in between: both see balance >= 10, both take 10. A lock on each piece leaves a gap in the middle. Fix: one lock around the check and the withdrawal.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:361e0d347b785e2614493a129443b9a8242ac05e75e661f13f4666a0a35397ba', pages: '7-8, 10-11' }]
+
+- id: q-os-concurrency-bugs-deadlock-002
+  topic: os-concurrency-bugs-deadlock
+  type: single
+  prompt: '`main` runs `start(logger)` and then `log_file = open_log()`. The logger thread immediately writes to `log_file`. Usually it works; sometimes the program crashes with a segmentation fault. What is the bug, and what is the fix from week 4?'
+  options:
+    - { id: a, text: 'Order violation; a semaphore at 0: main posts after open_log, the logger waits before writing' }
+    - { id: b, text: 'Lost update; a lock around the write' }
+    - { id: c, text: 'Deadlock; take the locks in one order' }
+    - { id: d, text: 'Atomicity violation; a lock around open_log' }
+  answer: a
+  explanation: 'The code assumes "open_log happens before the first write", and nothing makes it so. If A must come first, say so with a signal: opened = Semaphore(0); main: open_log(); post(opened); logger: wait(opened); write.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:361e0d347b785e2614493a129443b9a8242ac05e75e661f13f4666a0a35397ba', pages: '9-11' }]
+
+- id: q-os-concurrency-bugs-deadlock-003
+  topic: os-concurrency-bugs-deadlock
+  type: multi
+  prompt: |-
+    Three threads, one running each function, any timing:
+
+    ```text
+    f: lock(A) lock(B) work unlock(B) unlock(A)
+    g: lock(C) lock(A) work unlock(A) unlock(C)
+    h: lock(B) lock(C) work unlock(C) unlock(B)
+    ```
+
+    Which groups of threads can stop each other for ever? Select all that apply.
+  options:
+    - { id: a, text: 'f and g' }
+    - { id: b, text: 'f and h' }
+    - { id: c, text: 'g and h' }
+    - { id: d, text: 'f, g and h together' }
+  answer: [d]
+  explanation: 'Lock-order arrows: f gives A → B, g gives C → A, h gives B → C. No two arrows go back and forth between the same pair, so no pair can stop. But A → B → C → A is a circle: f holds A and wants B, h holds B and wants C, g holds C and wants A. Making any one function take its keys in the order A, B, C (g: A then C) breaks it.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9a2cfba764581a2900bcb8f844accdf0fe35eb0d5c1fdd60286f6d4f13990b27', pages: '6-7' }]
+
+- id: q-os-concurrency-bugs-deadlock-004
+  topic: os-concurrency-bugs-deadlock
+  type: single
+  prompt: 'Every `transfer(a, b)` is changed to lock the till with the lower number first. Which of the four deadlock conditions does this take away?'
+  options:
+    - { id: a, text: 'Circular wait' }
+    - { id: b, text: 'Mutual exclusion' }
+    - { id: c, text: 'Hold and wait' }
+    - { id: d, text: 'No preemption' }
+  answer: a
+  explanation: 'A circle needs somebody who holds a higher key and wants a lower one; with one order for everybody nobody ever does. The threads still hold one key while waiting for the next (hold and wait stays), and the keys still have one holder (mutual exclusion must stay).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:361e0d347b785e2614493a129443b9a8242ac05e75e661f13f4666a0a35397ba', pages: '12' }, { sourceId: 'sha256:9a2cfba764581a2900bcb8f844accdf0fe35eb0d5c1fdd60286f6d4f13990b27', pages: '3-4' }]
+
+- id: q-os-concurrency-bugs-deadlock-005
+  topic: os-concurrency-bugs-deadlock
+  type: fill
+  prompt: |-
+    One CPU, one lock R; the highest-priority ready task runs, and there is **no** priority inheritance.
+
+    - L (low) arrives at 0: 1 unit of work, then 2 units holding R.
+    - H (high) arrives at 2: 1 unit of work, then 1 unit holding R.
+    - M (medium) arrives at 3: 5 units, never touches R.
+
+    At what time does H finish? Enter a number.
+  answer: ['10']
+  explanation: 'L runs 0–1, takes R and runs 1–2. H arrives at 2, preempts L, runs 2–3, then needs R and blocks. M arrives at 3 and, being higher than L, runs 3–8. L finishes its critical section 8–9 and releases R; H runs 9–10. With priority inheritance L would run at H''s priority 3–4, and H would finish at 5.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9a2cfba764581a2900bcb8f844accdf0fe35eb0d5c1fdd60286f6d4f13990b27', pages: '9' }]
+
+- id: q-os-concurrency-bugs-deadlock-006
+  topic: os-concurrency-bugs-deadlock
+  type: single
+  prompt: 'A chat server must keep 20 000 mostly idle connections open; each message needs very little work. Which design fits best, and what must it never do?'
+  options:
+    - { id: a, text: 'An event loop; no handler may make a blocking call (sleep, slow disk read), or every client waits' }
+    - { id: b, text: 'A thread per client; it must never use a lock' }
+    - { id: c, text: 'A process per client; it must never call fork' }
+    - { id: d, text: 'One operator serving one client at a time; it must never close a connection' }
+  answer: a
+  explanation: 'Many idle clients: an idle client costs a line in a table instead of a thread or a process (1 000 clients: 1 thread / 1 260 KB vs 1 001 threads / 10 556 KB). But in an event loop one slow call stops everybody; slow work goes to a pool of threads behind the loop.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9a2cfba764581a2900bcb8f844accdf0fe35eb0d5c1fdd60286f6d4f13990b27', pages: '10-13' }]
+
+- id: q-os-concurrency-bugs-deadlock-007
+  topic: os-concurrency-bugs-deadlock
+  type: open
+  prompt: 'Teller 0 repeats `transfer(x, y)` and teller 1 repeats `transfer(y, x)`, where `transfer(a, b)` runs `lock(a.key); lock(b.key); move 1; unlock(b.key); unlock(a.key)`. Give four steps after which nobody can ever move, say what you would see, and fix it.'
+  rubric:
+    - 'Steps: T0 lock(x) → T1 lock(y) → T0 lock(y) waits for T1 → T1 lock(x) waits for T0'
+    - 'Names the circle (circular wait) and the four conditions holding at once'
+    - 'What you see: the program stops, no error, no crash, threads asleep at 0 % CPU'
+    - 'Fix: lock ordering — always lock the till with the lower number first (or another valid way: try-lock and back off, timeout)'
+  sampleAnswer: '1) T0 locks x. 2) T1 locks y. 3) T0 tries y, held by T1: T0 sleeps holding x. 4) T1 tries x, held by T0: T1 sleeps holding y. Each waits for the other — circular wait, with mutual exclusion, hold and wait and no preemption all holding. The count stops and never moves; ps -L shows every thread Sl at 0 %. Fix: transfer locks min(a, b) first and the other second, so both tellers take the keys in the same order and the circle cannot close.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9a2cfba764581a2900bcb8f844accdf0fe35eb0d5c1fdd60286f6d4f13990b27', pages: '2-4' }]

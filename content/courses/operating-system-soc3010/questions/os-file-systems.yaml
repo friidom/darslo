@@ -1,0 +1,120 @@
+# Questions: os-file-systems · source: Slide 25 · AI-assisted, new instances in the instructor's style, need review
+- id: q-os-file-systems-001
+  topic: os-file-systems
+  type: fill
+  prompt: |-
+    In an empty folder we run:
+
+    ```text
+    1  echo hi > x
+    2  ln x y
+    3  ln x w
+    4  ln -s y z
+    5  rm x
+    6  mv y v
+    ```
+
+    What is the link count of the card made in line 1 after line 6? Enter a number.
+  answer: ['2']
+  explanation: 'Line 1: x (1). Line 2: x, y (2). Line 3: x, y, w (3). Line 4: z is a new card holding the path "y" — the count of card 1 stays 3. Line 5: rm removes the name x (2). Line 6: mv renames y to v, the count stays 2 (names w and v).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '6-8' }]
+
+- id: q-os-file-systems-002
+  topic: os-file-systems
+  type: single
+  prompt: 'Same six lines (`echo hi > x; ln x y; ln x w; ln -s y z; rm x; mv y v`). What does `cat z` print at the end?'
+  options:
+    - { id: a, text: 'cat: z: No such file or directory' }
+    - { id: b, text: 'hi' }
+    - { id: c, text: 'y' }
+    - { id: d, text: 'Nothing: the file is empty' }
+  answer: a
+  explanation: 'A symbolic link follows the name, now. z holds the path "y", and after mv y v there is no name y: the link is dangling. The data is still there under w and v — a hard link stays with the card.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '7-8' }]
+
+- id: q-os-file-systems-003
+  topic: os-file-systems
+  type: fill
+  prompt: 'A file contains `ABCDEFGHIJKLMNOP`. The parent opens it, reads 4 bytes, then calls `fork`. The child reads 3 bytes and exits; after that the parent reads 2 bytes. What does the parent''s second read return?'
+  answer: ['HI']
+  explanation: 'One open, then fork: parent and child share one open file and its offset. Parent reads ABCD (offset 4); child reads EFG (offset 7, shared); the parent''s next read starts at 7: HI. With two separate opens each would have its own offset.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '9' }]
+
+- id: q-os-file-systems-004
+  topic: os-file-systems
+  type: single
+  prompt: 'A server writes a 20 GB log file. An administrator runs `rm app.log`, but `df` still shows the disk full. Why, and when is the space freed?'
+  options:
+    - { id: a, text: 'rm removed only the name; the server still has the file open, so the data is freed when its last descriptor is closed' }
+    - { id: b, text: 'rm needs a reboot to free blocks' }
+    - { id: c, text: 'The data moved to swap' }
+    - { id: d, text: 'df counts the names, not the blocks' }
+  answer: a
+  explanation: 'The OS frees the data only when link count == 0 and nobody has it open. The server''s descriptor still points to the open file and the card; ls /proc/<pid>/fd shows it as (deleted). Restarting the server (or closing the file) frees the space.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '10' }]
+
+- id: q-os-file-systems-005
+  topic: os-file-systems
+  type: single
+  prompt: 'Inodes of 128 bytes, blocks of 4 096 bytes, the inode table starts at block 5, inodes counted from 0. Which block holds inode 75, and at which byte inside it does the inode start?'
+  options:
+    - { id: a, text: 'Block 7, byte 1408' }
+    - { id: b, text: 'Block 2, byte 11' }
+    - { id: c, text: 'Block 7, byte 11' }
+    - { id: d, text: 'Block 6, byte 1408' }
+  answer: a
+  explanation: 'Per block 4096 ÷ 128 = 32 inodes. 75 ÷ 32 = 2 rest 11 → block 5 + 2 = 7; byte 11 × 128 = 1408.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '11-12' }]
+
+- id: q-os-file-systems-006
+  topic: os-file-systems
+  type: fill
+  prompt: 'Blocks of 2 KiB, pointers of 4 bytes; the card has 12 direct pointers and 1 single indirect pointer. What is the largest file, in KiB? Enter a number.'
+  answer: ['1048']
+  explanation: 'Pointers per block = 2048 ÷ 4 = 512. The card reaches 12 + 512 = 524 blocks; 524 × 2 KiB = 1048 KiB.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '13-14' }]
+
+- id: q-os-file-systems-007
+  topic: os-file-systems
+  type: single
+  prompt: 'Blocks of 1 KiB, 10 direct pointers and 1 indirect. Where is byte 15 000 of a file, and how many block reads after the card does it take?'
+  options:
+    - { id: a, text: 'File block 14, entry 4 of the indirect block, byte 664 inside it; 2 reads' }
+    - { id: b, text: 'File block 14, direct pointer 14; 1 read' }
+    - { id: c, text: 'File block 15, entry 5 of the indirect block; 2 reads' }
+    - { id: d, text: 'File block 14, entry 14 of the indirect block; 3 reads' }
+  answer: a
+  explanation: '15 000 ÷ 1024 = 14 rest 664. Block 14 is not in 0–9, so it is in the indirect block, entry 14 − 10 = 4. Reads: the indirect block, then the data block.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '14' }]
+
+- id: q-os-file-systems-008
+  topic: os-file-systems
+  type: fill
+  prompt: 'Nothing is in memory. A program calls `open("/usr/lib/x/f.so")` and then reads the first block of the file. How many blocks are read from the disk in total? Enter a number.'
+  answer: ['10']
+  explanation: 'Two reads per directory on the path (its card, then its table): root, usr, lib, x → 4 × 2 = 8. The card of f.so: 1 (open is done after 9). Its first block: 1 → 10. A second open of the same path would read 0 blocks thanks to the page cache.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '16' }]

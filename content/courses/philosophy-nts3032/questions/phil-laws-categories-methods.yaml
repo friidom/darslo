@@ -1,0 +1,155 @@
+# Questions: phil-laws-categories-methods · sources: Theme 8 notes and slides · AI-assisted, need review
+- id: q-phil-laws-categories-methods-001
+  topic: phil-laws-categories-methods
+  type: single
+  prompt: 'How does the course define a law in philosophy?'
+  options:
+    - { id: a, text: 'A relatively stable, recurring relation that does not show what is changeable' }
+    - { id: b, text: 'A random change that happens by chance' }
+    - { id: c, text: 'A set of techniques of practical activity' }
+    - { id: d, text: 'Reasoning that deliberately breaks the rules of logic' }
+  answer: a
+  explanation: 'A law is a relatively stable, recurring relation: by the law of the seasons spring comes after winter, never after summer. A set of techniques is a method; deliberately broken logic is sophism.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }, { sourceId: 'sha256:c29d19ea5a5fe73c7c4566b2ef3a2b550b3d2bf00adbfbd875d5a01fa540fc3a', pages: '5' }]
+
+- id: q-phil-laws-categories-methods-002
+  topic: phil-laws-categories-methods
+  type: single
+  prompt: 'In ancient Greek, the word "category" originally meant what, before Aristotle softened it to "affirmation"?'
+  options:
+    - { id: a, text: 'Accusation' }
+    - { id: b, text: 'The way of research' }
+    - { id: c, text: 'After physics' }
+    - { id: d, text: 'The art of interpretation' }
+  answer: a
+  explanation: 'The term meant "accusation"; Aristotle, who first used it in philosophy, weakened it to "affirmation" or "utterance". "The way" is methodos, "after physics" is metaphysics, "the art of interpretation" is hermeneutics.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }, { sourceId: 'sha256:c29d19ea5a5fe73c7c4566b2ef3a2b550b3d2bf00adbfbd875d5a01fa540fc3a', pages: '6' }]
+
+- id: q-phil-laws-categories-methods-003
+  topic: phil-laws-categories-methods
+  type: multi
+  prompt: 'Which of these are among Aristotle''s ten categories?'
+  options:
+    - { id: a, text: 'Substance (essence)' }
+    - { id: b, text: 'Place' }
+    - { id: c, text: 'Affection' }
+    - { id: d, text: 'Modality' }
+    - { id: e, text: 'Notion' }
+  answer: [a, b, c]
+  explanation: 'Aristotle''s ten categories are substance, quantity, quality, relation, place, time, position, state, action and affection. Modality is one of Kant''s four groups; notion is one of Hegel''s three.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }, { sourceId: 'sha256:c29d19ea5a5fe73c7c4566b2ef3a2b550b3d2bf00adbfbd875d5a01fa540fc3a', pages: '7-9' }]
+
+- id: q-phil-laws-categories-methods-004
+  topic: phil-laws-categories-methods
+  type: single
+  prompt: 'What did Kant argue about categories in the "Critique of Pure Reason" (1781)?'
+  options:
+    - { id: a, text: 'They are part of our own mental structure: prior concepts through which we interpret the world' }
+    - { id: b, text: 'They are the ten attributes of things listed in the Organon' }
+    - { id: c, text: 'They are useless, and nature must be studied by observation only' }
+    - { id: d, text: 'They are divided into being, essence and notion' }
+  answer: a
+  explanation: 'Kant held that categories belong to our own mental structure and grouped them into quality, quantity, relation and modality. Being, essence and notion are Hegel''s groups; the ten attributes are Aristotle''s.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }, { sourceId: 'sha256:c29d19ea5a5fe73c7c4566b2ef3a2b550b3d2bf00adbfbd875d5a01fa540fc3a', pages: '9' }]
+
+- id: q-phil-laws-categories-methods-005
+  topic: phil-laws-categories-methods
+  type: single
+  prompt: 'Into which groups did Hegel divide the categories, according to the course?'
+  options:
+    - { id: a, text: 'Being, essence and notion' }
+    - { id: b, text: 'Quality, quantity, relation and modality' }
+    - { id: c, text: 'Nature, society and consciousness' }
+    - { id: d, text: 'Substance, place and time' }
+  answer: a
+  explanation: 'Unlike Kant, Hegel described categories as being (sensation, measure), essence (cause and effect) and notion (beauty, goodness, truth). Nature, society and consciousness are the three areas of existence from week 7.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }, { sourceId: 'sha256:c29d19ea5a5fe73c7c4566b2ef3a2b550b3d2bf00adbfbd875d5a01fa540fc3a', pages: '9' }]
+
+- id: q-phil-laws-categories-methods-006
+  topic: phil-laws-categories-methods
+  type: single
+  prompt: 'Which method studies objects separated and isolated from one another, in a static environment, and denies connections and development between them?'
+  options:
+    - { id: a, text: 'The metaphysical method' }
+    - { id: b, text: 'The dialectical method' }
+    - { id: c, text: 'Hermeneutics' }
+    - { id: d, text: 'Empiricism' }
+  answer: a
+  explanation: 'The metaphysical method lacks a comprehensive system approach and denies interconnection and development. The dialectical method, by contrast, studies objects in relation to others and to the whole system, in a dynamic, evolutionary environment.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }, { sourceId: 'sha256:c29d19ea5a5fe73c7c4566b2ef3a2b550b3d2bf00adbfbd875d5a01fa540fc3a', pages: '12-13' }]
+
+- id: q-phil-laws-categories-methods-007
+  topic: phil-laws-categories-methods
+  type: single
+  prompt: 'Who introduced the word "metaphysics" ("after physics") in the 1st century BC, according to the course?'
+  options:
+    - { id: a, text: 'Andronicus of Rhodes' }
+    - { id: b, text: 'Socrates' }
+    - { id: c, text: 'Jacob Lorhard' }
+    - { id: d, text: 'Immanuel Kant' }
+  answer: a
+  explanation: 'The course names Andronicus of Rhodes, a student and interpreter of Aristotle, as the author of the word in the 1st century BC. Socrates first used the word "dialectic"; Lorhard coined "ontology".'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }, { sourceId: 'sha256:c29d19ea5a5fe73c7c4566b2ef3a2b550b3d2bf00adbfbd875d5a01fa540fc3a', pages: '13' }]
+
+- id: q-phil-laws-categories-methods-008
+  topic: phil-laws-categories-methods
+  type: single
+  prompt: 'In its second meaning, what is sophism?'
+  options:
+    - { id: a, text: 'Reasoning based on a deliberate violation of the laws of formal logic, using false arguments presented as correct' }
+    - { id: b, text: 'A discussion in which people with different views seek the truth through reasoned arguments' }
+    - { id: c, text: 'The study of objects in their connections and development' }
+    - { id: d, text: 'The theory of interpreting texts' }
+  answer: a
+  explanation: 'Sophism means (1) the tradition of the Greek Sophists and (2) reasoning that deliberately breaks the laws of formal logic with false arguments. Option b describes dialectics as a discussion; option d is hermeneutics.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }, { sourceId: 'sha256:c29d19ea5a5fe73c7c4566b2ef3a2b550b3d2bf00adbfbd875d5a01fa540fc3a', pages: '14' }]
+
+- id: q-phil-laws-categories-methods-009
+  topic: phil-laws-categories-methods
+  type: fill
+  prompt: 'How many categories (most general attributes of things) did Aristotle name? (a number)'
+  answer: ['10', 'ten']
+  explanation: 'Aristotle named ten categories: substance, quantity, quality, relation, place, time, position, state, action and affection.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }, { sourceId: 'sha256:c29d19ea5a5fe73c7c4566b2ef3a2b550b3d2bf00adbfbd875d5a01fa540fc3a', pages: '7' }]
+
+- id: q-phil-laws-categories-methods-010
+  topic: phil-laws-categories-methods
+  type: open
+  prompt: 'What is a method in philosophy? Compare the dialectical and the metaphysical methods.'
+  rubric:
+    - 'Method (Greek methodos, "the way"): a set of techniques and operations of cognition and practice; philosophy mainly studies the method of cognition; every method rests on a theory'
+    - 'Dialectics: originally a discussion seeking truth through reasoned arguments; the word first used by Socrates, popular through Plato''s Dialogues'
+    - 'Dialectical method: objects in relation to other objects and the whole system, in a dynamic, evolutionary environment'
+    - 'Metaphysical method ("after physics", Andronicus of Rhodes): objects separated, isolated, static; no system approach, connections and development denied'
+  sampleAnswer: 'A method (from the Greek methodos, "the way") is a set of techniques and operations of cognition and practical activity, the way to reach results in both. Every sphere has its own methods; philosophy mainly studies the method of cognition, and every method rests on a theory. Dialectics was originally a discussion between people with different views who seek the truth through reasoned arguments; Socrates first used the word and Plato''s Dialogues made it popular. The dialectical method studies objects in relation to other objects and to the whole system, in a dynamic, evolutionary environment. The metaphysical method, named from "metaphysics" ("after physics"), a word introduced by Andronicus of Rhodes, studies objects separated and isolated, in a static environment; it lacks a comprehensive system approach and denies the connections and development between things.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }, { sourceId: 'sha256:c29d19ea5a5fe73c7c4566b2ef3a2b550b3d2bf00adbfbd875d5a01fa540fc3a', pages: '11-13' }]

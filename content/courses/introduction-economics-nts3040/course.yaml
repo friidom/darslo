@@ -1,0 +1,66 @@
+# Introduction to Economics (NTS3040-001), Inha University in Tashkent, Fall 2026.
+# The weekly slides on E-class are view-only (no download). The student provided the week 11-2 and week 12 decks
+# on 2026-12-07; those two weeks have lessons. The other weeks get lessons when their files are provided.
+# Rule: nothing invented. Exam date and format are not announced → null / unverified.
+
+id: introduction-economics-nts3040 # immutable after publishing
+title: 'Introduction to Economics'
+shortTitle: 'Economics'
+description: 'Micro- and macroeconomics basics: supply and demand, elasticity, producers and market structure, the role of government, GDP and national income, growth, fiscal and monetary policy. Lessons so far: measuring the macroeconomy (GDP, price indexes) and unemployment and inflation; other weeks appear once their lecture files are available.'
+language: en # exam language (D4)
+demo: false
+status: draft
+instructors: []
+
+exam:
+  date: null
+  dateStatus: unverified
+  formats: []
+  durationMinutes: null
+  notes: >-
+    Final exam in week 15; the date, format and scope are not announced. Weeks 9–14 of the syllabus are
+    macroeconomics (aggregate demand and supply, GDP, Y = C + I + G + (X − M), growth, fiscal and monetary policy).
+    Weight: final 50%, midterm 40%, attendance 10%. Textbook: Krugman et al., Essentials of Economics.
+  sources:
+    - sourceId: 'sha256:4306800a8ef79a2ee27e964567ac0a14e3a8bd6bb21f59c251115ff7ee3ff384'
+      pages: '1'
+      note: 'Syllabus: objectives, grading and weekly plan'
+
+# Units follow the syllabus weekly plan (weeks 8 and 15 are the exams); where the lecture deck differs from the syllabus, the title says so.
+units:
+  - id: intro
+    title: 'Weeks 1–2. What is economics? Economic problems and tradeoffs'
+    topics: []
+  - id: supply-demand
+    title: 'Week 3. Supply and demand: excess demand, excess supply, market equilibrium'
+    topics: []
+  - id: elasticity
+    title: 'Week 4. Elasticity of demand and supply'
+    topics: []
+  - id: producer
+    title: 'Week 5. The producer: cost, profit maximization'
+    topics: []
+  - id: market-structure
+    title: 'Week 6. Market structure: from perfect competition to monopoly'
+    topics: []
+  - id: government
+    title: 'Week 7. The role of government: public goods, externality'
+    topics: []
+  - id: macro
+    title: 'Week 9. What is macroeconomics? Aggregate demand, aggregate supply'
+    topics: []
+  - id: national-income
+    title: 'Week 10. National income: GNP, GDP'
+    topics: []
+  - id: income-determination
+    title: 'Week 11. Tracking the macroeconomy: GDP, real and nominal GDP, price indexes (slides 11-2; syllabus: determination of national income, Y = C + I + G + (X − M))'
+    topics: [econ-tracking-macroeconomy]
+  - id: growth
+    title: 'Week 12. Unemployment and inflation (the slides; the syllabus lists determination of economic growth)'
+    topics: [econ-unemployment-inflation]
+  - id: fiscal
+    title: 'Week 13. Fiscal policy: budget deficit, tax cut'
+    topics: []
+  - id: monetary
+    title: 'Week 14. Monetary policy: demand for money, supply of money'
+    topics: []

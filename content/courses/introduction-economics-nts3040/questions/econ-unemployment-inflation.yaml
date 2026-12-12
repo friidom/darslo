@@ -1,0 +1,164 @@
+# Questions: econ-unemployment-inflation · source: Week 12 slides (sha256:d6622a7b…) · AI-assisted, new numbers (not the textbook problems), need review
+- id: q-econ-unemployment-inflation-001
+  topic: econ-unemployment-inflation
+  type: fill
+  prompt: 'A country has 40 million people aged 16 or older. 24 million are employed and 1.5 million are unemployed (no job, actively looking). What is the unemployment rate, in percent? Give the answer to two decimal places, without the % sign.'
+  answer: ['5.88']
+  tolerance: 0.01
+  explanation: 'Labor force = 24 + 1.5 = 25.5 million. Unemployment rate = 1.5 / 25.5 × 100 ≈ 5.88%. The denominator is the labor force, not the whole population.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '4-5' }]
+
+- id: q-econ-unemployment-inflation-002
+  topic: econ-unemployment-inflation
+  type: fill
+  prompt: 'In the same country (40 million aged 16+, 24 million employed, 1.5 million unemployed), what is the labor force participation rate, in percent? Give the answer to two decimal places, without the % sign.'
+  answer: ['63.75']
+  tolerance: 0.01
+  explanation: 'Participation rate = labor force / population aged 16+ × 100 = 25.5 / 40 × 100 = 63.75%.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '4-5' }]
+
+- id: q-econ-unemployment-inflation-003
+  topic: econ-unemployment-inflation
+  type: single
+  prompt: 'After a year of failed applications, Aziz is able to work but stops looking because he thinks there are no jobs for him. How is he counted, and what does that do to the measured unemployment rate?'
+  options:
+    - { id: a, text: 'Discouraged worker: not in the labor force, so the unemployment rate understates joblessness' }
+    - { id: b, text: 'Unemployed: the unemployment rate counts him correctly' }
+    - { id: c, text: 'Underemployed: counted as employed' }
+    - { id: d, text: 'Frictionally unemployed: the rate overstates joblessness' }
+  answer: a
+  explanation: 'Only people actively looking for work are unemployed. A discouraged worker has given up looking, so he drops out of the labor force and the unemployment rate leaves him out.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '7, 32' }]
+
+- id: q-econ-unemployment-inflation-004
+  topic: econ-unemployment-inflation
+  type: multi
+  prompt: 'Which of these people are counted as unemployed?'
+  options:
+    - { id: a, text: 'A factory worker laid off last month who sent five job applications this week' }
+    - { id: b, text: 'A graduate who turned down a job offer and is still searching for a better one' }
+    - { id: c, text: 'A cashier working 15 hours a week who wants a full-time job' }
+    - { id: d, text: 'A woman who would like a job and last searched four months ago, but is not looking now' }
+  answer: [a, b]
+  explanation: 'Unemployed = no job and actively looking: a and b (b is frictional unemployment, one reason the rate can overstate). The cashier is employed (underemployed); d is marginally attached and not in the labor force.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '4, 7, 32' }]
+
+- id: q-econ-unemployment-inflation-005
+  topic: econ-unemployment-inflation
+  type: single
+  prompt: 'A nurse moves to a new city with her family and spends six weeks interviewing at hospitals before she accepts a job. What kind of unemployment was this?'
+  options:
+    - { id: a, text: 'Frictional' }
+    - { id: b, text: 'Structural' }
+    - { id: c, text: 'Cyclical' }
+    - { id: d, text: 'She was not unemployed' }
+  answer: a
+  explanation: 'She was without a job while searching for a suitable one: unemployment due to job search is frictional. Jobs existed at the going wage, so it is not structural, and it has nothing to do with the business cycle.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '14' }]
+
+- id: q-econ-unemployment-inflation-006
+  topic: econ-unemployment-inflation
+  type: fill
+  prompt: 'Frictional unemployment is 1.8%, structural unemployment is 3.2% and the actual unemployment rate is 7.5%. What is cyclical unemployment, in percent? Enter a number without the % sign.'
+  answer: ['2.5']
+  explanation: 'Natural rate = frictional + structural = 1.8 + 3.2 = 5%. Actual = natural + cyclical, so cyclical = 7.5 − 5 = 2.5%.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '20-21' }]
+
+- id: q-econ-unemployment-inflation-007
+  topic: econ-unemployment-inflation
+  type: fill
+  prompt: 'In a labor market, demand is Q_D = 120 − 4W and supply is Q_S = 6W (Q in thousands of workers, W in dollars per hour). The government sets a minimum wage of \$15. How many thousand workers are structurally unemployed? Enter a number.'
+  answer: ['30']
+  explanation: 'Without the minimum wage: 120 − 4W = 6W, so W = 12 and Q = 72. At W = 15 (above 12, so it binds): Q_D = 120 − 60 = 60 and Q_S = 90. The surplus 90 − 60 = 30 thousand is structural unemployment.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '17-18' }]
+
+- id: q-econ-unemployment-inflation-008
+  topic: econ-unemployment-inflation
+  type: fill
+  prompt: 'The nominal wage is \$36 an hour and the price index is 120 (base year = 100). What is the real wage in base-year dollars per hour? Enter a number.'
+  answer: ['30']
+  explanation: 'Real wage = nominal wage / price index × 100 = 36 / 120 × 100 = 30.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '26' }]
+
+- id: q-econ-unemployment-inflation-009
+  topic: econ-unemployment-inflation
+  type: fill
+  prompt: 'A bank deposit pays a nominal interest rate of 9% a year, and inflation is 4%. What is the real interest rate, in percent? Enter a number without the % sign.'
+  answer: ['5']
+  explanation: 'Real interest rate = nominal interest rate − inflation rate = 9 − 4 = 5%.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '29' }]
+
+- id: q-econ-unemployment-inflation-010
+  topic: econ-unemployment-inflation
+  type: single
+  prompt: 'A five-year loan was signed at a fixed nominal rate, expecting 3% inflation. Inflation turns out to be 8%. Who gains?'
+  options:
+    - { id: a, text: 'The borrower: the real interest rate paid is lower than expected' }
+    - { id: b, text: 'The lender: the real interest rate received is higher than expected' }
+    - { id: c, text: 'Neither: the nominal rate was fixed, so nothing changes' }
+    - { id: d, text: 'Both: everyone''s income rises with inflation' }
+  answer: a
+  explanation: 'Higher-than-expected inflation lowers the real interest rate (nominal − inflation), so the borrower repays in money worth less. It is good for borrowers and bad for lenders.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '29, 35' }]
+
+- id: q-econ-unemployment-inflation-011
+  topic: econ-unemployment-inflation
+  type: single
+  prompt: 'During very high inflation, a café stops printing prices on its menu and writes them on a board every morning instead. Which cost of inflation is it trying to reduce?'
+  options:
+    - { id: a, text: 'Menu costs' }
+    - { id: b, text: 'Shoe-leather costs' }
+    - { id: c, text: 'Unit-of-account costs' }
+    - { id: d, text: 'Cyclical unemployment' }
+  answer: a
+  explanation: 'Menu costs are the real costs of changing listed prices. Shoe-leather costs are about moving money around to avoid losing value; unit-of-account costs are about money being an unreliable measure.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '28-29, 31' }]
+
+- id: q-econ-unemployment-inflation-012
+  topic: econ-unemployment-inflation
+  type: single
+  prompt: 'Real GDP grows by 0.5% this year, well below its long-run average. What usually happens to the unemployment rate?'
+  options:
+    - { id: a, text: 'It rises' }
+    - { id: b, text: 'It falls' }
+    - { id: c, text: 'It stays the same, because only the natural rate matters' }
+    - { id: d, text: 'It falls to zero' }
+  answer: a
+  explanation: 'The unemployment rate generally rises when real GDP grows more slowly than average and falls when growth is above average.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '11, 33' }]

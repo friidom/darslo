@@ -1,0 +1,56 @@
+# Реестр оригинальных документов курса. Заполняется командой:
+#   npm run ingest -- add <файл или папка> --course <course-id>
+# Здесь только метаданные. Сами файлы и извлечённый текст лежат в storage/ (не в Git).
+# После добавления проверьте вручную: title, kind (+ kindConfirmed: true), publishable.
+sources:
+  - id: sha256:4306800a8ef79a2ee27e964567ac0a14e3a8bd6bb21f59c251115ff7ee3ff384
+    title: syllabus-eclass-NTS3040-001
+    fileName: syllabus-eclass-NTS3040-001.md
+    mime: text/markdown
+    bytes: 2516
+    parts: 1
+    locator: file
+    kind: syllabus
+    kindConfidence: 0.85
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.924Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036
+    title: "Slides week 11-2 — Tracking the Macroeconomy (Chapter 11)"
+    fileName: 2026-fall-ECON-Week-11-2 Tracking the economy.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 809760
+    parts: 40
+    locator: slide
+    kind: slides
+    kindConfidence: 0.55
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-07T11:58:50.567Z
+    publishable: false
+    permissionNote: ""
+    notes: "Provided by the student on 2026-12-07. GDP and the national accounts, real vs nominal GDP, price indexes. Slides 4 and 30 are EMF pictures that could not be read; slide 40 points to textbook exercises."
+  - id: sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe
+    title: "Slides week 12 — Unemployment and Inflation (Chapter 12)"
+    fileName: 2026-fall-Week 12 Unemployment and Inflation.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 1670472
+    parts: 36
+    locator: slide
+    kind: slides
+    kindConfidence: 0.55
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-07T11:58:50.579Z
+    publishable: false
+    permissionNote: ""
+    notes: "Provided by the student on 2026-12-07. Labor force and unemployment rate, kinds of unemployment, natural rate, real wage, costs of inflation, disinflation. The Phillips curve is listed in the objectives but has no slide."

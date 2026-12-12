@@ -1,0 +1,92 @@
+# Questions: os-paging · sources: Slide 21, Slide 22 pp. 2–8 · AI-assisted, new instances in the instructor's style (numbers checked with web/src/lab/paging.ts), need review
+- id: q-os-paging-001
+  topic: os-paging
+  type: fill
+  prompt: '16-bit addresses, pages of 4 KiB. The card of one process says: page 0 → frame 6, 1 → 3, 2 → no row, 3 → 1, 4 → 4. What is the physical address of `0x0C24`? Answer in hex, e.g. 0x1234.'
+  answer: ['0x6C24', '0x6c24', '6C24', '6c24']
+  explanation: 'The first hex digit is the page (0), the last three the offset (C24). Row 0 says frame 6; the offset is copied as it is: 0x6C24 = 6 × 4096 + 0xC24.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:61914383872c8d4cd7a515164414982d9ec00545572127d67f06abc5b6678aa7', pages: '5-8' }]
+
+- id: q-os-paging-002
+  topic: os-paging
+  type: single
+  prompt: 'Same card (0 → 6, 1 → 3, 2 → no row, 3 → 1, 4 → 4), 16-bit addresses, pages of 4 KiB. The program reads address `0x2F10`. What happens?'
+  options:
+    - { id: a, text: 'Page 2 has no row: the OS sends SIGSEGV, the shell prints Segmentation fault, exit code 139' }
+    - { id: b, text: 'The byte at physical address 0x2F10 is read' }
+    - { id: c, text: 'A minor page fault: the OS gives page 2 a frame and the read succeeds' }
+    - { id: d, text: 'The byte at physical address 0x0F10 is read' }
+  answer: a
+  explanation: 'Page 2, offset F10. There is no row for page 2, so there is no frame to go to: SIGSEGV (signal 11), exit code 128 + 11 = 139. A page fault that the OS repairs needs a valid row that is only "not here yet".'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:61914383872c8d4cd7a515164414982d9ec00545572127d67f06abc5b6678aa7', pages: '6-9' }, { sourceId: 'sha256:8d5d7ecbbd82a7b8a840838035cd3880cd8a41df380ced90521a7dc230b38fa9', pages: '3-4' }]
+
+- id: q-os-paging-003
+  topic: os-paging
+  type: fill
+  prompt: 'A machine has 32-bit virtual addresses and pages of 4 KiB. How many bits of an address are the page number? Enter a number.'
+  answer: ['20']
+  explanation: '4 KiB = 2¹² bytes, so 12 bits are the offset and the remaining 32 − 12 = 20 bits are the page number: 2²⁰ = 1 048 576 pages, one row each in a flat card — one reason the card is built as a tree.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:61914383872c8d4cd7a515164414982d9ec00545572127d67f06abc5b6678aa7', pages: '5' }, { sourceId: 'sha256:8d5d7ecbbd82a7b8a840838035cd3880cd8a41df380ced90521a7dc230b38fa9', pages: '7' }]
+
+- id: q-os-paging-004
+  topic: os-paging
+  type: fill
+  prompt: 'A process uses 5 pages, each in its own frame, and calls `fork` (copy-on-write). Then the child writes to pages 1 and 2, and after that the parent writes to pages 2 and 3. How many frames do the two processes use in total at the end? Enter a number.'
+  answer: ['8']
+  explanation: 'After fork: 5 shared read-only frames. Child writes 1 → copy (6). Child writes 2 → copy (7). Parent writes 2: the old frame of page 2 now has one owner left, so the OS turns write back on and copies nothing (7). Parent writes 3: still shared → copy (8).'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8d5d7ecbbd82a7b8a840838035cd3880cd8a41df380ced90521a7dc230b38fa9', pages: '6' }]
+
+- id: q-os-paging-005
+  topic: os-paging
+  type: fill
+  prompt: 'A program calls `malloc` for 40 KiB (10 pages of 4 KiB, none touched yet) and then writes one byte into every page, twice in a row. How many new page faults does this cause? Enter a number.'
+  answer: ['10']
+  explanation: 'Loading on demand: each page faults once, at its first touch (a free frame, zeros, a new row). The second write to the same page costs nothing. malloc itself only added rows that say "not here yet".'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8d5d7ecbbd82a7b8a840838035cd3880cd8a41df380ced90521a7dc230b38fa9', pages: '5, 8' }]
+
+- id: q-os-paging-006
+  topic: os-paging
+  type: single
+  prompt: 'A program jumps into a part of its own code that has never run, and those bytes are not in memory yet. What kind of page fault is it?'
+  options:
+    - { id: a, text: 'Major: the row is valid but not present, and the bytes must be read from the disk' }
+    - { id: b, text: 'Minor: the page is filled with zeros' }
+    - { id: c, text: 'Invalid: the program receives SIGSEGV' }
+    - { id: d, text: 'It is not a page fault: code is always in memory' }
+  answer: a
+  explanation: 'The page belongs to the program (valid), it just is not here yet, and its bytes live in the program file on the disk: a major fault, a long pause. Minor faults are filled without the disk (zeros, or bytes already in memory); invalid ones end in SIGSEGV.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8d5d7ecbbd82a7b8a840838035cd3880cd8a41df380ced90521a7dc230b38fa9', pages: '4-5' }]
+
+- id: q-os-paging-007
+  topic: os-paging
+  type: single
+  prompt: 'Why is a switch between two threads of one process cheaper for address translation than a switch between two processes?'
+  options:
+    - { id: a, text: 'The threads share one page table, so the TLB entries stay right; a new process has a different card and starts with TLB misses' }
+    - { id: b, text: 'Threads do not use virtual addresses' }
+    - { id: c, text: 'The TLB is copied into the new process on every switch' }
+    - { id: d, text: 'Processes have no TLB' }
+  answer: a
+  explanation: 'The TLB is the CPU''s notebook of recent page → frame translations for the current card. Two threads of one process share the card; another process has its own card, so the old notes are useless.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8d5d7ecbbd82a7b8a840838035cd3880cd8a41df380ced90521a7dc230b38fa9', pages: '7' }]

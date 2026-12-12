@@ -1,0 +1,122 @@
+# Questions: phil-western-middle-ages · source: Theme 5 notes · AI-assisted, need review
+- id: q-phil-western-middle-ages-001
+  topic: phil-western-middle-ages
+  type: single
+  prompt: 'Which medieval school (1st–3rd centuries) consisted of early Christian writers who defended Christianity against pagan rulers and scholars?'
+  options:
+    - { id: a, text: 'Apologetics' }
+    - { id: b, text: 'Gnosticism' }
+    - { id: c, text: 'Patristics' }
+    - { id: d, text: 'Scholasticism' }
+  answer: a
+  explanation: 'Apologetics (Greek apologeomai, "to protect") defended Christianity against non-Christians in the 1st–3rd centuries, by denial of the charges and by confirmation of its purity. Its great representative was Saint Justin Martyr.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- id: q-phil-western-middle-ages-002
+  topic: phil-western-middle-ages
+  type: single
+  prompt: 'Why, according to the Gnostics, can God never create the material world?'
+  options:
+    - { id: a, text: 'Because matter is an independent beginning of evil, opposed to the Supreme Spirit of light and good' }
+    - { id: b, text: 'Because the world is eternal and was never created' }
+    - { id: c, text: 'Because only the pope can act in the material world' }
+    - { id: d, text: 'Because matter consists of atoms and emptiness' }
+  answer: a
+  explanation: 'Gnosticism is dualist: the Supreme Being is the beginning of light and good, matter the beginning of evil. So God cannot create the material world. Christian clergy condemned this as heresy.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- id: q-phil-western-middle-ages-003
+  topic: phil-western-middle-ages
+  type: single
+  prompt: 'What does scholasticism combine, according to the course?'
+  options:
+    - { id: a, text: 'Dogmatic theological premises, a rationalist method and formal logic' }
+    - { id: b, text: 'Observation of nature and mathematical calculation only' }
+    - { id: c, text: 'Christian ideas, popular Greek philosophy and Eastern religions' }
+    - { id: d, text: 'Zoroastrianism, Christianity and Buddhism' }
+  answer: a
+  explanation: 'Scholasticism unites dogmatic theological premises with a rationalist method and an interest in formal logic. Option c describes Gnosticism, option d Mani''s Manichaeism, and option b is Roger Bacon''s programme against scholasticism.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- id: q-phil-western-middle-ages-004
+  topic: phil-western-middle-ages
+  type: multi
+  prompt: 'Which statements about Patristics are true, according to the course?'
+  options:
+    - { id: a, text: 'The name comes from the Greek pater, "father"' }
+    - { id: b, text: 'It covers the 2nd–8th centuries' }
+    - { id: c, text: 'The authority of the Church Fathers shaped the canon of the Bible' }
+    - { id: d, text: 'It was founded by Mani under the Sassanids' }
+    - { id: e, text: 'Its term was first used by Henry More in the 17th century' }
+  answer: [a, b, c]
+  explanation: 'Patristics (from pater, "father") is the thought of the Church Fathers, 2nd–8th centuries; their authority shaped dogma, worship and the biblical canon. Mani founded Manichaeism; Henry More first used the term "Gnosticism".'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- id: q-phil-western-middle-ages-005
+  topic: phil-western-middle-ages
+  type: single
+  prompt: 'What did Thomas Aquinas try to do, according to the course?'
+  options:
+    - { id: a, text: 'Unite Aristotle''s philosophy with theology' }
+    - { id: b, text: 'Replace theology with observation and mathematics' }
+    - { id: c, text: 'Prove that matter is evil' }
+    - { id: d, text: 'Reject the authority of the pope' }
+  answer: a
+  explanation: 'Aquinas (1225–1274), a moderate realist and the greatest scholastic, tried to unite Aristotle''s philosophy with theology: Aristotle''s natural philosophy and logic can reach the truth about the existence of God. In his hierarchy the pope stands at the top of secular society.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- id: q-phil-western-middle-ages-006
+  topic: phil-western-middle-ages
+  type: single
+  prompt: 'Which science did Roger Bacon consider the most reliable and unquestionable, able to check the data of all the others?'
+  options:
+    - { id: a, text: 'Mathematics' }
+    - { id: b, text: 'Theology' }
+    - { id: c, text: 'Abstract dialectics' }
+    - { id: d, text: 'Formal logic' }
+  answer: a
+  explanation: 'For Bacon mathematics is the most reliable science, the easiest and open to everyone, and it can check the other sciences. In Opus majus (1268) he called abstract dialectics useless and urged the study of nature by observation.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- id: q-phil-western-middle-ages-007
+  topic: phil-western-middle-ages
+  type: fill
+  prompt: 'Aquinas''s "Summa Theologiae" explains theology in how many articles? (a number; they cover 600 issues)'
+  answer: ['3000', '3,000']
+  explanation: 'The Summa Theologiae has 3,000 articles covering 600 issues. Part one discusses the existence of God, part two "moving towards God".'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- id: q-phil-western-middle-ages-008
+  topic: phil-western-middle-ages
+  type: open
+  prompt: 'Compare Thomas Aquinas and Roger Bacon: their attitude to scholasticism, their way to truth, and their main works.'
+  rubric:
+    - 'Aquinas: moderate realist, the greatest figure of scholasticism; Bacon: the first to speak against scholasticism and its authorities'
+    - 'Aquinas: unite Aristotle''s natural philosophy and logic with theology; Bacon: abstract dialectics is useless, study nature by observation and mathematics'
+    - 'Aquinas: Summa Theologiae (3,000 articles, 600 issues; the world as a hierarchical ladder); Bacon: Opus majus (1268), mathematics the most reliable science'
+  sampleAnswer: 'Thomas Aquinas (1225–1274) was a moderate realist and the greatest figure of scholasticism. He tried to unite Aristotle''s philosophy with theology, holding that Aristotle''s natural philosophy and logic can reach the truth about God. His Summa Theologiae explains theology in 3,000 articles on 600 issues and pictures the world as a hierarchical ladder from the Earth up to the angelic world, with the pope at the top of secular society. Roger Bacon (1214–1292), "Doctor Mirabilis" of Oxford, was the first to speak against scholasticism and criticized authorities such as Albert the Great and Aquinas. In Opus majus (1268) he called abstract dialectics useless and argued that nature must be studied through observation and mathematics, which he considered the most reliable science.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]

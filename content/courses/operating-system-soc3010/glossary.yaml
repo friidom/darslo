@@ -1,0 +1,953 @@
+# Glossary — Operating System (SOC3010). AI-assisted definitions based on the course slides (drafts, need review).
+
+- slug: thread
+  term: 'Thread'
+  definition: 'An independent flow of execution inside a process — "a second cook in the same kitchen". It has its own stack, registers and TID; globals, the heap, open files, signal handlers, the current directory and the PID are shared with the other threads.'
+  translations: { ru: 'поток (thread)', uz: 'oqim (thread)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:23b75f07efbc2ee1fb662bba35e35cd7e48444d16a3f5c8a2e9fb7f1b386cf71', pages: '3-4' }]
+
+- slug: race-condition
+  term: 'Race condition'
+  definition: 'A bug where the result depends on how the scheduler interleaves threads or processes, e.g. a lost update when two threads run counter = counter + 1 (load, add, store) at the same time.'
+  translations: { ru: 'состояние гонки', uz: 'poyga holati (race condition)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:23b75f07efbc2ee1fb662bba35e35cd7e48444d16a3f5c8a2e9fb7f1b386cf71', pages: '9' }]
+
+- slug: critical-section
+  term: 'Critical section'
+  definition: 'The lines of code that access shared data and must be executed by one thread at a time; they are placed between lock and unlock.'
+  translations: { ru: 'критическая секция', uz: 'kritik boʻlim' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:23b75f07efbc2ee1fb662bba35e35cd7e48444d16a3f5c8a2e9fb7f1b386cf71', pages: '9-10' }]
+
+- slug: mutex
+  term: 'Mutex (pthread_mutex_t)'
+  definition: 'A lock used by the threads of one process: pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER; pthread_mutex_lock(&lock) takes the key (sleeping if it is taken), pthread_mutex_unlock(&lock) gives it back.'
+  translations: { ru: 'мьютекс', uz: 'myuteks (mutex)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:23b75f07efbc2ee1fb662bba35e35cd7e48444d16a3f5c8a2e9fb7f1b386cf71', pages: '10' }]
+
+- slug: busy-waiting
+  term: 'Busy waiting'
+  definition: 'Waiting by checking a condition in a loop instead of sleeping; it keeps a CPU at 100 % to learn nothing. Sleep on a semaphore or a condition variable instead.'
+  translations: { ru: 'активное ожидание (busy-wait)', uz: 'faol kutish (busy-wait)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25bb9343fcaac4e8380d97c2899d1e275e51d245fa3a25bddff59fcfdb343bad', pages: '9' }]
+
+- slug: thread-pool
+  term: 'Thread pool'
+  definition: 'A fixed team of k threads that take jobs from one shared queue (a bounded buffer), instead of starting one thread per client.'
+  translations: { ru: 'пул потоков', uz: 'oqimlar hovuzi (thread pool)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25bb9343fcaac4e8380d97c2899d1e275e51d245fa3a25bddff59fcfdb343bad', pages: '2-5' }]
+
+- slug: condition-variable
+  term: 'Condition variable'
+  definition: 'A place for a thread to sleep until a condition about shared data holds ("a bench with a bell"). wait(cv, L) releases the lock and sleeps in one step and re-acquires the lock before returning; signal wakes one sleeper, broadcast all. In C: pthread_cond_t, pthread_cond_wait/signal/broadcast.'
+  translations: { ru: 'условная переменная', uz: 'shartli oʻzgaruvchi (condition variable)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b08019e7212d4db5927cebf0955012cfe8056857050d05514b3141dee02cbac2', pages: '4, 9' }]
+
+- slug: lost-wakeup
+  term: 'Lost wake-up'
+  definition: 'A signal sent when no thread is waiting on the condition variable is forgotten; a thread that starts waiting a moment later may sleep for ever. Prevented by keeping the state in a shared variable and waiting only while it says so.'
+  translations: { ru: 'потерянное пробуждение', uz: 'yoʻqolgan uygʻotish (lost wake-up)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b08019e7212d4db5927cebf0955012cfe8056857050d05514b3141dee02cbac2', pages: '5-7' }]
+
+- slug: broadcast
+  term: 'Broadcast (pthread_cond_broadcast)'
+  definition: 'Wakes every thread asleep on a condition variable; each re-acquires the lock in turn and re-checks its condition. Needed when one change matters to all sleepers, e.g. closing a thread pool.'
+  translations: { ru: 'широковещательное пробуждение (broadcast)', uz: 'hammaga signal (broadcast)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b08019e7212d4db5927cebf0955012cfe8056857050d05514b3141dee02cbac2', pages: '4, 9' }, { sourceId: 'sha256:361e0d347b785e2614493a129443b9a8242ac05e75e661f13f4666a0a35397ba', pages: '2-3' }]
+
+- slug: readers-writers-lock
+  term: 'Readers–writers lock (pthread_rwlock_t)'
+  definition: 'A lock that admits any number of readers together or one writer alone, never both: pthread_rwlock_rdlock to read, pthread_rwlock_wrlock to write, pthread_rwlock_unlock to leave.'
+  translations: { ru: 'блокировка читателей-писателей', uz: 'oʻquvchi-yozuvchi qulfi (rwlock)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:361e0d347b785e2614493a129443b9a8242ac05e75e661f13f4666a0a35397ba', pages: '4' }]
+
+- slug: atomicity-violation
+  term: 'Atomicity violation'
+  definition: 'Two steps that must happen together (a check and the use of its result) are interrupted by another thread in between. A lock around each step does not help; both must sit inside the same lock.'
+  translations: { ru: 'нарушение атомарности', uz: 'atomarlik buzilishi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:361e0d347b785e2614493a129443b9a8242ac05e75e661f13f4666a0a35397ba', pages: '7-8' }]
+
+- slug: order-violation
+  term: 'Order violation'
+  definition: 'The code assumes that A happens before B, and nothing makes it so; usually it works, one day it does not. Fixed by a signal: a semaphore at 0 posted after A and waited on before B.'
+  translations: { ru: 'нарушение порядка', uz: 'tartib buzilishi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:361e0d347b785e2614493a129443b9a8242ac05e75e661f13f4666a0a35397ba', pages: '9' }]
+
+- slug: deadlock
+  term: 'Deadlock'
+  definition: 'A group of threads or processes in which each waits for something only another member of the group can give, so none ever moves. Possible only when mutual exclusion, hold and wait, no preemption and circular wait hold at the same time.'
+  translations: { ru: 'взаимная блокировка (deadlock)', uz: 'oʻzaro bloklanish (deadlock)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:361e0d347b785e2614493a129443b9a8242ac05e75e661f13f4666a0a35397ba', pages: '12' }]
+
+- slug: lock-ordering
+  term: 'Lock ordering'
+  definition: 'Giving every lock a number (or using its address) and making every thread take locks in that order, so a circular wait cannot form.'
+  translations: { ru: 'упорядочивание блокировок', uz: 'qulflarni tartiblash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9a2cfba764581a2900bcb8f844accdf0fe35eb0d5c1fdd60286f6d4f13990b27', pages: '4' }]
+
+- slug: livelock
+  term: 'Livelock'
+  definition: 'Threads keep running but make no progress, e.g. each takes one key, sees the second taken, puts the first back and retries in step with the others.'
+  translations: { ru: 'активная блокировка (livelock)', uz: 'faol bloklanish (livelock)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9a2cfba764581a2900bcb8f844accdf0fe35eb0d5c1fdd60286f6d4f13990b27', pages: '4' }]
+
+- slug: priority-inversion
+  term: 'Priority inversion'
+  definition: 'A high-priority task waits for a low-priority task that holds its lock, while a medium-priority task runs in between. Cured by priority inheritance: the holder borrows the waiter''s priority until it releases the lock.'
+  translations: { ru: 'инверсия приоритетов', uz: 'ustuvorlik inversiyasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9a2cfba764581a2900bcb8f844accdf0fe35eb0d5c1fdd60286f6d4f13990b27', pages: '9' }]
+
+- slug: event-loop
+  term: 'Event loop'
+  definition: 'One thread that repeatedly asks the OS which connections are ready and serves each a little, keeping per-connection state (a state machine). Cheap for many idle clients; one blocking call stops everybody.'
+  translations: { ru: 'цикл событий (event loop)', uz: 'hodisalar sikli (event loop)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9a2cfba764581a2900bcb8f844accdf0fe35eb0d5c1fdd60286f6d4f13990b27', pages: '10-12' }]
+
+- slug: address-space
+  term: 'Address space'
+  definition: 'The set of addresses a process may use, from 0 upwards: its code, data, heap and stack. Every process has its own; the threads of one process share one.'
+  translations: { ru: 'адресное пространство', uz: 'manzil fazosi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:61914383872c8d4cd7a515164414982d9ec00545572127d67f06abc5b6678aa7', pages: '3' }]
+
+- slug: virtual-address
+  term: 'Virtual address'
+  definition: 'An address as the program sees it, inside its own address space; the CPU translates it to a physical address with the process''s page table. The same virtual address can mean different physical addresses in two processes.'
+  translations: { ru: 'виртуальный адрес', uz: 'virtual manzil' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:61914383872c8d4cd7a515164414982d9ec00545572127d67f06abc5b6678aa7', pages: '3, 11' }]
+
+- slug: page-table
+  term: 'Page table'
+  definition: 'The per-process table kept by the OS with one row per page saying which frame holds it, plus a valid bit and permission bits (may write). physical address = frame × page size + offset.'
+  translations: { ru: 'таблица страниц', uz: 'sahifalar jadvali' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:61914383872c8d4cd7a515164414982d9ec00545572127d67f06abc5b6678aa7', pages: '6, 9' }]
+
+- slug: page-fault
+  term: 'Page fault'
+  definition: 'A trap into the OS when a program touches a page whose row is not usable. If the page is valid but not present, the OS fills a frame, writes the row and re-runs the instruction (minor or major fault); if there is no row or the access is not allowed, it sends SIGSEGV.'
+  translations: { ru: 'страничная ошибка (page fault)', uz: 'sahifa xatosi (page fault)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8d5d7ecbbd82a7b8a840838035cd3880cd8a41df380ced90521a7dc230b38fa9', pages: '3-4' }]
+
+- slug: demand-paging
+  term: 'Loading on demand (demand paging)'
+  definition: 'The OS fills a page only when the program first touches it; a page that is never touched never costs a frame. malloc hands out addresses, page faults hand out frames.'
+  translations: { ru: 'загрузка по требованию', uz: 'talab boʻyicha yuklash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8d5d7ecbbd82a7b8a840838035cd3880cd8a41df380ced90521a7dc230b38fa9', pages: '5, 8' }]
+
+- slug: copy-on-write
+  term: 'Copy-on-write (COW)'
+  definition: 'At fork the OS copies the page table, not the pages: parent and child share every frame read-only, and the first write to a shared page copies just that page for the writer.'
+  translations: { ru: 'копирование при записи', uz: 'yozishda nusxalash (copy-on-write)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8d5d7ecbbd82a7b8a840838035cd3880cd8a41df380ced90521a7dc230b38fa9', pages: '6' }]
+
+- slug: tlb
+  term: 'TLB (translation lookaside buffer)'
+  definition: 'A small, fast memory inside the CPU that remembers recent page → frame translations so most accesses never read the page table. Its entries belong to the current process''s card.'
+  translations: { ru: 'буфер ассоциативной трансляции (TLB)', uz: 'tarjima keshi (TLB)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8d5d7ecbbd82a7b8a840838035cd3880cd8a41df380ced90521a7dc230b38fa9', pages: '7' }]
+
+- slug: multi-level-page-table
+  term: 'Multi-level page table'
+  definition: 'A page table built as a tree ("a card of cards"): the top level points to smaller tables, which exist only where the address space is in use, so a huge, mostly empty address space needs little memory.'
+  translations: { ru: 'многоуровневая таблица страниц', uz: 'koʻp darajali sahifalar jadvali' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8d5d7ecbbd82a7b8a840838035cd3880cd8a41df380ced90521a7dc230b38fa9', pages: '7' }]
+
+- slug: swap-space
+  term: 'Swap'
+  definition: 'An area on the disk where the OS keeps pages evicted from memory; reading a page back from swap is a major page fault.'
+  translations: { ru: 'область подкачки (swap)', uz: 'almashtirish maydoni (swap)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '3' }]
+
+- slug: dirty-bit
+  term: 'Dirty bit'
+  definition: 'A bit in the page-table row set by the hardware on every write to the page. A dirty victim must be written to swap before eviction; a clean one is simply dropped.'
+  translations: { ru: 'бит изменения (dirty bit)', uz: 'oʻzgarish biti (dirty bit)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '3' }]
+
+- slug: belady-anomaly
+  term: 'Belady''s anomaly'
+  definition: 'With FIFO replacement, giving a program more frames can increase its number of page faults (1 2 3 4 1 2 5 1 2 3 4 5: 9 faults with 3 frames, 10 with 4). LRU and the optimal policy do not have it.'
+  translations: { ru: 'аномалия Белади', uz: 'Belady anomaliyasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '6' }]
+
+- slug: optimal-replacement
+  term: 'Optimal replacement (Belady''s MIN)'
+  definition: 'Evict the page whose next use is furthest in the future (a page never used again first). It gives the fewest faults but needs the future, so it serves as the yardstick for real policies.'
+  translations: { ru: 'оптимальное замещение (MIN)', uz: 'optimal almashtirish (MIN)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '7' }]
+
+- slug: lru
+  term: 'LRU (least recently used)'
+  definition: 'Evict the page whose last use is longest ago, guessing the future from the past. Exact LRU would have to record every memory access, so real systems approximate it (e.g. the Clock).'
+  translations: { ru: 'LRU (давно не использовавшаяся)', uz: 'LRU (eng uzoq ishlatilmagan)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '8' }]
+
+- slug: clock-algorithm
+  term: 'Clock algorithm'
+  definition: 'Frames in a circle with a hand and one use bit per page: while the page under the hand has its bit set, clear it and advance; evict the first page with a clear bit. A second-chance approximation of LRU.'
+  translations: { ru: 'алгоритм «часы» (Clock)', uz: 'soat algoritmi (Clock)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '11' }]
+
+- slug: thrashing
+  term: 'Thrashing'
+  definition: 'Almost every memory access waits for a page from swap: the disk is always busy and almost no work gets done. Happens when the working sets do not fit in memory.'
+  translations: { ru: 'пробуксовка (thrashing)', uz: 'trashing (xotira tiqilishi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '12' }]
+
+- slug: working-set
+  term: 'Working set'
+  definition: 'The set of pages a program needs right now. If the working sets of the running programs do not fit in memory, the system thrashes; the fix is more memory or fewer programs at once.'
+  translations: { ru: 'рабочее множество', uz: 'ishchi toʻplam' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '12' }]
+
+- slug: free-list
+  term: 'Free list'
+  definition: 'The allocator''s list of free blocks (holes) in the heap, with their positions and sizes. malloc splits a hole for a request; free coalesces a freed block with free neighbours.'
+  translations: { ru: 'список свободных блоков', uz: 'boʻsh bloklar roʻyxati' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '3' }]
+
+- slug: first-fit
+  term: 'First fit'
+  definition: 'Allocation policy: walk the holes in address order and take the first one big enough; the rest of the hole stays free.'
+  translations: { ru: 'первый подходящий (first fit)', uz: 'birinchi mos (first fit)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '4' }]
+
+- slug: best-fit
+  term: 'Best fit'
+  definition: 'Allocation policy: take the smallest hole that is big enough (of equal holes, the first), keeping large holes whole.'
+  translations: { ru: 'наилучший подходящий (best fit)', uz: 'eng mos (best fit)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '4-6' }]
+
+- slug: worst-fit
+  term: 'Worst fit'
+  definition: 'Allocation policy: take the largest hole, so that the remainder is still big.'
+  translations: { ru: 'наихудший подходящий (worst fit)', uz: 'eng katta (worst fit)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '4' }]
+
+- slug: external-fragmentation
+  term: 'External fragmentation'
+  definition: 'Enough free memory in total, but no single hole big enough for a request, because the free space is cut into pieces.'
+  translations: { ru: 'внешняя фрагментация', uz: 'tashqi fragmentatsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '6' }]
+
+- slug: internal-fragmentation
+  term: 'Internal fragmentation'
+  definition: 'Space wasted inside an allocated block, e.g. malloc(100) taking 112 bytes: 8 of header and 4 of rounding.'
+  translations: { ru: 'внутренняя фрагментация', uz: 'ichki fragmentatsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '6' }]
+
+- slug: memory-leak
+  term: 'Memory leak'
+  definition: 'Allocated blocks that are no longer needed but never freed, so memory in use only grows until the program ends.'
+  translations: { ru: 'утечка памяти', uz: 'xotira oqishi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '7' }]
+
+- slug: double-free
+  term: 'Double free'
+  definition: 'Calling free twice on the same block; it could end up on the free list twice and be handed to two owners. glibc detects it and aborts the program (SIGABRT, exit 134).'
+  translations: { ru: 'двойное освобождение', uz: 'ikki marta boʻshatish (double free)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '7' }]
+
+- slug: overcommit
+  term: 'Overcommit'
+  definition: 'The OS promises more memory (addresses) than it has, betting that not every process will touch all of it; frames are given only on first touch. Linux mode is set by vm.overcommit_memory (0 guess, 1 always, 2 limit).'
+  translations: { ru: 'перераспределение памяти (overcommit)', uz: 'ortiqcha vaʼda (overcommit)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '9' }]
+
+- slug: oom-killer
+  term: 'OOM killer'
+  definition: 'When memory runs out, the OS picks the process with the highest score (1000 × its memory ÷ all memory + oom_score_adj; −1000 is never chosen) and sends it SIGKILL; the exit code is 137.'
+  translations: { ru: 'OOM killer (убийца при нехватке памяти)', uz: 'OOM killer (xotira tugaganda jarayonni oʻldiruvchi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331', pages: '10-11' }]
+
+- slug: inode
+  term: 'Inode'
+  definition: 'The OS''s record card for one file, identified by its inode number: size, owner, permissions, times, link count and where the data blocks are — everything except the name.'
+  translations: { ru: 'индексный дескриптор (inode)', uz: 'indeks tugun (inode)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '3-4' }]
+
+- slug: hard-link
+  term: 'Hard link'
+  definition: 'One more directory entry for the same inode; every name of a file is a hard link. It cannot cross file systems or point to a directory.'
+  translations: { ru: 'жёсткая ссылка', uz: 'qattiq havola (hard link)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '6' }]
+
+- slug: symbolic-link
+  term: 'Symbolic link'
+  definition: 'A small file with its own inode that stores a path; opening it opens whatever that path names now. If the target name disappears, the link dangles.'
+  translations: { ru: 'символическая ссылка', uz: 'ramziy havola (symlink)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '7' }]
+
+- slug: link-count
+  term: 'Link count'
+  definition: 'The number of names (hard links) that point at an inode, kept on the inode. ln adds one, rm (unlink) removes one, mv keeps it; the data is freed when it is 0 and no process has the file open.'
+  translations: { ru: 'счётчик ссылок', uz: 'havolalar soni' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '6, 8, 10' }]
+
+- slug: open-file
+  term: 'Open file (open file description)'
+  definition: 'The OS''s record of one open call: the current offset, the mode and the inode. File descriptors point to it; after fork parent and child share it (and its offset).'
+  translations: { ru: 'открытый файл (описание открытого файла)', uz: 'ochiq fayl (ochiq fayl tavsifi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '9' }]
+
+- slug: superblock
+  term: 'Superblock'
+  definition: 'The file system''s own record (usually block 0): sizes, counts and where every part (bitmaps, inode table, data) starts.'
+  translations: { ru: 'суперблок', uz: 'superblok' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '11' }]
+
+- slug: indirect-block
+  term: 'Indirect block'
+  definition: 'A data block full of block pointers, named by an indirect pointer on the inode; it holds block size ÷ pointer size entries (e.g. 4096 ÷ 4 = 1024). Double and triple indirect pointers add more levels.'
+  translations: { ru: 'косвенный блок', uz: 'bilvosita blok' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '13-14' }]
+
+- slug: extent
+  term: 'Extent'
+  definition: 'A run of consecutive blocks described by a start and a length ("from block 1837, 2048 blocks"); one entry instead of one pointer per block. Used by ext4.'
+  translations: { ru: 'экстент', uz: 'ekstent' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1', pages: '15' }]
+
+- slug: process
+  term: 'Process'
+  definition: 'A program in execution: registers, an address space, open files, a PID and pending signals. A program is only the file on disk.'
+  translations: { ru: 'процесс', uz: 'jarayon' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e7a5004b4ee33dbefc90c871700b8c1e5847bbefc2da7b41b50b19562e68585a', pages: '8-9' }]
+
+- slug: fork
+  term: 'fork()'
+  definition: 'The system call that creates a new process as a copy of the caller (memory copy-on-write, fd table with shared offsets, signal handlers). It returns 0 in the child and the child''s PID in the parent; the child starts right after the fork.'
+  translations: { ru: 'fork() — порождение процесса', uz: 'fork() — jarayon yaratish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e7a5004b4ee33dbefc90c871700b8c1e5847bbefc2da7b41b50b19562e68585a', pages: '10' }, { sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '2' }]
+
+- slug: process-graph
+  term: 'Process graph'
+  definition: 'A drawing of a program''s processes: one horizontal line per process, a vertical arrow per fork, a dashed edge per wait. Every topological order of the graph is a legal output.'
+  translations: { ru: 'граф процессов', uz: 'jarayonlar grafi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '4-7' }]
+
+- slug: zombie
+  term: 'Zombie process'
+  definition: 'A child that has exited but whose parent has not yet called wait; the kernel keeps its exit status. It is already dead, so kill -9 does nothing — only the parent''s wait (or adoption by PID 1) removes it.'
+  translations: { ru: 'процесс-зомби', uz: 'zombi jarayon' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '8-9' }]
+
+- slug: orphan
+  term: 'Orphan process'
+  definition: 'A process whose parent died first; it is adopted by PID 1, which reaps it when it exits.'
+  translations: { ru: 'процесс-сирота', uz: 'yetim jarayon' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '8-9' }]
+
+- slug: exec
+  term: 'exec()'
+  definition: 'The family of calls (execl, execlp, execv, execvp) that replaces the program running in the current process — same PID and open files, new code. It returns only if it failed. l = argument list, v = array, p = search PATH.'
+  translations: { ru: 'exec() — замена программы', uz: 'exec() — dasturni almashtirish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '10-12' }]
+
+- slug: signal
+  term: 'Signal'
+  definition: 'A small numbered message from the kernel to a process that something happened (SIGINT 2, SIGKILL 9, SIGSEGV 11, SIGTERM 15, SIGCHLD 17). Default actions: terminate, core dump, stop or ignore; a process killed by signal k exits with status 128 + k in the shell.'
+  translations: { ru: 'сигнал', uz: 'signal' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '13-16' }]
+
+- slug: signal-handler
+  term: 'Signal handler'
+  definition: 'A function installed with signal() or sigaction() that runs when the signal arrives; it receives the signal number and, when it returns, the interrupted code continues. SIGKILL and SIGSTOP cannot be caught.'
+  translations: { ru: 'обработчик сигнала', uz: 'signal ishlovchisi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '15-16, 18-19' }]
+
+- slug: sigchld
+  term: 'SIGCHLD'
+  definition: 'The signal a parent receives when a child stops or exits. A handler reaps children with while (waitpid(-1, NULL, WNOHANG) > 0), because signals are not queued.'
+  translations: { ru: 'SIGCHLD (сигнал о завершении потомка)', uz: 'SIGCHLD (bola jarayon tugashi signali)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '17' }]
+
+- slug: shell
+  term: 'Shell'
+  definition: 'A user-space program that reads a command line, forks, execs the program in the child, waits in the parent and stores the result in $?. Builtins such as cd, export and exit run inside the shell itself.'
+  translations: { ru: 'командная оболочка (shell)', uz: 'buyruq qobigʻi (shell)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '2' }]
+
+- slug: exit-status
+  term: 'Exit status ($?)'
+  definition: 'The number a process leaves when it dies, shown by echo $?: 0 success, 1–125 the program''s own meaning, 126 not executable, 127 not found, 128 + N killed by signal N.'
+  translations: { ru: 'код завершения ($?)', uz: 'chiqish kodi ($?)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '3' }]
+
+- slug: subshell
+  term: 'Subshell'
+  definition: 'A child copy of the current shell, created by ( … ). It inherits variables and functions, but its changes are invisible to the parent; { …; } groups commands in the current shell instead.'
+  translations: { ru: 'подоболочка (subshell)', uz: 'ichki qobiq (subshell)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '4' }]
+
+- slug: process-group
+  term: 'Process group (PGID)'
+  definition: 'A set of processes with a shared PGID, such as one shell job; the leader''s PID equals the PGID. kill -SIG -PGID signals the whole group. Groups belong to a session (SID), usually tied to one terminal.'
+  translations: { ru: 'группа процессов (PGID)', uz: 'jarayonlar guruhi (PGID)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '5' }]
+
+- slug: job-control
+  term: 'Job control'
+  definition: 'Moving the shell''s jobs between foreground (owns the terminal, gets Ctrl-C), background (started with &) and stopped (Ctrl-Z = SIGTSTP), with jobs, fg and bg.'
+  translations: { ru: 'управление заданиями', uz: 'vazifalarni boshqarish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '6' }]
+
+- slug: daemon
+  term: 'Daemon'
+  definition: 'A long-running background service with no controlling terminal, usually started at boot by systemd; its parent is PID 1. Examples: sshd, crond, nginx.'
+  translations: { ru: 'демон (фоновая служба)', uz: 'demon (fon xizmati)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '7' }]
+
+- slug: environment-variable
+  term: 'Environment variable'
+  definition: 'A variable passed to child processes (HOME, PATH, or one made with export). The child gets a copy; changing it does not change the parent''s value.'
+  translations: { ru: 'переменная окружения', uz: 'muhit oʻzgaruvchisi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '12-13' }]
+
+- slug: preemption
+  term: 'Preemption'
+  definition: 'Taking the CPU from a process that did not ask to give it up, usually on a timer interrupt. The process never notices; it later resumes with its registers exactly as they were.'
+  translations: { ru: 'вытеснение', uz: 'siqib chiqarish (preemption)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:de6a4d636a83ddcbe8e104cfe621d3ed9e3f449dd4abf1e15c0be7e204e47c6b', pages: '2' }]
+
+- slug: context-switch
+  term: 'Context switch'
+  definition: 'The kernel saving one process''s registers and stack pointer into its kernel record, restoring the next one''s, and jumping. Takes microseconds; a quantum must be much longer.'
+  translations: { ru: 'переключение контекста', uz: 'kontekstni almashtirish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:de6a4d636a83ddcbe8e104cfe621d3ed9e3f449dd4abf1e15c0be7e204e47c6b', pages: '14' }]
+
+- slug: turnaround-time
+  term: 'Turnaround time'
+  definition: 'Completion time minus arrival time: how long from "job exists" to "job finished". The batch customer''s number.'
+  translations: { ru: 'время оборота (turnaround)', uz: 'aylanish vaqti (turnaround)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:de6a4d636a83ddcbe8e104cfe621d3ed9e3f449dd4abf1e15c0be7e204e47c6b', pages: '4' }]
+
+- slug: response-time
+  term: 'Response time'
+  definition: 'First-run time minus arrival time: how long until the job did anything. The interactive customer''s number.'
+  translations: { ru: 'время отклика', uz: 'javob vaqti' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:de6a4d636a83ddcbe8e104cfe621d3ed9e3f449dd4abf1e15c0be7e204e47c6b', pages: '4' }]
+
+- slug: waiting-time
+  term: 'Waiting time'
+  definition: 'Total time a process spends in the ready queue; for a job without I/O, turnaround minus burst time.'
+  translations: { ru: 'время ожидания', uz: 'kutish vaqti' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:de6a4d636a83ddcbe8e104cfe621d3ed9e3f449dd4abf1e15c0be7e204e47c6b', pages: '4-5' }]
+
+- slug: convoy-effect
+  term: 'Convoy effect'
+  definition: 'Under FIFO, short processes stuck behind one long process: bursts 24, 3, 3 give an average wait of 17 instead of 3.'
+  translations: { ru: 'эффект конвоя', uz: 'konvoy effekti' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:de6a4d636a83ddcbe8e104cfe621d3ed9e3f449dd4abf1e15c0be7e204e47c6b', pages: '5-6' }]
+
+- slug: shortest-job-first
+  term: 'Shortest Job First (SJF)'
+  definition: 'Run the process with the shortest next CPU burst, to completion. Optimal for average waiting time, but the next burst length is not known in advance.'
+  translations: { ru: 'сначала кратчайшая задача (SJF)', uz: 'avval eng qisqa vazifa (SJF)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:de6a4d636a83ddcbe8e104cfe621d3ed9e3f449dd4abf1e15c0be7e204e47c6b', pages: '7' }]
+
+- slug: srtf
+  term: 'Shortest Remaining Time First (SRTF)'
+  definition: 'Preemptive SJF: at every arrival compare remaining times; a newcomer with less left takes the CPU.'
+  translations: { ru: 'сначала с наименьшим остатком (SRTF)', uz: 'avval eng kam qolgan vaqt (SRTF)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:de6a4d636a83ddcbe8e104cfe621d3ed9e3f449dd4abf1e15c0be7e204e47c6b', pages: '8-9' }]
+
+- slug: starvation
+  term: 'Starvation (and aging)'
+  definition: 'A low-priority process waiting forever while higher-priority ones keep arriving. Aging cures it by raising the priority of processes the longer they wait.'
+  translations: { ru: 'голодание (и старение)', uz: 'ochlik (va qarish — aging)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:de6a4d636a83ddcbe8e104cfe621d3ed9e3f449dd4abf1e15c0be7e204e47c6b', pages: '10' }]
+
+- slug: round-robin
+  term: 'Round Robin (RR)'
+  definition: 'Each process runs for at most one time quantum q, then goes to the end of the ready queue. q large → FIFO; q small → too many context switches. Better response, worse turnaround than SJF.'
+  translations: { ru: 'круговое планирование (Round Robin)', uz: 'aylanma rejalashtirish (Round Robin)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:de6a4d636a83ddcbe8e104cfe621d3ed9e3f449dd4abf1e15c0be7e204e47c6b', pages: '13-15' }]
+
+- slug: mlfq
+  term: 'Multi-level feedback queue (MLFQ)'
+  definition: 'Several queues with growing quanta; always run the highest non-empty queue. New jobs start at the top; a job that uses its whole quantum is demoted. Guesses job length from the past.'
+  translations: { ru: 'многоуровневая очередь с обратной связью (MLFQ)', uz: 'koʻp darajali teskari aloqali navbat (MLFQ)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:de6a4d636a83ddcbe8e104cfe621d3ed9e3f449dd4abf1e15c0be7e204e47c6b', pages: '17' }]
+
+- slug: ipc
+  term: 'Inter-process communication (IPC)'
+  definition: 'Any kernel-mediated way for two processes with separate address spaces to exchange data: message passing (pipes, FIFOs, message queues, sockets) or shared memory.'
+  translations: { ru: 'межпроцессное взаимодействие (IPC)', uz: 'jarayonlararo aloqa (IPC)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:20ff21b9c911aab2a814a7c29cf9e585616f0993b4316304fc9c55a4fcc90c66', pages: '3-4' }]
+
+- slug: file-descriptor
+  term: 'File descriptor'
+  definition: 'A small whole number a process uses as a ticket for something it has open; an index into its private descriptor table. 0 = stdin, 1 = stdout, 2 = stderr.'
+  translations: { ru: 'файловый дескриптор', uz: 'fayl deskriptori' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:20ff21b9c911aab2a814a7c29cf9e585616f0993b4316304fc9c55a4fcc90c66', pages: '5' }]
+
+- slug: pipe
+  term: 'Pipe'
+  definition: 'A nameless one-way kernel buffer (64 KiB on Linux) created by pipe(fd): fd[0] is the read end, fd[1] the write end. Shared with children through fork.'
+  translations: { ru: 'канал (pipe)', uz: 'kanal (pipe)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:20ff21b9c911aab2a814a7c29cf9e585616f0993b4316304fc9c55a4fcc90c66', pages: '7-8' }]
+
+- slug: eof
+  term: 'EOF on a pipe'
+  definition: 'read() returning 0: no more data will ever arrive. On a pipe it happens only when every write end, in every process, is closed.'
+  translations: { ru: 'конец файла (EOF) в канале', uz: 'kanalda fayl oxiri (EOF)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:20ff21b9c911aab2a814a7c29cf9e585616f0993b4316304fc9c55a4fcc90c66', pages: '9-11' }]
+
+- slug: sigpipe
+  term: 'SIGPIPE'
+  definition: 'Signal 13, sent to a process that writes to a pipe or socket whose read end is closed. Default action: terminate ($? = 141); if ignored, write fails with EPIPE.'
+  translations: { ru: 'SIGPIPE (запись в канал без читателя)', uz: 'SIGPIPE (oʻquvchisiz kanalga yozish)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:20ff21b9c911aab2a814a7c29cf9e585616f0993b4316304fc9c55a4fcc90c66', pages: '11' }]
+
+- slug: dup2
+  term: 'dup2()'
+  definition: 'dup2(srcfd, dstfd) makes descriptor dstfd refer to the same open file as srcfd, closing dstfd first if needed. With exec it redirects a program''s stdin/stdout, e.g. dup2(p[1], 1).'
+  translations: { ru: 'dup2() — дублирование дескриптора', uz: 'dup2() — deskriptorni nusxalash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:20ff21b9c911aab2a814a7c29cf9e585616f0993b4316304fc9c55a4fcc90c66', pages: '15-17' }]
+
+- slug: fifo
+  term: 'FIFO (named pipe)'
+  definition: 'A pipe with a name in the file system (type p, size 0), made by mkfifo, so unrelated processes can use it. open() blocks until both a reader and a writer have arrived.'
+  translations: { ru: 'именованный канал (FIFO)', uz: 'nomli kanal (FIFO)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0ca1ec7beafe52f597422896aa81944532ffa375ac666db055757846156f7502', pages: '3-5' }]
+
+- slug: pipeline
+  term: 'Pipeline'
+  definition: 'cmd1 | cmd2 | … : the shell runs all commands concurrently and joins the stdout of each to the stdin of the next — n commands, n − 1 pipes.'
+  translations: { ru: 'конвейер (pipeline)', uz: 'konveyer (pipeline)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0ca1ec7beafe52f597422896aa81944532ffa375ac666db055757846156f7502', pages: '9' }]
+
+- slug: message-queue
+  term: 'Message queue'
+  definition: 'A named list of messages kept in the kernel. Each message is sent and received whole; POSIX queues hand out the highest priority first (FIFO among equals) and keep messages until the queue is removed with mq_unlink.'
+  translations: { ru: 'очередь сообщений', uz: 'xabarlar navbati' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:659647ab4d9cdded8af1ca7b18fceb81f6a2f5056c9a40b1355d463ad55a6432', pages: '4-8' }]
+
+- slug: shared-memory
+  term: 'Shared memory'
+  definition: 'A region the kernel maps into several processes'' address spaces, so they read and write the same bytes directly. Fast, but with no boundaries, waiting or protection — synchronisation is the programmer''s job.'
+  translations: { ru: 'разделяемая память', uz: 'umumiy xotira' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:659647ab4d9cdded8af1ca7b18fceb81f6a2f5056c9a40b1355d463ad55a6432', pages: '9-11' }]
+
+- slug: mutual-exclusion
+  term: 'Mutual exclusion'
+  definition: 'The guarantee that while one process is inside its critical section, no other process can be inside it. A correct mechanism also gives progress, no endless waiting and no busy waiting.'
+  translations: { ru: 'взаимное исключение', uz: 'oʻzaro istisno' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:659647ab4d9cdded8af1ca7b18fceb81f6a2f5056c9a40b1355d463ad55a6432', pages: '15-16' }]
+
+- slug: atomic-operation
+  term: 'Atomic operation'
+  definition: 'An indivisible operation: it happens completely or not at all, and nobody sees it half-done. lock and the semaphore operations test-and-take atomically; counter++ is not atomic (LOAD, ADD, STORE).'
+  translations: { ru: 'атомарная операция', uz: 'atomar amal' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:659647ab4d9cdded8af1ca7b18fceb81f6a2f5056c9a40b1355d463ad55a6432', pages: '13, 17' }]
+
+- slug: semaphore
+  term: 'Semaphore'
+  definition: 'A never-negative integer with two atomic operations: wait (P) takes a flag or sleeps when there is none; post (V) hands a flag to a sleeper or adds one. Start 1 = lock, start N = limit, start 0 = ordering.'
+  translations: { ru: 'семафор', uz: 'semafor' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda1a5e5099965a69b6dd53ab15464e56122db0645c02a33c13d3844148c10d', pages: '4-10' }]
+
+- slug: binary-semaphore
+  term: 'Binary semaphore'
+  definition: 'A semaphore that starts at 1 and is used as wait … post by the same process; its value is only 0 or 1, so it works as a mutex.'
+  translations: { ru: 'двоичный семафор', uz: 'ikkilik semafor' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda1a5e5099965a69b6dd53ab15464e56122db0645c02a33c13d3844148c10d', pages: '7' }]
+
+- slug: socket
+  term: 'Socket'
+  definition: 'One end of a two-way byte stream between two processes, possibly on different machines; the OS gives it to you as a file descriptor. Server: listen + accept; client: connect; then read, write, close.'
+  translations: { ru: 'сокет', uz: 'soket' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:286b9d6e1ee91bbd3cfac1bc72c1674cba16609421b67d94431dc9dad31c5fec', pages: '4, 6' }]
+
+- slug: port
+  term: 'Port'
+  definition: 'A number from 0 to 65535 that finds the process on a machine (the IP address finds the machine). The OS keeps a table port → process; two processes cannot own one port.'
+  translations: { ru: 'порт', uz: 'port' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:286b9d6e1ee91bbd3cfac1bc72c1674cba16609421b67d94431dc9dad31c5fec', pages: '5' }]
+
+- slug: listening-socket
+  term: 'Listening socket'
+  definition: 'The server''s socket that only receives new calls and never carries data. Every accept on it returns a new connection socket — a private line to one client.'
+  translations: { ru: 'слушающий сокет', uz: 'tinglovchi soket' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:286b9d6e1ee91bbd3cfac1bc72c1674cba16609421b67d94431dc9dad31c5fec', pages: '8' }]
+
+- slug: listen-queue
+  term: 'Listen queue'
+  definition: 'The queue where the OS keeps clients that have connected but not yet been accepted; their connect has already returned. A busy server''s callers wait here.'
+  translations: { ru: 'очередь ожидающих подключений (listen)', uz: 'ulanishni kutish navbati (listen)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:286b9d6e1ee91bbd3cfac1bc72c1674cba16609421b67d94431dc9dad31c5fec', pages: '9' }, { sourceId: 'sha256:4854c2ef8fb27d7c7750f0017df3bc91e418a96dd5a30b676dcef7f3a210183e', pages: '3' }]
+
+- slug: message-framing
+  term: 'Message framing'
+  definition: 'Marking where each message ends on a byte stream (TCP or a pipe), e.g. one line = one message or a length prefix, because one read may return part of a write or several writes together.'
+  translations: { ru: 'разметка сообщений (framing)', uz: 'xabarlarni belgilash (framing)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:286b9d6e1ee91bbd3cfac1bc72c1674cba16609421b67d94431dc9dad31c5fec', pages: '13-14' }]
+
+- slug: unix-domain-socket
+  term: 'Unix domain socket'
+  definition: 'A socket inside one machine, addressed by a file path: the same verbs, bytes never leave the OS, file permissions decide who may connect, and every client gets a private line (unlike a FIFO).'
+  translations: { ru: 'сокет домена Unix', uz: 'Unix domen soketi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:286b9d6e1ee91bbd3cfac1bc72c1674cba16609421b67d94431dc9dad31c5fec', pages: '15' }]
+
+- slug: process-pool
+  term: 'Process pool (pre-forked server)'
+  definition: 'A server that forks N workers once; all sleep in accept on the same inherited listening socket and the OS wakes one per client. At most N clients at a time; client N + 1 waits.'
+  translations: { ru: 'пул процессов', uz: 'jarayonlar puli' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4854c2ef8fb27d7c7750f0017df3bc91e418a96dd5a30b676dcef7f3a210183e', pages: '11-12' }]
+
+- slug: multiplex
+  term: 'Multiplex (limit)'
+  definition: 'A semaphore that starts at N and is used as wait … post: at most N processes inside at once, the others sleep. A lock is a multiplex of 1.'
+  translations: { ru: 'мультиплекс (ограничение N)', uz: 'multipleks (N cheklovi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e55c87f0026c8465d59899b93f6ed27799e6cd352e99744dad625af9dde8c4e3', pages: '4' }]
+
+- slug: rendezvous
+  term: 'Rendezvous'
+  definition: 'Two processes wait for each other at one point: two semaphores starting at 0; each posts its own flag, then waits for the other''s. Neither passes until both have arrived.'
+  translations: { ru: 'рандеву (точка встречи)', uz: 'uchrashuv nuqtasi (rendezvous)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e55c87f0026c8465d59899b93f6ed27799e6cd352e99744dad625af9dde8c4e3', pages: '5' }]
+
+- slug: barrier
+  term: 'Barrier'
+  definition: 'N processes wait at one point until all N have arrived. Built from a shadow counter under a mutex and a gate semaphore at 0: the last arrival posts the gate, and each passer does wait(gate); post(gate) (a turnstile).'
+  translations: { ru: 'барьер', uz: 'toʻsiq (barrier)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e55c87f0026c8465d59899b93f6ed27799e6cd352e99744dad625af9dde8c4e3', pages: '6' }]
+
+- slug: bounded-buffer
+  term: 'Bounded buffer (producer–consumer)'
+  definition: 'A shelf with N places between producers and consumers, guarded by three semaphores: empty = N, full = 0, mutex = 1. Wait for a place (or plate) first, then for the key; post in the mirror order.'
+  translations: { ru: 'ограниченный буфер (производитель–потребитель)', uz: 'cheklangan bufer (ishlab chiqaruvchi–isteʼmolchi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e55c87f0026c8465d59899b93f6ed27799e6cd352e99744dad625af9dde8c4e3', pages: '7-13' }]
+
+- slug: readers-writers
+  term: 'Readers–writers problem'
+  definition: 'Shared data that readers only look at and writers change: any number of readers may be inside together, or exactly one writer, never both. One lock is correct but makes readers wait for each other; the lightswitch lets them share.'
+  translations: { ru: 'задача читателей и писателей', uz: 'oʻquvchilar va yozuvchilar masalasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b', pages: '3-5' }]
+
+- slug: lightswitch
+  term: 'Lightswitch'
+  definition: 'A counter of one category under its own mutex: the first one in does wait(room) for the whole group, the last one out does post(room). Lets readers share the board; on its own it can starve the writer.'
+  translations: { ru: 'выключатель (lightswitch)', uz: 'chiroq kaliti (lightswitch)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b', pages: '5' }]
+
+- slug: turnstile
+  term: 'Turnstile'
+  definition: 'A semaphore at 1 that processes pass with wait immediately followed by post. Whoever keeps it (e.g. a writer waiting for the board) locks the gate behind itself, so later arrivals queue up instead of overtaking.'
+  translations: { ru: 'турникет (turnstile)', uz: 'turniket (turnstile)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b', pages: '8' }]
+
+- slug: categorical-exclusion
+  term: 'Categorical exclusion'
+  definition: 'Whole categories keep each other out (staff or customers in the bathroom, never both). Built from one lightswitch per category over the same room semaphore, optionally with a limit inside; take the category first, then the place.'
+  translations: { ru: 'категориальное исключение', uz: 'toifaviy istisno' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b', pages: '11' }]
+
+- slug: sleeping-barber
+  term: 'Sleeping barber problem'
+  definition: 'One barber, CHAIRS waiting chairs. customers = 0 and barber = 0 are messages, mutex = 1 guards the waiting counter. The customer posts customers before waiting for barber; the barber sleeps on customers when the shop is empty.'
+  translations: { ru: 'задача о спящем парикмахере', uz: 'uxlayotgan sartarosh masalasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b', pages: '12-16' }]
+
+- slug: balking
+  term: 'Balking'
+  definition: 'Leaving instead of waiting when the queue is full: a customer who finds waiting == CHAIRS gives the key back and goes away without a haircut.'
+  translations: { ru: 'отказ от ожидания (balking)', uz: 'kutishdan voz kechish (balking)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b', pages: '12' }]
+
+- slug: dining-philosophers
+  term: 'Dining philosophers'
+  definition: 'Dijkstra''s 1965 puzzle: five philosophers, five forks, one between each pair; eating needs both neighbours'' forks. If everyone takes the left fork first, a circle of waiting (deadlock) forms. Fixes: number the forks, a doorman with N − 1 seats, or put the fork back with trywait.'
+  translations: { ru: 'обедающие философы', uz: 'tushlik qilayotgan faylasuflar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:f575cbe192bbf6701b6081228cd86f86e3ff423149d6011b09efea12b1fefe4f', pages: '2-6' }]
+
+- slug: trywait
+  term: 'sem_trywait (trywait)'
+  definition: 'Takes the semaphore if it is free; otherwise returns at once with −1 (errno EAGAIN) instead of sleeping. Lets a process give back what it holds rather than wait, at the risk of livelock.'
+  translations: { ru: 'попытка захвата без ожидания (sem_trywait)', uz: 'kutmasdan olishga urinish (sem_trywait)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:f575cbe192bbf6701b6081228cd86f86e3ff423149d6011b09efea12b1fefe4f', pages: '6' }]
+
+- slug: crash-consistency
+  term: 'Crash consistency'
+  definition: 'Keeping the file system''s structures in agreement when the power fails between the several disk writes of one change (for example bitmap, inode and data block); without it a block can be lost for ever or a file can hold garbage.'
+  translations: { ru: 'согласованность после сбоя (crash consistency)', uz: 'nosozlikdan keyingi izchillik (crash consistency)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '2-3' }]
+
+- slug: journaling
+  term: 'Journaling'
+  definition: 'Writing the plan of a change (which blocks will become what) into a small reserved part of the disk, the journal, before changing the real blocks, so that after a crash the OS only has to read the journal to finish or forget the change.'
+  translations: { ru: 'журналирование', uz: 'jurnallash (journaling)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '4-5' }]
+
+- slug: journal-commit
+  term: 'Commit mark (journal)'
+  definition: 'The mark at the end of a journal note saying the note is complete. After a crash a note with its commit is done again; a note without it is ignored, as if it never happened.'
+  translations: { ru: 'метка COMMIT (журнал)', uz: 'COMMIT belgisi (jurnal)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '4-5' }]
+
+- slug: page-cache
+  term: 'Page cache'
+  definition: 'The OS''s own memory where recently read or written file data is kept. write returns once the bytes are in the page cache; the OS writes them to the disk later, within a few seconds.'
+  translations: { ru: 'страничный кэш (page cache)', uz: 'sahifa keshi (page cache)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '6' }]
+
+- slug: fsync
+  term: 'fsync'
+  definition: 'The system call that waits until the file''s data given to write is actually on the disk. Only synced data survives a power failure or an OS crash; it is much slower than write alone.'
+  translations: { ru: 'fsync (сброс файла на диск)', uz: 'fsync (faylni diskka yozish)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '6' }]
+
+- slug: makefile
+  term: 'Makefile'
+  definition: 'A text file with this exact name that make reads: rules of the form target, colon, the files it needs, then a command on the next line that starts with a tab. make rebuilds a target only if it does not exist or a file it needs is newer.'
+  translations: { ru: 'Makefile (файл сборки)', uz: 'Makefile (yigʻish fayli)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '9-10' }]
+
+- slug: container
+  term: 'Container'
+  definition: 'A process that the OS shows less and gives less: it has its own limited view of the system and a limited share of the machine, while sharing the kernel with other processes.'
+  translations: { ru: 'контейнер', uz: 'konteyner' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:f5a33cebac1ef8a0b2a39e23993ab6aad75aaf2938adfee3bb3cc0650974d7ec', pages: '1' }]
+
+- slug: dockerfile
+  term: 'Dockerfile'
+  definition: 'A build file that describes how to build the whole container around the programs; like a Makefile, it rebuilds only what has changed.'
+  translations: { ru: 'Dockerfile (файл сборки контейнера)', uz: 'Dockerfile (konteyner qurish fayli)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:f5a33cebac1ef8a0b2a39e23993ab6aad75aaf2938adfee3bb3cc0650974d7ec', pages: '8' }]

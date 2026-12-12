@@ -1,0 +1,181 @@
+# Questions: os-shell-bash · source: Slide 4 The Shell and CPU Scheduling (shell half) · AI-assisted, new instances in the instructor's style, answers checked in bash, need review
+- id: q-os-shell-bash-001
+  topic: os-shell-bash
+  type: fill
+  prompt: 'You wrote `run.sh` and type `./run.sh`, but you forgot `chmod +x run.sh`. What does `echo $?` print right after? Enter a number.'
+  answer: ['126']
+  explanation: '126 = found, but not executable (no x bit, or a directory). 127 would mean not found (a typo or not on PATH); 128 + N means killed by signal N.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '3' }]
+
+- id: q-os-shell-bash-002
+  topic: os-shell-bash
+  type: single
+  prompt: |-
+    What does this bash fragment print (three lines)?
+
+    ```bash
+    x=1
+    ( x=5; echo $x )
+    echo $x
+    { x=7; }
+    echo $x
+    ```
+  options:
+    - { id: a, text: '5 1 7' }
+    - { id: b, text: '5 5 7' }
+    - { id: c, text: '5 1 1' }
+    - { id: d, text: '1 1 7' }
+  answer: a
+  explanation: 'Parentheses run a subshell — a forked copy of the shell. It sets its own x to 5 and prints 5, but the change dies with the child, so the parent still prints 1. Braces group commands in the current shell, so x = 7 stays: 7.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '4' }]
+
+- id: q-os-shell-bash-003
+  topic: os-shell-bash
+  type: single
+  prompt: |-
+    What does this print (three lines)?
+
+    ```bash
+    y=7
+    bash -c 'echo "[$y]"'
+    export y
+    bash -c 'y=9; echo "[$y]"'
+    echo "[$y]"
+    ```
+  options:
+    - { id: a, text: '[] [9] [7]' }
+    - { id: b, text: '[7] [9] [9]' }
+    - { id: c, text: '[] [9] [9]' }
+    - { id: d, text: '[7] [9] [7]' }
+  answer: a
+  explanation: 'Before export, y is a local variable of this shell: the child bash does not get it and prints []. After export the child gets a copy; it changes its own copy to 9 and prints [9]. A child never changes the parent''s variable, so the parent still prints [7].'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '12' }]
+
+- id: q-os-shell-bash-004
+  topic: os-shell-bash
+  type: fill
+  prompt: |-
+    What number does this print?
+
+    ```bash
+    s=1
+    for x in 2 4 6; do
+        let "s = s + x"
+    done
+    echo $((s * 2))
+    ```
+  answer: ['26']
+  explanation: 's = 1 + 2 + 4 + 6 = 13; $((s * 2)) = 26. Inside let and $(( )) variable names can be used without $.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '14, 21' }]
+
+- id: q-os-shell-bash-005
+  topic: os-shell-bash
+  type: multi
+  prompt: 'In a script `n=5` and `s=""` (an empty string). `/etc` is a directory. Which tests are true? Select all that apply.'
+  options:
+    - { id: a, text: '[ $n -gt 3 ]' }
+    - { id: b, text: '[ -z "$s" ]' }
+    - { id: c, text: '[ -f /etc ]' }
+    - { id: d, text: '[ $n -eq 5 -a -n "$s" ]' }
+    - { id: e, text: '[ -d /etc -o $n -lt 0 ]' }
+  answer: [a, b, e]
+  explanation: 'a: 5 > 3. b: -z is true for a zero-length string. c: -f means a regular file, and /etc is a directory — false. d: -a needs both sides, and -n "$s" (length > 0) is false. e: -o needs one side, and -d /etc is true.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '16-17, 19-20' }]
+
+- id: q-os-shell-bash-006
+  topic: os-shell-bash
+  type: single
+  prompt: 'You start `long-task` in the terminal, press Ctrl-Z, type `bg`, and then press Ctrl-C at the prompt. What happens to long-task?'
+  options:
+    - { id: a, text: 'It keeps running in the background' }
+    - { id: b, text: 'It is killed by SIGINT' }
+    - { id: c, text: 'It stays stopped' }
+    - { id: d, text: 'It comes back to the foreground' }
+  answer: a
+  explanation: 'Ctrl-Z sends SIGTSTP and stops the job; bg resumes it in the background. Ctrl-C sends SIGINT only to the foreground process group — now the shell itself — so the background job is not touched.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '5-6' }]
+
+- id: q-os-shell-bash-007
+  topic: os-shell-bash
+  type: single
+  prompt: 'The directory `/nope` does not exist. What does `cd /nope 2>/dev/null || echo fail && echo done` print?'
+  options:
+    - { id: a, text: 'fail, then done' }
+    - { id: b, text: 'only fail' }
+    - { id: c, text: 'only done' }
+    - { id: d, text: 'nothing' }
+  answer: a
+  explanation: '&& and || have equal precedence and group from the left: (cd /nope || echo fail) && echo done. cd fails, so echo fail runs; it succeeds ($? = 0), so the && part runs too and prints done.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '20' }]
+
+- id: q-os-shell-bash-008
+  topic: os-shell-bash
+  type: fill
+  prompt: 'You run `sleep 100` and press Ctrl-C. What does `echo $?` print? Enter a number.'
+  answer: ['130']
+  explanation: 'Ctrl-C sends SIGINT (signal 2) to the foreground process; sleep does not catch it and dies. Killed by signal N → 128 + N = 130.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '3' }]
+
+- id: q-os-shell-bash-009
+  topic: os-shell-bash
+  type: single
+  prompt: '`ps -eo pid,pgid,comm` shows the shell (PID 1234, PGID 1234), `vim` (PID 1500, PGID 1500) and a helper started by vim (PID 1510, PGID 1500). You run `kill -TERM -1500`. Which processes get SIGTERM?'
+  options:
+    - { id: a, text: 'vim and its helper — every process in group 1500' }
+    - { id: b, text: 'Only vim (PID 1500)' }
+    - { id: c, text: 'All three, because they are in one session' }
+    - { id: d, text: 'None — a negative PID is an error' }
+  answer: a
+  explanation: 'A minus sign before the number makes kill target a process group: every process whose PGID is 1500. The shell is in another group of the same session and is not touched.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '5' }]
+
+- id: q-os-shell-bash-010
+  topic: os-shell-bash
+  type: open
+  prompt: 'Write a bash script `count.sh` that takes one argument, a file name. If the file exists and is a regular file, it prints the number of lines in it (`wc -l < "$1"`) and exits with 0; otherwise it prints an error and exits with 1. Then say what `echo $?` shows after `./count.sh /etc` and why.'
+  rubric:
+    - 'Shebang line (#!/bin/bash or #!/usr/bin/env bash) and uses $1 for the argument'
+    - 'A test with -f (or -e and -f) inside [ ] with spaces, if/then/else/fi syntax correct'
+    - 'exit 0 on success, exit 1 on failure; /etc is a directory, so -f is false and $? is 1'
+  sampleAnswer: |-
+    #!/usr/bin/env bash
+    if [ -f "$1" ]; then
+        wc -l < "$1"
+        exit 0
+    else
+        echo "count.sh: $1 is not a regular file" >&2
+        exit 1
+    fi
+
+    ./count.sh /etc prints the error, and echo $? shows 1: /etc exists but is a directory, so [ -f /etc ] is false.
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414', pages: '9, 15, 19' }]

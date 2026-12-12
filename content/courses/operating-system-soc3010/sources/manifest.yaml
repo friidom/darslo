@@ -1,0 +1,634 @@
+# Реестр оригинальных документов курса. Заполняется командой:
+#   npm run ingest -- add <файл или папка> --course <course-id>
+# Здесь только метаданные. Сами файлы и извлечённый текст лежат в storage/ (не в Git).
+# После добавления проверьте вручную: title, kind (+ kindConfirmed: true), publishable.
+sources:
+  - id: sha256:e81dbc36ccf4cb59abe9cf8ef629a51e68c4869eac1b078439081f351389833e
+    title: Lab 1
+    fileName: Lab 1.pdf
+    mime: application/pdf
+    bytes: 1174086
+    parts: 18
+    locator: page
+    kind: lab
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:28.887Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:1b0691d207eebcb2f6d65e1b111921d561ee54464528cab55ad07b88109694d1
+    title: Midterm PDF Eclass
+    fileName: Midterm PDF Eclass.pdf
+    mime: application/pdf
+    bytes: 735002
+    parts: 5
+    locator: page
+    kind: past-exam
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:28.922Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:09bb28fb66297fdfb92a4c923a13b4bc2d5dcdd6102d5fc4c4e1625b3e0768bd
+    title: Midterm Solutions
+    fileName: Midterm Solutions.pdf
+    mime: application/pdf
+    bytes: 643786
+    parts: 5
+    locator: page
+    kind: past-exam
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:28.950Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c0ad14b7619fbae4088cf7e7601fb90ddd1de8d74403d06371b666f6cdc3ea4d
+    title: Slide 1 Course Organization
+    fileName: Slide 1 Course Organization.pdf
+    mime: application/pdf
+    bytes: 4145874
+    parts: 27
+    locator: page
+    kind: assignment
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:28.993Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:286b9d6e1ee91bbd3cfac1bc72c1674cba16609421b67d94431dc9dad31c5fec
+    title: Slide 10 Sockets
+    fileName: Slide 10 Sockets.pdf
+    mime: application/pdf
+    bytes: 4404168
+    parts: 17
+    locator: page
+    kind: lecture
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.023Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:4854c2ef8fb27d7c7750f0017df3bc91e418a96dd5a30b676dcef7f3a210183e
+    title: Slide 11 Concurrent Servers
+    fileName: Slide 11 Concurrent Servers.pdf
+    mime: application/pdf
+    bytes: 4783930
+    parts: 16
+    locator: page
+    kind: lecture
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.048Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:e55c87f0026c8465d59899b93f6ed27799e6cd352e99744dad625af9dde8c4e3
+    title: Slide 12 Synchronisation I
+    fileName: Slide 12 Synchronisation I.pdf
+    mime: application/pdf
+    bytes: 4861489
+    parts: 15
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.081Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:ef6d63fc8b4b4444fb6214418dec197467f4d536fa5201111cc3faca478cbd94
+    title: Slide 13 Synchronisation I Examples
+    fileName: Slide 13 Synchronisation I Examples.pdf
+    mime: application/pdf
+    bytes: 5120931
+    parts: 17
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.103Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:43965a83d8b16861a8c08fae5b04e0045b4af308ef704c42afc30ce4fbe3c26b
+    title: Slide 14 Readers and Writers^J the Barber
+    fileName: Slide 14 Readers and Writers.pdf
+    mime: application/pdf
+    bytes: 2924736
+    parts: 17
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.126Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:f575cbe192bbf6701b6081228cd86f86e3ff423149d6011b09efea12b1fefe4f
+    title: Slide 15 Dining philosophers problem
+    fileName: Slide 15 Dining philosophers problem.pdf
+    mime: application/pdf
+    bytes: 2139920
+    parts: 7
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.137Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c3e4136e382e15cee969a0b77346d6882d0f81e821fe4e7029e3b69619d16b91
+    title: Slide 16 (Process)
+    fileName: Slide 16 (Process).pdf
+    mime: application/pdf
+    bytes: 3870949
+    parts: 18
+    locator: page
+    kind: lecture
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.169Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:23b75f07efbc2ee1fb662bba35e35cd7e48444d16a3f5c8a2e9fb7f1b386cf71
+    title: Slide 16 Threads
+    fileName: Slide 16 Threads.pdf
+    mime: application/pdf
+    bytes: 5731451
+    parts: 18
+    locator: page
+    kind: assignment
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.197Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:dd505ca035c768104ddba00dc41a3cbcd2ef1e6fc53b3acd07ac58b6b63f4baf
+    title: Slide 17
+    fileName: Slide 17 (Signals).pdf
+    mime: application/pdf
+    bytes: 1704052
+    parts: 10
+    locator: page
+    kind: textbook
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.213Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:25bb9343fcaac4e8380d97c2899d1e275e51d245fa3a25bddff59fcfdb343bad
+    title: Slide 17 Thread Examples
+    fileName: Slide 17 Thread Examples.pdf
+    mime: application/pdf
+    bytes: 4769403
+    parts: 15
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.233Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:b08019e7212d4db5927cebf0955012cfe8056857050d05514b3141dee02cbac2
+    title: Slide 18 CondVar
+    fileName: Slide 18 CondVar.pdf
+    mime: application/pdf
+    bytes: 4539205
+    parts: 12
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.264Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:361e0d347b785e2614493a129443b9a8242ac05e75e661f13f4666a0a35397ba
+    title: Slide 19 CondVar2
+    fileName: Slide 19 CondVar2.pdf
+    mime: application/pdf
+    bytes: 4671874
+    parts: 15
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.293Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:e7a5004b4ee33dbefc90c871700b8c1e5847bbefc2da7b41b50b19562e68585a
+    title: Slide 2 Processes and Signals, Completed
+    fileName: Slide 2 Processes and Signals, Completed.pdf
+    mime: application/pdf
+    bytes: 3651613
+    parts: 13
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.324Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:9a2cfba764581a2900bcb8f844accdf0fe35eb0d5c1fdd60286f6d4f13990b27
+    title: Slide 20 Concurrency Bugs
+    fileName: Slide 20 Concurrency Bugs.pdf
+    mime: application/pdf
+    bytes: 5325087
+    parts: 15
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.348Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:61914383872c8d4cd7a515164414982d9ec00545572127d67f06abc5b6678aa7
+    title: Slide 21 Memory
+    fileName: Slide 21 Memory.pdf
+    mime: application/pdf
+    bytes: 4268884
+    parts: 14
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.372Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:8d5d7ecbbd82a7b8a840838035cd3880cd8a41df380ced90521a7dc230b38fa9
+    title: Slide 22 Memory + Git
+    fileName: Slide 22 Memory + Git.pdf
+    mime: application/pdf
+    bytes: 4588371
+    parts: 13
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.398Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f
+    title: Slide 23 Memory Full
+    fileName: Slide 23 Memory Full.pdf
+    mime: application/pdf
+    bytes: 4656227
+    parts: 14
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.426Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c69ad844fac5c8a52fb343289b4af046636e9e886c65b9c56854655facace331
+    title: Slide 24 malloc
+    fileName: Slide 24 malloc.pdf
+    mime: application/pdf
+    bytes: 4701582
+    parts: 14
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.450Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c8f53a35c3c2b1e9df0617f08751253d755b0c61dc1075fcc13ded7317f8d3d1
+    title: Slide 25 Files
+    fileName: Slide 25 Files.pdf
+    mime: application/pdf
+    bytes: 4971583
+    parts: 17
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.474Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607
+    title: Slide 3 (Process Signal) v2
+    fileName: Slide 3 (Process Signal) v2.pdf
+    mime: application/pdf
+    bytes: 4938436
+    parts: 20
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.505Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:8ea2767ed09209dabcf00ada1c3239f18f8a3f331ec4b3e526569b058e586414
+    title: Slide 4 (The Shell and CPU Scheduling)
+    fileName: Slide 4 (The Shell and CPU Scheduling).pdf
+    mime: application/pdf
+    bytes: 5690361
+    parts: 25
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.536Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:de6a4d636a83ddcbe8e104cfe621d3ed9e3f449dd4abf1e15c0be7e204e47c6b
+    title: Slide 5 (CPU Scheduling)
+    fileName: Slide 5 (CPU Scheduling).pdf
+    mime: application/pdf
+    bytes: 3477574
+    parts: 18
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.563Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:20ff21b9c911aab2a814a7c29cf9e585616f0993b4316304fc9c55a4fcc90c66
+    title: Slide 6 Inter-Process Communication - Pipes and dup2 v2
+    fileName: Slide 6 Inter-Process Communication - Pipes and dup2 v2.pdf
+    mime: application/pdf
+    bytes: 7488718
+    parts: 18
+    locator: page
+    kind: lecture
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.635Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:0ca1ec7beafe52f597422896aa81944532ffa375ac666db055757846156f7502
+    title: Slide 7 Inter-Process Communication - FIFO and Pipeline
+    fileName: Slide 7 Inter-Process Communication - FIFO and Pipeline.pdf
+    mime: application/pdf
+    bytes: 3056253
+    parts: 10
+    locator: page
+    kind: lecture
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.661Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:659647ab4d9cdded8af1ca7b18fceb81f6a2f5056c9a40b1355d463ad55a6432
+    title: Slide 8 Message Queues, Shared Memory and Mutual Exclusion
+    fileName: Slide 8 Message Queues, Shared Memory and Mutual Exclusion.pdf
+    mime: application/pdf
+    bytes: 3880185
+    parts: 20
+    locator: page
+    kind: lab
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.697Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:4dda1a5e5099965a69b6dd53ab15464e56122db0645c02a33c13d3844148c10d
+    title: Slide 9 Semaphore
+    fileName: Slide 9 Semaphore.pdf
+    mime: application/pdf
+    bytes: 3433802
+    parts: 14
+    locator: page
+    kind: lab
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.733Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c1f91dcd8caf7e8ccffdfe490caa6026a3a5afe04b5386cd771f177a9b8815d5
+    title: Term Project - Details 1 v1.0
+    fileName: Term Project - Details 1 v1.0.pdf
+    mime: application/pdf
+    bytes: 2567377
+    parts: 9
+    locator: page
+    kind: past-exam
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.756Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:52682a2c4b401fdd742e90bf6b9ca301c4f702894ecb1ca8e4baf6d5c2eeae11
+    title: syllabus-eclass-SOC3010-002
+    fileName: syllabus-eclass-SOC3010-002.md
+    mime: text/markdown
+    bytes: 9006
+    parts: 1
+    locator: file
+    kind: syllabus
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:29.761Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2
+    title: "Slides 26 — make, and the Journal (week 14)"
+    fileName: Slide 26 make.pdf
+    mime: application/pdf
+    bytes: 4079626
+    parts: 12
+    locator: page
+    kind: slides
+    kindConfidence: 0.2
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-07T09:44:37.200Z
+    publishable: false
+    permissionNote: ""
+    notes: "Dated 6 Dec 2026. Crash consistency, journaling, write vs fsync, the project's journal.h, make and the project Makefile. Most pages are pictures; read from the rendered pages."
+  - id: sha256:7cab83f0776b605dc02d64e5ec1a7e0cc5ad3f50f68ea08318abc49ae594968f
+    title: "Code samples for the memory lectures (slides 21-23)"
+    fileName: codesamples (code samples).txt
+    mime: text/plain
+    bytes: 12352
+    parts: 1
+    locator: file
+    kind: notes
+    kindConfidence: 0.2
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-07T09:44:37.216Z
+    publishable: false
+    permissionNote: ""
+    notes: "C programs and a shell script shown in the memory lectures: big_malloc, fill_box, maps.sh, maps_me, pager, same_address, segv_demo, thrash, touch_pages. Not yet used in a lesson."
+  - id: sha256:82699153caa60e0f324054677253a2ac205d86d890ce46187c3af16a07be7c1b
+    title: "Code samples for slides 24-26 (allocators, files, journal)"
+    fileName: source_files (code samples).txt
+    mime: text/plain
+    bytes: 12126
+    parts: 1
+    locator: file
+    kind: notes
+    kindConfidence: 0.2
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-07T09:44:37.223Z
+    publishable: false
+    permissionNote: ""
+    notes: "C programs from the allocator, file and journal lectures: ghost, give_back, hole, mistakes, offsets, perm, promise, sync_cost. sync_cost.c is cited in os-journaling-make; the rest are not yet used in a lesson."
+  - id: sha256:26970e6dacba7803a53cf7245a90bfb5eaadb0a771ebfe7443d4dddd166ecf80
+    title: 'Sample final exam, Fall 2026 (25%, 60 minutes; E-class "[SAMPLE] Final Exam")'
+    fileName: Final Sample v1.pdf
+    mime: application/pdf
+    bytes: 916502
+    parts: 5
+    locator: page
+    kind: past-exam
+    kindConfidence: 1
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-09T16:54:19.617Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:f5a33cebac1ef8a0b2a39e23993ab6aad75aaf2938adfee3bb3cc0650974d7ec
+    title: Slide 27 Containers, Bridged Network
+    fileName: Slide 27 Containers, Bridged Network.pdf
+    mime: application/pdf
+    bytes: 3761887
+    parts: 10
+    locator: page
+    kind: lecture
+    kindConfidence: 1
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-09T16:56:58.544Z
+    publishable: false
+    permissionNote: ""
+    notes: ""

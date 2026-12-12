@@ -1,0 +1,158 @@
+# Questions: os-journaling-make · source: Slide 26 "make, and the Journal" (sha256:cee9859d…) · AI-assisted, new instances in the instructor's style, need review
+- id: q-os-journaling-make-001
+  topic: os-journaling-make
+  type: single
+  prompt: 'Without a journal, the OS adds block 12 to log.txt with three writes: (1) mark block 12 used in the bitmap, (2) add "block 12" to the card, (3) write the data into block 12. The power fails after only writes 1 and 3 reached the disk. What is the result?'
+  options:
+    - { id: a, text: 'Nothing broken: as if nothing was written' }
+    - { id: b, text: 'A block lost for ever: block 12 is used and written, and no card knows it' }
+    - { id: c, text: 'Garbage in a file: the card points at block 12, which holds old bytes' }
+    - { id: d, text: 'Block 12 is still "free" and will be given to a second file' }
+  answer: b
+  explanation: 'The bitmap says block 12 is used, but the card was never updated, so no file points at it. Nobody will ever free it: a block lost for ever. Garbage in a file needs the card to have been written.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '2' }]
+
+- id: q-os-journaling-make-002
+  topic: os-journaling-make
+  type: single
+  prompt: 'The OS uses a journal. After a power failure it finds in the journal a complete plan for adding a block to report.txt, but with no COMMIT mark at the end. What does it do, and what does report.txt hold?'
+  options:
+    - { id: a, text: 'It ignores the note; report.txt is the old file, without the new block' }
+    - { id: b, text: 'It does the changes from the note; report.txt is the new file' }
+    - { id: c, text: 'It checks every block on the disk to find what was half written' }
+    - { id: d, text: 'It keeps the part of the change that reached the disk; report.txt is half old, half new' }
+  answer: a
+  explanation: 'COMMIT is written before any real block is touched, so a note without it means the real blocks were not changed yet. The note is ignored: it never happened. Only a note with COMMIT is done again.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '4-5' }]
+
+- id: q-os-journaling-make-003
+  topic: os-journaling-make
+  type: multi
+  prompt: 'Which statements are true?'
+  options:
+    - { id: a, text: 'When write returns, the bytes are in the OS''s page cache, not necessarily on the disk' }
+    - { id: b, text: 'A line given to write survives if the program is then killed with kill -9' }
+    - { id: c, text: 'A line given to write without fsync always survives a power failure' }
+    - { id: d, text: 'printf("x") with no \n followed by kill -9 can lose the x, because it was still in the program''s own buffer' }
+  answer: [a, b, d]
+  explanation: 'After write the OS has the bytes and writes them later, even if the program dies. A power failure or an OS crash loses the OS''s memory, so only synced data survives. printf keeps bytes in the program''s buffer until a \n (or a flush), so kill -9 can lose them.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '6' }]
+
+- id: q-os-journaling-make-004
+  topic: os-journaling-make
+  type: fill
+  prompt: 'A program like sync_cost appends 500 lines with write only in 0.25 ms, and 500 lines with write + fsync in 410 ms. How many milliseconds does one synced line cost? Give the answer to two decimal places.'
+  answer: ['0.82']
+  tolerance: 0.01
+  explanation: '410 ms / 500 lines = 0.82 ms per synced line, more than a thousand times the cost of write alone (0.25 / 500 = 0.0005 ms per line). That is why the OS does not sync every write by itself.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '6' }]
+
+- id: q-os-journaling-make-005
+  topic: os-journaling-make
+  type: single
+  prompt: |-
+    The project Makefile has the targets all (needs server, worker, client), server, worker and client, each built from its own src/*.c file. All three programs were just built. Then we run:
+
+    ```text
+    $ touch src/client.c
+    $ make
+    ```
+
+    What does make run?
+  options:
+    - { id: a, text: 'All three gcc commands' }
+    - { id: b, text: 'Only gcc -Wall -o client src/client.c' }
+    - { id: c, text: 'Nothing: "make: Nothing to be done for ''all''."' }
+    - { id: d, text: 'rm -f server worker client, then all three gcc commands' }
+  answer: b
+  explanation: 'touch makes src/client.c newer than client, so only that target is out of date. server and worker are still newer than their sources and are skipped.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '9-10' }]
+
+- id: q-os-journaling-make-006
+  topic: os-journaling-make
+  type: single
+  prompt: 'make stops at once with "Makefile:5: *** missing separator". What is the most likely cause?'
+  options:
+    - { id: a, text: 'The command on line 5 starts with spaces instead of a tab' }
+    - { id: b, text: 'A source file listed after the colon does not exist' }
+    - { id: c, text: 'The file is named makefile.txt instead of Makefile' }
+    - { id: d, text: 'gcc printed a warning because of -Wall' }
+  answer: a
+  explanation: 'The command line under a target must begin with a tab. Many editors turn a tab into spaces, so check this first.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '9-10' }]
+
+- id: q-os-journaling-make-007
+  topic: os-journaling-make
+  type: single
+  prompt: 'In the project server, set_state calls journal_append (write + fsync) first, then apply, and answers the client last. Why must the answer come after journal_append returns 0?'
+  options:
+    - { id: a, text: 'So that any job whose id the client received is on the disk, whatever happens next' }
+    - { id: b, text: 'Because fsync is faster once apply has run' }
+    - { id: c, text: 'So that apply can undo the line if the client disconnects' }
+    - { id: d, text: 'Because write cannot be called after a reply has been sent' }
+  answer: a
+  explanation: 'journal_append returns 0 only after fsync, when the line is safe. Sending the id only after that means a crash can never lose a job the client was told about.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '7' }]
+
+- id: q-os-journaling-make-008
+  topic: os-journaling-make
+  type: open
+  prompt: 'The OS adds one block to data.csv using a journal. The power fails after the COMMIT mark was written, while the real bitmap, card and block are half changed. What does the OS find and do after the restart, and what does data.csv hold? Why is it safe to repeat changes that were already done?'
+  rubric:
+    - 'The OS finds a note with its COMMIT mark in the journal'
+    - 'It does all the changes from the note again (bitmap, card, block)'
+    - 'data.csv is the new file, complete; never half old, half new'
+    - 'Repeating is safe because each change writes the same bytes to the same block, so writing it twice gives the same result'
+  sampleAnswer: 'At the restart the OS reads only the journal and finds a note that ends with COMMIT, so the plan can be trusted. It does all three changes from the note again: mark the block used, add it to the card, write the data. The half that was already done is written a second time with the same bytes, which changes nothing, so the result is the new data.csv, complete. Writing the same block twice gives the same result, so redoing a committed note is always safe.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '4-5' }]
+
+- id: q-os-journaling-make-009
+  topic: os-journaling-make
+  type: single
+  prompt: 'A Makefile starts with "all: server worker client" and later has a target "clean:" whose command is rm -f server worker client. Which target does a plain make (no argument) build?'
+  options:
+    - { id: a, text: 'all, because it is the first target' }
+    - { id: b, text: 'clean, because it is the last target' }
+    - { id: c, text: 'Every target in the file, including clean' }
+    - { id: d, text: 'Only the target whose source changed last' }
+  answer: a
+  explanation: 'A plain make builds the first target. all needs the three programs and has no command of its own; clean runs only when asked: make clean.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '10' }]
+
+- id: q-os-journaling-make-010
+  topic: os-journaling-make
+  type: fill
+  prompt: 'The server crashed while writing. jobs.log now holds 5 complete lines and a sixth line with no \n at the end. At the next start the server replays jobs.log with the journal.h rules. How many lines does it apply? Enter a number.'
+  answer: ['5']
+  explanation: 'The \n is the commit mark of a line. The sixth line is a torn line: it is never returned and is cut off at the next start, so only the 5 complete lines are applied.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cee9859d9fa31d26415e47b3a8dfd23b280c5e0c092fb8a94bbc1c729d9314e2', pages: '7' }]

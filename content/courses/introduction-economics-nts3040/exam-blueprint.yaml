@@ -1,0 +1,15 @@
+# Blueprint симулятора экзамена (D5): структура должна повторять реальный формат курса.
+# Заполняется только по требованиям к экзамену / прошлым экзаменам. Пока формат неизвестен — sections: [].
+
+status: unverified # confirmed — формат подтверждён документом
+durationMinutes: null
+notes: ''
+sources: [] # [{ sourceId: "sha256:…", pages: "2" }]
+sections: []
+# sections:
+#   - id: part-a
+#     title: 'Часть A — тест'
+#     types: [single, multi] # single | multi | fill | open
+#     count: 20
+#     points: 40
+#     units: [] # пусто = все юниты

@@ -1,0 +1,155 @@
+# Questions: phil-temurids · source: Theme 4 notes · AI-assisted, need review
+- id: q-phil-temurids-001
+  topic: phil-temurids
+  type: single
+  prompt: 'According to Taftazani, what is the first stage of the process of cognition?'
+  options:
+    - { id: a, text: 'The interaction between the sense organs and objects' }
+    - { id: b, text: 'The acceptance of these factors by the human spirit' }
+    - { id: c, text: 'Mental (logical) knowledge' }
+    - { id: d, text: 'Revelation received through dhikr' }
+  answer: a
+  explanation: 'Taftazani names three stages: (1) the sense organs interact with objects; (2) the human spirit accepts these factors; (3) mental knowledge, which stands higher than emotional knowledge.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- id: q-phil-temurids-002
+  topic: phil-temurids
+  type: single
+  prompt: 'Jurjani divides conclusions into three types. Which one is the method of reasoning from the particular to the general?'
+  options:
+    - { id: a, text: 'Induction' }
+    - { id: b, text: 'Syllogism' }
+    - { id: c, text: 'Analogy' }
+    - { id: d, text: 'Deduction by revelation' }
+  answer: a
+  explanation: 'Induction reasons from the particular to the general; syllogism derives the particular conclusion from the general; analogy works by the similarity and comparison of objects.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- id: q-phil-temurids-003
+  topic: phil-temurids
+  type: single
+  prompt: 'Why, according to Jurjani, is knowledge acquired by induction not always true?'
+  options:
+    - { id: a, text: 'Because human experience is not always perfect' }
+    - { id: b, text: 'Because induction ignores the senses' }
+    - { id: c, text: 'Because induction is forbidden by kalam' }
+    - { id: d, text: 'Because it starts from the general' }
+  answer: a
+  explanation: 'Jurjani held that inductive knowledge is not always true because human experience is not always perfect. Syllogism, by contrast, is the basic means of creating theoretical knowledge.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- id: q-phil-temurids-004
+  topic: phil-temurids
+  type: fill
+  prompt: 'Ulugbek''s "Zij-i Jadid-i Kuragani" consists of two chapters, a preface, and the location and condition of how many stars? (a number)'
+  answer: ['1118']
+  explanation: 'The Zij gives the location and condition of 1118 stars. It was produced at the Samarkand observatory, built from 1424 to 1429.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- id: q-phil-temurids-005
+  topic: phil-temurids
+  type: single
+  prompt: 'Which student of Ulugbek gave a scientific basis for solar and lunar eclipses in his "Book on Astronomy"?'
+  options:
+    - { id: a, text: 'Ali Qushchi' }
+    - { id: b, text: 'Qazizada Rumi' }
+    - { id: c, text: 'Sa''diddin Taftazani' }
+    - { id: d, text: 'Husayn Voiz Kashifi' }
+  answer: a
+  explanation: 'Ala al-Din Ali Qushchi (1403–1474), Ulugbek''s student, wrote more than 23 works and justified the fundamentals of solar and lunar eclipses. Qazizada Rumi was one of Ulugbek''s teachers.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- id: q-phil-temurids-006
+  topic: phil-temurids
+  type: single
+  prompt: 'What did Alisher Navoi argue in "Muhakamat al-lughatayn" ("The Trial of the Two Languages")?'
+  options:
+    - { id: a, text: 'That Chagatai is superior to Persian in literary richness and precision' }
+    - { id: b, text: 'That Persian is the only language fit for poetry' }
+    - { id: c, text: 'That Arabic should replace both Chagatai and Persian' }
+    - { id: d, text: 'That logic must be taught together with law' }
+  answer: a
+  explanation: 'Navoi believed that the Chagatai language was superior to Persian for literary purposes, in richness and precision, and defended this view in Muhakamat al-lughatayn. Teaching logic with law is linked to Jurjani.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- id: q-phil-temurids-007
+  topic: phil-temurids
+  type: multi
+  prompt: 'Which of these epics belong to Navoi''s "Khamsa"?'
+  options:
+    - { id: a, text: 'Hayrat ul-abrar' }
+    - { id: b, text: 'Farhad and Shirin' }
+    - { id: c, text: 'Sab''ai Sayyar' }
+    - { id: d, text: 'Yusuf and Zulaykha' }
+    - { id: e, text: 'Baharistan' }
+  answer: [a, b, c]
+  explanation: 'The Khamsa has five epics: Hayrat ul-abrar, Farhad and Shirin, Layli and Majnun, Sab''ai Sayyar and Saddi Iskandari. Yusuf and Zulaykha belongs to Jami''s Haft Awrang, and Baharistan is also Jami''s.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- id: q-phil-temurids-008
+  topic: phil-temurids
+  type: single
+  prompt: 'Abdurahman Jami, whom Navoi considered his teacher, followed and developed which Sufi order?'
+  options:
+    - { id: a, text: 'Naqshbandiya' }
+    - { id: b, text: 'Yassawiya' }
+    - { id: c, text: 'Kubrawiyya' }
+    - { id: d, text: 'None: he rejected Sufism' }
+  answer: a
+  explanation: 'Jami followed the Naqshbandiya and developed its theory and practice: a Sufi should be honest and pure, have a profession, be reasonable and noble and overcome his desires.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- id: q-phil-temurids-009
+  topic: phil-temurids
+  type: single
+  prompt: 'How does Husayn Voiz Kashifi, author of "Akhlaq-i Muhsini", interpret justice?'
+  options:
+    - { id: a, text: 'As an expression of the sense of equality among people' }
+    - { id: b, text: 'As the will of heaven, which is destiny' }
+    - { id: c, text: 'As the rule of the aristocracy' }
+    - { id: d, text: 'As the result of four causes' }
+  answer: a
+  explanation: 'Kashifi, who developed the philosophy of ethics in Central Asia and Khurasan, discusses justice and interprets it as an expression of the sense of equality among humans.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- id: q-phil-temurids-010
+  topic: phil-temurids
+  type: open
+  prompt: 'Describe Ulugbek''s contribution to science: who he was, what he built, his main work, his methods and his influence.'
+  rubric:
+    - 'Grandson of Amir Temur, son of Shahrukh; statesman and scholar; teachers Qazizada Rumi and Ghiyath al-Din Jamshid'
+    - 'Built the Samarkand observatory (1424–1429); main work Zij-i Jadid-i Kuragani (two chapters, preface, 1118 stars)'
+    - 'Methods: observation, experiment, proof, comparison, induction, deduction; accurate motion of the Sun and the Moon'
+    - 'Gathered and invited scholars; his astronomy was developed in Europe from the 16th century (Copernicus, Galileo)'
+  sampleAnswer: 'Muhammad Taragay Ulugbek (1394–1449) was the grandson of Amir Temur and the son of Shahrukh Mirza, a statesman who worked in mathematics, astronomy, geometry, history and chemistry; his teachers were Qazizada Rumi and Ghiyath al-Din Jamshid. He built an observatory in Samarkand between 1424 and 1429. His most important work, Zij-i Jadid-i Kuragani, has two chapters and a preface and gives the location and condition of 1118 stars. He studied the planets by observation, experiment, proof, comparison, induction and deduction, and calculated the motion of the Sun and the Moon accurately despite imperfect instruments. He gathered talented scholars, such as his student Ali Qushchi, and the course says his ideas were developed in Europe from the 16th century by Copernicus, Galileo and others.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]

@@ -1,0 +1,28 @@
+# Blueprint симулятора экзамена (D5). Финал: формат подтверждён образцом SAMPLE FINAL Fall 2026 (25%), см. notes.
+# Вопросы midterm и образца не копируются — симулятор берёт новые вопросы из questions/ по типам секций.
+
+status: likely
+durationMinutes: 60
+notes: 'Format from the instructor''s SAMPLE FINAL, Fall 2026 (25%), on E-class: 60 minutes, no materials allowed. Section A: 5 multiple-choice questions (5%). Section B: 5 find-the-output questions (10%). Section C: fill the blanks in a program, 2 items (2 × 5%). Same structure as the midterm. The official announcement of the final is still pending. E-class scope note: the material after the midterm, up to the Files slide (names, inodes and the disk; the Files presentation only to page 11).'
+sources:
+  - { sourceId: 'sha256:26970e6dacba7803a53cf7245a90bfb5eaadb0a771ebfe7443d4dddd166ecf80', pages: '1-5' }
+  - { sourceId: 'sha256:1b0691d207eebcb2f6d65e1b111921d561ee54464528cab55ad07b88109694d1', pages: '1-5' }
+sections:
+  - id: section-a
+    title: 'Section A: multiple choice'
+    types: [single]
+    count: 5
+    points: 5
+    units: []
+  - id: section-b
+    title: 'Section B: find the output'
+    types: [fill, multi]
+    count: 5
+    points: 10
+    units: []
+  - id: section-c
+    title: 'Section C: fill the blanks in a program'
+    types: [fill, open]
+    count: 2
+    points: 10
+    units: []

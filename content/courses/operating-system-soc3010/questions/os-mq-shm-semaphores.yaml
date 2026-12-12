@@ -1,0 +1,152 @@
+# Questions: os-mq-shm-semaphores · sources: Slide 8 Message Queues, Shared Memory and Mutual Exclusion, Slide 9 Semaphores · AI-assisted, new instances in the instructor's style, outputs enumerated by script, need review
+- id: q-os-mq-shm-semaphores-001
+  topic: os-mq-shm-semaphores
+  type: single
+  prompt: |-
+    Process A sends to an empty POSIX message queue, in this order: "cpu hot" (priority 5), "user joined" (1), "disk full" (8), "user left" (1). Process B calls `mq_receive` **once**. Then A sends "fan failed" (5). B keeps receiving until the queue is empty. In what order does B receive all five messages?
+  options:
+    - { id: a, text: 'disk full, cpu hot, fan failed, user joined, user left' }
+    - { id: b, text: 'disk full, cpu hot, user joined, user left, fan failed' }
+    - { id: c, text: 'cpu hot, user joined, disk full, user left, fan failed' }
+    - { id: d, text: 'disk full, fan failed, cpu hot, user joined, user left' }
+  answer: a
+  explanation: 'mq_receive takes the highest priority waiting; among equal priorities, the one sent first. First receive: disk full (8). Then the queue holds cpu hot (5), user joined (1), user left (1), fan failed (5): fan failed arrived last but overtakes the two priority-1 messages, while cpu hot (5, sent earlier) still goes before it.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:659647ab4d9cdded8af1ca7b18fceb81f6a2f5056c9a40b1355d463ad55a6432', pages: '4, 6-7' }]
+
+- id: q-os-mq-shm-semaphores-002
+  topic: os-mq-shm-semaphores
+  type: fill
+  prompt: |-
+    A shared counter starts at 5. The parent and the child each run `(*counter)++` once, with no lock, as LOAD / ADD / STORE. The scheduler picks this order:
+
+    ```text
+    parent: LOAD    parent: ADD    child: LOAD    parent: STORE    child: ADD    child: STORE
+    ```
+
+    What value is in memory at the end? Enter a number.
+  answer: ['6']
+  explanation: 'The child loads 5 before the parent has stored its 6. Both registers end up holding 6; the parent stores 6, then the child stores 6 on top. Two increments, one result: a lost update (7 would be correct).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:659647ab4d9cdded8af1ca7b18fceb81f6a2f5056c9a40b1355d463ad55a6432', pages: '12-13' }]
+
+- id: q-os-mq-shm-semaphores-003
+  topic: os-mq-shm-semaphores
+  type: multi
+  prompt: |-
+    Which outputs are possible? Select all that apply.
+
+    ```text
+    Process P1:        Process P2:
+      lock(L)            lock(L)
+      print("X")         print("Z")
+      unlock(L)          print("W")
+      print("Y")         unlock(L)
+    ```
+  options:
+    - { id: a, text: 'X Y Z W' }
+    - { id: b, text: 'X Z Y W' }
+    - { id: c, text: 'Z W X Y' }
+    - { id: d, text: 'Z X W Y' }
+    - { id: e, text: 'X Z W Y' }
+    - { id: f, text: 'Z W Y X' }
+  answer: [a, b, c, e]
+  explanation: 'The lock keeps X out of the middle of Z W, so d is impossible, and Y comes after X in P1''s own order (not f). But print("Y") is outside the critical section: after P1 unlocks, P2 can lock and print Z, and Y can land between Z and W — X Z Y W is legal. The lock protects only the code between lock and unlock.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:659647ab4d9cdded8af1ca7b18fceb81f6a2f5056c9a40b1355d463ad55a6432', pages: '16-18' }]
+
+- id: q-os-mq-shm-semaphores-004
+  topic: os-mq-shm-semaphores
+  type: fill
+  prompt: 'Semaphore S starts at 2. Each process does wait(S) … post(S). The operations happen in this order: P: wait(S), Q: wait(S), R: wait(S), P: post(S), Q: post(S). What is the value of S after the last step? Enter a number.'
+  answer: ['1']
+  explanation: 'Trace: P wait → 1 (P inside); Q wait → 0 (P, Q inside); R wait → 0, R sleeps; P post → a sleeper exists, so the flag goes straight to R: still 0 (Q, R inside); Q post → nobody sleeps, so S = 1 (R inside).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda1a5e5099965a69b6dd53ab15464e56122db0645c02a33c13d3844148c10d', pages: '4-6' }]
+
+- id: q-os-mq-shm-semaphores-005
+  topic: os-mq-shm-semaphores
+  type: single
+  prompt: 'Semaphore S starts at 0. P1 runs `wait(S); print("A"); post(S)`. P2 runs `print("B"); post(S)`. What can be printed?'
+  options:
+    - { id: a, text: 'Only B A' }
+    - { id: b, text: 'A B or B A' }
+    - { id: c, text: 'Only A B' }
+    - { id: d, text: 'Nothing — P1 sleeps forever' }
+  answer: a
+  explanation: 'S starts empty, so P1''s wait sleeps until a flag exists. The only flag is the one P2 posts after printing B. So A always comes after B. (P1''s own post leaves S = 1 at the end; it does not matter.)'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda1a5e5099965a69b6dd53ab15464e56122db0645c02a33c13d3844148c10d', pages: '8' }]
+
+- id: q-os-mq-shm-semaphores-006
+  topic: os-mq-shm-semaphores
+  type: multi
+  prompt: 'Four processes print one letter each. The arrows A → C, B → C and C → D mean "must be printed before"; there is one semaphore per arrow, all starting at 0, so PC waits twice. Which outputs are possible? Select all that apply.'
+  options:
+    - { id: a, text: 'A B C D' }
+    - { id: b, text: 'B A C D' }
+    - { id: c, text: 'A C B D' }
+    - { id: d, text: 'C A B D' }
+    - { id: e, text: 'A B D C' }
+  answer: [a, b]
+  explanation: 'PC prints only after both PA and PB have posted, and PD only after PC has posted. A and B have no arrow between them, so either order: A B C D or B A C D. Every other option puts C before A or B, or D before C.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda1a5e5099965a69b6dd53ab15464e56122db0645c02a33c13d3844148c10d', pages: '9-10' }]
+
+- id: q-os-mq-shm-semaphores-007
+  topic: os-mq-shm-semaphores
+  type: single
+  prompt: 'A licence server allows at most 3 clients to use a tool at the same time; a 4th must wait until someone leaves. How do you build this with one semaphore?'
+  options:
+    - { id: a, text: 'Start it at 3; every client does wait(S) before using the tool and post(S) after' }
+    - { id: b, text: 'Start it at 1; every client does wait(S) before and post(S) after' }
+    - { id: c, text: 'Start it at 0; every client does post(S) before and wait(S) after' }
+    - { id: d, text: 'Start it at 3; every client does post(S) before and wait(S) after' }
+  answer: a
+  explanation: 'A semaphore starting at N is a limit: N flags, each client takes one with wait and returns it with post. The 4th client finds the hole empty and sleeps until a post. Starting at 1 would be a lock (one at a time).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda1a5e5099965a69b6dd53ab15464e56122db0645c02a33c13d3844148c10d', pages: '3-4' }]
+
+- id: q-os-mq-shm-semaphores-008
+  topic: os-mq-shm-semaphores
+  type: single
+  prompt: 'Ping-pong: P1 loops `wait(ping); print("ping"); post(pong)`, P2 loops `wait(pong); print("pong"); post(ping)`. It works with ping = 1, pong = 0. What happens if pong also starts at 1?'
+  options:
+    - { id: a, text: 'Strict alternation is lost: "pong" can come first, and later two "ping"s can appear in a row' }
+    - { id: b, text: 'Nothing changes: still ping, pong, ping, pong' }
+    - { id: c, text: 'Both processes sleep forever' }
+    - { id: d, text: 'Only "ping" is ever printed' }
+  answer: a
+  explanation: 'With both at 1, both processes can start: P2 may print pong first. Each post then adds a flag on top of the one already there (e.g. P2''s post makes ping = 2), so P1 can print ping twice without a pong in between. The pattern holds only when exactly one flag circulates between the two semaphores.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda1a5e5099965a69b6dd53ab15464e56122db0645c02a33c13d3844148c10d', pages: '3, 13' }]
+
+- id: q-os-mq-shm-semaphores-009
+  topic: os-mq-shm-semaphores
+  type: open
+  prompt: 'Two processes share a counter made with `shared_alloc` and each add 1 to it a million times; the program prints less than 2 000 000. Explain why, then fix the program with a POSIX semaphore: where does the semaphore live, how is it initialised, and which lines does it protect?'
+  rubric:
+    - 'Explains that counter++ is LOAD, ADD, STORE and that the scheduler (or a second core) can interleave them, so one process overwrites the other''s update: a race condition / lost update'
+    - 'The sem_t lives in the shared region next to the counter; sem_init(&s->lock, 1, 1) — pshared 1 (between processes), value 1 (a lock) — before fork'
+    - 'sem_wait before counter++ and sem_post after, in both processes; sem_destroy at the end; the result is then always 2 000 000'
+  sampleAnswer: 'counter++ is three CPU steps; if both processes LOAD the same value before either STOREs, one increment is lost. Put the semaphore next to the data: struct shared { sem_t lock; long counter; } *s = shared_alloc(sizeof *s); sem_init(&s->lock, 1, 1); then fork. In the loop: sem_wait(&s->lock); s->counter++; sem_post(&s->lock); — only one process can be between wait and post, so LOAD–ADD–STORE is never cut in half. After wait(NULL) the parent prints 2 000 000 and calls sem_destroy. Compile with -pthread on Linux.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:659647ab4d9cdded8af1ca7b18fceb81f6a2f5056c9a40b1355d463ad55a6432', pages: '12-17' }, { sourceId: 'sha256:4dda1a5e5099965a69b6dd53ab15464e56122db0645c02a33c13d3844148c10d', pages: '11-12' }]

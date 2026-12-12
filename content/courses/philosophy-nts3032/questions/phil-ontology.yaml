@@ -1,0 +1,156 @@
+# Questions: phil-ontology · sources: Theme 7 notes and slides · AI-assisted, need review
+- id: q-phil-ontology-001
+  topic: phil-ontology
+  type: single
+  prompt: 'Who first used the term "ontology", and in which work?'
+  options:
+    - { id: a, text: 'Jacob Lorhard, in "Ogdoas Scholastica" (1606)' }
+    - { id: b, text: 'Parmenides, in the poem "On Nature"' }
+    - { id: c, text: 'Thomas Aquinas, in "Summa Theologiae"' }
+    - { id: d, text: 'Karl Marx and Friedrich Engels' }
+  answer: a
+  explanation: 'The term was first used by the German philosopher Jacob Lorhard in "Ogdoas Scholastica" in 1606. Parmenides set out his views on being in the poem "On Nature", but did not use the word.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }, { sourceId: 'sha256:d6fc70648061f9c654e7bbc34bbe01ba7f6784b65923eacded73ce682e7c747e', pages: '3' }]
+
+- id: q-phil-ontology-002
+  topic: phil-ontology
+  type: single
+  prompt: 'What is "being" in the narrow sense of the word, according to the course?'
+  options:
+    - { id: a, text: 'The objective world that exists independently of consciousness' }
+    - { id: b, text: 'Everything that exists, including ideas, feelings and fantasies' }
+    - { id: c, text: 'The world of absolute essences' }
+    - { id: d, text: 'Everything that does not exist' }
+  answer: a
+  explanation: 'In the narrow sense being is the objective world, independent of consciousness; being as objective reality is called matter. In the wide sense it is everything that exists, consciousness and fantasies included. Everything that does not exist is non-being.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }, { sourceId: 'sha256:d6fc70648061f9c654e7bbc34bbe01ba7f6784b65923eacded73ce682e7c747e', pages: '5' }]
+
+- id: q-phil-ontology-003
+  topic: phil-ontology
+  type: single
+  prompt: 'Which of these statements is NOT one of Parmenides'' theses on being?'
+  options:
+    - { id: a, text: 'Being and non-being pass into each other' }
+    - { id: b, text: 'Being is not generated, because it would have to come from non-being' }
+    - { id: c, text: 'Being cannot be destroyed, because it would turn into non-being' }
+    - { id: d, text: 'Being has neither past nor future; it is motionless and homogeneous' }
+  answer: a
+  explanation: 'Parmenides taught that there is being and there is no non-being: being is ungenerated, indestructible, present and motionless. That being and non-being are inseparable and pass into each other is the view of Heraclitus.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }, { sourceId: 'sha256:d6fc70648061f9c654e7bbc34bbe01ba7f6784b65923eacded73ce682e7c747e', pages: '6-7' }]
+
+- id: q-phil-ontology-004
+  topic: phil-ontology
+  type: single
+  prompt: 'How does Heraclitus explain motion, according to the course?'
+  options:
+    - { id: a, text: 'As the result of the mutual transition of opposites' }
+    - { id: b, text: 'As an illusion: being is motionless' }
+    - { id: c, text: 'As the collision of indivisible atoms' }
+    - { id: d, text: 'As the will of one creator God' }
+  answer: a
+  explanation: 'For Heraclitus the cosmos is an eternal living fire in perpetual motion, and motion itself results from the mutual transition of opposites: being and non-being generate and pass into each other.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }, { sourceId: 'sha256:d6fc70648061f9c654e7bbc34bbe01ba7f6784b65923eacded73ce682e7c747e', pages: '7' }]
+
+- id: q-phil-ontology-005
+  topic: phil-ontology
+  type: multi
+  prompt: 'Which philosophers does the course connect with atomism?'
+  options:
+    - { id: a, text: 'Leucippus' }
+    - { id: b, text: 'Democritus' }
+    - { id: c, text: 'Titus Lucretius Carus' }
+    - { id: d, text: 'Parmenides' }
+    - { id: e, text: 'Jacob Lorhard' }
+  answer: [a, b, c]
+  explanation: 'Leucippus and his disciple Democritus developed atomism; Epicurus and Titus Lucretius Carus developed it further. Parmenides denied motion and non-being; Lorhard coined the word "ontology".'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }, { sourceId: 'sha256:d6fc70648061f9c654e7bbc34bbe01ba7f6784b65923eacded73ce682e7c747e', pages: '8' }]
+
+- id: q-phil-ontology-006
+  topic: phil-ontology
+  type: single
+  prompt: 'Who introduced the concept of "social (public) being" in the 1840s–1850s?'
+  options:
+    - { id: a, text: 'Karl Marx and Friedrich Engels' }
+    - { id: b, text: 'Leucippus and Democritus' }
+    - { id: c, text: 'Francis Bacon and John Locke' }
+    - { id: d, text: 'Ibn Sina and Ibn Rushd' }
+  answer: a
+  explanation: 'Marx and Engels laid the foundations of dialectical materialism and introduced "social being": the inner foundation of the existence and development of society, not identical with its natural basis.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }, { sourceId: 'sha256:d6fc70648061f9c654e7bbc34bbe01ba7f6784b65923eacded73ce682e7c747e', pages: '11' }]
+
+- id: q-phil-ontology-007
+  topic: phil-ontology
+  type: multi
+  prompt: 'Which are the three areas of existence that traditional philosophy distinguishes?'
+  options:
+    - { id: a, text: 'Nature' }
+    - { id: b, text: 'Society' }
+    - { id: c, text: 'Consciousness' }
+    - { id: d, text: 'Non-being' }
+    - { id: e, text: 'The world of absolute essences' }
+  answer: [a, b, c]
+  explanation: 'Traditional views distinguish nature, society and consciousness; what they share is that they exist. Non-being is the opposite of being, and the world of absolute essences is listed among imaginary forms of being.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }, { sourceId: 'sha256:d6fc70648061f9c654e7bbc34bbe01ba7f6784b65923eacded73ce682e7c747e', pages: '12' }]
+
+- id: q-phil-ontology-008
+  topic: phil-ontology
+  type: single
+  prompt: 'What does the course mean by "second nature"?'
+  options:
+    - { id: a, text: 'Being produced by human labour, that is, culture' }
+    - { id: b, text: 'Nature that existed before and without humans' }
+    - { id: c, text: 'The world after death' }
+    - { id: d, text: 'Matter in the narrow sense of being' }
+  answer: a
+  explanation: 'Natural being has two parts: eternal nature, which existed before and without human participation, and being produced by human labour, the "second nature", that is, culture. Second nature takes the forms of human, spiritual and social existence.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }, { sourceId: 'sha256:d6fc70648061f9c654e7bbc34bbe01ba7f6784b65923eacded73ce682e7c747e', pages: '12' }]
+
+- id: q-phil-ontology-009
+  topic: phil-ontology
+  type: fill
+  prompt: 'In which year did Jacob Lorhard first use the term "ontology" in "Ogdoas Scholastica"? (a year)'
+  answer: ['1606']
+  explanation: 'Lorhard used the term in "Ogdoas Scholastica" in 1606.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }, { sourceId: 'sha256:d6fc70648061f9c654e7bbc34bbe01ba7f6784b65923eacded73ce682e7c747e', pages: '3' }]
+
+- id: q-phil-ontology-010
+  topic: phil-ontology
+  type: open
+  prompt: 'Compare the doctrines of being of Parmenides and Heraclitus. How does each answer the question of how being and non-being relate?'
+  rubric:
+    - 'Parmenides: founder of the Eleatic school, poem "On Nature"; there is being and there is no non-being'
+    - 'Parmenides: being is ungenerated and indestructible (else it would come from or turn into non-being), has no past or future, is motionless, homogeneous, perfect, limited'
+    - 'Heraclitus: the cosmos is an eternal living fire in perpetual motion, created by no god or human'
+    - 'Heraclitus: motion comes from the mutual transition of opposites; being and non-being are inseparable and pass into each other'
+  sampleAnswer: 'Parmenides, the founder of the Eleatic school, set out his doctrine in the poem "On Nature". For him there is nothing besides being: there is being, and there is no non-being. Being cannot have a beginning, because it would have had to come from non-being, and it cannot be destroyed, because it would turn into non-being, which does not exist. So being has no past or future; it is the present and is motionless, homogeneous, perfect and limited. Heraclitus took the opposite view. The cosmos, made by no god and no human, was, is and will be an eternal living fire in perpetual motion. Motion itself results from the mutual transition of opposites, so being and non-being are inseparable: each generates the other and passes into it.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }, { sourceId: 'sha256:d6fc70648061f9c654e7bbc34bbe01ba7f6784b65923eacded73ce682e7c747e', pages: '6-7' }]

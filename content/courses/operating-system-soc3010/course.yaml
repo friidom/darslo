@@ -1,0 +1,48 @@
+# Operating System (SOC3010-002), Inha University in Tashkent, Fall 2026.
+# Built from E-class materials downloaded 2026-12-04 (syllabus page, slides 1–25, midterm paper and solutions, lab 1)
+# and 2026-12-07 (slides 26 "make, and the Journal", two files of lecture code samples).
+# Rule: nothing invented. Exam date, format and scope of the final are not announced → null / unverified.
+
+id: operating-system-soc3010 # immutable after publishing
+title: 'Operating System'
+shortTitle: 'OS'
+description: 'How the Linux kernel serves a running program: processes and signals, scheduling, IPC, sockets, semaphores and the classical problems, threads and condition variables, deadlock, paging and page replacement, allocators and file systems.'
+language: en # exam language (D4)
+demo: false
+status: draft
+instructors: ['Jalolliddin Yusupov']
+
+exam:
+  date: null
+  dateStatus: unverified
+  formats: []
+  durationMinutes: 60
+  notes: >-
+    Final exam in week 15 (E-class calendar: 12–18 Dec 2026); the date is not announced.
+    A sample final (Fall 2026, 25%) is on E-class: 60 minutes, no materials; the format matches the midterm (see exam-blueprint.yaml).
+    Scope per the instructor's E-class note: the material after the midterm, up to the Files slide (names, inodes and the disk; the Files presentation only to page 11).
+    Weight: final 25%, midterm 25%, term project and other work 20%, assignments 10%, quizzes 10%, attendance 10%.
+  sources:
+    - sourceId: 'sha256:52682a2c4b401fdd742e90bf6b9ca301c4f702894ecb1ca8e4baf6d5c2eeae11'
+      pages: '1'
+      note: 'Syllabus: grading table and weekly plan'
+    - sourceId: 'sha256:c0ad14b7619fbae4088cf7e7601fb90ddd1de8d74403d06371b666f6cdc3ea4d'
+      pages: '7, 23'
+      note: 'Methods of evaluation; week XV final exam'
+    - sourceId: 'sha256:1b0691d207eebcb2f6d65e1b111921d561ee54464528cab55ad07b88109694d1'
+      pages: '1-5'
+      note: 'Midterm Fall 2026: duration and section structure'
+    - sourceId: 'sha256:26970e6dacba7803a53cf7245a90bfb5eaadb0a771ebfe7443d4dddd166ecf80'
+      pages: '1-5'
+      note: 'SAMPLE FINAL Fall 2026 (25%): format only, no items copied'
+
+units:
+  - id: before-midterm
+    title: 'Processes, IPC and semaphores (weeks 1–7, before the midterm)'
+    topics: [os-processes-signals, os-shell-bash, os-cpu-scheduling, os-pipes-fifos, os-mq-shm-semaphores, os-sockets-servers, os-semaphore-patterns, os-classical-problems]
+  - id: threads-sync
+    title: 'Threads and synchronisation (weeks 9–11, after the midterm)'
+    topics: [os-threads, os-condition-variables, os-concurrency-bugs-deadlock]
+  - id: memory-files
+    title: 'Memory and files (weeks 12–14, after the midterm)'
+    topics: [os-paging, os-page-replacement, os-malloc-oom, os-file-systems, os-journaling-make, os-containers-bridged-network]

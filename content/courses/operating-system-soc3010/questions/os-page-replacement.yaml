@@ -1,0 +1,97 @@
+# Questions: os-page-replacement · source: Slide 23 · AI-assisted, new instances in the instructor's style (fault counts checked with web/src/lab/paging.ts), need review
+- id: q-os-page-replacement-001
+  topic: os-page-replacement
+  type: fill
+  prompt: 'FIFO, three lockers, all empty at the start. The accesses are **2 3 2 1 5 2 4 5 3 2 5 2**. How many page faults? Enter a number.'
+  answer: ['9']
+  explanation: 'Faults at accesses 1, 2, 4 (filling: 2, 3, 1), then 5 (2 leaves), 2 (3 leaves), 4 (1 leaves), 3 (5 leaves), 5 (2 leaves), 2 (4 leaves); hits at accesses 3, 8 and 10. In total 9 faults. FIFO evicts by arrival, so the popular page 2 leaves twice.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '4-6' }]
+
+- id: q-os-page-replacement-002
+  topic: os-page-replacement
+  type: fill
+  prompt: 'Same accesses **2 3 2 1 5 2 4 5 3 2 5 2**, three lockers, but with **LRU**. How many page faults? Enter a number.'
+  answer: ['7']
+  explanation: 'Faults: 2, 3, 1; then 5 (3 is least recently used: 2 was used at access 3), 4 (1 leaves), 3 (2 leaves), 2 (4 leaves). Pages leave 3, 1, 2, 4: 7 faults. The optimal policy would need 6 (pages leave 1, 2, 4) and FIFO 9.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '8-10' }]
+
+- id: q-os-page-replacement-003
+  topic: os-page-replacement
+  type: fill
+  prompt: 'Same accesses **2 3 2 1 5 2 4 5 3 2 5 2**, three lockers, with the **optimal** policy (the page used furthest in the future leaves; a page never used again leaves first). How many page faults? Enter a number.'
+  answer: ['6']
+  explanation: 'Faults 2, 3, 1. At 5: page 1 is never used again → 1 leaves. At 4: lockers 2, 3, 5; next uses are 2 at access 10, 3 at 9, 5 at 8 → 2 leaves. At 2 (access 10): lockers 4, 3, 5; 4 is never used again → 4 leaves. 6 faults — no policy can do better on this string.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '7, 10' }]
+
+- id: q-os-page-replacement-004
+  topic: os-page-replacement
+  type: single
+  prompt: 'A program runs the same accesses twice under FIFO: once with 3 frames and once with 4 frames. With 4 frames it gets **more** page faults. What is this called, and can it happen with LRU?'
+  options:
+    - { id: a, text: 'Belady''s anomaly; it cannot happen with LRU or the optimal policy' }
+    - { id: b, text: 'Thrashing; it happens with every policy' }
+    - { id: c, text: 'Belady''s anomaly; it happens with LRU too' }
+    - { id: d, text: 'A lost update in the page table' }
+  answer: a
+  explanation: 'With FIFO more lockers can mean more faults (1 2 3 4 1 2 5 1 2 3 4 5: 9 faults with 3, 10 with 4). LRU and the optimal policy are stack algorithms: the pages held with k frames are always a subset of those held with k + 1, so more frames never hurt.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '6' }]
+
+- id: q-os-page-replacement-005
+  topic: os-page-replacement
+  type: single
+  prompt: 'Clock: the lockers hold pages 3, 8, 6, 1 (in clock order) with use marks 1, 1, 0, 1, and the hand points at page 3. A new page needs a locker. Which page leaves, and where is the hand afterwards?'
+  options:
+    - { id: a, text: 'Page 6 leaves; marks of 3 and 8 are wiped; the hand moves on to page 1' }
+    - { id: b, text: 'Page 3 leaves; the hand moves to page 8' }
+    - { id: c, text: 'Page 1 leaves; the hand stays at page 3' }
+    - { id: d, text: 'Page 8 leaves; all marks are wiped' }
+  answer: a
+  explanation: 'Page 3 has a mark: wipe it, move on. Page 8 has a mark: wipe it, move on. Page 6 has no mark: it leaves, the new page takes its locker (with a fresh mark), and the hand moves on to page 1. Pages 3 and 8 got a second chance.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '11' }]
+
+- id: q-os-page-replacement-006
+  topic: os-page-replacement
+  type: single
+  prompt: 'Memory is full and the OS picks a victim page that has been read but never written since it was loaded from swap. What must the OS do with it?'
+  options:
+    - { id: a, text: 'Nothing but update its row: it is clean, a copy is already in swap, so it is simply dropped' }
+    - { id: b, text: 'Write it to swap first, because every victim must be saved' }
+    - { id: c, text: 'Send SIGSEGV to the owner' }
+    - { id: d, text: 'Copy it to another frame' }
+  answer: a
+  explanation: 'The dirty bit is set by the hardware on every write. A dirty victim must be carried down to swap first; a clean one already has a copy (in swap or in its file) and is dropped — its row is marked "not here, in swap".'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '3' }]
+
+- id: q-os-page-replacement-007
+  topic: os-page-replacement
+  type: single
+  prompt: 'Five programs run on one machine; the disk light is always on, CPU use is low, and every program has become a hundred times slower. Which explanation and fix match the course?'
+  options:
+    - { id: a, text: 'Thrashing: the working sets do not fit in memory; add memory or run fewer programs at once' }
+    - { id: b, text: 'Deadlock: take the locks in one order' }
+    - { id: c, text: 'Belady''s anomaly: give each program fewer frames' }
+    - { id: d, text: 'Priority inversion: turn on priority inheritance' }
+  answer: a
+  explanation: 'Almost every access waits for a page from swap: the disk is busy and almost no work gets done. When the working sets do not fit, no replacement habit helps — only more memory or fewer programs (admission control).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6df97be1f9c57cdf756af8a93c0626ee707f468ea2c625cfba06afdd890b811f', pages: '12-13' }]

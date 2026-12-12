@@ -1,0 +1,173 @@
+# Questions: phil-society-uzbek-model · sources: Theme 10 notes and slides · AI-assisted, need review
+- id: q-phil-society-uzbek-model-001
+  topic: phil-society-uzbek-model
+  type: single
+  prompt: 'How did Aristotle understand society, according to the course?'
+  options:
+    - { id: a, text: 'As a totality of individuals who united to satisfy their social instincts' }
+    - { id: b, text: 'As social justice resulting from a contract not to harm each other' }
+    - { id: c, text: 'As a society where everyone depends on everyone' }
+    - { id: d, text: 'As a system whose basis is the division of labour' }
+  answer: a
+  explanation: 'Aristotle saw society as individuals united to satisfy their social instincts, the desire for contact and belonging. Option b is Epicurus, option c Hegel''s civil society, option d Comte.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }, { sourceId: 'sha256:237af47cff05838f6959b9f2f00a0944b2c50240fd111c59b0097cad9f338979', pages: '4' }]
+
+- id: q-phil-society-uzbek-model-002
+  topic: phil-society-uzbek-model
+  type: single
+  prompt: 'Which idea did Thomas Hobbes and Jean-Jacques Rousseau put forward against the theological approach to society?'
+  options:
+    - { id: a, text: 'The social contract: a treaty between people, each with sovereign rights to control their actions' }
+    - { id: b, text: 'That society is formed by the will of God' }
+    - { id: c, text: 'That the basis of society is the division of labour' }
+    - { id: d, text: 'De-ideologization of the economy' }
+  answer: a
+  explanation: 'In the 17th–18th centuries Hobbes and Rousseau, opposing religious dogma, put forward the idea of a social contract. The will of God is the religious approach they opposed; the division of labour is Comte''s basis.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }, { sourceId: 'sha256:237af47cff05838f6959b9f2f00a0944b2c50240fd111c59b0097cad9f338979', pages: '5' }]
+
+- id: q-phil-society-uzbek-model-003
+  topic: phil-society-uzbek-model
+  type: single
+  prompt: 'According to Rousseau, as presented in the course, why is man "born free, yet everywhere in chains"?'
+  options:
+    - { id: a, text: 'Because laws imposed by those with property on those without bind people in unjust ways' }
+    - { id: b, text: 'Because man is fundamentally evil in the state of nature' }
+    - { id: c, text: 'Because God punishes people for their sins' }
+    - { id: d, text: 'Because people cannot know the real world' }
+  answer: a
+  explanation: 'For Rousseau man is fundamentally good in the state of nature. When private property developed, society built a system to protect it; it grew into laws imposed by the propertied on the propertyless, which bind people unjustly.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:237af47cff05838f6959b9f2f00a0944b2c50240fd111c59b0097cad9f338979', pages: '6' }]
+
+- id: q-phil-society-uzbek-model-004
+  topic: phil-society-uzbek-model
+  type: single
+  prompt: 'What did Hegel single out as "civil society"?'
+  options:
+    - { id: a, text: 'A society where everyone depends on everyone' }
+    - { id: b, text: 'A society of individuals in the state of nature' }
+    - { id: c, text: 'A society organized by the will of God' }
+    - { id: d, text: 'A society without classes or estates' }
+  answer: a
+  explanation: 'Hegel viewed society as a complex system of relations and singled out civil society, in which everyone depends on everyone.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }, { sourceId: 'sha256:237af47cff05838f6959b9f2f00a0944b2c50240fd111c59b0097cad9f338979', pages: '7' }]
+
+- id: q-phil-society-uzbek-model-005
+  topic: phil-society-uzbek-model
+  type: single
+  prompt: 'Auguste Comte, a founder of scientific sociology, saw what as the basis of society?'
+  options:
+    - { id: a, text: 'The division of labour between people and their mutual relations' }
+    - { id: b, text: 'Social instincts' }
+    - { id: c, text: 'A single Spirit reintegrating its aspects' }
+    - { id: d, text: 'Social actions in the interests of everyone' }
+  answer: a
+  explanation: 'Comte (The Course in Positive Philosophy) saw society as a system of elements (family, classes, state) based on the division of labour. Social instincts are Aristotle''s, Spirit is Hegel''s, social actions are Weber''s.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }, { sourceId: 'sha256:237af47cff05838f6959b9f2f00a0944b2c50240fd111c59b0097cad9f338979', pages: '8' }]
+
+- id: q-phil-society-uzbek-model-006
+  topic: phil-society-uzbek-model
+  type: multi
+  prompt: 'Which of these are main elements of the social structure of society, according to the course?'
+  options:
+    - { id: a, text: 'Classes' }
+    - { id: b, text: 'Socio-demographic groups (youth, women, men, the older generation)' }
+    - { id: c, text: 'National communities (nations, ethnic groups)' }
+    - { id: d, text: 'Compensation funds' }
+    - { id: e, text: 'Commodity exchanges' }
+  answer: [a, b, c]
+  explanation: 'The social structure includes classes, the people of the city and village, physical and mental workers, estates, socio-demographic groups and national communities. Compensation funds and exchanges belong to the economic reforms.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }, { sourceId: 'sha256:237af47cff05838f6959b9f2f00a0944b2c50240fd111c59b0097cad9f338979', pages: '9' }]
+
+- id: q-phil-society-uzbek-model-007
+  topic: phil-society-uzbek-model
+  type: multi
+  prompt: 'Which of these are among the five principles of the "Uzbek model" of development, as the course lists them?'
+  options:
+    - { id: a, text: 'De-ideologization of the economy' }
+    - { id: b, text: 'The state is the main reformer' }
+    - { id: c, text: 'A step-by-step transition to the market economy' }
+    - { id: d, text: '"Shock therapy"' }
+    - { id: e, text: 'The priority of ideology over economic laws' }
+  answer: [a, b, c]
+  explanation: 'The five principles are de-ideologization of the economy, the state as the main reformer, the supremacy of law, a strong social policy and a gradual transition to the market. The course calls "shock therapy" unacceptable, and the economy is to develop without ideological pressure.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }, { sourceId: 'sha256:237af47cff05838f6959b9f2f00a0944b2c50240fd111c59b0097cad9f338979', pages: '10' }]
+
+- id: q-phil-society-uzbek-model-008
+  topic: phil-society-uzbek-model
+  type: single
+  prompt: 'How does the course explain the principle of the supremacy of law?'
+  options:
+    - { id: a, text: 'No state body, organization or official has the right to be exempted from the duty to obey the law' }
+    - { id: b, text: 'The state may suspend laws during reforms' }
+    - { id: c, text: 'Only citizens, not officials, must obey the law' }
+    - { id: d, text: 'Laws follow from the will of God' }
+  answer: a
+  explanation: 'The supremacy of law is the fundamental principle of a law-based state: no state body, economic or socio-political organization, official or anyone else is exempt from obeying the law.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }, { sourceId: 'sha256:237af47cff05838f6959b9f2f00a0944b2c50240fd111c59b0097cad9f338979', pages: '16' }]
+
+- id: q-phil-society-uzbek-model-009
+  topic: phil-society-uzbek-model
+  type: single
+  prompt: 'Why does the course call the path of "shock therapy" unacceptable for Uzbekistan in the transition to the market?'
+  options:
+    - { id: a, text: 'Because of the actual economic situation and the low living standards of the vast majority of the population' }
+    - { id: b, text: 'Because the market economy is forbidden by the Constitution' }
+    - { id: c, text: 'Because all property must remain state-owned' }
+    - { id: d, text: 'Because the state should not take part in reforms' }
+  answer: a
+  explanation: 'The fifth principle: a change of socio-economic formation cannot take place by pseudo-revolutionary leaps; given the actual economic situation and the low living standards of most people, shock therapy is unacceptable, and mechanisms must be developed gradually.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }, { sourceId: 'sha256:237af47cff05838f6959b9f2f00a0944b2c50240fd111c59b0097cad9f338979', pages: '19' }]
+
+- id: q-phil-society-uzbek-model-010
+  topic: phil-society-uzbek-model
+  type: fill
+  prompt: 'In which year did Thomas Hobbes put forward the idea of a social contract in his book "Leviathan"? (a year)'
+  answer: ['1651']
+  explanation: 'Hobbes''s "Leviathan" appeared in 1651; John Locke''s "Two Treatises of Government" followed in 1689.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:237af47cff05838f6959b9f2f00a0944b2c50240fd111c59b0097cad9f338979', pages: '6' }]
+
+- id: q-phil-society-uzbek-model-011
+  topic: phil-society-uzbek-model
+  type: open
+  prompt: 'Name the five principles of the "Uzbek model" of development and explain each one briefly, as the course presents them.'
+  rubric:
+    - 'De-ideologization of the economy: the economic basis first; the economy develops by its own laws without ideological pressure'
+    - 'The state is the main reformer: initiator and consistent guide; a socially oriented market is regulated by the state'
+    - 'The supremacy of law: no one, no body or official, is exempt from obeying the law'
+    - 'A strong social policy: protection of socially vulnerable groups as the top priority'
+    - 'A gradual transition: mechanisms worked out step by step; no pseudo-revolutionary leaps or "shock therapy"'
+  sampleAnswer: 'The course presents the "Uzbek model" from Islam Karimov''s book on Uzbekistan''s own model of transition to market relations. Its five principles are these. First, de-ideologization of the economy: the economic basis is built first, and the economy develops by its own internal laws without ideological pressure. Second, the state is the main reformer: during the transition it initiates and consistently carries out the transformation, and a modern socially oriented market is regulated by the state. Third, the supremacy of law: no state body, organization or official is exempt from the duty to obey the law. Fourth, a strong social policy: protecting the socially vulnerable is the top priority. Fifth, a gradual transition to the market: laws alone are not enough, real mechanisms must be developed step by step, and because of the economic situation and low living standards "shock therapy" is unacceptable.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }, { sourceId: 'sha256:237af47cff05838f6959b9f2f00a0944b2c50240fd111c59b0097cad9f338979', pages: '10-19' }]

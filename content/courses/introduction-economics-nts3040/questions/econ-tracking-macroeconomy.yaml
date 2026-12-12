@@ -1,0 +1,140 @@
+# Questions: econ-tracking-macroeconomy · source: Week 11-2 slides (sha256:781b27a6…) · AI-assisted, new numbers (not the textbook exercises), need review
+- id: q-econ-tracking-macroeconomy-001
+  topic: econ-tracking-macroeconomy
+  type: single
+  prompt: 'Which of these is counted in this year''s GDP?'
+  options:
+    - { id: a, text: 'A new apartment building completed this year' }
+    - { id: b, text: 'A five-year-old car sold to a new owner' }
+    - { id: c, text: 'Shares of a company bought on the stock exchange' }
+    - { id: d, text: 'Flour bought by a bakery to make bread' }
+  answer: a
+  explanation: 'New construction of structures is included. Used goods, financial assets such as stocks and intermediate goods (flour bought by a bakery) are not.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '13-14, 18' }]
+
+- id: q-econ-tracking-macroeconomy-002
+  topic: econ-tracking-macroeconomy
+  type: fill
+  prompt: 'A farmer grows wheat and sells it to a mill for \$300 (the farmer buys no inputs). The mill sells the flour to a bakery for \$700. The bakery sells bread to consumers for \$1,500. How much do these three firms add to GDP, in dollars? Enter a number without commas (for example 2500).'
+  answer: ['1500']
+  explanation: 'Only the final good counts: \$1,500 of bread. Same by value added: 300 + (700 − 300) + (1,500 − 700) = 300 + 400 + 800 = 1,500. Adding all sales (2,500) would count the wheat and flour twice.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '14-16' }]
+
+- id: q-econ-tracking-macroeconomy-003
+  topic: econ-tracking-macroeconomy
+  type: fill
+  prompt: 'In the same chain (wheat \$300 → flour \$700 → bread \$1,500), what is the value added by the mill, in dollars? Enter a number.'
+  answer: ['400']
+  explanation: 'Value added = value of sales − cost of intermediate goods = 700 − 300 = 400.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '15-16' }]
+
+- id: q-econ-tracking-macroeconomy-004
+  topic: econ-tracking-macroeconomy
+  type: fill
+  prompt: 'An economy has consumer spending C = 600, investment spending I = 150, government purchases G = 200, exports X = 120 and imports M = 170 (billions). What is GDP, in billions? Enter a number.'
+  answer: ['900']
+  explanation: 'GDP = C + I + G + X − M = 600 + 150 + 200 + 120 − 170 = 900. Imports are subtracted because they are produced abroad.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '14-15' }]
+
+- id: q-econ-tracking-macroeconomy-005
+  topic: econ-tracking-macroeconomy
+  type: fill
+  prompt: 'An economy makes pens and books. Year 1: pens cost \$2 and 100 are made; books cost \$10 and 20 are made. Year 2: pens cost \$3 and 120 are made; books cost \$12 and 25 are made. What is real GDP in year 2 at year-1 prices, in dollars? Enter a number.'
+  answer: ['490']
+  explanation: 'Real GDP uses base-year prices with this year''s quantities: 2 × 120 + 10 × 25 = 240 + 250 = 490. (Nominal GDP in year 2 is 3 × 120 + 12 × 25 = 660.)'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '21-22' }]
+
+- id: q-econ-tracking-macroeconomy-006
+  topic: econ-tracking-macroeconomy
+  type: fill
+  prompt: 'In the pens-and-books economy, year-2 nominal GDP is \$660 and year-2 real GDP at year-1 prices is \$490. What is the year-2 GDP deflator (base year 1)? Give the answer to two decimal places.'
+  answer: ['134.69']
+  tolerance: 0.01
+  explanation: 'GDP deflator = nominal GDP / real GDP × 100 = 660 / 490 × 100 ≈ 134.69. Prices rose about 35% from year 1 to year 2.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '24, 33' }]
+
+- id: q-econ-tracking-macroeconomy-007
+  topic: econ-tracking-macroeconomy
+  type: single
+  prompt: 'A country''s nominal GDP grows by 30% a year for ten years, while its real GDP grows by about 2% a year. What best explains the difference?'
+  options:
+    - { id: a, text: 'Very high inflation: most of the nominal growth is rising prices' }
+    - { id: b, text: 'An economic miracle: output grew 30% a year' }
+    - { id: c, text: 'Imports grew faster than exports' }
+    - { id: d, text: 'The population grew by 28% a year' }
+  answer: a
+  explanation: 'Nominal GDP rises with both quantities and prices; real GDP removes price changes. This is the slides'' Venezuela case: fast nominal growth, slow real growth, high inflation.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '21, 26-27' }]
+
+- id: q-econ-tracking-macroeconomy-008
+  topic: econ-tracking-macroeconomy
+  type: fill
+  prompt: 'A market basket cost \$250 in the base year and costs \$270 this year. What is this year''s price index? Enter a number.'
+  answer: ['108']
+  explanation: 'Price index = current cost / base-year cost × 100 = 270 / 250 × 100 = 108. In the base year the index is 100.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '28' }]
+
+- id: q-econ-tracking-macroeconomy-009
+  topic: econ-tracking-macroeconomy
+  type: fill
+  prompt: 'The CPI was 120 last year and is 126 this year. What is the inflation rate, in percent? Enter a number without the % sign.'
+  answer: ['5']
+  explanation: 'Inflation rate = (126 − 120) / 120 × 100 = 5%. Note that it is not 126 − 120 = 6: the change is divided by last year''s index.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '29' }]
+
+- id: q-econ-tracking-macroeconomy-010
+  topic: econ-tracking-macroeconomy
+  type: multi
+  prompt: 'Why do many economists believe the CPI overstates the actual rate of inflation?'
+  options:
+    - { id: a, text: 'It prices a fixed basket, but consumers switch toward goods that became relatively cheaper' }
+    - { id: b, text: 'Innovation widens consumer choice, which makes a given amount of money worth more' }
+    - { id: c, text: 'It includes the intermediate goods that firms buy' }
+    - { id: d, text: 'It is calculated as nominal GDP divided by real GDP' }
+  answer: [a, b]
+  explanation: 'The slides give two reasons: substitution away from goods that became expensive, and innovation. Goods bought by firms are the PPI; nominal / real GDP is the GDP deflator.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '31, 33' }]
+
+- id: q-econ-tracking-macroeconomy-011
+  topic: econ-tracking-macroeconomy
+  type: open
+  prompt: 'Name the three ways to calculate GDP and explain why they give the same number. Why are intermediate goods left out?'
+  rubric:
+    - 'Names the three ways: sum of value added of all producers; spending on domestically produced final goods and services (C + I + G + X − M); total income paid to factors of production'
+    - 'Explains that every dollar spent on a final good becomes value added somewhere in the chain, and that value added is paid out as wages, interest, rent and profit'
+    - 'Explains that counting intermediate goods would count the same value twice (double counting)'
+  sampleAnswer: 'GDP can be found by (1) adding up the value added of all producers (sales minus the cost of intermediate goods), (2) adding up all spending on domestically produced final goods and services, GDP = C + I + G + X − M, or (3) adding up all income paid to the factors of production: wages, interest, rent and profit. They agree because the price of a final good is the sum of the value added at each stage of production, and each firm''s value added is exactly what it pays to its factors (profit is what is left over). Intermediate goods are left out because their value is already included in the price of the final good; counting them as well would count it twice.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '14-16, 37' }]

@@ -1,0 +1,182 @@
+# Questions: phil-globalization · sources: Theme 13 notes and slides · AI-assisted, need review
+- id: q-phil-globalization-001
+  topic: phil-globalization
+  type: single
+  prompt: 'How does the course define globalization?'
+  options:
+    - { id: a, text: 'Economic and social processes that bring cultures and civilizations closer and speed up their contacts, driven by new technologies, communications and the internationalization of corporations' }
+    - { id: b, text: 'The stage of social development that follows barbarism' }
+    - { id: c, text: 'The process of destruction of complex human societies' }
+    - { id: d, text: 'A step-by-step transition to the market economy' }
+  answer: a
+  explanation: 'Globalization brings cultures and civilizations closer, driven by new technologies and communications and the internationalization of companies. Option b is one definition of civilization; option c is social collapse; option d is the fifth principle of the Uzbek model.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]
+
+- id: q-phil-globalization-002
+  topic: phil-globalization
+  type: fill
+  prompt: 'In which year was "globalization" first used as a noun, in the publication "Towards New Education"? (a year)'
+  answer: ['1930']
+  explanation: 'The noun first appeared in 1930 in "Towards New Education", for a holistic view of human experience in education.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]
+
+- id: q-phil-globalization-003
+  topic: phil-globalization
+  type: single
+  prompt: 'Which company does the course call the first genuine multinational company in the world (17th century)?'
+  options:
+    - { id: a, text: 'The Dutch East India Company' }
+    - { id: b, text: 'The World Trade Organization' }
+    - { id: c, text: 'The Tashkent Stock Exchange' }
+    - { id: d, text: 'The Royal Society of London' }
+  answer: a
+  explanation: 'By the 17th century the Dutch East India Company, with economic ties to many Asian countries, had become the first genuine multinational company.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]
+
+- id: q-phil-globalization-004
+  topic: phil-globalization
+  type: single
+  prompt: 'In 1995, 75 member states of GATT (founded in 1947) created which organization?'
+  options:
+    - { id: a, text: 'The World Trade Organization (WTO)' }
+    - { id: b, text: 'The European Union' }
+    - { id: c, text: 'The Commonwealth of Independent States' }
+    - { id: d, text: 'The North American Free Trade Zone' }
+  answer: a
+  explanation: 'GATT began removing trade barriers in 1947; in 1995, 75 of its members founded the WTO. The EU became a single economic space after Maastricht (1992); the North American zone dates from 1994.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }, { sourceId: 'sha256:e3a1ea74b2c9ea08669db595d2948061e87bab844fcd7f566f036859477e8114', pages: '6' }]
+
+- id: q-phil-globalization-005
+  topic: phil-globalization
+  type: multi
+  prompt: 'Which of these does the course list among the sources of globalization?'
+  options:
+    - { id: a, text: 'Scientific and technological development, especially the Internet' }
+    - { id: b, text: 'Freer world trade' }
+    - { id: c, text: 'Transnationalization' }
+    - { id: d, text: 'Regional conflicts' }
+    - { id: e, text: 'Deindustrialization of the economy' }
+  answer: [a, b, c]
+  explanation: 'The five sources are technology (the Internet), freer world trade, transnationalization, the transition to market relations and the merging of cultural traditions. Regional conflicts are a threat to security; deindustrialization is a disadvantage.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]
+
+- id: q-phil-globalization-006
+  topic: phil-globalization
+  type: single
+  prompt: 'Which of these does the course list as a DISADVANTAGE of globalization?'
+  options:
+    - { id: a, text: 'A large gap between qualified and unskilled employees' }
+    - { id: b, text: 'Economies of scale and lower prices' }
+    - { id: c, text: 'International competition that stimulates production' }
+    - { id: d, text: 'Developing countries can catch up in technology' }
+  answer: a
+  explanation: 'Competition widens the gap between skilled and unskilled workers and causes unemployment. Economies of scale, competition and catching up are listed as advantages.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]
+
+- id: q-phil-globalization-007
+  topic: phil-globalization
+  type: multi
+  prompt: 'Which of these are among the factors threatening security in Central Asia named in Islam Karimov''s book "Uzbekistan on the Threshold of the Twenty-First Century"?'
+  options:
+    - { id: a, text: 'Religious extremism and fundamentalism' }
+    - { id: b, text: 'Corruption and crime' }
+    - { id: c, text: 'Localism and tribalism' }
+    - { id: d, text: 'Economies of scale' }
+    - { id: e, text: 'Distance learning' }
+  answer: [a, b, c]
+  explanation: 'The seven factors are regional conflicts, religious extremism and fundamentalism, great-power chauvinism and aggressive nationalism, ethnic conflicts, corruption and crime, localism and tribalism, and environmental issues.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]
+
+- id: q-phil-globalization-008
+  topic: phil-globalization
+  type: single
+  prompt: 'In the emblem of the Strategy of Actions for 2017–2021, what does the gold colour stand for?'
+  options:
+    - { id: a, text: 'Developing and liberalizing the economy' }
+    - { id: b, text: 'The supremacy of law and reform of the judiciary' }
+    - { id: c, text: 'Developing the social sphere' }
+    - { id: d, text: 'Security, religious tolerance and a constructive foreign policy' }
+  answer: a
+  explanation: 'Blue: state and public construction; magenta: the supremacy of law and the judiciary; gold: the economy; red: the social sphere; white: security, tolerance, inter-ethnic harmony and foreign policy.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]
+
+- id: q-phil-globalization-009
+  topic: phil-globalization
+  type: fill
+  prompt: 'How many priority areas does the New Uzbekistan Development Strategy for 2022–2026 contain? (a number)'
+  answer: ['7', 'seven']
+  explanation: 'The decree of 28 January 2022 approved seven priority areas; the earlier Strategy of Actions for 2017–2021 had five.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]
+
+- id: q-phil-globalization-010
+  topic: phil-globalization
+  type: single
+  prompt: 'According to some scholars cited in the course, when do the origins and initial roots of globalization date back to?'
+  options:
+    - { id: a, text: 'The late Middle Ages, with market relations and the rapid growth of European trade' }
+    - { id: b, text: 'The year 1930' }
+    - { id: c, text: 'The founding of the WTO in 1995' }
+    - { id: d, text: 'The collapse of the USSR' }
+  answer: a
+  explanation: 'Some scholars date the roots of globalization to the late Middle Ages, when market relations developed in Western Europe and a "European global economy" began to form. Its features appear even in antiquity.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]
+
+- id: q-phil-globalization-011
+  topic: phil-globalization
+  type: single
+  prompt: 'Which agreements made the European Union a single economic space in 1992?'
+  options:
+    - { id: a, text: 'The Maastricht agreements' }
+    - { id: b, text: 'The General Agreement on Tariffs and Trade' }
+    - { id: c, text: 'The North American Free Trade agreement' }
+    - { id: d, text: 'The agreements founding the CIS' }
+  answer: a
+  explanation: 'After the Maastricht agreements (1992) the EU became a single economic space: no customs duties, free movement of labour and capital and a single currency, the euro.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }, { sourceId: 'sha256:e3a1ea74b2c9ea08669db595d2948061e87bab844fcd7f566f036859477e8114', pages: '7' }]
+
+- id: q-phil-globalization-012
+  topic: phil-globalization
+  type: open
+  prompt: 'What are the main sources of globalization? Give two advantages and two disadvantages of globalization, as the course lists them.'
+  rubric:
+    - 'Sources: technology and the Internet; freer world trade; transnationalization; the transition to market relations; merging cultural traditions (English)'
+    - 'Two advantages, e.g. international competition, economies of scale, benefits of trade, higher productivity, developing countries catching up'
+    - 'Two disadvantages, e.g. uneven distribution of benefits, deindustrialization, a gap between skilled and unskilled workers, ecological damage, a threat to national culture'
+  sampleAnswer: 'The course names five sources of globalization: scientific and technological development, above all the Internet, which erased distance and made instant news and distance learning possible; freer world trade thanks to liberal measures and international organizations; transnationalization, as transnational companies took over the global financial and information market; the transition to market relations in Europe and the former USSR; and the merging of cultural traditions, with homogeneous media and English as the international language. Among its advantages are international competition, which stimulates production, and economies of scale, which smooth the economy and lower prices. Among its disadvantages are the uneven distribution of benefits between countries and industries, and a growing gap between skilled and unskilled workers, which leads to unemployment.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]

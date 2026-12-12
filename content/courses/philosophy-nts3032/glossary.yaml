@@ -1,0 +1,787 @@
+# Глоссарий курса. Один источник для поповеров, страницы «Глоссарий» и карточек.
+# Термин в уроке: [Текст](term:slug). Перевод на ru/uz/en — где полезно (D4).
+# - slug: example-term
+#   term: 'Термин на языке экзамена'
+#   definition: 'Определение из источника, своими словами'
+#   translations: { ru: '', uz: '', en: '' }
+#   origin: ai-assisted # human | ai-assisted
+#   review: { status: draft, reviewer: null, reviewedAt: null }
+#   sources:
+#     - sourceId: 'sha256:<64 hex из sources/manifest.yaml>'
+#       pages: '4'
+
+- slug: philosophy
+  term: 'Philosophy'
+  definition: 'From Greek phileo (love) and sophia (wisdom): "love of wisdom". Studies the most general, essential features and fundamental principles of existence, knowledge, values, reason, mind and language.'
+  translations: { ru: 'философия', uz: 'falsafa' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]
+
+- slug: ontology
+  term: 'Ontology'
+  definition: 'The branch of philosophy that studies existence and being: the fundamental principles of being, its most general entities and categories.'
+  translations: { ru: 'онтология (учение о бытии)', uz: 'ontologiya (borliq haqidagi taʼlimot)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]
+
+- slug: epistemology
+  term: 'Epistemology'
+  definition: 'The branch of philosophy that studies knowledge: its nature, structure, the laws of its formation and development.'
+  translations: { ru: 'эпистемология (теория познания)', uz: 'epistemologiya (bilish nazariyasi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]
+
+- slug: natural-philosophy
+  term: 'Natural philosophy'
+  definition: 'Classical branch of philosophy that studied the physical world; over time it gave birth to astronomy, physics, chemistry, biology and cosmology.'
+  translations: { ru: 'натурфилософия', uz: 'natural falsafa (tabiat falsafasi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]
+
+- slug: moral-philosophy
+  term: 'Moral philosophy (ethics)'
+  definition: 'Classical branch of philosophy that investigated goodness, justice, right and wrong; it split into the social sciences, especially ethics and political philosophy.'
+  translations: { ru: 'моральная философия (этика)', uz: 'axloq falsafasi (etika)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]
+
+- slug: metaphysics
+  term: 'Metaphysical philosophy (metaphysics)'
+  definition: 'Classical branch of philosophy concerned with abstract objects such as existence, logic and causation; it gave birth to the formal sciences: logic, mathematics, philosophy of science.'
+  translations: { ru: 'метафизика', uz: 'metafizika' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]
+
+- slug: monism
+  term: 'Monism'
+  definition: 'From Greek monos ("one, only"): the world has one beginning, a material or a spiritual substance. Accordingly it is materialist (the ideal from the material) or idealist (the material from the spiritual).'
+  translations: { ru: 'монизм', uz: 'monizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]
+
+- slug: dualism
+  term: 'Dualism'
+  definition: 'From Latin dualis ("dual"): two equal principles, matter and consciousness, the physical and the mental. Example: Descartes'' two equal substances, the thinking and the extended.'
+  translations: { ru: 'дуализм', uz: 'dualizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]
+
+- slug: pluralism
+  term: 'Pluralism'
+  definition: 'From Latin pluralis: being has several or many initial bases, as in the ancient thinkers who named earth, water, air, fire and others as the ground of everything.'
+  translations: { ru: 'плюрализм', uz: 'plyuralizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]
+
+- slug: philosophical-method
+  term: 'Philosophical method'
+  definition: 'From Greek methodos ("the path of knowledge"): a system of the most general ways of mastering reality in theory and practice, and of building and justifying philosophical knowledge.'
+  translations: { ru: 'философский метод', uz: 'falsafiy metod' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]
+
+- slug: sensualism
+  term: 'Sensualism'
+  definition: 'From Latin sensus ("feeling"): the senses are the basis of knowledge; all knowledge is derived from the sense organs and sensations, whose role is made absolute.'
+  translations: { ru: 'сенсуализм', uz: 'sensualizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]
+
+- slug: rationalism
+  term: 'Rationalism'
+  definition: 'From Latin ratio ("mind"): the mind is the basis of people''s knowing and acting.'
+  translations: { ru: 'рационализм', uz: 'ratsionalizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]
+
+- slug: irrationalism
+  term: 'Irrationalism'
+  definition: 'A philosophical method that denies, or at least limits, the role of reason in knowing and focuses on non-rational ways of grasping being.'
+  translations: { ru: 'иррационализм', uz: 'irratsionalizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]
+
+- slug: mythology
+  term: 'Mythology'
+  definition: 'The first form of social consciousness: it explains the world and its phenomena by the actions of gods and heroes, and first poses questions such as how the world arose and what existence and death are. Philosophy grew out of it.'
+  translations: { ru: 'мифология', uz: 'mifologiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '3' }]
+
+- slug: vedas
+  term: 'Vedas'
+  definition: 'Sacred texts of ancient India (c. 1500 BC), regarded by Hindus as the words of Brahma; they hold history, economy, religion, philosophy and morality in four collections (samhitas): Rigveda, Samaveda, Yajurveda, Atharvaveda.'
+  translations: { ru: 'Веды', uz: 'Vedalar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '7' }]
+
+- slug: upanishads
+  term: 'Upanishads'
+  definition: 'The philosophical part of the Vedas ("mysterious knowledge"), texts by different authors at different times on the universe around a person, human nature, the essence of life and mind, and moral standards.'
+  translations: { ru: 'Упанишады', uz: 'Upanishadlar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '8' }]
+
+- slug: astika-nastika
+  term: 'Astika and nastika'
+  definition: 'The two groups of ancient Indian schools. Astika (Vedanta, Yoga, Vaisheshika, Mimamsa) accept the holiness of the Vedas; nastika (Charvaka-Lokayata, Buddhism, Jainism) do not.'
+  translations: { ru: 'астика и настика', uz: 'astika va nastika' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '9' }]
+
+- slug: confucianism
+  term: 'Confucianism'
+  definition: 'Chinese school founded by Confucius (Kong Fuzi): the universe is ruled by heaven, whose will is destiny; the essence of the world order is the concept "Li".'
+  translations: { ru: 'конфуцианство', uz: 'konfutsiylik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '10' }]
+
+- slug: daoism
+  term: 'Daoism'
+  definition: 'Chinese teaching of Lao-Tzu: nature, society and human life obey the law of the Dao; everything moves from one state to another, driven by the struggle of Yin and Yang.'
+  translations: { ru: 'даосизм', uz: 'daosizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '11' }]
+
+- slug: yin-yang
+  term: 'Yin and Yang'
+  definition: 'In Daoism, the opposing forces whose struggle moves the universe (the course writes "In and Yan"); people must stand on the side of good, or the law of the Dao is broken.'
+  translations: { ru: 'инь и ян', uz: 'In va Yan' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '11' }]
+
+- slug: first-principle
+  term: 'First principle of the universe'
+  definition: 'The basic substance the Pre-Socratics looked for: water (Thales), the apeiron (Anaximander), air (Anaximenes), fire (Heraclitus), numbers (Pythagoras).'
+  translations: { ru: 'первоначало мира', uz: 'olamning birinchi asosi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '12-14' }]
+
+- slug: apeiron
+  term: 'Apeiron'
+  definition: 'Anaximander''s first principle: the infinite, out of which heat and cold change matter from one state to another.'
+  translations: { ru: 'апейрон', uz: 'apeyron' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '12' }]
+
+- slug: dialectics
+  term: 'Dialectics'
+  definition: 'The doctrine of universal motion, change and development through the struggle and transition of opposites; the course calls Heraclitus the founder of cognitive dialectics.'
+  translations: { ru: 'диалектика', uz: 'dialektika' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '13' }]
+
+- slug: theory-of-ideas
+  term: 'Theory of ideas'
+  definition: 'Plato''s central doctrine, set out in The Republic together with his ideal state, whose basis is the idea of justice.'
+  translations: { ru: 'теория идей', uz: 'gʻoyalar nazariyasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '16' }]
+
+- slug: four-causes
+  term: 'Four causes'
+  definition: 'Aristotle: things and phenomena have a material cause, a form (shape) cause, a creative cause (the source of movement) and a purpose cause.'
+  translations: { ru: 'четыре причины', uz: 'toʻrt sabab' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '17' }]
+
+- slug: atomism
+  term: 'Atomism'
+  definition: 'The doctrine, first introduced by Democritus and developed by Epicurus, that the universe is material: eternal, infinite atoms, body and emptiness.'
+  translations: { ru: 'атомизм', uz: 'atomizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade', pages: '18' }]
+
+- slug: five-pillars
+  term: 'Five pillars of Islam (arkan al-Islam)'
+  definition: 'The five religious acts obligatory for all believers: the creed (shahadah), daily prayers (salat), almsgiving (zakat), fasting during Ramadan and the pilgrimage to Mecca (hajj).'
+  translations: { ru: 'пять столпов ислама', uz: 'islomning besh rukni' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: sunni-shia
+  term: 'Sunnis and Shia'
+  definition: 'The two largest branches of Islam: Sunnis (about 90 %) hold that the caliph is elected; Shia (about 10 %) hold that he should be an imam chosen by God from the Prophet''s family (Ahl al-Bayt). Election vs bloodline.'
+  translations: { ru: 'сунниты и шииты', uz: 'sunniylar va shialar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: islamic-golden-age
+  term: 'Islamic Golden Age'
+  definition: 'The era from the 8th to the 13th century when the economy and culture flourished in the Islamic world; traditionally said to begin under Harun al-Rashid. It influenced modern science and the European Renaissance.'
+  translations: { ru: 'исламский золотой век', uz: 'islom oltin davri' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: house-of-wisdom
+  term: 'House of Wisdom (Baghdad)'
+  definition: 'Institution founded in Baghdad by the Abbasid caliph Harun al-Rashid, where scholars of many cultures translated the world''s classical works into Arabic.'
+  translations: { ru: 'Дом мудрости (Багдад)', uz: 'Bayt ul-hikma (Bagʻdod)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: sufism
+  term: 'Sufism (tasawwuf)'
+  definition: 'Islamic mysticism; its followers (Sufis) form orders (turuq). Three main orders were founded by Central Asian scholars: Yassawiya, Kubrawiyya and Naqshbandiya.'
+  translations: { ru: 'суфизм (тасаввуф)', uz: 'tasavvuf (soʻfiylik)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: dhikr
+  term: 'Dhikr'
+  definition: 'The Sufi practice of the remembrance of God: vocal in the Yassawiya, repeated orally and mentally in the Naqshbandiya.'
+  translations: { ru: 'зикр', uz: 'zikr' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: yassawiya
+  term: 'Yassawiya'
+  definition: 'Sufi order founded by Khoja Ahmad Yassawi (born in Sayram, 1093–1166): tawhid, strict dependence on the Sunnah and Sharia, knowledge, generosity, struggle against the nafs, halal labour; vocal dhikr.'
+  translations: { ru: 'ясавия', uz: 'yassaviya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: kubrawiyya
+  term: 'Kubrawiyya'
+  definition: 'Sufi order founded by Najmiddin Kubra (1145–1221, born in Khiva), whose works analyse visionary experience; its way: turn to God by one''s will, abstain from pleasures, seek God''s satisfaction, love the truth.'
+  translations: { ru: 'кубравия', uz: 'kubraviya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: naqshbandiya
+  term: 'Naqshbandiya'
+  definition: 'Sufi order founded by Bahauddin Naqshband (1318–1389, born near Bukhara); slogan "Dil ba yoru dast ba kor" (heart with God, hands at work); dhikr repeated orally and mentally.'
+  translations: { ru: 'накшбандия', uz: 'naqshbandiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: kalam
+  term: 'Kalam (ilm al-kalam)'
+  definition: 'A discipline of Muslim scholasticism that grew out of 8th–11th-century debates on the nature and attributes of God and His relation to man and the universe; begun by the Mutazilites.'
+  translations: { ru: 'калам', uz: 'kalom (ilm al-kalom)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: mutazilites
+  term: 'Mutazilites'
+  definition: 'The school that began kalam by taking a principled rational position on theological questions (rationalistic kalam).'
+  translations: { ru: 'мутазилиты', uz: 'muʼtaziliylar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: asharism
+  term: 'Asharism'
+  definition: 'School of Islamic thought (10th–11th centuries) that founded orthodox kalam, as opposed to the rationalistic kalam of the Mutazilites; it disagreed with them on God''s attributes, free will, the criteria of good and evil and more.'
+  translations: { ru: 'ашаризм', uz: 'ashʼariya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: wajib-mumkin
+  term: 'Wujud wajib and wujud mumkin'
+  definition: 'Farabi''s (and Ibn Sina''s) two kinds of being: wujud wajib, necessary being (God, the first cause, needing no cause), and wujud mumkin, possible being (all material and spiritual beings), which exists due to it.'
+  translations: { ru: 'вуджуд ваджиб и вуджуд мумкин (необходимое и возможное бытие)', uz: 'vujudi vojib va vujudi mumkin' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: forms-of-motion
+  term: 'Three forms of motion (Ibn Sina)'
+  definition: 'Accidental motion (a body moves along inside another body without changing its own place), forced motion (the cause lies outside the body), natural motion (the body''s own movement: fire rising, a stone falling).'
+  translations: { ru: 'три формы движения (Ибн Сина)', uz: 'harakatning uch shakli (Ibn Sino)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- slug: stages-of-cognition
+  term: 'Three stages of cognition (Taftazani)'
+  definition: 'Taftazani: (1) the sense organs interact with objects; (2) the human spirit accepts these factors; (3) mental (logical) knowledge, which stands higher than emotional knowledge.'
+  translations: { ru: 'три ступени познания (Тафтазани)', uz: 'bilishning uch bosqichi (Taftazoniy)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- slug: syllogism
+  term: 'Syllogism'
+  definition: 'A conclusion in which the particular is derived from the general; for Jurjani the basic means of creating theoretical knowledge.'
+  translations: { ru: 'силлогизм', uz: 'sillogizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- slug: induction
+  term: 'Induction'
+  definition: 'Reasoning from the particular to the general; Jurjani warns that inductive knowledge is not always true because human experience is not always perfect.'
+  translations: { ru: 'индукция', uz: 'induksiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- slug: analogy
+  term: 'Analogy'
+  definition: 'A conclusion drawn from the similarity of objects, knowing by comparison; the third of Jurjani''s types of conclusion.'
+  translations: { ru: 'аналогия', uz: 'analogiya (qiyos)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- slug: ulugbek-observatory
+  term: 'Ulugbek''s observatory (Samarkand)'
+  definition: 'The observatory Ulugbek built in Samarkand from 1424 to 1429; the centre of his school of astronomy.'
+  translations: { ru: 'обсерватория Улугбека (Самарканд)', uz: 'Ulugʻbek rasadxonasi (Samarqand)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- slug: zij-kuragani
+  term: 'Zij-i Jadid-i Kuragani'
+  definition: 'Ulugbek''s most important work: two chapters, a preface, and the location and condition of 1118 stars.'
+  translations: { ru: '«Зидж-и джадид-и Гурагани»', uz: '«Ziji jadidi Koʻragoniy»' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- slug: khamsa
+  term: 'Khamsa (Navoi)'
+  definition: 'Navoi''s five epics: Hayrat ul-abrar, Farhad and Shirin, Layli and Majnun, Sab''ai Sayyar, Saddi Iskandari.'
+  translations: { ru: '«Хамса» (Навои)', uz: '«Xamsa» (Navoiy)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- slug: muhokamat-al-lughatayn
+  term: 'Muhakamat al-lughatayn (The Trial of the Two Languages)'
+  definition: 'Navoi''s work defending the view that the Chagatai language is superior to Persian for literary purposes, in richness and precision.'
+  translations: { ru: '«Мухакамат аль-лугатайн» («Суд двух языков»)', uz: '«Muhokamat ul-lugʻatayn»' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- slug: haft-awrang
+  term: 'Haft Awrang (Jami)'
+  definition: 'Jami''s greatest work ("Seven Thrones"), a set of epics including Tuhfat al-Ahrar, Yusuf and Zulaykha, Layli and Majnun, Salaman and Absal and Khiradnama-i Iskandari.'
+  translations: { ru: '«Хафт авранг» (Джами)', uz: '«Haft avrang» (Jomiy)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2', pages: '1' }]
+
+- slug: inquisition
+  term: 'Inquisition'
+  definition: 'An institution of the Roman Catholic Church for finding and punishing heretics and other enemies of the Church; created in the early 13th century to fight heresy in France.'
+  translations: { ru: 'инквизиция', uz: 'inkvizitsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- slug: gnosticism
+  term: 'Gnosticism'
+  definition: 'A dualist religious doctrine of the 1st–5th centuries (Greek gnostikos, "the knower"): the Supreme Spirit is light and good, matter is evil, so God cannot create the material world. Condemned by the Church as heresy.'
+  translations: { ru: 'гностицизм', uz: 'gnostitsizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- slug: manichaeism
+  term: 'Manichaeism'
+  definition: 'A religion linked to Gnosticism that arose in the 3rd century between Mesopotamia and Persia under the Sassanids; its founder Mani saw himself as the messenger of a universal religion uniting Zoroastrianism, Christianity and Buddhism.'
+  translations: { ru: 'манихейство', uz: 'moniylik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- slug: apologetics
+  term: 'Apologetics'
+  definition: 'The work of early Christian writers (1st–3rd centuries; Greek apologeomai, "to protect") who defended Christianity against pagan rulers and scholars, by denying the charges and confirming its purity. Representative: Justin Martyr.'
+  translations: { ru: 'апологетика', uz: 'apologetika' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- slug: patristics
+  term: 'Patristics'
+  definition: 'The thought of the Church Fathers (2nd–8th centuries; Greek pater, "father"), who set out the principles of Christian theology and philosophy and shaped dogma and the canon of the Bible.'
+  translations: { ru: 'патристика', uz: 'patristika' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- slug: scholasticism
+  term: 'Scholasticism'
+  definition: 'Medieval Western European philosophy that combines dogmatic theological premises with a rationalist method and formal logic; its forerunners were Islamic and Jewish kalam. Its greatest figure was Thomas Aquinas.'
+  translations: { ru: 'схоластика', uz: 'sxolastika' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- slug: summa-theologiae
+  term: 'Summa Theologiae (Aquinas)'
+  definition: 'Thomas Aquinas''s major work, a systematic explanation of theology in 3,000 articles covering 600 issues; part one on the existence of God, part two on "moving towards God".'
+  translations: { ru: '«Сумма теологии» (Фома Аквинский)', uz: '«Ilohiyot yigʻindisi» (Foma Akvinskiy)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- slug: indulgence
+  term: 'Indulgence'
+  definition: 'In the Catholic Church, the full or partial remission of sins (Latin indulgentia, "mercy") and the certificate of it; the wide trade in indulgences in the 12th–13th centuries enriched the clergy.'
+  translations: { ru: 'индульгенция', uz: 'indulgensiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07', pages: '1' }]
+
+- slug: renaissance
+  term: 'Renaissance'
+  definition: 'The era of cultural and ideological development in Western and Central Europe (14th–16th centuries in Italy, 15th–16th elsewhere): secular, humanist, a "rebirth" of the ancient heritage; the bridge from the Middle Ages to the Modern era.'
+  translations: { ru: 'Возрождение (Ренессанс)', uz: 'Uygʻonish davri (Renessans)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }]
+
+- slug: anthropocentrism
+  term: 'Anthropocentrism'
+  definition: 'A way of thinking that puts the human being at the centre; the course uses it for Renaissance philosophy, expressed by Protagoras''s "Man is the measure of all things".'
+  translations: { ru: 'антропоцентризм', uz: 'antropotsentrizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }]
+
+- slug: heliocentrism
+  term: 'Heliocentrism'
+  definition: 'The theory that the Sun is the centre of the universe, developed by Copernicus in place of Ptolemy''s geocentric system, which put the Earth at the centre.'
+  translations: { ru: 'гелиоцентризм', uz: 'geliotsentrizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }]
+
+- slug: empiricism
+  term: 'Empiricism'
+  definition: 'The view that our knowledge of the world comes from experience, not from reason; it characterized British philosophy in the 17th and 18th centuries (Francis Bacon, John Locke).'
+  translations: { ru: 'эмпиризм', uz: 'empirizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }]
+
+- slug: neo-thomism
+  term: 'Neo-Thomism'
+  definition: 'Neo-Scholasticism, the largest religious and philosophical tradition of the Modern and Contemporary periods, which renews the teaching of Thomas Aquinas: science and faith are in harmony, and philosophy serves religion.'
+  translations: { ru: 'неотомизм', uz: 'neotomizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }]
+
+- slug: hermeneutics
+  term: 'Hermeneutics'
+  definition: 'From the Greek for "the art of interpretation": the theory of interpreting and understanding texts and a 20th-century philosophical tradition that seeks the meaning of life in dialogue between people. Augustine wrote its first general work.'
+  translations: { ru: 'герменевтика', uz: 'germenevtika' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }]
+
+- slug: being
+  term: 'Being'
+  definition: 'One of the main categories of philosophy, the problem of existence in its most general form. In the narrow sense, the objective world that exists independently of consciousness (matter); in the wide sense, everything that exists, including consciousness, ideas, feelings and fantasies.'
+  translations: { ru: 'бытие', uz: 'borliq' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }]
+
+- slug: non-being
+  term: 'Non-being'
+  definition: 'The opposite of being: if being is all that exists, non-being is all that does not. Parmenides denied that it exists; Heraclitus held that being and non-being pass into each other.'
+  translations: { ru: 'небытие', uz: 'yoʻqlik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }]
+
+- slug: eleatic-school
+  term: 'Eleatic school'
+  definition: 'A Pre-Socratic school named after the town of Elea and founded by Parmenides; it taught that only being exists, that it is motionless, ungenerated and indestructible, and questioned the possibility of motion.'
+  translations: { ru: 'элейская школа', uz: 'Elei maktabi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }]
+
+- slug: social-being
+  term: 'Social (public) being'
+  definition: 'A concept introduced by Marx and Engels in the 1840s–1850s: the inner foundation of the existence and development of society, not identical with its natural basis.'
+  translations: { ru: 'общественное бытие', uz: 'ijtimoiy borliq' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }]
+
+- slug: second-nature
+  term: 'Second nature'
+  definition: 'Being produced by human labour, that is, culture, as opposed to eternal nature, which existed before and without humans; it takes the forms of human, spiritual and social existence.'
+  translations: { ru: '«вторая природа»', uz: '«ikkinchi tabiat»' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722', pages: '1' }]
+
+- slug: philosophical-law
+  term: 'Law (in philosophy)'
+  definition: 'A relatively stable, recurring relation between things and events that does not show what is changeable; it forms when repetitions keep their essence (spring always follows winter). Discovering laws is the main task of science.'
+  translations: { ru: 'закон (в философии)', uz: 'qonun (falsafada)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }]
+
+- slug: category
+  term: 'Category'
+  definition: 'From the Greek for "accusation, utterance, attribute": an extremely general concept expressing the most essential relations of reality. Aristotle first used the term and named ten categories; Kant grouped them in four, Hegel in three.'
+  translations: { ru: 'категория', uz: 'kategoriya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }]
+
+- slug: metaphysical-method
+  term: 'Metaphysical method'
+  definition: 'A method that studies objects separated and isolated, in a static environment, without a comprehensive system approach and denying their connections and development; the opposite of the dialectical method. The word "metaphysics" ("after physics") is credited to Andronicus of Rhodes.'
+  translations: { ru: 'метафизический метод', uz: 'metafizik metod' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }]
+
+- slug: sophism
+  term: 'Sophism'
+  definition: 'From the Greek for "the ability to debate cunningly": (1) the tradition of the ancient Greek Sophists, teachers of oratory and debate; (2) reasoning that deliberately breaks the laws of formal logic with false arguments presented as correct.'
+  translations: { ru: 'софистика (софизм)', uz: 'sofistika (sofizm)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467', pages: '1' }]
+
+- slug: gnosiology
+  term: 'Gnosiology (gnoseology)'
+  definition: 'From the Greek gnosis, "knowledge", and logos: the philosophical discipline of the research, criticism and theories of cognition in general; the term was first used by Alexander Baumgarten. Often a synonym for epistemology.'
+  translations: { ru: 'гносеология', uz: 'gnoseologiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }]
+
+- slug: gnoseological-optimism
+  term: 'Gnoseological optimism'
+  definition: 'The view that the world is cognized and knowledge has no boundary: only time and means are needed.'
+  translations: { ru: 'гносеологический оптимизм', uz: 'gnoseologik optimizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }]
+
+- slug: agnosticism
+  term: 'Agnosticism'
+  definition: 'The view that the world is unknowable in principle: a person does not know the world but builds a virtual world on the basis of sensory perception.'
+  translations: { ru: 'агностицизм', uz: 'agnostitsizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }]
+
+- slug: skepticism
+  term: 'Skepticism'
+  definition: 'The view that we know the phenomenal (sensible) world, while our ability to know the real world is problematic.'
+  translations: { ru: 'скептицизм', uz: 'skeptitsizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }]
+
+- slug: rational-cognition
+  term: 'Rational cognition'
+  definition: 'The level of abstractions expressed in hypotheses, theories, laws and cause-and-effect relations; its forms are concept (idea), judgment and reasoning.'
+  translations: { ru: 'рациональное познание', uz: 'ratsional bilish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }]
+
+- slug: supersensible-knowledge
+  term: 'Supersensible knowledge'
+  definition: 'Intellectual intuition, metaphysics, direct knowledge drawn by the subject from its own depth; common in the mystical currents of traditional religions.'
+  translations: { ru: 'сверхчувственное знание', uz: 'hissiyotdan tashqari bilim' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d', pages: '1' }]
+
+- slug: tasawwur-tasdiq
+  term: 'Tasawwur and tasdiq (Ibn Sina)'
+  definition: 'The starting point of Ibn Sina''s logic: all knowledge is either forming concepts by means of definitions (tasawwur) or acknowledging the truth of a categorical statement by means of syllogisms (tasdiq).'
+  translations: { ru: 'тасаввур и тасдик (Ибн Сина)', uz: 'tasavvur va tasdiq (Ibn Sino)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0', pages: '13' }]
+
+- slug: society
+  term: 'Society'
+  definition: 'A form of association of people with common interests, values and goals; social philosophy treats it as a specific social system ("social organism") whose basis some see in spiritual principles and others in material conditions.'
+  translations: { ru: 'общество', uz: 'jamiyat' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }]
+
+- slug: social-contract
+  term: 'Social contract'
+  definition: 'The idea, put forward by Hobbes and Rousseau in the 17th–18th centuries against the theological view of society, that society rests on a treaty between people, each with sovereign rights to control their own actions.'
+  translations: { ru: 'общественный договор', uz: 'ijtimoiy shartnoma' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }]
+
+- slug: civil-society
+  term: 'Civil society (Hegel)'
+  definition: 'In Hegel''s view of society as a complex system of relations, a society where everyone depends on everyone.'
+  translations: { ru: 'гражданское общество (Гегель)', uz: 'fuqarolik jamiyati (Hegel)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }]
+
+- slug: social-structure
+  term: 'Social structure'
+  definition: 'The main elements of society: classes; people of the city and the village; physical and mental workers; estates; socio-demographic groups (youth, women, men, the older generation); national communities (nations, ethnic groups).'
+  translations: { ru: 'социальная структура', uz: 'ijtimoiy tuzilma' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }]
+
+- slug: uzbek-model
+  term: '"Uzbek model" of development'
+  definition: 'As the course presents it from Islam Karimov''s book, a model of transition to market relations based on five principles: de-ideologization of the economy, the state as the main reformer, the supremacy of law, a strong social policy and a step-by-step transition to the market.'
+  translations: { ru: '«узбекская модель» развития', uz: 'rivojlanishning «Oʻzbek modeli»' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }]
+
+- slug: shock-therapy
+  term: '"Shock therapy"'
+  definition: 'A path of abrupt transition to the market economy; the course calls it unacceptable for Uzbekistan because of the actual economic situation and the low living standards of most of the population.'
+  translations: { ru: '«шоковая терапия»', uz: '«shok terapiyasi»' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30', pages: '1' }]
+
+- slug: spirituality
+  term: 'Spirituality'
+  definition: 'The totality of manifestations of the spirit in the world and in man; often the unifying principles of society: moral values and traditions concentrated in religious teachings and practices and in art. "Spirit" comes from Latin spiritus (soul, vigour, breath).'
+  translations: { ru: 'духовность', uz: 'maʼnaviyat' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0', pages: '1' }]
+
+- slug: shahidlar-xotirasi
+  term: 'Shahidlar xotirasi (Memory of Martyrs)'
+  definition: 'A memorial complex erected in Tashkent on 12 May 2000 to commemorate the victims of repression; the Museum of the Memory of Victims of Repression opened there on 27 August 2002.'
+  translations: { ru: '«Шахидлар хотираси» («Память шахидов»)', uz: '«Shahidlar xotirasi»' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0', pages: '1' }]
+
+- slug: navruz
+  term: 'Navruz'
+  definition: 'A national holiday that, according to the course, was forbidden under Soviet rule; in 1990 the government of Uzbekistan declared 21 March its date.'
+  translations: { ru: 'Навруз', uz: 'Navroʻz' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0', pages: '1' }]
+
+- slug: philosophy-of-culture
+  term: 'Philosophy of culture'
+  definition: 'A branch of philosophy that studies the essence, nature and meaning of culture; the term (Kulturphilosophie) was introduced by the German romanticist Adam Müller in the early 19th century. It differs from the philosophy of history and the sociology of culture.'
+  translations: { ru: 'философия культуры', uz: 'madaniyat falsafasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }]
+
+- slug: culture
+  term: 'Culture'
+  definition: 'The social behaviour and norms that arise and develop in human societies (Latin cultura, "tilling the land"); its components are life values, norms of behaviour and artifacts. It is acquired by learning, not inherited genetically.'
+  translations: { ru: 'культура', uz: 'madaniyat' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }]
+
+- slug: civilization
+  term: 'Civilization'
+  definition: 'From Latin civilis: a long-existing, self-sufficient community of countries and peoples whose distinctiveness has socio-cultural causes; for Adam Ferguson, the stage after savagery and barbarity, with social strata, cities and writing.'
+  translations: { ru: 'цивилизация', uz: 'sivilizatsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }]
+
+- slug: social-collapse
+  term: 'Social collapse'
+  definition: 'The destruction of complex human societies, by sudden failure or by long gradual decline; civilizations usually ended by absorption into an expanding civilization or by collapse into a simpler form.'
+  translations: { ru: 'социальный коллапс', uz: 'ijtimoiy halokat (kollaps)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }]
+
+- slug: muqaddima
+  term: 'Muqaddima (Ibn Khaldun)'
+  definition: 'The work in which the medieval Muslim philosopher Ibn Khaldun analyses the growth and decline of Islamic civilization; he held that invasions by nomadic peoples limited its development and led to social collapse.'
+  translations: { ru: '«Мукаддима» (Ибн Халдун)', uz: '«Muqaddima» (Ibn Xaldun)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa', pages: '1' }]
+
+- slug: globalization
+  term: 'Globalization'
+  definition: 'Economic and social processes that bring different cultures and civilizations closer and speed up their contacts, driven by new technologies and communications and by the internationalization of corporations; the noun was first used in 1930.'
+  translations: { ru: 'глобализация', uz: 'globallashuv' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]
+
+- slug: transnationalization
+  term: 'Transnationalization'
+  definition: 'A source of globalization: easy exchange between countries, as transnational companies take over the global financial and information market and every national economy turns into a global one.'
+  translations: { ru: 'транснационализация', uz: 'transmilliylashuv' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]
+
+- slug: regional-integration
+  term: 'Regional economic integration'
+  definition: 'Large zones in which several countries join their economies, e.g. the European Union (a single economic space after Maastricht, 1992), the North American Free Trade Zone (1994) and the CIS.'
+  translations: { ru: 'региональная экономическая интеграция', uz: 'mintaqaviy iqtisodiy integratsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]
+
+- slug: strategy-of-actions
+  term: 'Strategy of Actions (2017–2021)'
+  definition: 'As the course presents it, Uzbekistan''s strategy for five priority areas of development in 2017–2021, approved by a decree of 7 February; each colour of its emblem (blue, magenta, gold, red, white) stands for one area. It was followed by the New Uzbekistan Development Strategy for 2022–2026 with seven areas.'
+  translations: { ru: 'Стратегия действий (2017–2021)', uz: 'Harakatlar strategiyasi (2017–2021)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb', pages: '1' }]

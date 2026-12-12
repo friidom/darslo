@@ -1,0 +1,120 @@
+# Questions: os-threads · sources: Slide 16 Threads, Slide 17 Thread Examples · AI-assisted, new instances in the instructor's style, need review
+- id: q-os-threads-001
+  topic: os-threads
+  type: single
+  prompt: 'Two threads of one process run the same function. Which of these does each thread have **its own** copy of?'
+  options:
+    - { id: a, text: 'A local variable declared inside the function' }
+    - { id: b, text: 'A global variable' }
+    - { id: c, text: 'An open file descriptor' }
+    - { id: d, text: 'The handler installed for SIGINT' }
+  answer: a
+  explanation: 'Locals live on the stack, and every thread has its own stack ("his notepad"). Globals, the heap, open files, signal handlers, the current directory and the PID are one copy for the whole process.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:23b75f07efbc2ee1fb662bba35e35cd7e48444d16a3f5c8a2e9fb7f1b386cf71', pages: '3, 16' }]
+
+- id: q-os-threads-002
+  topic: os-threads
+  type: single
+  prompt: 'A program protects a global counter with a semaphore created by `sem_init(&s, 0, 1)`. What does the middle argument 0 mean?'
+  options:
+    - { id: a, text: 'The semaphore is shared by the threads of one process, so an ordinary global is enough' }
+    - { id: b, text: 'The semaphore starts at 0, so the first wait sleeps' }
+    - { id: c, text: 'The semaphore is shared between processes and must live in shared memory' }
+    - { id: d, text: 'The semaphore never blocks' }
+  answer: a
+  explanation: 'The middle argument is pshared. 1 = shared between processes (it must live in shared memory, as in weeks 4–7); 0 = shared by the threads of one process. The last argument (1) is the starting value: a semaphore used as the lock.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:23b75f07efbc2ee1fb662bba35e35cd7e48444d16a3f5c8a2e9fb7f1b386cf71', pages: '11' }]
+
+- id: q-os-threads-003
+  topic: os-threads
+  type: multi
+  prompt: |-
+    `x` is a global, initially 0. Two **threads** run, with no lock:
+
+    ```text
+    Cook 1:  x = 3        Cook 2:  print x
+             print x               x = 4
+    ```
+
+    The scheduler may switch cooks between any two lines; each print appears on the screen at once. Which two-line outputs are possible? Select all that apply.
+  options:
+    - { id: a, text: '3 3' }
+    - { id: b, text: '3 4' }
+    - { id: c, text: '0 3' }
+    - { id: d, text: '0 4' }
+    - { id: e, text: '3 0' }
+    - { id: f, text: '4 3' }
+  answer: [a, b, c, d]
+  explanation: 'List the 6 orders that keep each cook''s own order. Cook 2 prints before he writes 4, so the first line is either his 0/3 or cook 1''s 3 — never 4 (f is impossible). If cook 1 prints 3 first, cook 2 then also sees 3 → "3 3", never "3 0" (e). The other orders give 3 3, 3 4 (cook 2 prints 3, writes 4, then cook 1 prints), 0 3 and 0 4. With fork instead of threads cook 2 has his own copy and always prints 0: the outputs would be "3 0" and "0 3".'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:23b75f07efbc2ee1fb662bba35e35cd7e48444d16a3f5c8a2e9fb7f1b386cf71', pages: '12-13' }]
+
+- id: q-os-threads-004
+  topic: os-threads
+  type: single
+  prompt: '`main` starts three cooks with `thread_start`; each cook sleeps 2 seconds and prints "dish done". Then `main` prints "closing time" and returns, **without** calling `thread_join`. What do you see?'
+  options:
+    - { id: a, text: 'Only "closing time": returning from main ends the whole process, cooks included' }
+    - { id: b, text: '"closing time", then the three "dish done" lines two seconds later' }
+    - { id: c, text: 'The three "dish done" lines, then "closing time"' }
+    - { id: d, text: 'The cooks become zombies until someone joins them' }
+  answer: a
+  explanation: 'Returning from main is the same as exit: the owner locks up, whoever is still cooking. Return from a thread function ends only that thread; exit from any thread ends all of them. Join the cooks before main returns.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:23b75f07efbc2ee1fb662bba35e35cd7e48444d16a3f5c8a2e9fb7f1b386cf71', pages: '14' }, { sourceId: 'sha256:25bb9343fcaac4e8380d97c2899d1e275e51d245fa3a25bddff59fcfdb343bad', pages: '8' }]
+
+- id: q-os-threads-005
+  topic: os-threads
+  type: fill
+  prompt: 'Main runs `for i = 0 to 2: start(cook, the address of i)`, then joins the cooks. Each cook sleeps 1 second and returns what its pointer points to. When the cooks look, main''s loop is long finished. What number does each cook return? Enter a number.'
+  answer: ['3']
+  explanation: 'All three cooks hold the address of the same i, and the loop has left it at 3 (the value that ended the loop). This is the notepad trap; the cure is to hand over the value (thread_start keeps a box of its own for every cook) or a malloc box the cook owns.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25bb9343fcaac4e8380d97c2899d1e275e51d245fa3a25bddff59fcfdb343bad', pages: '6' }]
+
+- id: q-os-threads-006
+  topic: os-threads
+  type: fill
+  prompt: 'Four cooks each run `lock(L); orders = orders + 1; sleep 2 seconds; unlock(L)`. About how many seconds does the program take from start to the last unlock? Enter a number.'
+  answer: ['8']
+  tolerance: 0.5
+  explanation: 'The result is correct, but each cook holds the key while he sleeps, so the others queue at the lock: 4 × 2 = 8 seconds instead of 2. Fix: unlock before sleeping — a lock protects data, not time.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25bb9343fcaac4e8380d97c2899d1e275e51d245fa3a25bddff59fcfdb343bad', pages: '7-8' }]
+
+- id: q-os-threads-007
+  topic: os-threads
+  type: open
+  prompt: |-
+    A waiter thread must not continue until the cook has finished the soup:
+
+    ```c
+    int ready = 0;              /* global */
+    void waiter(int k) { while (ready == 0) { } printf("serve\n"); }
+    void cook(int k)   { sleep(3); ready = 1; }
+    ```
+
+    What is wrong with this program, and how do you fix it with the tools of this course?
+  rubric:
+    - 'Names the problem: busy-waiting — the waiter checks in a loop and keeps a whole CPU busy (≈ 3 s of CPU, 100 % in ps -L) instead of sleeping'
+    - 'Fix: a semaphore ready = Semaphore(0) (sem_init(&ready, 0, 0)); the waiter calls wait(ready), the cook calls post(ready) after the soup'
+    - 'Explains that wait sleeps without using the CPU and post wakes the sleeper'
+  sampleAnswer: 'The waiter busy-waits: it asks "is it ready?" in a loop and burns a whole CPU for three seconds to learn nothing. Replace the flag with a semaphore that starts at 0 (sem_init(&ready, 0, 0), 0 because it is shared by threads): the waiter calls sem_wait(&ready) and sleeps; the cook calls sem_post(&ready) when the soup is done, which wakes the waiter. Same output, almost no CPU.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25bb9343fcaac4e8380d97c2899d1e275e51d245fa3a25bddff59fcfdb343bad', pages: '9-10' }]

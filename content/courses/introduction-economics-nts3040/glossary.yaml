@@ -1,0 +1,363 @@
+# Глоссарий курса. Один источник для поповеров, страницы «Глоссарий» и карточек.
+# Термин в уроке: [Текст](term:slug). Перевод на ru/uz/en — где полезно (D4).
+# - slug: example-term
+#   term: 'Термин на языке экзамена'
+#   definition: 'Определение из источника, своими словами'
+#   translations: { ru: '', uz: '', en: '' }
+#   origin: ai-assisted # human | ai-assisted
+#   review: { status: draft, reviewer: null, reviewedAt: null }
+#   sources:
+#     - sourceId: 'sha256:<64 hex из sources/manifest.yaml>'
+#       pages: '4'
+
+- slug: national-accounts
+  term: 'National accounts (NIPA)'
+  definition: 'The national income and product accounts: a set of numbers almost every country calculates to keep track of the flows of money between households, firms, the government and the rest of the world.'
+  translations: { ru: 'национальные счета', uz: 'milliy hisoblar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '8, 36' }]
+
+- slug: gross-domestic-product
+  term: 'Gross domestic product (GDP)'
+  definition: 'The total value of all final goods and services produced in the economy during a given year. It leaves out intermediate goods; it can be found from value added, from spending (C + I + G + X − M) or from factor income.'
+  translations: { ru: 'валовой внутренний продукт (ВВП)', uz: 'yalpi ichki mahsulot (YaIM)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '14-15, 37' }]
+
+- slug: final-goods
+  term: 'Final goods and services'
+  definition: 'Goods and services sold to the final, or end, user. Only these are counted in GDP.'
+  translations: { ru: 'конечные товары и услуги', uz: 'yakuniy tovar va xizmatlar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '13' }]
+
+- slug: intermediate-goods
+  term: 'Intermediate goods and services'
+  definition: 'Goods and services bought from one firm by another firm as inputs for producing final goods and services. They are not counted in GDP, so nothing is counted twice.'
+  translations: { ru: 'промежуточные товары и услуги', uz: 'oraliq tovar va xizmatlar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '13' }]
+
+- slug: value-added
+  term: 'Value added'
+  definition: 'A producer''s value of sales minus the cost of the intermediate goods it bought. The sum of value added over all producers equals GDP.'
+  translations: { ru: 'добавленная стоимость', uz: 'qoʻshilgan qiymat' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '15-16' }]
+
+- slug: disposable-income
+  term: 'Disposable income'
+  definition: 'Total household income (wages, interest, dividends, rent and government transfers) minus taxes; it is spent on consumption or saved.'
+  translations: { ru: 'располагаемый доход', uz: 'tasarrufdagi daromad' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '10' }]
+
+- slug: private-savings
+  term: 'Private savings'
+  definition: 'Disposable income that is not spent on consumption: disposable income minus consumer spending. The financial markets channel it into investment spending and borrowing.'
+  translations: { ru: 'частные сбережения', uz: 'xususiy jamgʻarmalar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '11' }]
+
+- slug: investment-spending
+  term: 'Investment spending (I)'
+  definition: 'Spending on productive physical capital, such as machinery and the construction of structures, and on changes to inventories.'
+  translations: { ru: 'инвестиционные расходы', uz: 'investitsiya xarajatlari' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '13' }]
+
+- slug: inventories
+  term: 'Inventories'
+  definition: 'Stocks of goods and raw materials that firms hold to run their business. Changes to inventories count as investment spending in GDP.'
+  translations: { ru: 'товарно-материальные запасы', uz: 'tovar-moddiy zaxiralar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '13' }]
+
+- slug: aggregate-spending
+  term: 'Aggregate spending'
+  definition: 'The total spending on domestically produced final goods and services: consumer spending + investment spending + government purchases + exports − imports, C + I + G + X − M.'
+  translations: { ru: 'совокупные расходы', uz: 'yalpi xarajatlar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '14' }]
+
+- slug: nominal-gdp
+  term: 'Nominal GDP'
+  definition: 'The value of all final goods and services produced in a year, calculated with the prices of that same year. It grows when output grows and also when prices rise.'
+  translations: { ru: 'номинальный ВВП', uz: 'nominal YaIM' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '21-22' }]
+
+- slug: real-gdp
+  term: 'Real GDP'
+  definition: 'The value of all final goods and services produced in a year, calculated with the prices of a selected base year, so that only changes in quantities show. Growth of output must be measured with real GDP.'
+  translations: { ru: 'реальный ВВП', uz: 'real YaIM' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '21-22, 38' }]
+
+- slug: chained-dollars
+  term: 'Chained dollars'
+  definition: 'A way to measure the change in real GDP using the average of the growth rate computed with an early base year and the one computed with a late base year. U.S. real GDP is reported in chained dollars.'
+  translations: { ru: 'цепные доллары', uz: 'zanjirli dollarlar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '23, 38' }]
+
+- slug: gdp-per-capita
+  term: 'GDP per capita'
+  definition: 'GDP divided by the population: average output per person. A useful measure, but not by itself an appropriate policy goal.'
+  translations: { ru: 'ВВП на душу населения', uz: 'aholi jon boshiga YaIM' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '23' }]
+
+- slug: aggregate-price-level
+  term: 'Aggregate price level'
+  definition: 'A measure of the overall level of prices in the economy, found from the cost of a market basket.'
+  translations: { ru: 'общий уровень цен', uz: 'umumiy narx darajasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '28' }]
+
+- slug: market-basket
+  term: 'Market basket'
+  definition: 'A fixed set of goods and services whose cost is tracked over time to measure the aggregate price level.'
+  translations: { ru: 'потребительская корзина', uz: 'isteʼmol savati' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '28' }]
+
+- slug: price-index
+  term: 'Price index'
+  definition: 'The current cost of a market basket divided by its cost in a base year, times 100. In the base year the index is 100.'
+  translations: { ru: 'индекс цен', uz: 'narx indeksi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '28, 39' }]
+
+- slug: inflation-rate
+  term: 'Inflation rate'
+  definition: 'The yearly percentage change in a price index, usually the CPI: (index this year − index last year) / index last year × 100.'
+  translations: { ru: 'темп инфляции', uz: 'inflyatsiya darajasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '29' }]
+
+- slug: consumer-price-index
+  term: 'Consumer price index (CPI)'
+  definition: 'The price index for the market basket of a typical urban family; the most common measure of the aggregate price level. It is thought to overstate inflation because people switch to cheaper goods and innovation widens choice.'
+  translations: { ru: 'индекс потребительских цен (ИПЦ)', uz: 'isteʼmol narxlari indeksi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '29, 31' }]
+
+- slug: producer-price-index
+  term: 'Producer price index (PPI)'
+  definition: 'A price index like the CPI, but for the goods and services that firms buy.'
+  translations: { ru: 'индекс цен производителей (ИЦП)', uz: 'ishlab chiqaruvchilar narxlari indeksi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '33' }]
+
+- slug: gdp-deflator
+  term: 'GDP deflator'
+  definition: 'A measure of the price level: nominal GDP divided by real GDP, times 100. It equals 100 in the base year.'
+  translations: { ru: 'дефлятор ВВП', uz: 'YaIM deflyatori' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '24, 33' }]
+
+- slug: indexing
+  term: 'Indexing (to the CPI)'
+  definition: 'Tying a payment, such as a pension, to the CPI so that the amount rises or falls when the CPI rises or falls.'
+  translations: { ru: 'индексация', uz: 'indeksatsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:781b27a6606cfdda7577a0091a3d70e5a568520b64dfa597a9f797b4fb16f036', pages: '35' }]
+
+- slug: employment
+  term: 'Employment'
+  definition: 'The number of people currently employed in the economy, full time or part time.'
+  translations: { ru: 'занятость', uz: 'bandlik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '4' }]
+
+- slug: unemployment
+  term: 'Unemployment'
+  definition: 'The number of people who are actively looking for work but are not currently employed.'
+  translations: { ru: 'безработица (число безработных)', uz: 'ishsizlik (ishsizlar soni)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '4' }]
+
+- slug: labor-force
+  term: 'Labor force'
+  definition: 'Employment plus unemployment: everyone who has a job or is actively looking for one.'
+  translations: { ru: 'рабочая сила', uz: 'ishchi kuchi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '4' }]
+
+- slug: labor-force-participation-rate
+  term: 'Labor force participation rate'
+  definition: 'The percentage of the population aged 16 or older that is in the labor force.'
+  translations: { ru: 'уровень участия в рабочей силе', uz: 'ishchi kuchida ishtirok darajasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '5' }]
+
+- slug: unemployment-rate
+  term: 'Unemployment rate'
+  definition: 'The percentage of the labor force that is unemployed: unemployment / (employment + unemployment) × 100.'
+  translations: { ru: 'уровень безработицы', uz: 'ishsizlik darajasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '5' }]
+
+- slug: discouraged-workers
+  term: 'Discouraged workers'
+  definition: 'People who are able to work but have given up looking for a job because of the state of the job market. They are not counted in the labor force, so the unemployment rate leaves them out.'
+  translations: { ru: 'отчаявшиеся работники', uz: 'umidsizlangan ishchilar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '7' }]
+
+- slug: marginally-attached-workers
+  term: 'Marginally attached workers'
+  definition: 'People who would like a job and have looked for one recently, but are not looking now. They are not counted as unemployed.'
+  translations: { ru: 'частично связанные с рынком труда работники', uz: 'mehnat bozoriga qisman bogʻlangan ishchilar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '7' }]
+
+- slug: underemployment
+  term: 'Underemployment'
+  definition: 'The number of people who work part time because they cannot find full-time jobs. They are counted as employed.'
+  translations: { ru: 'неполная занятость', uz: 'toʻliq boʻlmagan bandlik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '7' }]
+
+- slug: job-search
+  term: 'Job search'
+  definition: 'The time workers spend looking for a job that fits them.'
+  translations: { ru: 'поиск работы', uz: 'ish qidirish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '14' }]
+
+- slug: frictional-unemployment
+  term: 'Frictional unemployment'
+  definition: 'Unemployment caused by the time workers spend in job search. Some of it is always present, even when jobs are plentiful.'
+  translations: { ru: 'фрикционная безработица', uz: 'friksion ishsizlik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '14' }]
+
+- slug: structural-unemployment
+  term: 'Structural unemployment'
+  definition: 'Unemployment that arises when more people seek jobs in a labor market than there are jobs at the current wage, for example because of a minimum wage, unions, efficiency wages or side effects of government policies.'
+  translations: { ru: 'структурная безработица', uz: 'tarkibiy ishsizlik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '14-19' }]
+
+- slug: minimum-wage
+  term: 'Minimum wage'
+  definition: 'A government-mandated floor on the price of labor. Set above the equilibrium wage, it makes the quantity of labor supplied exceed the quantity demanded, and the surplus is structural unemployment.'
+  translations: { ru: 'минимальная заработная плата', uz: 'eng kam ish haqi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '17-18' }]
+
+- slug: efficiency-wages
+  term: 'Efficiency wages'
+  definition: 'Wages that employers set above the equilibrium wage rate as an incentive for better performance. They are one cause of structural unemployment.'
+  translations: { ru: 'эффективная заработная плата', uz: 'samaradorlik ish haqi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '19' }]
+
+- slug: natural-rate-of-unemployment
+  term: 'Natural rate of unemployment'
+  definition: 'The normal unemployment rate around which the actual rate fluctuates: frictional plus structural unemployment. It is well above zero and changes over time.'
+  translations: { ru: 'естественный уровень безработицы', uz: 'ishsizlikning tabiiy darajasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '20-21' }]
+
+- slug: cyclical-unemployment
+  term: 'Cyclical unemployment'
+  definition: 'The deviation of the actual unemployment rate from the natural rate, caused by the business cycle: actual = natural + cyclical.'
+  translations: { ru: 'циклическая безработица', uz: 'siklik ishsizlik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '20-21' }]
+
+- slug: real-wage
+  term: 'Real wage'
+  definition: 'The wage rate divided by the price level (times 100 when the price level is an index). It shows what the wage can buy.'
+  translations: { ru: 'реальная заработная плата', uz: 'real ish haqi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '26' }]
+
+- slug: shoe-leather-costs
+  term: 'Shoe-leather costs'
+  definition: 'The extra costs of transactions caused by inflation, such as time and effort spent moving money around to avoid holding cash that loses value.'
+  translations: { ru: 'издержки «стоптанных башмаков»', uz: '«poyabzal eskirishi» xarajatlari' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '28' }]
+
+- slug: menu-costs
+  term: 'Menu costs'
+  definition: 'The real cost of changing a listed price, which becomes frequent when inflation is high.'
+  translations: { ru: 'издержки меню', uz: 'menyu xarajatlari' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '28' }]
+
+- slug: unit-of-account-costs
+  term: 'Unit-of-account costs'
+  definition: 'Costs that arise because inflation makes money a less reliable unit of measurement, so decisions and contracts in money terms become harder.'
+  translations: { ru: 'издержки единицы счёта', uz: 'hisob birligi xarajatlari' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '29' }]
+
+- slug: nominal-interest-rate
+  term: 'Nominal interest rate'
+  definition: 'The interest rate expressed in money (dollar) terms, as written in a loan contract.'
+  translations: { ru: 'номинальная процентная ставка', uz: 'nominal foiz stavkasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '29' }]
+
+- slug: real-interest-rate
+  term: 'Real interest rate'
+  definition: 'The nominal interest rate minus the rate of inflation.'
+  translations: { ru: 'реальная процентная ставка', uz: 'real foiz stavkasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '29, 35' }]
+
+- slug: disinflation
+  term: 'Disinflation'
+  definition: 'The process of bringing the inflation rate down. It is very costly (for example, high unemployment in the early 1980s), so policy makers try to keep inflation from getting high in the first place.'
+  translations: { ru: 'дезинфляция', uz: 'dezinflyatsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d6622a7b08fe5f500b1a8e828f2404d615003e434932b39edd1b6d215c632bbe', pages: '29-30, 35' }]

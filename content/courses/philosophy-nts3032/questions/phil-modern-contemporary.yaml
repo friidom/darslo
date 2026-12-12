@@ -1,0 +1,156 @@
+# Questions: phil-modern-contemporary · sources: Theme 6 notes and slides · AI-assisted, need review
+- id: q-phil-modern-contemporary-001
+  topic: phil-modern-contemporary
+  type: single
+  prompt: 'Which of these is NOT one of the distinctive features of the Renaissance named in the course?'
+  options:
+    - { id: a, text: 'The impact of religion on every part of human life' }
+    - { id: b, text: 'Secularism' }
+    - { id: c, text: 'A humanistic world view' }
+    - { id: d, text: 'An appeal to (a "rebirth" of) the ancient cultural heritage' }
+  answer: a
+  explanation: 'The Renaissance is marked by secularism, a humanistic world view and the revival of ancient heritage. The impact of religion on every part of life is the main feature of the Middle Ages (week 5).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }, { sourceId: 'sha256:052a429982064931ecc31df112168a4e54dbee66ccaad169160951744af259b0', pages: '4' }]
+
+- id: q-phil-modern-contemporary-002
+  topic: phil-modern-contemporary
+  type: single
+  prompt: 'Renaissance thinking is anthropocentric. Which Greek philosopher, rediscovered in this period, said "Man is the measure of all things"?'
+  options:
+    - { id: a, text: 'Protagoras' }
+    - { id: b, text: 'Thales' }
+    - { id: c, text: 'Heraclitus' }
+    - { id: d, text: 'Epicurus' }
+  answer: a
+  explanation: 'The intellectual basis of the Renaissance was humanism and the rediscovery of classical Greek philosophy, such as that of Protagoras, who said that "Man is the measure of all things."'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }, { sourceId: 'sha256:052a429982064931ecc31df112168a4e54dbee66ccaad169160951744af259b0', pages: '5' }]
+
+- id: q-phil-modern-contemporary-003
+  topic: phil-modern-contemporary
+  type: single
+  prompt: 'Copernicus''s heliocentric theory replaced the generally accepted system proposed by whom, about 1,500 years earlier?'
+  options:
+    - { id: a, text: 'Ptolemy, with the Earth at the centre' }
+    - { id: b, text: 'Aristotle, with the Sun at the centre' }
+    - { id: c, text: 'Thomas Aquinas, with the pope at the top' }
+    - { id: d, text: 'Giordano Bruno, with infinite worlds' }
+  answer: a
+  explanation: 'In Copernicus''s time the geocentric system of Ptolemy, with the Earth at the centre and a complex system of orbits around it, was generally accepted. Copernicus put the Sun at the centre.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }, { sourceId: 'sha256:052a429982064931ecc31df112168a4e54dbee66ccaad169160951744af259b0', pages: '8' }]
+
+- id: q-phil-modern-contemporary-004
+  topic: phil-modern-contemporary
+  type: multi
+  prompt: 'Which statements belong to Giordano Bruno''s teaching, according to the course?'
+  options:
+    - { id: a, text: 'The universe is unique, material, infinite and eternal' }
+    - { id: b, text: 'Stars are the suns of other planets' }
+    - { id: c, text: 'True philosophy must be based on scientific experience' }
+    - { id: d, text: 'The Earth is the centre of the universe' }
+    - { id: e, text: 'Philosophy must serve religion' }
+  answer: [a, b, c]
+  explanation: 'Bruno opposed scholasticism: true philosophy rests on scientific experience, the universe is unique, material, infinite and eternal, there are many worlds, and stars are the suns of other planets. He supported heliocentrism, so the Earth is not the centre; "philosophy serves religion" is Neo-Thomism.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }, { sourceId: 'sha256:052a429982064931ecc31df112168a4e54dbee66ccaad169160951744af259b0', pages: '10' }]
+
+- id: q-phil-modern-contemporary-005
+  topic: phil-modern-contemporary
+  type: multi
+  prompt: 'Which of these thinkers does the course name as 17th-century rationalists, who held that knowledge comes from reason alone?'
+  options:
+    - { id: a, text: 'René Descartes' }
+    - { id: b, text: 'Blaise Pascal' }
+    - { id: c, text: 'Gottfried Leibniz' }
+    - { id: d, text: 'John Locke' }
+    - { id: e, text: 'Francis Bacon' }
+  answer: [a, b, c]
+  explanation: 'Descartes and Pascal in France and Leibniz in Germany were mathematicians and rationalists. Francis Bacon and John Locke are the British empiricists: knowledge comes from experience.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }, { sourceId: 'sha256:052a429982064931ecc31df112168a4e54dbee66ccaad169160951744af259b0', pages: '11-12' }]
+
+- id: q-phil-modern-contemporary-006
+  topic: phil-modern-contemporary
+  type: single
+  prompt: 'What did continental rationalism and British empiricism have in common, according to the course?'
+  options:
+    - { id: a, text: 'Both placed the human at the centre: a human being''s reason or experience leads to knowledge' }
+    - { id: b, text: 'Both held that knowledge comes from experience alone' }
+    - { id: c, text: 'Both held that faith applies where there is no knowledge' }
+    - { id: d, text: 'Both were founded by Thomas Aquinas' }
+  answer: a
+  explanation: 'Despite the division, both traditions placed the human at their centre: it is a human being whose reason (rationalism) or experience (empiricism) leads to knowledge.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }, { sourceId: 'sha256:052a429982064931ecc31df112168a4e54dbee66ccaad169160951744af259b0', pages: '12' }]
+
+- id: q-phil-modern-contemporary-007
+  topic: phil-modern-contemporary
+  type: single
+  prompt: 'According to Neo-Thomism, how are science and faith related?'
+  options:
+    - { id: a, text: 'They must be in complete harmony and complete each other; both are God''s truth' }
+    - { id: b, text: 'Science must replace faith' }
+    - { id: c, text: 'Faith is useless; nature must be studied by observation' }
+    - { id: d, text: 'They are opposites, like the Supreme Spirit and matter' }
+  answer: a
+  explanation: 'Neo-Thomism, the largest religious and philosophical tradition of the Modern and Contemporary periods, rebuilds Aquinas: science and faith complete each other, faith applies where there is no knowledge, and philosophy serves religion.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }, { sourceId: 'sha256:052a429982064931ecc31df112168a4e54dbee66ccaad169160951744af259b0', pages: '13' }]
+
+- id: q-phil-modern-contemporary-008
+  topic: phil-modern-contemporary
+  type: single
+  prompt: 'Who wrote the first general work on hermeneutics, according to the course?'
+  options:
+    - { id: a, text: 'Aurelius Augustine' }
+    - { id: b, text: 'Thomas Aquinas' }
+    - { id: c, text: 'Justin Martyr' }
+    - { id: d, text: 'John Locke' }
+  answer: a
+  explanation: 'The Christian thinker Aurelius Augustine (354–430) wrote the first general work on hermeneutics, "Christian Science, or Foundations of Sacred Hermeneutics and the Art of Church Oratory".'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }, { sourceId: 'sha256:052a429982064931ecc31df112168a4e54dbee66ccaad169160951744af259b0', pages: '16' }]
+
+- id: q-phil-modern-contemporary-009
+  topic: phil-modern-contemporary
+  type: fill
+  prompt: 'In which year does the Contemporary period begin, according to the course? (a year)'
+  answer: ['1945']
+  explanation: 'The late modern period runs from the mid-18th century to 1945; the Contemporary period begins in 1945.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }, { sourceId: 'sha256:052a429982064931ecc31df112168a4e54dbee66ccaad169160951744af259b0', pages: '3' }]
+
+- id: q-phil-modern-contemporary-010
+  topic: phil-modern-contemporary
+  type: open
+  prompt: 'Explain how the Renaissance view of man differs from the medieval one, and show how Copernicus and Bruno changed the picture of the universe.'
+  rubric:
+    - 'Renaissance: secular, humanist, revival of antiquity; anthropocentric ("Man is the measure of all things", Protagoras)'
+    - 'Man gains independence: pride, self-assertion, consciousness of his strength; creator of himself, needs no divine grace for salvation, lord over nature'
+    - 'Copernicus: heliocentrism instead of Ptolemy''s geocentric system; On the Revolutions of the Celestial Spheres (1543)'
+    - 'Bruno: universe unique, material, infinite, eternal; many worlds, stars are suns; burned in Rome in 1600'
+  sampleAnswer: 'In the Middle Ages religion shaped every part of life and salvation depended on divine grace. The Renaissance, the bridge from the Middle Ages to the Modern era, is secular and humanist and revives the ancient heritage; its thinking is anthropocentric, as in Protagoras''s "Man is the measure of all things". The individual gains independence: pride, self-assertion and consciousness of his own strength and talent; man becomes the creator of himself and of his destiny, no longer needs divine grace for salvation and is the lord over nature. Copernicus (1473–1543), in On the Revolutions of the Celestial Spheres, replaced Ptolemy''s geocentric system with heliocentrism, which the course says showed the weakness of the Christian doctrine on the structure of the world. Giordano Bruno supported Copernicus and went further: the universe is unique, material, infinite and eternal, there are many worlds, stars are the suns of other planets, and the Earth is a small particle of the infinite world. He was burned in Rome in 1600.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995', pages: '1' }, { sourceId: 'sha256:052a429982064931ecc31df112168a4e54dbee66ccaad169160951744af259b0', pages: '4-10' }]

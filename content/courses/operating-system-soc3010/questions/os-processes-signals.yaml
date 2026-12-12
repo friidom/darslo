@@ -1,0 +1,176 @@
+# Questions: os-processes-signals · sources: Slide 2 Processes and Signals, Slide 3 Process Control and Signals · AI-assisted, new instances in the instructor's style (every printf appears at once, every fork succeeds), need review
+- id: q-os-processes-signals-001
+  topic: os-processes-signals
+  type: fill
+  prompt: |-
+    How many lines does this program print in total? Every fork succeeds. Enter a number.
+
+    ```c
+    int main(void) {
+        fork();
+        fork();
+        printf("hi\n");
+        fork();
+        printf("bye\n");
+        return 0;
+    }
+    ```
+  answer: ['12']
+  explanation: 'After the first two forks there are 4 processes, and each prints "hi" (4 lines). Each of the 4 then forks once more: 8 processes print "bye" (8 lines). 4 + 8 = 12. Count processes at every print, not forks.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '4-6' }]
+
+- id: q-os-processes-signals-002
+  topic: os-processes-signals
+  type: multi
+  prompt: |-
+    Which outputs are possible? Select all that apply.
+
+    ```c
+    int main(void) {
+        printf("A\n");
+        if (fork() == 0) {
+            printf("B\n");
+            exit(0);
+        }
+        printf("C\n");
+        wait(NULL);
+        printf("D\n");
+        return 0;
+    }
+    ```
+  options:
+    - { id: a, text: 'A B C D' }
+    - { id: b, text: 'A C B D' }
+    - { id: c, text: 'A C D B' }
+    - { id: d, text: 'A B D C' }
+    - { id: e, text: 'B A C D' }
+  answer: [a, b]
+  explanation: 'Draw the graph: A is printed before the fork, once. After the fork, B (child) and C (parent) have no edge between them — either order. The parent then waits, so D comes after the child has exited, i.e. after B; and D comes after C in the parent''s own line. Topological orders: A B C D and A C B D. D before B (c) breaks the wait edge; D before C (d) breaks the parent''s own order; B before A (e) is impossible — the child does not exist yet.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '3-4, 7' }]
+
+- id: q-os-processes-signals-003
+  topic: os-processes-signals
+  type: single
+  prompt: |-
+    What does this program print? `/bin/echo` exists.
+
+    ```c
+    int main(void) {
+        printf("1\n");
+        if (fork() == 0) {
+            execl("/bin/echo", "echo", "2", NULL);
+            printf("3\n");
+            exit(1);
+        }
+        wait(NULL);
+        printf("4\n");
+        return 0;
+    }
+    ```
+  options:
+    - { id: a, text: '1 2 4' }
+    - { id: b, text: '1 2 3 4' }
+    - { id: c, text: '1 3 4' }
+    - { id: d, text: '1 4 2' }
+  answer: a
+  explanation: 'exec replaces the child''s program with echo, which prints 2 and exits; the lines after a successful exec never run, so 3 is never printed (it would appear only if execl failed). The parent waits for the child, so 4 comes after 2.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '10-12' }]
+
+- id: q-os-processes-signals-004
+  topic: os-processes-signals
+  type: fill
+  prompt: 'The program `./loop` installs a SIGINT handler that prints "no" and returns, then loops forever. You start it in terminal 1. From terminal 2 you run `kill -2 <pid>`, and a moment later `kill <pid>`. When the prompt comes back in terminal 1 you type `echo $?`. What does it print? Enter a number.'
+  answer: ['143']
+  explanation: 'kill -2 sends SIGINT: the handler prints "no", returns, and the loop goes on. Plain kill sends SIGTERM (15), which the program does not catch, so the default action terminates it. A process killed by signal k gives the shell 128 + k = 128 + 15 = 143.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '8, 14-16' }, { sourceId: 'sha256:e7a5004b4ee33dbefc90c871700b8c1e5847bbefc2da7b41b50b19562e68585a', pages: '8-12' }]
+
+- id: q-os-processes-signals-005
+  topic: os-processes-signals
+  type: multi
+  prompt: |-
+    Which outputs are possible? Select all that apply.
+
+    ```c
+    int main(void) {
+        for (int i = 0; i < 2; i++) {
+            fork();
+            printf("%d\n", i);
+        }
+        return 0;
+    }
+    ```
+  options:
+    - { id: a, text: '0 0 1 1 1 1' }
+    - { id: b, text: '0 1 0 1 1 1' }
+    - { id: c, text: '0 1 1 0 1 1' }
+    - { id: d, text: '0 1 1 1 0 1' }
+    - { id: e, text: '0 0 1 1' }
+    - { id: f, text: '1 0 0 1 1 1' }
+  answer: [a, b, c]
+  explanation: 'Iteration 0: the first fork makes 2 processes, both print 0. Iteration 1: each of them forks — 4 processes print 1. So 6 lines: two 0s, four 1s (e has too few). Every 1 is printed by a process that already printed 0 (or whose parent did, before forking it), so the first line is always 0 (not f). After the first 0 only that process and its new child can print 1 — at most two 1s before the second 0, so d is impossible. Legal orders: a, b, c.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '6' }]
+
+- id: q-os-processes-signals-006
+  topic: os-processes-signals
+  type: fill
+  prompt: 'A parent forks a child and immediately returns from main. The child sleeps 5 seconds and then prints `getppid()` (the PID of its parent). Following the course slides, what number does it print? Enter a number.'
+  answer: ['1']
+  explanation: 'The parent died first, so the child is an orphan. Orphans are adopted by PID 1 — the first user-space process started by the kernel at boot — which also reaps them when they exit. (A zombie is the opposite case: the child died first and the parent has not waited.)'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '8-9' }]
+
+- id: q-os-processes-signals-007
+  topic: os-processes-signals
+  type: single
+  prompt: 'A server reaps its children in a SIGCHLD handler: `while (waitpid(-1, NULL, WNOHANG) > 0) ;`. Why a `while` loop and not a single `waitpid` call?'
+  options:
+    - { id: a, text: 'Standard signals are not queued: several children that exit together may produce only one SIGCHLD, so one call could leave zombies behind' }
+    - { id: b, text: 'Without the loop waitpid would block the handler forever' }
+    - { id: c, text: 'WNOHANG makes a single call reap every finished child at once' }
+    - { id: d, text: 'The handler runs once per child; the loop only makes it faster' }
+  answer: a
+  explanation: 'A pending signal is a bit, not a counter. If five children die at the same instant the parent may see one SIGCHLD. The loop reaps every finished child; WNOHANG makes waitpid return 0 at once when no finished child is left, so the handler never blocks.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '17' }]
+
+- id: q-os-processes-signals-008
+  topic: os-processes-signals
+  type: open
+  prompt: 'Write a C fragment that does what a shell does for the command `date +%T`: create a child that runs `/bin/date` with the argument `+%T`, wait for it, and then print the child''s exit status. What does the child do if exec fails?'
+  rubric:
+    - 'fork(); the child (return value 0) calls execl("/bin/date", "date", "+%T", NULL) — argv[0] given, list ends with NULL'
+    - 'After exec in the child: an error message and exit with a non-zero status (exec returns only on failure)'
+    - 'The parent calls waitpid(pid, &status, 0) (or wait(&status)) and prints the status with WIFEXITED / WEXITSTATUS'
+  sampleAnswer: |-
+    pid_t pid = fork();
+    if (pid == 0) {
+        execl("/bin/date", "date", "+%T", NULL);
+        perror("execl");          /* reached only if exec failed */
+        exit(127);
+    }
+    int status;
+    waitpid(pid, &status, 0);
+    if (WIFEXITED(status)) printf("exit status %d\n", WEXITSTATUS(status));
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0935403caf459ad4ad035d68418dc7ccdb557b2ce40797eaf4487d6227939607', pages: '3, 10-12' }]

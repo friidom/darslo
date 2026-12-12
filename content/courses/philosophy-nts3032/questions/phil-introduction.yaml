@@ -1,0 +1,112 @@
+# Questions: phil-introduction · sources: Theme 1 notes and slides · AI-assisted, need review
+- id: q-phil-introduction-001
+  topic: phil-introduction
+  type: single
+  prompt: 'In the classical period philosophy had three major branches. Which sciences did metaphysical philosophy give birth to?'
+  options:
+    - { id: a, text: 'Logic, mathematics and the philosophy of science' }
+    - { id: b, text: 'Astronomy, physics, chemistry and biology' }
+    - { id: c, text: 'Ethics and political philosophy' }
+    - { id: d, text: 'Psychology, sociology and linguistics' }
+  answer: a
+  explanation: 'Metaphysical philosophy dealt with abstract objects (existence, logic, causation) and gave birth to the formal sciences: logic, mathematics and the philosophy of science. Natural philosophy gave the natural sciences (b), moral philosophy gave ethics and political philosophy (c), and psychology, sociology and linguistics separated from philosophy in the modern era (d).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }, { sourceId: 'sha256:793b1ca39a4ea5001f8ed8e1b510f32e8ad76f583830c2a46463b7578d8da423', pages: '5' }]
+
+- id: q-phil-introduction-002
+  topic: phil-introduction
+  type: single
+  prompt: 'R. Descartes believed that being rests on two equal substances: the thinking (spirit) and the extended (matter). Which doctrine is this?'
+  options:
+    - { id: a, text: 'Dualism' }
+    - { id: b, text: 'Materialist monism' }
+    - { id: c, text: 'Pluralism' }
+    - { id: d, text: 'Sensualism' }
+  answer: a
+  explanation: 'Dualism (Latin dualis, "dual") affirms two equal principles: matter and consciousness, the physical and the mental. The course gives Descartes as its example. Monism has one beginning and pluralism many; sensualism is a doctrine of knowing, not of being.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }, { sourceId: 'sha256:793b1ca39a4ea5001f8ed8e1b510f32e8ad76f583830c2a46463b7578d8da423', pages: '7' }]
+
+- id: q-phil-introduction-003
+  topic: phil-introduction
+  type: multi
+  prompt: 'Which statements about monism are true?'
+  options:
+    - { id: a, text: 'It holds that the world has one beginning' }
+    - { id: b, text: 'It can be of two kinds: materialist and idealist' }
+    - { id: c, text: 'It affirms two equal principles, matter and consciousness' }
+    - { id: d, text: 'The word comes from the Greek monos, "one, only"' }
+    - { id: e, text: 'It names earth, water, air and fire as the grounds of everything' }
+  answer: [a, b, d]
+  explanation: 'Monism (Greek monos) says the world has one beginning, a material or a spiritual substance, so it is either materialist or idealist. Two equal principles is dualism (c); several bases such as earth, water, air and fire is pluralism (e).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }, { sourceId: 'sha256:793b1ca39a4ea5001f8ed8e1b510f32e8ad76f583830c2a46463b7578d8da423', pages: '7' }]
+
+- id: q-phil-introduction-004
+  topic: phil-introduction
+  type: single
+  prompt: 'Who appears to have been the first to use the verb "to philosophize", in the sense of "to observe"?'
+  options:
+    - { id: a, text: 'Herodotus' }
+    - { id: b, text: 'Pythagoras' }
+    - { id: c, text: 'Plato' }
+    - { id: d, text: 'Aristotle' }
+  answer: a
+  explanation: 'The Greek historian Herodotus (484–424 BC) is credited with the verb "to philosophize", meaning "to observe". Pythagoras was the first to use the noun "philosophy".'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }, { sourceId: 'sha256:793b1ca39a4ea5001f8ed8e1b510f32e8ad76f583830c2a46463b7578d8da423', pages: '4' }]
+
+- id: q-phil-introduction-005
+  topic: phil-introduction
+  type: single
+  prompt: 'Which doctrine takes the senses as the basis of knowledge and tries to derive all knowledge from the sense organs and sensations?'
+  options:
+    - { id: a, text: 'Sensualism' }
+    - { id: b, text: 'Rationalism' }
+    - { id: c, text: 'Irrationalism' }
+    - { id: d, text: 'Dualism' }
+  answer: a
+  explanation: 'Sensualism (Latin sensus, "feeling") makes the senses the basis of knowledge and makes their role absolute. Rationalism (Latin ratio) puts the mind at the base; irrationalism limits the role of reason.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }, { sourceId: 'sha256:793b1ca39a4ea5001f8ed8e1b510f32e8ad76f583830c2a46463b7578d8da423', pages: '8' }]
+
+- id: q-phil-introduction-006
+  topic: phil-introduction
+  type: single
+  prompt: 'Whose view is this: "the task of philosophy is the comprehension of the universal in the world itself, and its subject is the first principles and reasons for being"?'
+  options:
+    - { id: a, text: 'Aristotle' }
+    - { id: b, text: 'Plato' }
+    - { id: c, text: 'Pythagoras' }
+    - { id: d, text: 'Herodotus' }
+  answer: a
+  explanation: 'This is Aristotle (384–322 BC). Plato saw the task as knowing eternal and absolute truths; Pythagoras compared life to a festival and saw philosophy as the search for truth.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }, { sourceId: 'sha256:793b1ca39a4ea5001f8ed8e1b510f32e8ad76f583830c2a46463b7578d8da423', pages: '4' }]
+
+- id: q-phil-introduction-007
+  topic: phil-introduction
+  type: open
+  prompt: 'State the basic question of philosophy and explain the three answers about the origins of being (monism, dualism, pluralism), with the course''s example for each.'
+  rubric:
+    - 'The basic question: what is primary, spirit or matter (the ideal or the material); the understanding of being depends on it'
+    - 'Monism: one beginning (Greek monos); two kinds, materialist (the ideal from the material, natural science) and idealist (the material from spirit: consciousness, idea, God)'
+    - 'Dualism: two equal principles, matter and consciousness; Descartes: thinking and extended substance'
+    - 'Pluralism: several or many bases; ancient thinkers: earth, water, air, fire'
+  sampleAnswer: 'The basic question of philosophy is what is primary: spirit or matter, the ideal or the material. Our whole understanding of being depends on the answer. Monism (from Greek monos, "one") says the world has one beginning. Materialist monism derives the ideal from matter and relies on natural science; idealist monism derives the material from spirit (consciousness, idea, God). Dualism (Latin dualis) affirms two equal principles, matter and consciousness; Descartes held that being rests on two equal substances, the thinking and the extended. Pluralism (Latin pluralis) accepts several or many bases, like the ancient thinkers who named earth, water, air and fire as the ground of everything.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4', pages: '1' }]

@@ -1,0 +1,175 @@
+# Questions: phil-central-asia-early-middle-ages · source: Theme 3 notes · AI-assisted, need review
+- id: q-phil-central-asia-early-middle-ages-001
+  topic: phil-central-asia-early-middle-ages
+  type: single
+  prompt: 'Which of these is NOT one of the five pillars of Islam named in the course?'
+  options:
+    - { id: a, text: 'Ilm al-kalam (debating the attributes of God)' }
+    - { id: b, text: 'Salat (daily prayers)' }
+    - { id: c, text: 'Zakat (almsgiving)' }
+    - { id: d, text: 'Hajj (the pilgrimage to Mecca)' }
+  answer: a
+  explanation: 'The five pillars are the creed (shahadah), daily prayers (salat), almsgiving (zakat), fasting during Ramadan and the pilgrimage to Mecca (hajj). Kalam is a later discipline of Muslim scholasticism, not a pillar.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- id: q-phil-central-asia-early-middle-ages-002
+  topic: phil-central-asia-early-middle-ages
+  type: single
+  prompt: 'According to the course, how do Sunni and Shia Islam differ on who should be the head of the community?'
+  options:
+    - { id: a, text: 'Sunnis: a caliph elected by Muslims; Shia: an imam chosen by God from the Prophet''s family' }
+    - { id: b, text: 'Sunnis: an imam from the Prophet''s family; Shia: an elected caliph' }
+    - { id: c, text: 'Both accept only an elected caliph' }
+    - { id: d, text: 'Both reject any head of the community' }
+  answer: a
+  explanation: 'The Sunni branch holds that the caliph should be elected by Muslims or their representatives; the Shia believe he should be an imam chosen by God from the Ahl al-Bayt. In the course''s words: Sunnis favour election, Shia favour bloodline.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- id: q-phil-central-asia-early-middle-ages-003
+  topic: phil-central-asia-early-middle-ages
+  type: single
+  prompt: 'The slogan "Dil ba yoru dast ba kor" ("heart with God, hands at work") expresses the teaching of which Sufi order?'
+  options:
+    - { id: a, text: 'Naqshbandiya, founded by Bahauddin Naqshband' }
+    - { id: b, text: 'Yassawiya, founded by Ahmad Yassawi' }
+    - { id: c, text: 'Kubrawiyya, founded by Najmiddin Kubra' }
+    - { id: d, text: 'It is the motto of the Mutazilites' }
+  answer: a
+  explanation: 'Bahauddin Naqshband (1318–1389), born near Bukhara, taught that a person''s heart should always be with God and his hands at work; dhikr is repeated orally and mentally.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- id: q-phil-central-asia-early-middle-ages-004
+  topic: phil-central-asia-early-middle-ages
+  type: single
+  prompt: 'Which Sufi founder was born in Khiva, wrote mainly about visionary experience and died during the Mongol invasion?'
+  options:
+    - { id: a, text: 'Najmiddin Kubra' }
+    - { id: b, text: 'Khoja Ahmad Yassawi' }
+    - { id: c, text: 'Bahauddin Naqshband' }
+    - { id: d, text: 'Abu Mansur al-Maturidi' }
+  answer: a
+  explanation: 'Najmiddin Kubra (1145–1221), founder of the Kubrawiyya, was born in Khiva; his works analyse visionary experience, and he died during the Mongol invasion. Yassawi was born in Sayram, Naqshband near Bukhara.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- id: q-phil-central-asia-early-middle-ages-005
+  topic: phil-central-asia-early-middle-ages
+  type: multi
+  prompt: 'Which statements about kalam are true, according to the course?'
+  options:
+    - { id: a, text: 'It arose from 8th–11th-century debates about the nature and attributes of God' }
+    - { id: b, text: 'It was begun by the Mutazilites' }
+    - { id: c, text: 'Al-Maturidi worked in Samarkand' }
+    - { id: d, text: 'Asharism defended the rationalistic kalam of the Mutazilites' }
+    - { id: e, text: 'Al-Ashari worked in Egypt' }
+  answer: [a, b, c]
+  explanation: 'Kalam grew out of debates on God''s nature and attributes and was begun by the Mutazilites. Al-Maturidi worked in Samarkand, al-Ashari in Iraq and al-Tahawi in Egypt. Asharism founded orthodox kalam as opposed to the rationalistic kalam of the Mutazilites.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- id: q-phil-central-asia-early-middle-ages-006
+  topic: phil-central-asia-early-middle-ages
+  type: single
+  prompt: 'Which thinker received the title "the second teacher" (after Aristotle) in the Muslim East?'
+  options:
+    - { id: a, text: 'Abu Nasr Farabi' }
+    - { id: b, text: 'Abu Rayhan Beruni' }
+    - { id: c, text: 'Abu Ali ibn Sina' }
+    - { id: d, text: 'Harun al-Rashid' }
+  answer: a
+  explanation: 'Farabi (873–950) was called "the second teacher" after Aristotle. He wrote more than 160 works and was one of the first to classify the sciences of his time.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- id: q-phil-central-asia-early-middle-ages-007
+  topic: phil-central-asia-early-middle-ages
+  type: single
+  prompt: 'In Farabi''s interpretation of the universe, what is "wujud mumkin"?'
+  options:
+    - { id: a, text: 'All material and spiritual beings, which exist due to wujud wajib (God)' }
+    - { id: b, text: 'God, the first cause, who needs no other cause' }
+    - { id: c, text: 'The five elements of the Dao' }
+    - { id: d, text: 'Accidental motion of a body inside another body' }
+  answer: a
+  explanation: 'Farabi divides being into wujud wajib (God, the first cause, absolute existence and wisdom) and wujud mumkin (all material and spiritual beings). Everything exists because of wujud wajib; there is no result without a cause.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- id: q-phil-central-asia-early-middle-ages-008
+  topic: phil-central-asia-early-middle-ages
+  type: single
+  prompt: 'Ibn Sina names three forms of motion. Fire rising and a stone falling are examples of which one?'
+  options:
+    - { id: a, text: 'Natural motion' }
+    - { id: b, text: 'Forced motion' }
+    - { id: c, text: 'Accidental motion' }
+    - { id: d, text: 'Dialectical motion' }
+  answer: a
+  explanation: 'Natural motion is the body''s own movement, such as fire or wind rising or a stone falling. Forced motion has its cause outside the body; accidental motion is a body moving along inside another body without changing its own place.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- id: q-phil-central-asia-early-middle-ages-009
+  topic: phil-central-asia-early-middle-ages
+  type: single
+  prompt: 'According to Beruni, how is the truth (sincerity) of knowledge determined?'
+  options:
+    - { id: a, text: 'Through observation and experimentation' }
+    - { id: b, text: 'Only through revelation' }
+    - { id: c, text: 'By the authority of Aristotle' }
+    - { id: d, text: 'By counting numbers, as Pythagoras taught' }
+  answer: a
+  explanation: 'For Beruni cognition begins with information from the sense organs, the aim of knowledge is to satisfy people''s needs, and the truth of knowledge is determined through observation and experimentation.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- id: q-phil-central-asia-early-middle-ages-010
+  topic: phil-central-asia-early-middle-ages
+  type: single
+  prompt: 'Who founded the House of Wisdom in Baghdad, where scholars translated the world''s classical works into Arabic?'
+  options:
+    - { id: a, text: 'The Abbasid caliph Harun al-Rashid' }
+    - { id: b, text: 'Qutayba ibn Muslim' }
+    - { id: c, text: 'Abu Ali ibn Sina' }
+    - { id: d, text: 'The Umayyad caliphs' }
+  answer: a
+  explanation: 'The Islamic Golden Age is traditionally said to begin under the Abbasid caliph Harun al-Rashid (786–809), who established the House of Wisdom in Baghdad. Qutayba ibn Muslim led the Arab army that took Samarkand and Tashkent.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]
+
+- id: q-phil-central-asia-early-middle-ages-011
+  topic: phil-central-asia-early-middle-ages
+  type: open
+  prompt: 'Compare the three Sufi orders that were founded by Central Asian scholars: name each founder, where he was born, and one idea or practice that marks his order.'
+  rubric:
+    - 'Yassawiya: Khoja Ahmad Yassawi, born in Sayram; tawhid, Sunnah and Sharia, knowledge, struggle against the nafs, halal labour; vocal dhikr'
+    - 'Kubrawiyya: Najmiddin Kubra, born in Khiva; visionary experience; turn to God by one''s will, abstain from pleasures, seek God''s satisfaction, love the truth'
+    - 'Naqshbandiya: Bahauddin Naqshband, born near Bukhara; "Dil ba yoru dast ba kor" (heart with God, hands at work); oral and mental dhikr'
+  sampleAnswer: 'Three Sufi orders came from Central Asia. The Yassawiya was founded by Khoja Ahmad Yassawi, born in Sayram in 1093; it rests on tawhid and strict dependence on the Sunnah and Sharia, values knowledge, generosity, the struggle against the ego and lawful labour, and its dhikr is vocal. The Kubrawiyya was founded by Najmiddin Kubra, born in Khiva; his works analyse visionary experience, and the order asks the believer to turn to God by his own will, abstain from pleasures, seek God''s satisfaction and love the truth. The Naqshbandiya was founded by Bahauddin Naqshband, born near Bukhara; its slogan "Dil ba yoru dast ba kor" means the heart stays with God while the hands work, and dhikr is repeated orally and mentally.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b', pages: '1' }]

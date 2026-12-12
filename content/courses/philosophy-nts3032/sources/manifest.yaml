@@ -1,0 +1,489 @@
+# Реестр оригинальных документов курса. Заполняется командой:
+#   npm run ingest -- add <файл или папка> --course <course-id>
+# Здесь только метаданные. Сами файлы и извлечённый текст лежат в storage/ (не в Git).
+# После добавления проверьте вручную: title, kind (+ kindConfirmed: true), publishable.
+sources:
+  - id: sha256:4be1e5a074dc46433cad410ca87d7225951a75525a4453ed0ce61775bb667f68
+    title: Explanatory remark 2026
+    fileName: Explanatory remark_2026.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 181177
+    parts: 6
+    locator: slide
+    kind: lecture
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.531Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:4dda440ed54955a67fbc179defb65983e902fb08c5f8575ef720a3408e2e56d4
+    title: Theme 1
+    fileName: Theme 1.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 20447
+    parts: 1
+    locator: section
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.537Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:793b1ca39a4ea5001f8ed8e1b510f32e8ad76f583830c2a46463b7578d8da423
+    title: Theme 1
+    fileName: Theme 1.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 406669
+    parts: 9
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.541Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:cd67485d9ead74d1e1a9ead6188b60ef040812c8365608ff9975fd2091a40f30
+    title: Theme 10
+    fileName: Theme 10.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 15516
+    parts: 1
+    locator: section
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.543Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:237af47cff05838f6959b9f2f00a0944b2c50240fd111c59b0097cad9f338979
+    title: Theme 10
+    fileName: Theme 10.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 1076215
+    parts: 20
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.547Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:2a2195ef085ba58fa24126d6f3b31168b9c8a080be7747e918433e767fe08fa0
+    title: Theme 11
+    fileName: Theme 11.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 20629
+    parts: 1
+    locator: section
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.550Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:0f42089bc81435796c52980ccfb5f8177c9e1569160f9689b91854d213a0a4d7
+    title: Theme 11
+    fileName: Theme 11.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 1002731
+    parts: 19
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.554Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:42ddb899ad113e24fcf2a77a14790ca9dd8b49b26b020ea4fe771a12309d54aa
+    title: Theme 12
+    fileName: Theme 12.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 16605
+    parts: 1
+    locator: section
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.557Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:906ee98f8c1269aa998341527e3f3d6808086b76ac093d0fcc85176b22e8bd05
+    title: Theme 12i
+    fileName: Theme 12i.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 863019
+    parts: 14
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.560Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:b7255855bdce7a1468a6d25e77d9d996e2de0af5e87a142ccdb867811cfe03eb
+    title: Theme 13
+    fileName: Theme 13.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 22473
+    parts: 1
+    locator: section
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.563Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:e3a1ea74b2c9ea08669db595d2948061e87bab844fcd7f566f036859477e8114
+    title: Theme 13ph
+    fileName: Theme 13ph.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 1141428
+    parts: 17
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.567Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c37d1868d713bfed23d50ad91f332bded51521ef77f0888eae8070033ba60d64
+    title: Theme 2
+    fileName: Theme 2.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 20526
+    parts: 1
+    locator: section
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.570Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:6ca9678dfebe39270f696231ec9973df3fab20a30cf73971dffc7da6cd237ade
+    title: Theme 2
+    fileName: Theme 2.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 3023575
+    parts: 19
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.576Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:7c963c268f652cdd9c0b461c359d5c21528325eb652d9858d2c702e934d9f80b
+    title: Theme 3
+    fileName: Theme 3.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 25263
+    parts: 1
+    locator: section
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.579Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:a88008f8ffe6cf9cf69c4b5f5206686a947e6c8998fd1bacf8f8c1053f01a487
+    title: Theme 3
+    fileName: Theme 3.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 2137703
+    parts: 16
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 2
+      - 3
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.584Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:59737f279bf2fbc7ae0a15c84aa6337e6ef8b0c903bb92a140ba3321f00818e2
+    title: Theme 4
+    fileName: Theme 4.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 24029
+    parts: 1
+    locator: section
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.587Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:dfbe43e4d19459cf52e25d5b9d22c5454c2fe5468010fd9b9caaee9ecea1f41d
+    title: Theme 4
+    fileName: Theme 4.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 1758830
+    parts: 23
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 2
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.592Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:13a3b98cd25b77d2c7e5599d9f74636b49f062b966390efca34c38eaadccea07
+    title: Theme 5
+    fileName: Theme 5.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 18483
+    parts: 1
+    locator: section
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.596Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:04b582de81cd4b0a2df915a874ce84232be9c1ef95e63559bac9ad032d15a44d
+    title: Theme 5
+    fileName: Theme 5.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 976611
+    parts: 16
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 2
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.601Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:84899d2799b7b4c86631a9fa6a6ef818abd061755f584ba425a1faa640b38995
+    title: Theme 6
+    fileName: Theme 6.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 20030
+    parts: 1
+    locator: section
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.605Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:052a429982064931ecc31df112168a4e54dbee66ccaad169160951744af259b0
+    title: Theme 6
+    fileName: Theme 6.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 1000261
+    parts: 17
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 2
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.610Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c44de4bdf10db77f7f3d52fa09436e77b21c18ef6e819729ff0cd568fed61722
+    title: Theme 7
+    fileName: Theme 7.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 18497
+    parts: 1
+    locator: section
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.613Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:d6fc70648061f9c654e7bbc34bbe01ba7f6784b65923eacded73ce682e7c747e
+    title: Theme 7
+    fileName: Theme 7.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 621525
+    parts: 13
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 2
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.618Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:34725924a661c28e3df33dfa2b1868c721d6647369154c7ddf4e7b40d5bc8467
+    title: Theme 8
+    fileName: Theme 8.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 18902
+    parts: 1
+    locator: section
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.622Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c29d19ea5a5fe73c7c4566b2ef3a2b550b3d2bf00adbfbd875d5a01fa540fc3a
+    title: Theme 8i
+    fileName: Theme 8i.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 489666
+    parts: 15
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 2
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.627Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c9d5c2b1f63e4c5478ee3a45e55143585d26e70dd752942cd879cef6d0d4861d
+    title: Theme 9
+    fileName: Theme 9.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 18824
+    parts: 1
+    locator: section
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.632Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:da9caae599eb5071622297795db9d30db6ce432a36964e3be934a3cd03efbdc0
+    title: Theme 9i
+    fileName: Theme 9i.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 970869
+    parts: 16
+    locator: slide
+    kind: slides
+    kindConfidence: 0.5
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 2
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.638Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:b41c5acb39438f8ff6406e88d6db54b5108852071920cb812216f5260ef7bbea
+    title: syllabus-Syllabus Philosophy-extracted
+    fileName: syllabus-Syllabus_Philosophy-extracted.txt
+    mime: text/plain
+    bytes: 8343
+    parts: 1
+    locator: file
+    kind: syllabus
+    kindConfidence: 0.85
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.642Z
+    publishable: false
+    permissionNote: ""
+    notes: ""

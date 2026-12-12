@@ -1,0 +1,91 @@
+# Questions: os-condition-variables · sources: Slide 18, Slide 19 pp. 2–6 · AI-assisted, new instances in the instructor's style, need review
+- id: q-os-condition-variables-001
+  topic: os-condition-variables
+  type: single
+  prompt: |-
+    The key is free and nobody waits. At time 0 a thread runs `lock(L); post(S); unlock(L)` with a semaphore S = 0, and another runs `lock(L); signal(cv); unlock(L)`. At time 1 cook A calls `wait(S)` and cook B calls `lock(L); wait(cv, L)` (there is no while and no shared variable). What happens to the two cooks?
+  options:
+    - { id: a, text: 'A goes on; B sleeps for ever' }
+    - { id: b, text: 'Both go on' }
+    - { id: c, text: 'Both sleep for ever' }
+    - { id: d, text: 'A sleeps for ever; B goes on' }
+  answer: a
+  explanation: 'A post with nobody waiting leaves a flag in the hole (S = 1), so the later wait(S) takes it and goes on: remembered. A signal with nobody on the bench rings to an empty room: forgotten. wait(cv, L) always sits down, so B sleeps for ever — the lost wake-up. Fix: a shared variable set under the key, and while (!ready) wait(cv, L).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b08019e7212d4db5927cebf0955012cfe8056857050d05514b3141dee02cbac2', pages: '5-7' }]
+
+- id: q-os-condition-variables-002
+  topic: os-condition-variables
+  type: single
+  prompt: 'Why must `pthread_cond_wait` be called inside a `while` that re-checks the condition, and not inside an `if`?'
+  options:
+    - { id: a, text: 'When wait returns, the condition may no longer hold: another thread may have taken the item first, broadcast may have woken several threads, or the wake-up may be spurious' }
+    - { id: b, text: 'Because wait returns immediately if the lock is not held' }
+    - { id: c, text: 'Because signal wakes every waiting thread at once' }
+    - { id: d, text: 'Because an if would hold the lock while sleeping' }
+  answer: a
+  explanation: 'The bell only says "look again". When wait returns you hold the key again, but the plate may be gone. The while law: stand up, look again, sit down again if it is still not the way you need it.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b08019e7212d4db5927cebf0955012cfe8056857050d05514b3141dee02cbac2', pages: '8' }]
+
+- id: q-os-condition-variables-003
+  topic: os-condition-variables
+  type: fill
+  prompt: 'A pool has **four** workers whose loop is `while queue is empty and not closing: wait(work, L)`, then `if queue is empty and closing: go home`. All jobs are done and all four workers sit on the bench. Main runs `lock(L); closing = 1; signal(work); unlock(L)` and then joins the workers. How many workers are still on the bench for ever? Enter a number.'
+  answer: ['3']
+  explanation: 'signal stands up one worker: he sees closing and goes home. Nobody rings again, so the other three sleep for ever and join never returns (with timeout: exit 124). Fix: broadcast(work), and keep closing in the while.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:361e0d347b785e2614493a129443b9a8242ac05e75e661f13f4666a0a35397ba', pages: '2-3' }]
+
+- id: q-os-condition-variables-004
+  topic: os-condition-variables
+  type: single
+  prompt: 'A dispatcher thread must sleep until the job queue is **not empty and** at least one worker is idle. Which tool fits best?'
+  options:
+    - { id: a, text: 'A condition variable with the lock that guards the queue and the idle count' }
+    - { id: b, text: 'A semaphore initialised to the number of workers' }
+    - { id: c, text: 'A readers–writers lock' }
+    - { id: d, text: 'A barrier' }
+  answer: a
+  explanation: 'It is a question with two parts about shared data, not a single count: sleep on a condition variable in while (queue empty || idle == 0) wait(cv, L). A semaphore counts one thing; a readers–writers lock is for many readers and rare writers; a barrier is for phases.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:361e0d347b785e2614493a129443b9a8242ac05e75e661f13f4666a0a35397ba', pages: '5-6' }, { sourceId: 'sha256:b08019e7212d4db5927cebf0955012cfe8056857050d05514b3141dee02cbac2', pages: '11' }]
+
+- id: q-os-condition-variables-005
+  topic: os-condition-variables
+  type: single
+  prompt: 'Many threads read a configuration table thousands of times per second; one thread replaces it once a minute. Which tool lets the readers in together while the writer is alone?'
+  options:
+    - { id: a, text: 'pthread_rwlock_t: readers use pthread_rwlock_rdlock, the writer pthread_rwlock_wrlock' }
+    - { id: b, text: 'pthread_mutex_t around every read and the write' }
+    - { id: c, text: 'A semaphore initialised to 1 for the writer only' }
+    - { id: d, text: 'pthread_cond_broadcast after every read' }
+  answer: a
+  explanation: 'A readers–writers lock lets any number of readers in together, or one writer alone — never both. A plain mutex would also be correct but makes the readers take turns; a semaphore for the writer only does not stop readers from reading a half-written table.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:361e0d347b785e2614493a129443b9a8242ac05e75e661f13f4666a0a35397ba', pages: '4' }]
+
+- id: q-os-condition-variables-006
+  topic: os-condition-variables
+  type: open
+  prompt: 'Write the cook and the waiter for a shelf of N places using **one lock, two condition variables and a counter** `plates` (pseudo-code or pthread calls). Explain which bench each one rings and why.'
+  rubric:
+    - 'Shared state: plates = 0, one lock L, two condition variables notFull and notEmpty'
+    - 'Cook: lock; while plates == N: wait(notFull, L); put a plate; plates++; signal(notEmpty); unlock'
+    - 'Waiter: lock; while plates == 0: wait(notEmpty, L); take a plate; plates--; signal(notFull); unlock'
+    - 'Uses while, not if, and explains "ring the other bench": the cook wakes a waiter, the waiter wakes a cook'
+  sampleAnswer: 'plates = 0; L = a lock; notFull, notEmpty = two benches. Cook: lock(L); while (plates == N) wait(notFull, L); put a plate; plates = plates + 1; signal(notEmpty); unlock(L). Waiter: lock(L); while (plates == 0) wait(notEmpty, L); take a plate; plates = plates - 1; signal(notFull); unlock(L). The cook rings notEmpty because a waiter can use the plate he put; the waiter rings notFull because a cook can use the place he freed. The count lives in plates under the key, and every wait is inside a while because the condition must be checked again after waking.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:b08019e7212d4db5927cebf0955012cfe8056857050d05514b3141dee02cbac2', pages: '9-11' }]
