@@ -1,0 +1,156 @@
+# Questions: ec-media-law · source: media law slides (US law as presented in the course) · AI-assisted, need review
+# Cases are new, written for these exercises; names are made up.
+- id: q-ec-media-law-001
+  topic: ec-media-law
+  type: single
+  prompt: 'What is the difference between slander and libel?'
+  options:
+    - { id: a, text: 'Slander is a false spoken statement that damages a reputation; libel is a false published (written) one' }
+    - { id: b, text: 'Slander is a crime; libel is only a civil wrong' }
+    - { id: c, text: 'Slander is about public figures; libel is about private people' }
+    - { id: d, text: 'Slander is true but offensive; libel is false' }
+  answer: a
+  explanation: 'Both are defamation. Slander is spoken; libel is published, a written defamation. In most US states defamation is a tort (civil wrong), not a crime.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '4-5' }]
+
+- id: q-ec-media-law-002
+  topic: ec-media-law
+  type: multi
+  prompt: 'What must a plaintiff suing for defamation typically show?'
+  options:
+    - { id: a, text: 'The defendant published a statement about the plaintiff' }
+    - { id: b, text: 'The statement was objectively false' }
+    - { id: c, text: 'The statement was injurious, e.g. the plaintiff lost a job or customers' }
+    - { id: d, text: 'The statement was unprivileged' }
+    - { id: e, text: 'The defendant expressed a strongly negative opinion' }
+  answer: [a, b, c, d]
+  explanation: 'The four elements are: published, false, injurious and unprivileged. An opinion does not count as a false statement, so a negative opinion alone is not defamation.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '6' }]
+
+- id: q-ec-media-law-003
+  topic: ec-media-law
+  type: single
+  prompt: 'According to the slides, what is the best defense against libel?'
+  options:
+    - { id: a, text: 'Truth' }
+    - { id: b, text: 'Fair comment' }
+    - { id: c, text: 'Consent' }
+    - { id: d, text: 'Newsworthiness' }
+  answer: a
+  explanation: 'Truth is the best defense against libel; in cases about matters of public concern the burden of proof is on the plaintiff. Consent and newsworthiness are defenses in invasion-of-privacy suits.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '9-10' }]
+
+- id: q-ec-media-law-004
+  topic: ec-media-law
+  type: single
+  prompt: 'A city council member makes a defamatory claim during an official council session, and a reporter quotes it. On what condition does the reporter''s qualified privilege protect the report?'
+  options:
+    - { id: a, text: 'The report gives full, fair and accurate coverage of the session' }
+    - { id: b, text: 'The reporter personally believes the claim is true' }
+    - { id: c, text: 'The report is published within 24 hours' }
+    - { id: d, text: 'The reporter adds a personal opinion about the claim' }
+  answer: a
+  explanation: 'A reporter has a qualified (conditional) privilege, also called neutral reporting, to report what officials say, conditioned on full, fair and accurate coverage of the session, even if a participant made defamatory statements.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '11-12' }]
+
+- id: q-ec-media-law-005
+  topic: ec-media-law
+  type: single
+  prompt: 'How has the US Supreme Court defined "actual malice"?'
+  options:
+    - { id: a, text: 'Actual knowledge that a statement is false, or reckless disregard for the truth' }
+    - { id: b, text: 'Any statement that hurts someone''s feelings' }
+    - { id: c, text: 'Publishing true facts about someone''s private life' }
+    - { id: d, text: 'Entering private property without permission' }
+  answer: a
+  explanation: 'Actual malice is knowing that a statement is false or showing reckless disregard for the truth; it is one of two further constitutional standards, with negligence tests.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '15' }]
+
+- id: q-ec-media-law-006
+  topic: ec-media-law
+  type: single
+  prompt: 'A critic writes that a famous singer''s new album is "lazy and boring". When does the fair comment and criticism defense protect the critic?'
+  options:
+    - { id: a, text: 'As long as the critic does not misstate the facts the opinion is based on and does not imply undisclosed damaging information' }
+    - { id: b, text: 'Only if the singer agrees with the review' }
+    - { id: c, text: 'Only if the critic can prove that the album is objectively boring' }
+    - { id: d, text: 'Never: opinions about public figures are always libel' }
+  answer: a
+  explanation: 'Fair comment lets the media and the public publish opinions about public officials and public figures, such as performers and athletes, provided they do not misstate the underlying facts or wrongly imply they hold undisclosed damaging information.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '13-14' }]
+
+- id: q-ec-media-law-007
+  topic: ec-media-law
+  type: single
+  prompt: 'A newspaper reuses a photo of a woman who was hit by a car while crossing carefully at a green light, this time to illustrate a story about careless pedestrians. Which privacy problem does this create?'
+  options:
+    - { id: a, text: 'Portraying her in a false light' }
+    - { id: b, text: 'Trespassing' }
+    - { id: c, text: 'Commercial use of a picture' }
+    - { id: d, text: 'None, because the photo was published before' }
+  answer: a
+  explanation: 'Publishing misleading information or images about a person portrays them in a false light; the slides give this pedestrian case, which could lead to a libel suit, a false-light suit, or both.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '17,21' }]
+
+- id: q-ec-media-law-008
+  topic: ec-media-law
+  type: single
+  prompt: 'To expose a fake clinic, a reporter pretends to be a patient and enters the owner''s home without being invited. The story is newsworthy. Will the courts protect the reporter, according to the slides?'
+  options:
+    - { id: a, text: 'No: entering private property without permission or by deception is trespassing, which the courts do not protect, even for a newsworthy story' }
+    - { id: b, text: 'Yes: newsworthiness always protects reporters' }
+    - { id: c, text: 'Yes, if the reporter works with the police' }
+    - { id: d, text: 'Yes, as long as the photos are not used in advertising' }
+  answer: a
+  explanation: 'Trespassing is one of the exceptions to the newsworthiness defense. Two Life magazine staffers who posed as patients lost their case even though they worked with the district attorney and the state health board.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '19-20' }]
+
+- id: q-ec-media-law-009
+  topic: ec-media-law
+  type: fill
+  prompt: 'Copyright protection lasts for the life of the author plus how many years? (a number)'
+  answer: ['70', 'seventy']
+  explanation: 'Protection begins when the work is created (fixed in tangible form) and lasts for the life of the author plus 70 years; works for hire and anonymous works: 95 years from publication or 100 from creation, whichever is shorter.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '22' }]
+
+- id: q-ec-media-law-010
+  topic: ec-media-law
+  type: open
+  prompt: 'Case (written for this exercise): a student website publishes a post saying that the manager of the campus canteen, Ravshan Tursunov, "steals food from the kitchen". The only source is one anonymous student. Tursunov loses his job and sues. Using the course material, explain (1) whether he can show the elements of defamation, (2) which defenses the website could try and how strong each is, and (3) how Paulson''s four questions would have prevented the problem.'
+  rubric:
+    - 'Elements: published (online post), about the plaintiff, injurious (lost his job); false and unprivileged must be shown; it is libel because it was published'
+    - 'Accusing someone of a crime is one of the four categories of damaging statements'
+    - 'Defenses: truth is the best but needs evidence beyond one anonymous source; no privilege (not an official proceeding); fair comment does not cover a statement of fact'
+    - 'Paulson: reported fully, factually, fairly, in good faith? A second source, a response from Tursunov and checked facts were missing'
+  sampleAnswer: 'The post is libel if Tursunov can prove its elements: it was published online, it names him, and it injured him because he lost his job. The website would then argue truth, the best defense, but one anonymous claim is weak evidence, and accusing someone of a crime is one of the four kinds of statements courts treat as damaging. Privilege does not apply because the post did not report an official proceeding, and fair comment protects opinions, not a claim of fact such as theft. Had the editors asked Paulson''s questions (Have I reported fully, factually, fairly and in good faith?), they would have looked for more sources, asked Tursunov for his side and published nothing they could not prove.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '4-16' }]

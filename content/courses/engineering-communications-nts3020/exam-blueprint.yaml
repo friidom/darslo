@@ -1,0 +1,38 @@
+# Blueprint симулятора экзамена (D5): структура должна повторять реальный формат курса.
+# Заполняется только по требованиям к экзамену / прошлым экзаменам.
+#
+# Внутренние заметки (не показываются студентам; notes ниже показываются):
+#  - Part 1: только вопросы типа tf, ВСЕ источники которых — файл 7.0 (sha 68cdb198…). Вопросы ec-research-support с 8.0 сюда не попадают.
+#  - Part 2: только fill-вопросы, ВСЕ источники которых входят в 3.0–9.0 (7 файлов). Вопросы 10.0 (ec-structure-outline) и
+#    1.0–2.0, 11.0–12.0 исключены; fill-вопросы по бизнесу, медиа-праву, парафразу и предложениям в выборку не попадают.
+#  - Файлы 4.1 «Speech Preparation» и 8.1 «Checklist for Evaluating Testimony» входят в диапазон, но ни одна тема их не цитирует.
+#  - Банк на 2026-12-11: 20 tf (7.0) и 20 fill (3.0–9.0) — черновики ai-assisted, review: draft, не утверждены преподавателем.
+
+status: confirmed # confirmed — формат подтверждён документом
+durationMinutes: null
+notes: >-
+  Format from the instructor's announcement. Part 1: True-False, 1 point each, 20 questions, based only on the 7.0 Researching Your Topic file. Part 2: Fill-in-the-blank, 1 point each, 20 questions, drawn from 3.0 Speech Preparation to 9.0 Structuring Your Speech, mainly key terms and concepts. Total 40 points. The exam duration and date are not announced.
+sources:
+  - sourceId: 'sha256:7d93c8f28cbf32cd2fa11eb22c77917a8667a5b9534cbb0a306eeac510e8e701'
+    pages: '1'
+    note: 'Final exam announcement: Part 1 True-False from 7.0; Part 2 fill-in from 3.0-9.0'
+sections:
+  - id: part-1
+    title: 'Part 1 — True-False (7.0 Researching Your Topic)'
+    types: [tf]
+    count: 20
+    points: 20
+    sourceIds: ['sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d']
+  - id: part-2
+    title: 'Part 2 — Fill-in-the-blank (3.0 to 9.0)'
+    types: [fill]
+    count: 20
+    points: 20
+    sourceIds:
+      - 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373'
+      - 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1'
+      - 'sha256:9705a9fa12997945b8e90931a6db8935a32db40818240e0acc028d7afed976f2'
+      - 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d'
+      - 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d'
+      - 'sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6'
+      - 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc'

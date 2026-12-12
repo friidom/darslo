@@ -1,0 +1,44 @@
+# Engineering Communications (NTS3020-001), Inha University in Tashkent, Fall 2026.
+# Built from E-class materials downloaded 2026-12-04 (syllabus page, weekly folders: paraphrasing, sentences and
+# paragraphs, news writing, business communication, public speaking chapters, quotation marks, media law).
+# Rule: nothing invented. Exam format is announced (instructor's text, pasted by the user 2026-12-11); the exam date is not announced → null.
+
+id: engineering-communications-nts3020 # immutable after publishing
+title: 'Engineering Communications'
+shortTitle: 'Eng. Communications'
+description: 'Writing and speaking for engineers: paraphrasing and quoting, sentence patterns and paragraph development, news writing and leads, business messages, and preparing and delivering a speech.'
+language: en # exam language (D4)
+demo: false
+status: draft
+instructors: []
+
+exam:
+  date: null
+  dateStatus: unverified
+  formats: [test]
+  durationMinutes: null
+  notes: >-
+    Final exam in week 15; the date is not announced. Format (instructor's announcement, pasted by the user 2026-12-11): Part 1 True-False, 1 pt x 20, based only on 7.0 Researching Your Topic; Part 2 fill-in-the-blank, 1 pt x 20, drawn from 3.0 Speech Preparation to 9.0 Structuring Your Speech, mainly key terms and concepts. Duration is not announced. The weekly table on the syllabus
+    page is empty — the order of topics follows the E-class weekly folders; the midterm scope is not announced. Weight: final 40%, midterm 35%,
+    attendance 15%, assignments 10%.
+  sources:
+    - sourceId: 'sha256:24ab28832d667ba32e989379f782ceeec299345b662a7301d3da67d16f5f4780'
+      pages: '1'
+      note: 'Syllabus: objectives, textbook and grading'
+    - sourceId: 'sha256:7d93c8f28cbf32cd2fa11eb22c77917a8667a5b9534cbb0a306eeac510e8e701'
+      pages: '1'
+      note: 'Final exam announcement: Part 1 True-False from 7.0; Part 2 fill-in from 3.0-9.0'
+
+units:
+  - id: writing
+    title: 'Part 1. Writing: using sources, sentences and paragraphs'
+    topics: [ec-paraphrase-quote, ec-sentences-paragraphs]
+  - id: news
+    title: 'Part 2. News writing: news values, leads, angles and media law'
+    topics: [ec-news-values-pyramid, ec-leads-angles, ec-media-law]
+  - id: business
+    title: 'Part 3. Business communication: purposes, audience, teamwork and culture'
+    topics: [ec-business-communication, ec-audience-analysis, ec-collaboration-etiquette, ec-intercultural]
+  - id: speaking
+    title: 'Part 4. Public speaking: confidence, preparation, audience, research, structure, aids and language'
+    topics: [ec-speaking-intro-anxiety, ec-speech-prep-listening, ec-audience-topic, ec-research-support, ec-structure-outline, ec-aids-language]

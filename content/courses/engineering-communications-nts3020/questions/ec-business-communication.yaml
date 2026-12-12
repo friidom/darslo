@@ -1,0 +1,142 @@
+# Questions: ec-business-communication · sources: 7.1 and 7.3 (learning objectives and chapter summaries) · AI-assisted, need review
+# Situations are new, written for these exercises.
+- id: q-ec-business-communication-001
+  topic: ec-business-communication
+  type: multi
+  prompt: 'In which three areas does effective communication help a company, according to the 7.1 reading?'
+  options:
+    - { id: a, text: 'Operations' }
+    - { id: b, text: 'Intelligence' }
+    - { id: c, text: 'Relationships' }
+    - { id: d, text: 'Taxation' }
+    - { id: e, text: 'Product design' }
+  answer: [a, b, c]
+  explanation: 'Communication helps operations (fast exchange inside the company and with partners), intelligence (an ear to the ground for opportunities and risks) and relationships with all stakeholders.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4782ad023eec0ab12054d54795d7bff50f8fc2115ecce034b3f04185c3dc07d0', pages: '27' }]
+
+- id: q-ec-business-communication-002
+  topic: ec-business-communication
+  type: single
+  prompt: 'In the conventional communication process model, what does the audience do right after receiving the message?'
+  options:
+    - { id: a, text: 'Decodes the message to extract its meaning' }
+    - { id: b, text: 'Encodes the meaning as a message' }
+    - { id: c, text: 'Transmits the message through a channel' }
+    - { id: d, text: 'Produces the message in a medium' }
+  answer: a
+  explanation: 'The eight steps are: idea, encode, produce, transmit (sender), then receive, decode, respond and possibly give feedback (audience). Encoding, producing and transmitting are the sender''s steps.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4782ad023eec0ab12054d54795d7bff50f8fc2115ecce034b3f04185c3dc07d0', pages: '28' }]
+
+- id: q-ec-business-communication-003
+  topic: ec-business-communication
+  type: single
+  prompt: 'How does the social communication model differ from the conventional model?'
+  options:
+    - { id: a, text: 'It uses social media tools to create an interactive, participative environment in which all parties can join the conversation' }
+    - { id: b, text: 'It removes feedback from the process' }
+    - { id: c, text: 'It keeps receivers in a passive role' }
+    - { id: d, text: 'It allows only face-to-face communication' }
+  answer: a
+  explanation: 'In the conventional model receivers are often passive; the social model makes communication interactive and participative.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4782ad023eec0ab12054d54795d7bff50f8fc2115ecce034b3f04185c3dc07d0', pages: '28' }]
+
+- id: q-ec-business-communication-004
+  topic: ec-business-communication
+  type: multi
+  prompt: 'Which of these are among the five major benefits of business communication technology listed in the reading?'
+  options:
+    - { id: a, text: 'Making communication more efficient' }
+    - { id: b, text: 'Improving research' }
+    - { id: c, text: 'Removing communication barriers' }
+    - { id: d, text: 'Replacing the need to think about the audience' }
+    - { id: e, text: 'Guaranteeing that every message is ethical' }
+  answer: [a, b, c]
+  explanation: 'The five benefits are: more effective communication, more efficient communication, better research, help with decision-making, and removing barriers. Technology does not replace audience analysis or ethics.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4782ad023eec0ab12054d54795d7bff50f8fc2115ecce034b3f04185c3dc07d0', pages: '28' }]
+
+- id: q-ec-business-communication-005
+  topic: ec-business-communication
+  type: single
+  prompt: 'A sales manager knows that a batch of chargers can overheat but tells the team to keep selling them without warning customers. In the reading''s terms, what is this?'
+  options:
+    - { id: a, text: 'An ethical lapse: a conscious choice that is clearly unethical' }
+    - { id: b, text: 'An ethical dilemma: two alternatives seem equally right' }
+    - { id: c, text: 'A communication barrier' }
+    - { id: d, text: 'A matter of etiquette only' }
+  answer: a
+  explanation: 'An ethical dilemma involves an unclear choice between alternatives that seem equally right or wrong; an ethical lapse is a conscious choice that is clearly unethical, as here.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4782ad023eec0ab12054d54795d7bff50f8fc2115ecce034b3f04185c3dc07d0', pages: '28-29' }]
+
+- id: q-ec-business-communication-006
+  topic: ec-business-communication
+  type: single
+  prompt: 'What are the three basic purposes of business and administrative messages, according to the 7.3 reading?'
+  options:
+    - { id: a, text: 'To inform, to request or persuade, and to build goodwill' }
+    - { id: b, text: 'To entertain, to describe and to narrate' }
+    - { id: c, text: 'To encode, to transmit and to decode' }
+    - { id: d, text: 'To sell, to advertise and to report profits' }
+  answer: a
+  explanation: 'Business messages inform, request or persuade, and build goodwill; most messages have more than one purpose.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e209bf2bfe66b061c8046d153a569198947f3e9db7afc89840ed75fd365fae12', pages: '14' }]
+
+- id: q-ec-business-communication-007
+  topic: ec-business-communication
+  type: multi
+  prompt: 'Which of these are among the five basic criteria of good business writing in the 7.3 reading?'
+  options:
+    - { id: a, text: 'It is clear, complete and correct' }
+    - { id: b, text: 'It saves the reader''s time' }
+    - { id: c, text: 'It builds goodwill' }
+    - { id: d, text: 'It uses as many technical terms as possible' }
+    - { id: e, text: 'It is always longer than one page' }
+  answer: [a, b, c]
+  explanation: 'Good business writing is clear, complete and correct, saves the reader''s time and builds goodwill. Jargon and length are not criteria; saving time argues against both.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e209bf2bfe66b061c8046d153a569198947f3e9db7afc89840ed75fd365fae12', pages: '14' }]
+
+- id: q-ec-business-communication-008
+  topic: ec-business-communication
+  type: fill
+  prompt: 'In PAIBOC, what does the letter O stand for? (one word)'
+  answer: ['objections', 'objection']
+  explanation: 'PAIBOC: purpose, audience, information, benefits, objections, context. O asks which objections the reader may have and which negative elements you must de-emphasize or overcome.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e209bf2bfe66b061c8046d153a569198947f3e9db7afc89840ed75fd365fae12', pages: '14' }]
+
+- id: q-ec-business-communication-009
+  topic: ec-business-communication
+  type: open
+  prompt: 'Situation (written for this exercise): you work in the university IT office and must tell all students that campus Wi-Fi will be off from 08:00 to 14:00 this Saturday for an upgrade that will double its speed. Analyze the message with PAIBOC: give one short answer for each letter.'
+  rubric:
+    - 'P: inform about the outage (and build goodwill); A: all students, some of whom study or have exams on Saturday'
+    - 'I: date, hours, reason, what to do instead (e.g. mobile data, library cable access if available)'
+    - 'B: faster Wi-Fi after the upgrade; O: inconvenience on a study day, which the message should acknowledge'
+    - 'C: timing (e.g. near exams), relationship between the IT office and students; all six letters answered correctly'
+  sampleAnswer: 'P: to inform students of the outage and keep their goodwill. A: all students; those preparing for exams or submitting work on Saturday care most. I: the date, 08:00–14:00, the reason (an upgrade) and what to do meanwhile. B: Wi-Fi will be about twice as fast afterwards. O: students may be annoyed to lose Wi-Fi on a study day, so the message should apologize and explain why Saturday morning was chosen. C: if exams are near, send the notice early and repeat it the day before; the IT office wants students to trust its announcements.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e209bf2bfe66b061c8046d153a569198947f3e9db7afc89840ed75fd365fae12', pages: '14' }]

@@ -1,0 +1,163 @@
+# Questions: ec-speaking-intro-anxiety · sources: 1.0 Introduction to public speaking (slides), 2.0 Managing your fear of speaking (Osborn, ch. 2) · AI-assisted, need review
+# Situations are new, written for these exercises.
+- id: q-ec-speaking-intro-anxiety-001
+  topic: ec-speaking-intro-anxiety
+  type: multi
+  prompt: 'Which of these are benefits of public speaking listed in the course slides?'
+  options:
+    - { id: a, text: 'It helps you present yourself and your ideas effectively' }
+    - { id: b, text: 'It makes you a more astute consumer of public messages' }
+    - { id: c, text: 'It prepares you to speak up when your values are threatened' }
+    - { id: d, text: 'It removes the need to research your topic' }
+    - { id: e, text: 'It guarantees that every audience will agree with you' }
+  answer: [a, b, c]
+  explanation: 'The slides list presenting yourself well, preparing for important moments (protecting family interests, defending your values, seeking approval for a project) and sorting information from misinformation. Research remains essential.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:921f28d202a37e5bbb680fa3b495f5fb64b2ad1d413a2175edcbb43abd950ac1', pages: '3-4' }]
+
+- id: q-ec-speaking-intro-anxiety-002
+  topic: ec-speaking-intro-anxiety
+  type: multi
+  prompt: 'According to the slides, what does responsible knowledge of your subject include?'
+  options:
+    - { id: a, text: 'Knowing the main points of concern' }
+    - { id: b, text: 'Understanding what experts believe about them' }
+    - { id: c, text: 'Being aware of the most recent events or discoveries' }
+    - { id: d, text: 'Realizing how these points affect the lives of listeners' }
+    - { id: e, text: 'Memorizing the whole speech word for word' }
+  answer: [a, b, c, d]
+  explanation: 'Responsible knowledge has four parts: the main points of concern, what experts believe, recent events or discoveries, and how the points affect listeners. Memorizing a script is discouraged (lesson 10).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:921f28d202a37e5bbb680fa3b495f5fb64b2ad1d413a2175edcbb43abd950ac1', pages: '20' }]
+
+- id: q-ec-speaking-intro-anxiety-003
+  topic: ec-speaking-intro-anxiety
+  type: single
+  prompt: 'A student proposes a new bicycle-sharing scheme for the campus next year. Which of the ten ancient lessons applies most directly?'
+  options:
+    - { id: a, text: 'On future policy, stress the practical advantages of the proposed plan' }
+    - { id: b, text: 'On guilt or innocence, emphasize the morality of past actions' }
+    - { id: c, text: 'When celebrating achievements, emphasize the values that make them great' }
+    - { id: d, text: 'Read the prepared text so that nothing is forgotten' }
+  answer: a
+  explanation: 'Lesson 5: when speaking on matters of future policy, stress the practical advantages of the plan. Lessons 4 and 6 are for judging past actions and celebrating achievements; lesson 10 advises against reading a text.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:921f28d202a37e5bbb680fa3b495f5fb64b2ad1d413a2175edcbb43abd950ac1', pages: '13-14' }]
+
+- id: q-ec-speaking-intro-anxiety-004
+  topic: ec-speaking-intro-anxiety
+  type: single
+  prompt: 'Why does the textbook use the term "communication anxiety" rather than "stage fright"?'
+  options:
+    - { id: a, text: 'Because public speaking should be an interactive act of communication, not a performance' }
+    - { id: b, text: 'Because stage fright affects only actors' }
+    - { id: c, text: 'Because communication anxiety is a medical diagnosis' }
+    - { id: d, text: 'Because speeches are never given on a stage' }
+  answer: a
+  explanation: 'The authors prefer "communication anxiety" because public speaking should be an interactive communication act, not a performance.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '19' }]
+
+- id: q-ec-speaking-intro-anxiety-005
+  topic: ec-speaking-intro-anxiety
+  type: single
+  prompt: 'Before his speech, Bekzod notices his hands are slightly cold. He thinks, "I''m terrified, this will be a disaster," and becomes even more nervous. Which factor does this illustrate?'
+  options:
+    - { id: a, text: 'Anxiety sensitivity: labelling weak symptoms as fear and over-responding to them' }
+    - { id: b, text: 'Audience misperception' }
+    - { id: c, text: 'A communication orientation' }
+    - { id: d, text: 'Unfamiliarity with the situation' }
+  answer: a
+  explanation: 'Anxiety sensitivity is the fear of fear itself: the tendency to label weak symptoms of anxiety as fear and then over-respond to them.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '9-10' }]
+
+- id: q-ec-speaking-intro-anxiety-006
+  topic: ec-speaking-intro-anxiety
+  type: single
+  prompt: 'Which statement about communication anxiety matches the textbook?'
+  options:
+    - { id: a, text: 'Its symptoms are more obvious to the speaker than to the audience, and it can energize a presentation' }
+    - { id: b, text: 'Audiences can always see exactly how nervous a speaker is' }
+    - { id: c, text: 'Only inexperienced speakers ever feel it' }
+    - { id: d, text: 'It always makes a speech worse' }
+  answer: a
+  explanation: 'Listeners usually cannot tell how nervous you are, and anxiety has a positive side: it can energize your presentation.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '19' }]
+
+- id: q-ec-speaking-intro-anxiety-007
+  topic: ec-speaking-intro-anxiety
+  type: single
+  prompt: 'Malika keeps telling herself, "I''ll sound stupid." She replaces this with, "I know this topic well and I have practised twice." Which technique is she using?'
+  options:
+    - { id: a, text: 'Cognitive restructuring' }
+    - { id: b, text: 'Selective relaxation' }
+    - { id: c, text: 'Perfectionism' }
+    - { id: d, text: 'Anxiety sensitivity' }
+  answer: a
+  explanation: 'Cognitive restructuring replaces negative self-messages with positive ones. Selective relaxation works on bodily tension; perfectionism and anxiety sensitivity are causes of anxiety, not techniques.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '16,19' }]
+
+- id: q-ec-speaking-intro-anxiety-008
+  topic: ec-speaking-intro-anxiety
+  type: single
+  prompt: 'What does selective relaxation involve?'
+  options:
+    - { id: a, text: 'Tightening and relaxing muscle groups on command while breathing deeply' }
+    - { id: b, text: 'Imagining a day of success from morning to the end of the speech' }
+    - { id: c, text: 'Focusing on the message instead of on a performance' }
+    - { id: d, text: 'Taking a really deep breath every time you feel anxious' }
+  answer: a
+  explanation: 'Selective relaxation is the technique of tightening and relaxing muscles on command. Option b is visualization, c a communication orientation, and d is advice the textbook warns against (it can make you hyperventilate).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '14' }]
+
+- id: q-ec-speaking-intro-anxiety-009
+  topic: ec-speaking-intro-anxiety
+  type: multi
+  prompt: 'Which of these are among the textbook''s ten ways to control communication apprehension?'
+  options:
+    - { id: a, text: 'Practise your presentation until it flows smoothly' }
+    - { id: b, text: 'Select a topic that excites you' }
+    - { id: c, text: 'Act confident even if you do not feel that way at first' }
+    - { id: d, text: 'Prepare less so that you sound more natural' }
+    - { id: e, text: 'Start by telling the audience how frightened you are' }
+  answer: [a, b, c]
+  explanation: 'The ten ways include preparing and practising well, choosing an exciting topic and acting confident. The textbook calls cutting back on preparation some of the worst advice, and says never to open by announcing your fear.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '14,18-19' }]
+
+- id: q-ec-speaking-intro-anxiety-010
+  topic: ec-speaking-intro-anxiety
+  type: open
+  prompt: 'Situation (written for this exercise): your friend has dropped this course twice because of fear of speaking and must give a three-minute speech next week. Using the textbook, explain to them (1) two reasons why their fear may be bigger than the real danger and (2) a plan that combines at least three techniques.'
+  rubric:
+    - 'Reasons: symptoms are more visible to the speaker than to listeners; student audiences want speakers to succeed; dreaded consequences rarely happen; anxiety sensitivity or perfectionism'
+    - 'Plan includes selective relaxation and/or visualization with a script for success'
+    - 'Plan includes cognitive restructuring or a communication orientation, and skills training: prepare, research, practise repeatedly'
+    - 'Notes that techniques work best in combination; acting confident at the start and end'
+  sampleAnswer: 'First, your nervousness is much more obvious to you than to us; most listeners cannot see it, and classmates want you to succeed, so the disaster you imagine rarely happens. If you treat every small symptom as panic, that is anxiety sensitivity, the fear of fear. Here is a plan. Every day this week, practise selective relaxation: breathe deeply and tense and relax your muscles. Write a short script for success and visualize the day going well. When you think "I will forget everything", replace it with "my key-word notes will keep me on track", and think about your message and listeners, not about performing. Most importantly, choose a topic you know, prepare it and practise it aloud several times. The book says these techniques work best together.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '9-19' }]

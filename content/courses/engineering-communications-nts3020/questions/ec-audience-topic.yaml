@@ -1,0 +1,239 @@
+# Questions: ec-audience-topic · sources: 5.0 Adapting to your audience, 6.0 Finding your topic (Osborn, ch. 5-6), speech-title assignment · AI-assisted, need review
+# Situations are new, written for these exercises.
+- id: q-ec-audience-topic-fill-01
+  topic: ec-audience-topic
+  type: fill
+  prompt: 'Specific characteristics of listeners, such as age, gender, educational level, group membership and sociocultural makeup, are called ____.'
+  answer: ['audience demographics', 'demographics']
+  explanation: 'Demographics are the specific characteristics of listeners.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9705a9fa12997945b8e90931a6db8935a32db40818240e0acc028d7afed976f2', pages: '25' }]
+
+- id: q-ec-audience-topic-fill-02
+  topic: ec-audience-topic
+  type: fill
+  prompt: 'The motivations, attitudes, beliefs and values that influence the behaviour of listeners are called ____.'
+  answer: ['audience dynamics']
+  explanation: 'Audience dynamics are the factors that shape how listeners behave.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9705a9fa12997945b8e90931a6db8935a32db40818240e0acc028d7afed976f2', pages: '9' }]
+
+- id: q-ec-audience-topic-fill-03
+  topic: ec-audience-topic
+  type: fill
+  prompt: 'A nondirective technique that encourages the free play of the mind in search of topics is called ____.'
+  answer: ['brainstorming']
+  explanation: 'Brainstorming is nondirective, so ideas are not constrained by a set of questions.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- id: q-ec-audience-topic-fill-04
+  topic: ec-audience-topic
+  type: fill
+  prompt: 'A directive technique that uses probe questions to find where your interests and your listeners'' interests meet is called an ____.'
+  answer: ['interest chart']
+  explanation: 'An interest chart uses probe questions to find where your interests and your listeners'' interests meet.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- id: q-ec-audience-topic-fill-05
+  topic: ec-audience-topic
+  type: fill
+  prompt: 'The broad aim of a speech, which is to inform, to persuade or to celebrate, is called the ____ purpose.'
+  answer: ['general', 'general purpose']
+  explanation: 'The general purpose is the broad aim of the speech.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- id: q-ec-audience-topic-fill-06
+  topic: ec-audience-topic
+  type: fill
+  prompt: 'A precise statement of what you want listeners to understand, believe, feel or do is the ____ purpose.'
+  answer: ['specific', 'specific purpose']
+  explanation: 'The specific purpose states exactly what the audience should understand, believe, feel or do.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- id: q-ec-audience-topic-fill-07
+  topic: ec-audience-topic
+  type: fill
+  prompt: 'A single sentence that summarizes the meaning or message of a speech is a ____.'
+  answer: ['thesis statement', 'thesis']
+  explanation: 'The thesis statement summarizes the central message of the speech in one sentence.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- id: q-ec-audience-topic-001
+  topic: ec-audience-topic
+  type: multi
+  prompt: 'Which of these are audience demographics in the textbook''s sense?'
+  options:
+    - { id: a, text: 'Age' }
+    - { id: b, text: 'Educational level' }
+    - { id: c, text: 'Group affiliations' }
+    - { id: d, text: 'Attitudes toward the topic' }
+    - { id: e, text: 'Motivation' }
+  answer: [a, b, c]
+  explanation: 'Demographics are characteristics such as age, gender, educational level, group membership and sociocultural makeup. Attitudes and motivation belong to audience dynamics.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9705a9fa12997945b8e90931a6db8935a32db40818240e0acc028d7afed976f2', pages: '25' }]
+
+- id: q-ec-audience-topic-002
+  topic: ec-audience-topic
+  type: single
+  prompt: 'Which statement describes a belief rather than an attitude or a value?'
+  options:
+    - { id: a, text: '"Electric buses produce no exhaust in the city centre."' }
+    - { id: b, text: '"I really dislike crowded buses."' }
+    - { id: c, text: '"People should always help those in need."' }
+    - { id: d, text: '"I approve of the new bus timetable."' }
+  answer: a
+  explanation: 'Beliefs express what we know or think we know about subjects. Attitudes are feelings of liking or approval (b, d); values are moral principles about how we should behave (c).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9705a9fa12997945b8e90931a6db8935a32db40818240e0acc028d7afed976f2', pages: '9' }]
+
+- id: q-ec-audience-topic-003
+  topic: ec-audience-topic
+  type: single
+  prompt: 'The speaker before you gives an outstanding speech that the class applauds loudly. In the textbook''s terms, what is this?'
+  options:
+    - { id: a, text: 'A preliminary tuning effect that may influence how the audience responds to your speech' }
+    - { id: b, text: 'A rhetorical land mine' }
+    - { id: c, text: 'An audience demographic' }
+    - { id: d, text: 'A topic briefing' }
+  answer: a
+  explanation: 'Previous speeches or other situational factors can predispose an audience to respond positively or negatively to a speech: the preliminary tuning effect. You must adjust to it.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9705a9fa12997945b8e90931a6db8935a32db40818240e0acc028d7afed976f2', pages: '23,26' }]
+
+- id: q-ec-audience-topic-004
+  topic: ec-audience-topic
+  type: multi
+  prompt: 'According to the textbook, which are rhetorical land mines to avoid with a diverse audience?'
+  options:
+    - { id: a, text: 'Stereotypes that inflexibly categorize people' }
+    - { id: b, text: 'Ethnocentrism' }
+    - { id: c, text: 'Sexism and racism' }
+    - { id: d, text: 'Universal values' }
+    - { id: e, text: 'Varied supporting material' }
+  answer: [a, b, c]
+  explanation: 'The land mines are stereotypes and the three notorious isms: ethnocentrism, sexism and racism. Universal values and varied supporting material are recommended strategies.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9705a9fa12997945b8e90931a6db8935a32db40818240e0acc028d7afed976f2', pages: '26' }]
+
+- id: q-ec-audience-topic-005
+  topic: ec-audience-topic
+  type: single
+  prompt: 'Which topic-discovery technique uses probe questions to record your interests and your listeners'' interests and look for points where they meet?'
+  options:
+    - { id: a, text: 'An interest chart' }
+    - { id: b, text: 'Brainstorming' }
+    - { id: c, text: 'Media prompts' }
+    - { id: d, text: 'Mind mapping' }
+  answer: a
+  explanation: 'The interest chart is a directive technique with probe questions. Brainstorming is nondirective free play of the mind; media prompts scan the news and internet; mind mapping explores an area already chosen.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- id: q-ec-audience-topic-006
+  topic: ec-audience-topic
+  type: single
+  prompt: 'A student plans a speech in which classmates should "learn how solar panels work and also start recycling batteries". Which trap of the specific purpose does this fall into?'
+  options:
+    - { id: a, text: 'Double focus' }
+    - { id: b, text: 'Triviality' }
+    - { id: c, text: 'Technicality' }
+    - { id: d, text: 'None: two goals make a speech stronger' }
+  answer: a
+  explanation: 'A specific purpose should avoid double focus (two unrelated goals), triviality (a goal not worth the audience''s time) and technicality (too specialized for the audience).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- id: q-ec-audience-topic-007
+  topic: ec-audience-topic
+  type: single
+  prompt: 'What are the three general purposes of speeches named in the textbook?'
+  options:
+    - { id: a, text: 'To inform, to persuade and to celebrate' }
+    - { id: b, text: 'To entertain, to sell and to argue' }
+    - { id: c, text: 'To describe, to narrate and to define' }
+    - { id: d, text: 'To introduce, to develop and to conclude' }
+  answer: a
+  explanation: 'Informative speeches share knowledge, persuasive speeches advise listeners how to believe or act, and celebratory speeches emphasize the importance of an occasion, event or person.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- id: q-ec-audience-topic-008
+  topic: ec-audience-topic
+  type: single
+  prompt: 'What is a thesis statement?'
+  options:
+    - { id: a, text: 'A single sentence that summarizes the meaning or message of the speech' }
+    - { id: b, text: 'A private note of what you want listeners to do, never said aloud' }
+    - { id: c, text: 'A list of all sources used in the speech' }
+    - { id: d, text: 'The general purpose of the speech' }
+  answer: a
+  explanation: 'The thesis statement sums up the message in one sentence and should be clear, focused, colourful and concrete. Option b describes the (usually unstated) specific purpose.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- id: q-ec-audience-topic-009
+  topic: ec-audience-topic
+  type: single
+  prompt: 'According to the course''s speech-title assignment, when may you start writing your speech introduction?'
+  options:
+    - { id: a, text: 'Only after your speech title has been defended and approved' }
+    - { id: b, text: 'Immediately, so that you have more time' }
+    - { id: c, text: 'After the final exam' }
+    - { id: d, text: 'Whenever you like; approval is optional' }
+  answer: a
+  explanation: 'The assignment is ungraded but mandatory: you defend your title in class, and only after approval do you move on to the speech assignments. Writing before approval may waste your work.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b72367a0efb2db01868cc832d6e4ba909ed9957584e486b476b9daf9ac9fe55', pages: '1' }]
+
+- id: q-ec-audience-topic-010
+  topic: ec-audience-topic
+  type: open
+  prompt: 'Choose a topic for a five-minute speech to your classmates and prepare the notes the speech-title assignment asks for: a title, the general purpose, a specific purpose, a thesis statement, three topic-analysis questions you would answer, and two reasons why the audience should care.'
+  rubric:
+    - 'A manageable title that involves both the speaker and classmates'
+    - 'General purpose correctly named (inform, persuade or celebrate) and a specific purpose stating what listeners should understand, believe, feel or do, without double focus, triviality or technicality'
+    - 'A one-sentence thesis that is clear, focused and concrete'
+    - 'Relevant topic-analysis questions (what, why, when, where, who, how) and audience-centred reasons, consistent with audience demographics and dynamics'
+  sampleAnswer: 'Title: "Sleep before exams". General purpose: to persuade. Specific purpose: I want my classmates to sleep at least seven hours on the nights before their final exams. Thesis: "A full night''s sleep helps you remember what you studied better than an extra night of revision." Topic analysis: What happens to memory during sleep? Why do students stay up all night? How can we plan revision to protect sleep? The audience should care because our finals are close and most of us have stayed up all night before an exam, and because the advice costs nothing and fits any study plan. I would support the thesis with research from reliable health sources.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]

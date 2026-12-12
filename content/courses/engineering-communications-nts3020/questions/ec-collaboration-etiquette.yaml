@@ -1,0 +1,178 @@
+# Questions: ec-collaboration-etiquette · sources: 7.5 (chapter 2), 7.8.2 email comparison, 7.10 gaslighting fact sheet · AI-assisted, need review
+# Situations are new, written for these exercises.
+- id: q-ec-collaboration-etiquette-001
+  topic: ec-collaboration-etiquette
+  type: single
+  prompt: 'A new project team has just agreed on its goal. Now two members argue about who will lead the design work, and others are unsure what their roles are. Which Tuckman phase is the team in?'
+  options:
+    - { id: a, text: 'Storming' }
+    - { id: b, text: 'Forming' }
+    - { id: c, text: 'Norming' }
+    - { id: d, text: 'Adjourning' }
+  answer: a
+  explanation: 'In storming, members become more assertive about their positions and roles, and disagreements and uncertainty arise. Forming is coming together; norming is when conflicts are resolved and norms emerge.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '4-5' }]
+
+- id: q-ec-collaboration-etiquette-002
+  topic: ec-collaboration-etiquette
+  type: single
+  prompt: 'In a meeting, every team member privately thinks the launch date is unrealistic, but nobody says so because the manager seems so sure. What is this called?'
+  options:
+    - { id: a, text: 'Groupthink' }
+    - { id: b, text: 'A hidden agenda' }
+    - { id: c, text: 'Psychological safety' }
+    - { id: d, text: 'Norming' }
+  answer: a
+  explanation: 'Groupthink is when peer pressure makes members withhold contrary or unpopular opinions and go along with decisions they do not believe in. Psychological safety is its opposite: people can speak without fear.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '3,31' }]
+
+- id: q-ec-collaboration-etiquette-003
+  topic: ec-collaboration-etiquette
+  type: single
+  prompt: 'Two engineers disagree on whether to test a prototype in the lab or in the field. After a discussion they design a combined plan with short lab tests followed by one field trial, which meets both their concerns. Which conflict strategy did they use?'
+  options:
+    - { id: a, text: 'Collaboration' }
+    - { id: b, text: 'Compromise' }
+    - { id: c, text: 'Accommodation' }
+    - { id: d, text: 'Avoidance' }
+  answer: a
+  explanation: 'Collaboration creates a new solution that satisfies everyone''s needs (win-win). In a compromise both sides give something up; in accommodation one side gives way; avoidance sidesteps the circumstances that cause the conflict.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '6' }]
+
+- id: q-ec-collaboration-etiquette-004
+  topic: ec-collaboration-etiquette
+  type: single
+  prompt: 'According to the textbook, what is the first step in resolving a team conflict?'
+  options:
+    - { id: a, text: 'Decide whether the conflict is worth addressing' }
+    - { id: b, text: 'Choose a strategy for resolving the differences' }
+    - { id: c, text: 'Report the conflict to the manager' }
+    - { id: d, text: 'Establish common ground' }
+  answer: a
+  explanation: 'The five steps are: decide if the conflict is worth addressing, examine your own beliefs and behaviour, identify where the conflict truly originates, establish common ground, and choose a strategy.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '6,31' }]
+
+- id: q-ec-collaboration-etiquette-005
+  topic: ec-collaboration-etiquette
+  type: single
+  prompt: 'A classmate asks for comments on their lab report. Which comment is constructive feedback?'
+  options:
+    - { id: a, text: '"The results section would be easier to follow if each table had a title and one sentence saying what it shows."' }
+    - { id: b, text: '"This report is a mess. Did you even try?"' }
+    - { id: c, text: '"I don''t get this. Make it clearer."' }
+    - { id: d, text: '"You always write like this."' }
+  answer: a
+  explanation: 'Constructive feedback is specific, impersonal and focused on how the work can be improved. Option b is destructive, option c is too vague to guide the writer, and option d attacks the person.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '8-9' }]
+
+- id: q-ec-collaboration-etiquette-006
+  topic: ec-collaboration-etiquette
+  type: single
+  prompt: 'A colleague comes to you upset because her project was cancelled after months of work. She is not asking for advice. Which listening style fits best?'
+  options:
+    - { id: a, text: 'Empathic listening' }
+    - { id: b, text: 'Critical listening' }
+    - { id: c, text: 'Content listening' }
+    - { id: d, text: 'Defensive listening' }
+  answer: a
+  explanation: 'Empathic listening aims to understand the speaker''s feelings, needs and wants; sometimes being heard matters more than the information exchanged. Defensive listening is a barrier, not a style to choose.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '21-22' }]
+
+- id: q-ec-collaboration-etiquette-007
+  topic: ec-collaboration-etiquette
+  type: single
+  prompt: 'What does critical listening mean, according to the textbook?'
+  options:
+    - { id: a, text: 'Understanding and evaluating the message: its logic, evidence, conclusions, implications and omissions' }
+    - { id: b, text: 'Listening in order to find faults and criticize the speaker' }
+    - { id: c, text: 'Remembering the information without judging it' }
+    - { id: d, text: 'Understanding the speaker''s feelings, whether or not you agree' }
+  answer: a
+  explanation: 'Critical listening adds evaluation to content listening; it is not listening with the intent to criticize. Option c describes content listening and option d empathic listening.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '21' }]
+
+- id: q-ec-collaboration-etiquette-008
+  topic: ec-collaboration-etiquette
+  type: multi
+  prompt: 'Which of these are among the six major categories of nonverbal communication?'
+  options:
+    - { id: a, text: 'Facial expression' }
+    - { id: b, text: 'Vocal characteristics' }
+    - { id: c, text: 'The use of time and space' }
+    - { id: d, text: 'Vocabulary' }
+    - { id: e, text: 'Spelling' }
+  answer: [a, b, c]
+  explanation: 'The six categories are facial expression, vocal characteristics, gestures and posture, personal appearance, touch, and the use of time and space. Vocabulary and spelling belong to verbal (language) communication.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '32' }]
+
+- id: q-ec-collaboration-etiquette-009
+  topic: ec-collaboration-etiquette
+  type: multi
+  prompt: 'A group leader drafts this email: "Subject: Project. All, meeting Friday, 9:00 to whenever, room 204. Last time half of you didn''t prepare, so this time bring something useful." Which changes would follow the advice of reading 7.8.2?'
+  options:
+    - { id: a, text: 'Name the meeting and its time in the subject line' }
+    - { id: b, text: 'Give the full date and a clear end time' }
+    - { id: c, text: 'Replace the accusation with a positive reason to attend and say who should prepare what by when' }
+    - { id: d, text: 'Remove the greeting to keep the email short' }
+    - { id: e, text: 'Add more capital letters to show urgency' }
+  answer: [a, b, c]
+  explanation: 'The revised email in 7.8.2 has an informative subject, a full date and time range, an upbeat tone with a precise request, a friendly greeting and closing, and contact details.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c436ccbd2e55991f2003cec78b34c4b8fba71179bd452a11c276b9747acc7419', pages: '1-3' }]
+
+- id: q-ec-collaboration-etiquette-010
+  topic: ec-collaboration-etiquette
+  type: single
+  prompt: 'When an employee reminds her supervisor of a promise he made, he replies, "I never said that. You must be remembering it wrong." Which gaslighting tactic is this?'
+  options:
+    - { id: a, text: 'Countering' }
+    - { id: b, text: 'Diverting' }
+    - { id: c, text: 'Withholding' }
+    - { id: d, text: 'Stereotyping' }
+  answer: a
+  explanation: 'Countering is denying the other person''s version of reality. Diverting changes the subject, withholding refuses to discuss the concern, and stereotyping uses someone''s identity to dismiss them.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cfa822b7131cf8bde395a0555f3ef1d74804196cbb2b63baa76cdc58496c8e87', pages: '2' }]
+
+- id: q-ec-collaboration-etiquette-011
+  topic: ec-collaboration-etiquette
+  type: open
+  prompt: 'Situation (written for this exercise): in your four-person course project, one member, Dilnoza, keeps rewriting other people''s sections without asking, and two members have stopped contributing. The deadline is in ten days. Using the textbook''s five steps, explain how you would resolve the conflict and which strategy you would choose.'
+  rubric:
+    - 'Step 1: the conflict is worth addressing (it threatens the deadline and the team); step 2: examine your own role, e.g. unclear assignments or silence'
+    - 'Step 3: look for the real origin, e.g. Dilnoza worries about quality or the grade; step 4: common ground, e.g. everyone wants a good grade on time'
+    - 'Step 5: a justified strategy, e.g. collaboration: agree on section owners, checkpoints and a final editor; or compromise'
+    - 'Uses calm, respectful communication, active listening and constructive (specific, impersonal) feedback'
+  sampleAnswer: 'First, I would decide the conflict is worth addressing, because two members have stopped working and the deadline is close. Next, I would ask myself whether I helped cause it, for example by never agreeing who owns which section. Then I would talk to Dilnoza calmly and listen actively; perhaps the real cause is that she is worried about the grade, not that she distrusts us. Our common ground is that we all want a good grade on time. I would suggest collaboration: each person owns a section, we meet at two checkpoints, and Dilnoza becomes the final editor for consistent style, giving specific comments instead of rewriting. That uses her strength and brings the others back in.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '5-9' }]

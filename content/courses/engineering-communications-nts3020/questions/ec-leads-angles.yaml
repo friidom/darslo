@@ -1,0 +1,161 @@
+# Questions: ec-leads-angles · sources: 6.1–6.5 (types of leads, feature leads, original ideas, angles) · AI-assisted, need review
+# All example leads and facts are new, written for these exercises; names are made up.
+- id: q-ec-leads-angles-001
+  topic: ec-leads-angles
+  type: single
+  prompt: 'What does a summary lead do, according to the slides?'
+  options:
+    - { id: a, text: 'Tells the most important information (who, what, where, when, and usually how and why) in the first sentence, saving details for the body' }
+    - { id: b, text: 'Holds back the identity of the main person to create suspense' }
+    - { id: c, text: 'Tells the events in the order in which they happened' }
+    - { id: d, text: 'Opens with a little story about a person in a specific place and time' }
+  answer: a
+  explanation: 'The summary lead gives the result or climax and answers who, what, where and when (usually also how and why); it is the news equivalent of a thesis. Option b describes a blind or delayed-identification approach; option d is an anecdote lead.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a8446d2c002de8b753e0e47e2d5a34c71ba4a0f86936fd74e6d2738c19b14802', pages: '4' }]
+
+- id: q-ec-leads-angles-002
+  topic: ec-leads-angles
+  type: single
+  prompt: 'Which type is this lead? "A 34-year-old taxi driver from Bukhara returned a bag holding $12,000 to its owner on Monday, police said."'
+  options:
+    - { id: a, text: 'Delayed identification' }
+    - { id: b, text: 'Immediate identification' }
+    - { id: c, text: 'Multiple element' }
+    - { id: d, text: 'Follow-up' }
+  answer: a
+  explanation: 'The person is not named but described by age, job and residence, because the name means little to readers and the "what" matters more: a delayed-identification lead.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a8446d2c002de8b753e0e47e2d5a34c71ba4a0f86936fd74e6d2738c19b14802', pages: '35' }]
+
+- id: q-ec-leads-angles-003
+  topic: ec-leads-angles
+  type: single
+  prompt: 'Which type is this lead? "Water returned Thursday to all 8,000 homes that were flooded when a main burst in Chilonzor on Tuesday."'
+  options:
+    - { id: a, text: 'Follow-up' }
+    - { id: b, text: 'Localized' }
+    - { id: c, text: 'Partial summary' }
+    - { id: d, text: 'Feature' }
+  answer: a
+  explanation: 'A follow-up lead gives the latest and most important information about an earlier event, with a phrase of background ("when a main burst… on Tuesday") so readers recall it.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a8446d2c002de8b753e0e47e2d5a34c71ba4a0f86936fd74e6d2738c19b14802', pages: '27' }]
+
+- id: q-ec-leads-angles-004
+  topic: ec-leads-angles
+  type: single
+  prompt: 'When should you use a multiple-element lead rather than a summary lead?'
+  options:
+    - { id: a, text: 'When two or more actions are of equal importance' }
+    - { id: b, text: 'When the whole is more important than any one part' }
+    - { id: c, text: 'When the main person is famous' }
+    - { id: d, text: 'When you want to create suspense' }
+  answer: a
+  explanation: 'Summary leads are used when the whole is more important than any one part; multiple-element leads when two or more actions are equally important. Think of a multiple-element lead as a table of contents.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a8446d2c002de8b753e0e47e2d5a34c71ba4a0f86936fd74e6d2738c19b14802', pages: '15-16,20' }]
+
+- id: q-ec-leads-angles-005
+  topic: ec-leads-angles
+  type: single
+  prompt: 'A Tashkent newspaper begins: "Two Samarkand students were among the 50 winners of an international robotics contest in Seoul on Friday." Which type of lead is it, and which news value does it rely on?'
+  options:
+    - { id: a, text: 'A localized lead, relying on proximity' }
+    - { id: b, text: 'A follow-up lead, relying on timeliness' }
+    - { id: c, text: 'An immediate-identification lead, relying on prominence' }
+    - { id: d, text: 'A blind lead, relying on novelty' }
+  answer: a
+  explanation: 'A localized lead stresses the local side of an international event, what is close to home for its readers; proximity is the news value behind it.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a8446d2c002de8b753e0e47e2d5a34c71ba4a0f86936fd74e6d2738c19b14802', pages: '22' }]
+
+- id: q-ec-leads-angles-006
+  topic: ec-leads-angles
+  type: multi
+  prompt: 'Which are the four jobs of a feature article''s introduction, according to Sumner and Miller?'
+  options:
+    - { id: a, text: 'Attract attention' }
+    - { id: b, text: 'Introduce the topic' }
+    - { id: c, text: 'Set the tone' }
+    - { id: d, text: 'Establish the point of view' }
+    - { id: e, text: 'List every source used in the article' }
+  answer: [a, b, c, d]
+  explanation: 'An introduction must attract attention, introduce the topic, set the tone and establish the point of view, in very little space. Sources are attributed in the body, not listed in the lead.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5d14eb0c187ec5934f25a0e1f82e8b2bcec25e73e1ea2430f24bea6dc6cd6958', pages: '1' }]
+
+- id: q-ec-leads-angles-007
+  topic: ec-leads-angles
+  type: single
+  prompt: 'What is a nutgraf (billboard paragraph), and where does it usually go?'
+  options:
+    - { id: a, text: 'A paragraph that tells readers in a nutshell what the story is about, placed right after the lead' }
+    - { id: b, text: 'The closing paragraph that echoes the lead, like a bookend' }
+    - { id: c, text: 'A list of sources at the end of the article' }
+    - { id: d, text: 'The headline and subheadline of the story' }
+  answer: a
+  explanation: 'A nutgraf or billboard paragraph tells readers what the story is about; many editors expect one, and its logical place is immediately after the lead. A summary written first often becomes the nutgraf under a more creative lead.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5d14eb0c187ec5934f25a0e1f82e8b2bcec25e73e1ea2430f24bea6dc6cd6958', pages: '5' }]
+
+- id: q-ec-leads-angles-008
+  topic: ec-leads-angles
+  type: single
+  prompt: 'A feature begins: "Engineering students can pull all-nighters. But few have built a satellite in their dormitory, as one Tashkent student did last spring." Only in the third sentence do readers learn her name. Which feature lead is this?'
+  options:
+    - { id: a, text: 'Blind lead' }
+    - { id: b, text: 'Scenario lead' }
+    - { id: c, text: 'Direct-address lead' }
+    - { id: d, text: 'Summary lead' }
+  answer: a
+  explanation: 'A blind lead raises curiosity by holding back a key piece of information, usually the identity of the person, until a later sentence. A scenario lead recreates a place; a direct-address lead speaks to the reader as "you".'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5d14eb0c187ec5934f25a0e1f82e8b2bcec25e73e1ea2430f24bea6dc6cd6958', pages: '8-9' }]
+
+- id: q-ec-leads-angles-009
+  topic: ec-leads-angles
+  type: single
+  prompt: 'You must write a feature about "renewable energy". Which option gives the tightest angle, in the spirit of the course handout?'
+  options:
+    - { id: a, text: 'How one village near Navoi cut its electricity bills with rooftop solar panels' }
+    - { id: b, text: 'Renewable energy around the world' }
+    - { id: c, text: 'Everything you need to know about clean energy' }
+    - { id: d, text: 'The history, science, economics and politics of renewables' }
+  answer: a
+  explanation: 'A limited tale told clearly has more impact than a sweeping story; a focused angle has unity, action and concreteness. Options b–d try to cover every angle at once.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d2ae11d70fd389953400dd854377a85acdeca0a18ad375bb210ead68334dfa6c', pages: '1' }]
+
+- id: q-ec-leads-angles-010
+  topic: ec-leads-angles
+  type: open
+  prompt: 'Facts (written for this exercise): On Saturday, 120 volunteers planted 3,000 trees along the Chirchik river in Tashkent region. The organizer is Dilshod Rahimov, 19, a second-year engineering student. He started the project after a dust storm closed his school for two days last year. The regional environment office says the trees will help hold the soil. Write (1) a summary lead and (2) a feature lead of a type you name (anecdote, blind, scenario, quote or direct address). Then say in one sentence what the nutgraf would tell readers.'
+  rubric:
+    - 'Summary lead: one sentence, the most important facts (who, what, where, when; why or how if they fit), at most 30–35 words, attributed where needed'
+    - 'Feature lead: clearly of the named type and uses the facts given (e.g. an anecdote about the dust storm, or a blind lead that names Rahimov later)'
+    - 'Nutgraf: states in a nutshell what the story is about (a student-led tree planting to fight soil erosion and dust)'
+    - 'No facts invented beyond those given; correct grammar and punctuation'
+  sampleAnswer: '(1) Summary lead: About 120 volunteers planted 3,000 trees along the Chirchik river on Saturday to hold the soil against dust storms, in a project led by a 19-year-old engineering student. (2) Anecdote lead: Last year a dust storm shut Dilshod Rahimov''s school for two days. On Saturday the 19-year-old answered it with 3,000 trees. Nutgraf: The story is about how one student turned a bad memory into a volunteer project that, the regional environment office says, will help protect the river banks from erosion.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a8446d2c002de8b753e0e47e2d5a34c71ba4a0f86936fd74e6d2738c19b14802', pages: '4,40' }, { sourceId: 'sha256:5d14eb0c187ec5934f25a0e1f82e8b2bcec25e73e1ea2430f24bea6dc6cd6958', pages: '5-9' }]

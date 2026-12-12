@@ -1,0 +1,239 @@
+# Questions: ec-speech-prep-listening · sources: 3.0 Your first speech, 4.0 Becoming a better listener (Osborn, ch. 3-4), speech-intro template · AI-assisted, need review
+# Situations are new, written for these exercises.
+- id: q-ec-speech-prep-listening-fill-01
+  topic: ec-speech-prep-listening
+  type: fill
+  prompt: 'The impressions of competence, integrity, goodwill and dynamism that listeners form of a speaker are called ____.'
+  answer: ['ethos']
+  explanation: 'Ethos is Aristotle''s term for these impressions of a speaker.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373', pages: '23' }]
+
+- id: q-ec-speech-prep-listening-fill-02
+  topic: ec-speech-prep-listening
+  type: fill
+  prompt: 'A presentation that is carefully prepared and practised but not written out or memorized is called an ____ presentation.'
+  answer: ['extemporaneous', 'extemporaneous presentation']
+  explanation: 'The speaker prepares and practises carefully but does not write the speech out or memorize it.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373', pages: '13' }]
+
+- id: q-ec-speech-prep-listening-fill-03
+  topic: ec-speech-prep-listening
+  type: fill
+  prompt: 'A speech design that develops a subject according to its natural or customary divisions is called ____ design.'
+  answer: ['categorical', 'categorical design']
+  explanation: 'Categorical design divides the subject into its natural or customary parts.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373', pages: '9' }]
+
+- id: q-ec-speech-prep-listening-fill-04
+  topic: ec-speech-prep-listening
+  type: fill
+  prompt: 'A speech design that develops a story from beginning to end as a sequence of scenes in which characters interact is called ____ design.'
+  answer: ['narrative', 'narrative design']
+  explanation: 'Narrative design organizes the speech as a story told in sequence.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373', pages: '10' }]
+
+- id: q-ec-speech-prep-listening-fill-05
+  topic: ec-speech-prep-listening
+  type: fill
+  prompt: 'The phase of listening in which you are able to hear the message is called ____ listening.'
+  answer: ['discriminative', 'discriminative listening']
+  explanation: 'Discriminative listening is the phase in which you are able to hear the message.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '23' }]
+
+- id: q-ec-speech-prep-listening-fill-06
+  topic: ec-speech-prep-listening
+  type: fill
+  prompt: 'Fear of misinterpreting or inadequately processing a message is called ____.'
+  answer: ['receiver apprehension']
+  explanation: 'Receiver apprehension is the fear of misinterpreting or inadequately processing a message.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '11' }]
+
+- id: q-ec-speech-prep-listening-fill-07
+  topic: ec-speech-prep-listening
+  type: fill
+  prompt: 'Words that set off strong positive or negative emotional reactions in listeners are called ____.'
+  answer: ['trigger words', 'trigger word']
+  explanation: 'Trigger words can derail understanding of a message.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '12' }]
+
+- id: q-ec-speech-prep-listening-001
+  topic: ec-speech-prep-listening
+  type: single
+  prompt: 'What is an extemporaneous presentation?'
+  options:
+    - { id: a, text: 'A speech that is carefully prepared and practised but not written out or memorized' }
+    - { id: b, text: 'A speech given with no preparation at all' }
+    - { id: c, text: 'A speech read word for word from a full manuscript' }
+    - { id: d, text: 'A speech recited from memory' }
+  answer: a
+  explanation: 'An extemporaneous presentation is prepared and practised but not written out or memorized; reading or memorizing almost always sounds stilted. A speech with no preparation is impromptu.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373', pages: '13' }]
+
+- id: q-ec-speech-prep-listening-002
+  topic: ec-speech-prep-listening
+  type: single
+  prompt: 'Aziz introduces himself by describing three parts of his life: his family, his hometown and his hobby, robotics. Which design is he using?'
+  options:
+    - { id: a, text: 'Categorical design' }
+    - { id: b, text: 'Narrative design' }
+    - { id: c, text: 'Cause-effect design' }
+    - { id: d, text: 'Chronological interview' }
+  answer: a
+  explanation: 'A categorical design develops a subject by its natural or customary divisions. A narrative design tells one story in scenes; a cause-effect design explains how something came about.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373', pages: '9-10' }]
+
+- id: q-ec-speech-prep-listening-003
+  topic: ec-speech-prep-listening
+  type: multi
+  prompt: 'Which are the four components of ethos described in the textbook?'
+  options:
+    - { id: a, text: 'Competence' }
+    - { id: b, text: 'Integrity' }
+    - { id: c, text: 'Goodwill' }
+    - { id: d, text: 'Dynamism' }
+    - { id: e, text: 'Popularity' }
+  answer: [a, b, c, d]
+  explanation: 'Listeners form impressions of a speaker''s competence, integrity, goodwill and dynamism; together they make up the ancient concept of ethos.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373', pages: '14,23' }]
+
+- id: q-ec-speech-prep-listening-004
+  topic: ec-speech-prep-listening
+  type: single
+  prompt: 'A student giving a speech on water safety quotes a national health agency and describes the time she rescued her younger brother at a lake. Which component of ethos does this mainly build?'
+  options:
+    - { id: a, text: 'Competence' }
+    - { id: b, text: 'Dynamism' }
+    - { id: c, text: 'Goodwill' }
+    - { id: d, text: 'None, because personal stories reduce credibility' }
+  answer: a
+  explanation: 'Quoting authorities ("borrowed" ethos) and using personal experience make a speaker seem informed and well prepared, that is, competent.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373', pages: '14,23' }]
+
+- id: q-ec-speech-prep-listening-005
+  topic: ec-speech-prep-listening
+  type: single
+  prompt: 'In which phase of listening do you enjoy how skilfully the speaker has structured and worded the ideas?'
+  options:
+    - { id: a, text: 'Appreciative listening' }
+    - { id: b, text: 'Discriminative listening' }
+    - { id: c, text: 'Comprehensive listening' }
+    - { id: d, text: 'Critical listening' }
+  answer: a
+  explanation: 'Discriminative: hearing the message; comprehensive: understanding it; empathic: seeing the speaker''s view; appreciative: enjoying the speaker''s skill; critical: testing its soundness; constructive: participating actively.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '23' }]
+
+- id: q-ec-speech-prep-listening-006
+  topic: ec-speech-prep-listening
+  type: single
+  prompt: 'According to the textbook, where do the most serious listening problems come from?'
+  options:
+    - { id: a, text: 'From listeners themselves' }
+    - { id: b, text: 'From noisy rooms' }
+    - { id: c, text: 'From speakers who talk too fast' }
+    - { id: d, text: 'From poor presentation aids' }
+  answer: a
+  explanation: 'Some problems come from the situation or the speaker, but the most serious are grounded in listeners: inattention, bad habits, receiver apprehension, trigger words and biased attitudes.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '23' }]
+
+- id: q-ec-speech-prep-listening-007
+  topic: ec-speech-prep-listening
+  type: single
+  prompt: 'Sherzod strongly supports electric cars. During a classmate''s balanced speech on electric and petrol cars, he remembers only the arguments for electric cars and forgets the rest. Which listening problem is this?'
+  options:
+    - { id: a, text: 'Filtering' }
+    - { id: b, text: 'Contrast effect' }
+    - { id: c, text: 'Receiver apprehension' }
+    - { id: d, text: 'Appreciative listening' }
+  answer: a
+  explanation: 'Filtering means hearing only the part of a message you want to hear. A contrast effect makes positions different from yours seem further away; receiver apprehension is the fear of misinterpreting a message.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '13' }]
+
+- id: q-ec-speech-prep-listening-008
+  topic: ec-speech-prep-listening
+  type: single
+  prompt: 'A speaker says: "Our city''s bus fleet grew from 400 to 520 buses last year, so traffic jams will soon disappear." What is the second part of the sentence?'
+  options:
+    - { id: a, text: 'An inference: a projection that goes beyond the verifiable fact' }
+    - { id: b, text: 'A fact that can be confirmed by independent observation' }
+    - { id: c, text: 'A trigger word' }
+    - { id: d, text: 'An example of goodwill' }
+  answer: a
+  explanation: 'Facts are verifiable units of information (the number of buses); inferences are assumptions or projections (that jams will disappear). Critical listeners keep them apart.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '14,24' }]
+
+- id: q-ec-speech-prep-listening-009
+  topic: ec-speech-prep-listening
+  type: multi
+  prompt: 'Which of these belong to the "substance" criteria for evaluating a speech?'
+  options:
+    - { id: a, text: 'The value of the topic' }
+    - { id: b, text: 'The sufficiency of research' }
+    - { id: c, text: 'The adequacy of supporting material' }
+    - { id: d, text: 'Use of voice and gesture' }
+    - { id: e, text: 'An introduction that gains attention' }
+  answer: [a, b, c]
+  explanation: 'Substance covers the topic''s value, research, supporting material and reasoning. Voice and gesture are presentation criteria; the introduction is a structural criterion.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '24' }]
+
+- id: q-ec-speech-prep-listening-010
+  topic: ec-speech-prep-listening
+  type: open
+  prompt: 'You must write the speech introduction assignment on a topic of your choice. Following the course template and the textbook, describe (1) how you will collect and use your sources and (2) what your introduction should contain.'
+  rubric:
+    - 'At least five web sources, each with its link and the full paragraph, with only the key words or sentences highlighted'
+    - 'Synthesizes the highlighted information into the introduction only, not a whole speech, in the required format'
+    - 'The introduction gains attention with curious information and connects the audience to the topic, with a clear tone and point of view'
+    - 'Says what the speech will cover; mentions using a type of lead or ethos (competence through research)'
+  sampleAnswer: 'I will find at least five reliable web sources on my topic, copy the paragraph I use from each with its link, and highlight only the key facts I need. Then I will synthesize them into an introduction only, in Times New Roman 12 pt, double-spaced and left-aligned. The introduction will open with a surprising, sourced fact, like a news lead, to get attention; then it will name the topic, show why it matters to my classmates, set a serious but friendly tone, state my point of view and preview the main points I will cover. Citing the sources also builds my competence as a speaker.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:056d7d1d50653657bd60223a5c22e8e74800bc4cfe3d0383345deac28ea89bc2', pages: '1-2' }]

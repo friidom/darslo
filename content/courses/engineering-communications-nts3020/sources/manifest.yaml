@@ -1,0 +1,704 @@
+# Реестр оригинальных документов курса. Заполняется командой:
+#   npm run ingest -- add <файл или папка> --course <course-id>
+# Здесь только метаданные. Сами файлы и извлечённый текст лежат в storage/ (не в Git).
+# После добавления проверьте вручную: title, kind (+ kindConfirmed: true), publishable.
+sources:
+  - id: sha256:5b72367a0efb2db01868cc832d6e4ba909ed9957584e486b476b9daf9ac9fe55
+    title: Formulating Your Speech Title EC WORD
+    fileName: Formulating Your Speech Title EC WORD.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 10364
+    parts: 1
+    locator: section
+    kind: assignment
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.070Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d
+    title: Media Law for EC PDF
+    fileName: Media Law for EC PDF.pdf
+    mime: application/pdf
+    bytes: 4084221
+    parts: 24
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.571Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:72a1ac877c705df8cfc9f5831e81c17b96443581eacac6081888782e16201670
+    title: Quotation Marks
+    fileName: Quotation Marks for Class Drilling.pdf
+    mime: application/pdf
+    bytes: 428071
+    parts: 3
+    locator: page
+    kind: assignment
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.595Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:056d7d1d50653657bd60223a5c22e8e74800bc4cfe3d0383345deac28ea89bc2
+    title: Template and Guideline for Speech Intro
+    fileName: Template and Guideline for Speech Intro.pdf
+    mime: application/pdf
+    bytes: 68076
+    parts: 2
+    locator: page
+    kind: assignment
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.603Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:cbc373001d2622e5cca84315a7e74de7bf18ea6a7509558da022baffcb19ec9e
+    title: Unacceptable Paraphrasing PDF
+    fileName: 1.1 Unacceptable Paraphrasing PDF.pdf
+    mime: application/pdf
+    bytes: 164564
+    parts: 10
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.616Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:94081f6f319f48d4faf14ebe286733f0c4237cc5dd02c38e768f262fe31f9865
+    title: 1.2 Harvard's Tutorial on Paraphrasing
+    fileName: 1.2 Harvard's Tutorial on Paraphrasing .pdf
+    mime: application/pdf
+    bytes: 380023
+    parts: 22
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.661Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:898c7f0c95c88d8f9e522c7a624d7e71e9ba6d8986e81e1fe853143ba1458106
+    title: Sample for SPQ Assignment PDF
+    fileName: 1.3 Sample for SPQ Assignment PDF.pdf
+    mime: application/pdf
+    bytes: 99517
+    parts: 3
+    locator: page
+    kind: assignment
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.671Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:bd13b4b05c199175b63276890c5a30e13be543222e9cca5dd478855bc86fc708
+    title: Sentence Patterns
+    fileName: 2.1 Sentence Patterns PDF .pdf
+    mime: application/pdf
+    bytes: 79899
+    parts: 9
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.679Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:6c17ff6de9ae9c44e2e1ec3f47b31f7b6ecb6b41b46a9a03538ff4d02abf267f
+    title: Paragraph Development PDF
+    fileName: 2.2 Paragraph Development PDF.pdf
+    mime: application/pdf
+    bytes: 1116606
+    parts: 13
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.691Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:1a6269df2532e535e533e9b49483acd645654d334c0a4593323ca8e1ddad4e56
+    title: Paraphrase drill Examples
+    fileName: 2.3 Paraphrase drill Examples for BC.pdf
+    mime: application/pdf
+    bytes: 42487
+    parts: 2
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.697Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:4aaa72a866db0d08f33cd233540d2a39707f52fd8b93805ed69b0b7a9a8a64bc
+    title: Nature of News EC PDF
+    fileName: 5.1 Nature of News PDF.pdf
+    mime: application/pdf
+    bytes: 2434048
+    parts: 10
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 10
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.709Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:435d35e28dc85f4dc886c26a4314a7952c6e20937645b231764d8b15bfd995c7
+    title: 5.2 Inverted Pyramid Checklist
+    fileName: 5.2 Inverted Pyramid Checklist.pdf
+    mime: application/pdf
+    bytes: 70976
+    parts: 1
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.722Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:a8446d2c002de8b753e0e47e2d5a34c71ba4a0f86936fd74e6d2738c19b14802
+    title: Other Types of Leads PDF
+    fileName: 6.1 Other Types of Leads PDF.pdf
+    mime: application/pdf
+    bytes: 265500
+    parts: 43
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.750Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:5d14eb0c187ec5934f25a0e1f82e8b2bcec25e73e1ea2430f24bea6dc6cd6958
+    title: 6.2 Where to Begin
+    fileName: 6.2 Where to Begin.pdf
+    mime: application/pdf
+    bytes: 294444
+    parts: 9
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.784Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:68afb7fbf0b7f3c99d8d2fe1502d1c9d6c9505dc86c8c6612b58b16b7398c831
+    title: 6.3 How to Find an Original Idea
+    fileName: 6.3 How to Find an Original Idea.pdf
+    mime: application/pdf
+    bytes: 59520
+    parts: 1
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.792Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:d2ae11d70fd389953400dd854377a85acdeca0a18ad375bb210ead68334dfa6c
+    title: 6.4 How to Give a Tighter Angle to a Broad Topic
+    fileName: 6.4 How to Give a Tighter Angle to a Broad Topic.pdf
+    mime: application/pdf
+    bytes: 109201
+    parts: 2
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.802Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:09aa8edbf0882b813013a65981f28ca38b8e556d8d6d664da7b000a10957d105
+    title: 6.5 Murder hornets by NAG
+    fileName: 6.5 Murder hornets by NAG.pdf
+    mime: application/pdf
+    bytes: 58937
+    parts: 5
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.811Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:4782ad023eec0ab12054d54795d7bff50f8fc2115ecce034b3f04185c3dc07d0
+    title: 7.1 Professional Communication in a Digital, Social, Mobile World
+    fileName: 7.1 Professional Communication in a Digital, Social, Mobile World.pdf
+    mime: application/pdf
+    bytes: 5517593
+    parts: 31
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.954Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:cfa822b7131cf8bde395a0555f3ef1d74804196cbb2b63baa76cdc58496c8e87
+    title: What Is Gaslighting? Meaning and Examples
+    fileName: 7.10 What Is Gaslighting? Meaning and Examples.pdf
+    mime: application/pdf
+    bytes: 101963
+    parts: 5
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:30.967Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:8a5fdf0061104600938c885aafb7c29ff04d7e736ce2746195865c6de873a54c
+    title: Apple Business Conduct Policy
+    fileName: 7.2 Sample. Apple Business-Conduct-Policy.pdf
+    mime: application/pdf
+    bytes: 864092
+    parts: 20
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:31.000Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:e209bf2bfe66b061c8046d153a569198947f3e9db7afc89840ed75fd365fae12
+    title: 7.3 Business Communication, Management, and Success
+    fileName: 7.3 Business Communication, Management, and Success.pdf
+    mime: application/pdf
+    bytes: 2465322
+    parts: 18
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:31.063Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62
+    title: 7.4 Adapting Your Message to Your Audience
+    fileName: 7.4 Adapting Your Message to Your Audience.pdf
+    mime: application/pdf
+    bytes: 2374622
+    parts: 19
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:31.123Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b
+    title: 7.5 Collaboration, Interpersonal Communication, and Business Etiquette
+    fileName: 7.5 Collaboration, Interpersonal Communication, and Business Etiquette.pdf
+    mime: application/pdf
+    bytes: 4615947
+    parts: 37
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:31.272Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b
+    title: 7.8.1 Communication Challenges in a Diverse, Global Marketplace
+    fileName: 7.8.1 Communication Challenges in a Diverse, Global Marketplace.pdf
+    mime: application/pdf
+    bytes: 2964387
+    parts: 24
+    locator: page
+    kind: assignment
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:31.385Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c436ccbd2e55991f2003cec78b34c4b8fba71179bd452a11c276b9747acc7419
+    title: 4.2 Ineffective vs Effective Professional Communication  WORD
+    fileName: 7.8.2 Ineffective vs Effective Professional Communication.pdf
+    mime: application/pdf
+    bytes: 34140
+    parts: 3
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:31.395Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:921f28d202a37e5bbb680fa3b495f5fb64b2ad1d413a2175edcbb43abd950ac1
+    title: 2.1 Into to Public Speaking copy
+    fileName: 1.0 Into to Public Speaking.pdf
+    mime: application/pdf
+    bytes: 290636
+    parts: 24
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:31.412Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:ee43d88aa75b37276049c7516174047db5b06eb6c3f70ec979be751e61cf9def
+    title: 10.0 Outlining Your Speech
+    fileName: 10.0 Outlining Your Speech.pdf
+    mime: application/pdf
+    bytes: 7990059
+    parts: 24
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:31.912Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:41d35817ec40ae2d5d7c3e6f55d4ecdb317eb5118dcd1951bcd36063c754954e
+    title: 11.0 Presentation Aids
+    fileName: 11.0 Presentation Aids.pdf
+    mime: application/pdf
+    bytes: 9579664
+    parts: 28
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:32.491Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056
+    title: 12.0 Using Language Effectively
+    fileName: 12.0 Using Language Effectively.pdf
+    mime: application/pdf
+    bytes: 9537737
+    parts: 28
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:33.055Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db
+    title: 2.0 Managing Your Fear of Speaking
+    fileName: 2.0 Managing Your Fear of Speaking.pdf
+    mime: application/pdf
+    bytes: 7289428
+    parts: 20
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:33.485Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373
+    title: 3.0 Speech Preparation
+    fileName: 3.0 Speech Preparation.pdf
+    mime: application/pdf
+    bytes: 10027414
+    parts: 26
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:34.025Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:72cdfcd72343edf94951f7848d4263493d3f6797ac27061d3c8da00bf9abeb91
+    title: 4.1 Speech Preparation
+    fileName: 3.1 Free at Last.pdf
+    mime: application/pdf
+    bytes: 225491
+    parts: 1
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:34.034Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1
+    title: 4.0 Becoming a Better Listener
+    fileName: 4.0 Becoming a Better Listener.pdf
+    mime: application/pdf
+    bytes: 10392753
+    parts: 24
+    locator: page
+    kind: assignment
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:34.573Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:9705a9fa12997945b8e90931a6db8935a32db40818240e0acc028d7afed976f2
+    title: 5.0 Adapting to Your Audience and Situation
+    fileName: 5.0 Adapting to Your Audience and Situation.pdf
+    mime: application/pdf
+    bytes: 9996812
+    parts: 26
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:35.096Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d
+    title: 6.0 Finding Topic
+    fileName: 6.0 Finding Topic.pdf
+    mime: application/pdf
+    bytes: 7341179
+    parts: 22
+    locator: page
+    kind: textbook
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:35.525Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d
+    title: 7.0 Researching Your Topic
+    fileName: 7.0 Researching Your Topic.pdf
+    mime: application/pdf
+    bytes: 10752916
+    parts: 26
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:36.079Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6
+    title: 8.0 Supporting Your Ideas
+    fileName: 8.0 Supporting Your Ideas.pdf
+    mime: application/pdf
+    bytes: 10198841
+    parts: 26
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:36.614Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:1798a9ca88a25e8a09e2da3050d6dcf035370a4ed5057d5f5c8166af112dff41
+    title: 8.1 Checklist for Evaluating Testinony
+    fileName: 8.1 Checklist for Evaluating Testinony.png
+    mime: image/png
+    bytes: 640363
+    parts: 1
+    locator: image
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: needs-ocr
+    partsNeedingOcr:
+      - 1
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:36.624Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc
+    title: 9.0 Structuring Your Speech
+    fileName: 9.0 Structuring Your Speech.pdf
+    mime: application/pdf
+    bytes: 10758060
+    parts: 28
+    locator: page
+    kind: lecture
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.195Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:24ab28832d667ba32e989379f782ceeec299345b662a7301d3da67d16f5f4780
+    title: syllabus-eclass-NTS3020-001
+    fileName: syllabus-eclass-NTS3020-001.md
+    mime: text/markdown
+    bytes: 2073
+    parts: 1
+    locator: file
+    kind: syllabus
+    kindConfidence: 0.85
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-04T14:06:37.204Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:7d93c8f28cbf32cd2fa11eb22c77917a8667a5b9534cbb0a306eeac510e8e701
+    title: "Final exam announcement (instructor text, pasted by the user 2026-12-11): Part 1 True-False from 7.0; Part 2 fill-in from 3.0-9.0"
+    fileName: ec-final-announcement.txt
+    mime: text/plain
+    bytes: 478
+    parts: 1
+    locator: file
+    kind: exam-requirements
+    kindConfidence: 1
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-11T06:46:57.969Z
+    publishable: false
+    permissionNote: ""
+    notes: ""

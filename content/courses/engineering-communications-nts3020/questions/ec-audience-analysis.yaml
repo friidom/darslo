@@ -1,0 +1,161 @@
+# Questions: ec-audience-analysis · source: 7.4 Adapting your message to your audience (summary of learning objectives) · AI-assisted, need review
+# Situations are new, written for these exercises.
+- id: q-ec-audience-analysis-001
+  topic: ec-audience-analysis
+  type: single
+  prompt: 'Which audience makes a decision or acts on the basis of your message?'
+  options:
+    - { id: a, text: 'The primary audience' }
+    - { id: b, text: 'The secondary audience' }
+    - { id: c, text: 'The initial audience' }
+    - { id: d, text: 'The watchdog audience' }
+  answer: a
+  explanation: 'The primary audience decides or acts. The secondary audience comments or implements, the initial audience routes the message, and the watchdog audience judges it and may act later.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '14' }]
+
+- id: q-ec-audience-analysis-002
+  topic: ec-audience-analysis
+  type: single
+  prompt: 'You send a budget request to your manager, who forwards it to the vice-rector''s office. There, a secretary decides which requests the vice-rector will see; the vice-rector approves or rejects them. Who is the gatekeeper?'
+  options:
+    - { id: a, text: 'The secretary who decides which requests reach the vice-rector' }
+    - { id: b, text: 'Your manager, who forwards the request' }
+    - { id: c, text: 'The vice-rector, who approves or rejects it' }
+    - { id: d, text: 'You, as the writer' }
+  answer: a
+  explanation: 'A gatekeeper controls whether the message reaches the primary audience. Your manager is the initial audience (routes the message); the vice-rector is the primary audience (decides).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '14' }]
+
+- id: q-ec-audience-analysis-003
+  topic: ec-audience-analysis
+  type: single
+  prompt: 'What is a watchdog audience?'
+  options:
+    - { id: a, text: 'An audience with political, social or economic power that may base future actions on its evaluation of your message' }
+    - { id: b, text: 'The audience that controls whether the message reaches the decision maker' }
+    - { id: c, text: 'The audience that implements the ideas once they are approved' }
+    - { id: d, text: 'Readers who receive the message by mistake' }
+  answer: a
+  explanation: 'A watchdog audience does not act on the message directly but has power and may base future actions on how it judges the message. Option b is the gatekeeper; option c is the secondary audience.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '14' }]
+
+- id: q-ec-audience-analysis-004
+  topic: ec-audience-analysis
+  type: single
+  prompt: 'According to the module, what is noise in communication?'
+  options:
+    - { id: a, text: 'Anything that interferes with communication, physical or psychological' }
+    - { id: b, text: 'Only loud sounds in the room where a message is received' }
+    - { id: c, text: 'The feedback that the receiver sends back' }
+    - { id: d, text: 'Any message sent through more than one channel' }
+  answer: a
+  explanation: 'Noise is anything that interferes with communication; it can be physical (a bad connection) or psychological (distrust). Miscommunication can occur at every point in the process.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '14' }]
+
+- id: q-ec-audience-analysis-005
+  topic: ec-audience-analysis
+  type: single
+  prompt: 'An engineer receives about 300 emails and chat messages a day and cannot read them all, so important requests get missed. What is this called?'
+  options:
+    - { id: a, text: 'Information overload' }
+    - { id: b, text: 'Channel overload' }
+    - { id: c, text: 'A discourse community' }
+    - { id: d, text: 'A gatekeeper problem' }
+  answer: a
+  explanation: 'Information overload occurs when the receiver cannot process all the messages that arrive. Channel overload is when the channel itself cannot carry all the messages. Both force selection.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '14-15' }]
+
+- id: q-ec-audience-analysis-006
+  topic: ec-audience-analysis
+  type: single
+  prompt: 'What is a discourse community?'
+  options:
+    - { id: a, text: 'A group that shares assumptions about channels, formats, styles, topics and what counts as evidence' }
+    - { id: b, text: 'All the people who live in the same city' }
+    - { id: c, text: 'The audience that routes a message to other readers' }
+    - { id: d, text: 'An organization''s values, attitudes and philosophies' }
+  answer: a
+  explanation: 'A discourse community shares assumptions about which channels, formats and styles to use, what to discuss and how, and what constitutes evidence. Option d defines organizational culture.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '15' }]
+
+- id: q-ec-audience-analysis-007
+  topic: ec-audience-analysis
+  type: multi
+  prompt: 'Where does an organization''s culture show, according to the module?'
+  options:
+    - { id: a, text: 'In the myths, stories and heroes people talk about' }
+    - { id: b, text: 'In who gets office space' }
+    - { id: c, text: 'In how money and power are allocated' }
+    - { id: d, text: 'Only in the official mission statement' }
+    - { id: e, text: 'Only in the dress code' }
+  answer: [a, b, c]
+  explanation: 'Organizational culture is revealed verbally in myths, stories and heroes and nonverbally in the allocation of space, money and power, not only in official documents.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '15' }]
+
+- id: q-ec-audience-analysis-008
+  topic: ec-audience-analysis
+  type: single
+  prompt: 'Your report will be read by managers, technicians and an external auditor. Whose needs should decide the level of detail, formality and use of technical terms?'
+  options:
+    - { id: a, text: 'Those of the primary audience and the gatekeeper' }
+    - { id: b, text: 'Those of the reader who knows the least' }
+    - { id: c, text: 'Those of the watchdog audience only' }
+    - { id: d, text: 'Your own, as the writer' }
+  answer: a
+  explanation: 'When you write to multiple audiences, use the primary audience and the gatekeeper to determine the level of detail, organization, formality and use of technical terms and theory.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '15' }]
+
+- id: q-ec-audience-analysis-009
+  topic: ec-audience-analysis
+  type: single
+  prompt: 'The university is changing its exam rules for all 6,000 students. What does the module advise about channels?'
+  options:
+    - { id: a, text: 'Use several channels, because the audience is big and the topic important' }
+    - { id: b, text: 'Use one channel only, so that the message is not repeated' }
+    - { id: c, text: 'Use the cheapest channel available' }
+    - { id: d, text: 'Tell only the gatekeepers and let them decide' }
+  answer: a
+  explanation: 'The best channel depends on the audience, the purpose and the situation; when you communicate to a big audience or about an important topic, use multiple channels.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '15' }]
+
+- id: q-ec-audience-analysis-010
+  topic: ec-audience-analysis
+  type: open
+  prompt: 'Situation (written for this exercise): as a student-council member you propose longer library hours during exams. The proposal goes to the dean''s office, where an assistant decides what reaches the dean; the dean decides; library staff would work the extra hours; the student newspaper will report on the decision. Name the five audiences, then explain two ways you would adapt the message.'
+  rubric:
+    - 'Initial or gatekeeper: the assistant in the dean''s office who decides what reaches the dean; primary: the dean'
+    - 'Secondary: library staff who would implement it; watchdog: the student newspaper (and through it, students)'
+    - 'Adaptation tied to the primary audience and gatekeeper: level of detail, formality, evidence such as numbers of students'
+    - 'Adaptation for staff concerns (objections) or channel choice; empathic, not manipulative'
+  sampleAnswer: 'The proposal first reaches the dean''s office, where the assistant acts as the initial audience and gatekeeper, deciding whether the dean sees it. The dean is the primary audience who decides. Library staff are the secondary audience, because they would work the extra hours, and the student newspaper is the watchdog, which will judge the decision in public. I would write formally and briefly for the dean and the assistant, with evidence such as how many students used the library during the last exam period, and I would address the staff''s workload honestly, for example by proposing student volunteers or rearranged shifts, so that the proposal meets their needs too.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '14-15' }]

@@ -1,0 +1,1115 @@
+# Глоссарий курса. Один источник для поповеров, страницы «Глоссарий» и карточек.
+# Translations: ru and uz (AI-assisted drafts, need review).
+# Термин в уроке: [Текст](term:slug). Перевод на ru/uz/en — где полезно (D4).
+- slug: plagiarism
+  term: 'Plagiarism'
+  definition: 'Using someone else''s ideas, words or unusual structures without acknowledging that you did not create them; the syllabus calls it using any part of another''s writing and passing it off as your own.'
+  translations: { ru: 'плагиат', uz: 'plagiat' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cbc373001d2622e5cca84315a7e74de7bf18ea6a7509558da022baffcb19ec9e', pages: '6' }, { sourceId: 'sha256:24ab28832d667ba32e989379f782ceeec299345b662a7301d3da67d16f5f4780', pages: '1' }]
+
+- slug: paraphrase
+  term: 'Paraphrase'
+  definition: 'A restatement of a text that gives its meaning in another form: you understand the passage and restate its important points in your own words and your own sentence structure, with a citation. Swapping synonyms or reordering words is not enough.'
+  translations: { ru: 'пересказ (парафраз)', uz: 'qayta ifodalash (parafraz)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:94081f6f319f48d4faf14ebe286733f0c4237cc5dd02c38e768f262fe31f9865', pages: '4-5' }]
+
+- slug: summarizing
+  term: 'Summary (summarizing)'
+  definition: 'Restating only the main point of a source, accurately and briefly, in your own words and structure, with the author and year.'
+  translations: { ru: 'краткое изложение', uz: 'qisqacha bayon' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:94081f6f319f48d4faf14ebe286733f0c4237cc5dd02c38e768f262fe31f9865', pages: '10-14' }]
+
+- slug: direct-quotation
+  term: 'Direct quotation'
+  definition: 'Another person''s exact written or spoken words, placed in quotation marks (in APA, for fewer than 40 words) with the author, year and page.'
+  translations: { ru: 'прямая цитата', uz: 'bevosita iqtibos' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:72a1ac877c705df8cfc9f5831e81c17b96443581eacac6081888782e16201670', pages: '1' }, { sourceId: 'sha256:94081f6f319f48d4faf14ebe286733f0c4237cc5dd02c38e768f262fe31f9865', pages: '7' }]
+
+- slug: block-quote
+  term: 'Block quote'
+  definition: 'In APA style, a quotation of 40 words or more, set off from the text without quotation marks and followed by the page number.'
+  translations: { ru: 'блочная цитата', uz: 'blokli iqtibos' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:94081f6f319f48d4faf14ebe286733f0c4237cc5dd02c38e768f262fe31f9865', pages: '8-9,13' }]
+
+- slug: four-rs-of-paraphrasing
+  term: 'Four Rs of paraphrasing'
+  definition: 'Reword, rephrase, restructure, recheck: the tutorial''s steps for avoiding accidental plagiarism, always followed by citing the source.'
+  translations: { ru: '«четыре R» пересказа', uz: 'qayta ifodalashning «toʻrt R» qoidasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:94081f6f319f48d4faf14ebe286733f0c4237cc5dd02c38e768f262fe31f9865', pages: '20' }]
+# - slug: example-term
+#   term: 'Термин на языке экзамена'
+#   definition: 'Определение из источника, своими словами'
+#   translations: { ru: '', uz: '', en: '' }
+#   origin: ai-assisted # human | ai-assisted
+#   review: { status: draft, reviewer: null, reviewedAt: null }
+#   sources:
+#     - sourceId: 'sha256:<64 hex из sources/manifest.yaml>'
+#       pages: '4'
+
+- slug: independent-clause
+  term: 'Independent clause'
+  definition: 'A clause that can stand alone as a sentence; a simple sentence is one independent clause.'
+  translations: { ru: 'независимая (главная) клауза', uz: 'mustaqil klauza' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd13b4b05c199175b63276890c5a30e13be543222e9cca5dd478855bc86fc708', pages: '2' }]
+
+- slug: dependent-clause
+  term: 'Dependent clause'
+  definition: 'A clause that begins with a dependent marker (because, when, although, if…) and cannot stand alone; joined to an independent clause it makes a complex sentence.'
+  translations: { ru: 'зависимая (придаточная) клауза', uz: 'tobe klauza' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd13b4b05c199175b63276890c5a30e13be543222e9cca5dd478855bc86fc708', pages: '6-7' }]
+
+- slug: coordinating-conjunction
+  term: 'Coordinating conjunction'
+  definition: 'One of and, but, for, or, nor, so, yet; after a comma it joins two independent clauses into a compound sentence.'
+  translations: { ru: 'сочинительный союз', uz: 'teng bogʻlovchi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd13b4b05c199175b63276890c5a30e13be543222e9cca5dd478855bc86fc708', pages: '3' }]
+
+- slug: independent-marker
+  term: 'Independent marker'
+  definition: 'A connecting word such as therefore, moreover, thus, consequently, however or also that starts a second independent clause after a semicolon and is followed by a comma.'
+  translations: { ru: 'независимый маркер (союзное наречие)', uz: 'mustaqil belgi (bogʻlovchi ravish)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd13b4b05c199175b63276890c5a30e13be543222e9cca5dd478855bc86fc708', pages: '5' }]
+
+- slug: dependent-marker
+  term: 'Dependent marker'
+  definition: 'A word such as because, before, since, while, although, if, until, when, after, as or as if that turns a clause into a dependent clause.'
+  translations: { ru: 'зависимый маркер (подчинительный союз)', uz: 'tobe belgi (ergashtiruvchi bogʻlovchi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd13b4b05c199175b63276890c5a30e13be543222e9cca5dd478855bc86fc708', pages: '6' }]
+
+- slug: four-cs-of-writing
+  term: 'Four Cs of writing'
+  definition: 'The syllabus goal for messages: clear, concise, coherent and complete.'
+  translations: { ru: 'четыре C письма', uz: 'yozishning toʻrt C qoidasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:24ab28832d667ba32e989379f782ceeec299345b662a7301d3da67d16f5f4780', pages: '1' }]
+
+- slug: newsworthiness
+  term: 'Newsworthiness (news criteria)'
+  definition: 'What makes something news. Reporters and editors judge it by three criteria (relevance, usefulness and interest) and then by elements such as impact, conflict, novelty, prominence, proximity, timeliness, engagement and solutions.'
+  translations: { ru: 'новостная ценность (критерии новости)', uz: 'yangilik qiymati (yangilik mezonlari)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4aaa72a866db0d08f33cd233540d2a39707f52fd8b93805ed69b0b7a9a8a64bc', pages: '3-4' }]
+
+- slug: inverted-pyramid
+  term: 'Inverted pyramid'
+  definition: 'A news story structure that presents information in descending order of importance: the lead carries the most important facts, and the least important details come last.'
+  translations: { ru: 'перевёрнутая пирамида', uz: 'teskari piramida' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:435d35e28dc85f4dc886c26a4314a7952c6e20937645b231764d8b15bfd995c7', pages: '1' }]
+
+- slug: news-lead
+  term: 'Lead (news lead)'
+  definition: 'The opening of a news story. In an inverted-pyramid story it is one sentence of at most 30–35 words that tells the most important information with specific facts.'
+  translations: { ru: 'лид (вводный абзац новости)', uz: 'lid (yangilikning kirish gapi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:435d35e28dc85f4dc886c26a4314a7952c6e20937645b231764d8b15bfd995c7', pages: '1' }]
+
+- slug: attribution
+  term: 'Attribution'
+  definition: 'Saying who provided a piece of information or a quotation. All major information in a news story should be attributed unless it is common knowledge or clearly implies its source; quote order: quote, speaker, verb.'
+  translations: { ru: 'атрибуция (указание источника)', uz: 'atributsiya (manbani koʻrsatish)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:435d35e28dc85f4dc886c26a4314a7952c6e20937645b231764d8b15bfd995c7', pages: '1' }]
+
+- slug: ap-style
+  term: 'AP style'
+  definition: 'The Associated Press style rules used in news writing; the checklist says to apply them always and to check numbers, dates, locations and titles.'
+  translations: { ru: 'стиль AP', uz: 'AP uslubi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:435d35e28dc85f4dc886c26a4314a7952c6e20937645b231764d8b15bfd995c7', pages: '1' }]
+
+- slug: comma-splice
+  term: 'Comma splice'
+  definition: 'Two independent clauses joined by a comma alone, which is grammatically incorrect; fix it with a period, a semicolon, or a comma plus a coordinating conjunction.'
+  translations: { ru: 'ошибочное соединение запятой (comma splice)', uz: 'vergul bilan notoʻgʻri bogʻlash (comma splice)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:435d35e28dc85f4dc886c26a4314a7952c6e20937645b231764d8b15bfd995c7', pages: '1' }]
+
+- slug: summary-lead
+  term: 'Summary lead'
+  definition: 'A lead that tells the most important information (the result or climax): who, what, where and when, usually how and why. It is the news equivalent of a thesis, placed in the first sentence.'
+  translations: { ru: 'резюмирующий лид', uz: 'xulosa lidi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a8446d2c002de8b753e0e47e2d5a34c71ba4a0f86936fd74e6d2738c19b14802', pages: '4' }]
+
+- slug: multiple-element-lead
+  term: 'Multiple-element (roundup) lead'
+  definition: 'A summary lead that covers separate incidents or aspects linked by time, location, type or cause; used when two or more actions are of equal importance, like a table of contents for the story.'
+  translations: { ru: 'многоэлементный лид (roundup)', uz: 'koʻp unsurli lid (roundup)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a8446d2c002de8b753e0e47e2d5a34c71ba4a0f86936fd74e6d2738c19b14802', pages: '15-20' }]
+
+- slug: localized-lead
+  term: 'Localized lead'
+  definition: 'A summary or partial summary lead that stresses the local side of a national, regional or international event, what is close to home for its readers; localizing is itself an angle.'
+  translations: { ru: 'локализованный лид', uz: 'mahalliylashtirilgan lid' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a8446d2c002de8b753e0e47e2d5a34c71ba4a0f86936fd74e6d2738c19b14802', pages: '22' }]
+
+- slug: follow-up-lead
+  term: 'Follow-up lead'
+  definition: 'A lead that gives the latest and most important information about an earlier event or situation, with a word or phrase of background; most news stories are follow-ups.'
+  translations: { ru: 'лид-продолжение (follow-up)', uz: 'davomiy lid (follow-up)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a8446d2c002de8b753e0e47e2d5a34c71ba4a0f86936fd74e6d2738c19b14802', pages: '27' }]
+
+- slug: delayed-identification-lead
+  term: 'Delayed-identification lead'
+  definition: 'A lead that does not name the person but describes them by title, age, residence or past notoriety, because the name means little to readers and the "what" matters more. Its opposite, immediate identification, names a prominent person at once.'
+  translations: { ru: 'лид с отложенной идентификацией', uz: 'kechiktirilgan identifikatsiyali lid' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a8446d2c002de8b753e0e47e2d5a34c71ba4a0f86936fd74e6d2738c19b14802', pages: '31-35' }]
+
+- slug: feature-lead
+  term: 'Feature lead'
+  definition: 'A lead with flair (anecdote, description, staccato, zinger, flashback, direct address, representative example) that gives some precise facts and suggests the theme, tone and genre through language, rhythm and style.'
+  translations: { ru: 'фичер-лид', uz: 'ficher lidi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a8446d2c002de8b753e0e47e2d5a34c71ba4a0f86936fd74e6d2738c19b14802', pages: '40' }]
+
+- slug: nutgraf
+  term: 'Nutgraf (billboard paragraph)'
+  definition: 'A paragraph that tells readers in a nutshell what the story is about; many editors expect one, placed immediately after the lead.'
+  translations: { ru: 'натграф (абзац-«билборд»)', uz: 'nutgraf (asosiy fikr abzasi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5d14eb0c187ec5934f25a0e1f82e8b2bcec25e73e1ea2430f24bea6dc6cd6958', pages: '5' }]
+
+- slug: anecdote-lead
+  term: 'Anecdote lead'
+  definition: 'A feature lead that tells a little story about people in a specific place at a specific time; the most frequently used feature lead, called the chocolate chips of feature writing.'
+  translations: { ru: 'лид-анекдот (лид-история)', uz: 'latifa lidi (hikoya lidi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5d14eb0c187ec5934f25a0e1f82e8b2bcec25e73e1ea2430f24bea6dc6cd6958', pages: '6' }]
+
+- slug: blind-lead
+  term: 'Blind lead'
+  definition: 'A feature lead that raises curiosity by holding back a key piece of information, usually who the person is, until a later sentence or paragraph.'
+  translations: { ru: '«слепой» лид', uz: '«koʻr» lid' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5d14eb0c187ec5934f25a0e1f82e8b2bcec25e73e1ea2430f24bea6dc6cd6958', pages: '8' }]
+
+- slug: story-angle
+  term: 'Story angle'
+  definition: 'The specific direction a writer takes on a broad topic. A focused angle has unity, action and concreteness; the angle tree helps choose one main angle and perhaps a second for a sidebar.'
+  translations: { ru: 'угол подачи (ракурс)', uz: 'yoritish burchagi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:d2ae11d70fd389953400dd854377a85acdeca0a18ad375bb210ead68334dfa6c', pages: '1-2' }]
+
+- slug: defamation
+  term: 'Defamation'
+  definition: 'Damaging the good reputation of someone, by slander (spoken) or libel (published). In most US states it is a tort: the plaintiff must show a published, false, injurious and unprivileged statement.'
+  translations: { ru: 'диффамация (клевета)', uz: 'tuhmat (defamatsiya)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '2-6' }]
+
+- slug: slander
+  term: 'Slander'
+  definition: 'A false spoken statement that damages a persons reputation.'
+  translations: { ru: 'устная клевета (slander)', uz: 'ogʻzaki tuhmat (slander)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '4' }]
+
+- slug: libel
+  term: 'Libel'
+  definition: 'A published false statement that damages a persons reputation; a written defamation. Defenses: truth, privilege, fair comment and criticism.'
+  translations: { ru: 'письменная (опубликованная) клевета (libel)', uz: 'yozma tuhmat (libel)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '4,9' }]
+
+- slug: tort
+  term: 'Tort'
+  definition: 'A civil wrong rather than a criminal one; the injured person (plaintiff) can sue the wrongdoer (defendant) for damages. Defamation is a tort in most US states.'
+  translations: { ru: 'деликт (гражданское правонарушение)', uz: 'delikt (fuqarolik huquqbuzarligi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '5' }]
+
+- slug: qualified-privilege
+  term: 'Qualified privilege'
+  definition: 'A reporters conditional right (also called neutral reporting) to report what public officials say, even defamatory statements, as long as the coverage of the proceeding is full, fair and accurate.'
+  translations: { ru: 'квалифицированная (условная) привилегия', uz: 'malakali (shartli) imtiyoz' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '12' }]
+
+- slug: fair-comment
+  term: 'Fair comment and criticism'
+  definition: 'A defense that lets the media and the public publish opinions about public officials and public figures, provided they do not misstate the underlying facts or imply undisclosed damaging information.'
+  translations: { ru: 'добросовестный комментарий и критика', uz: 'xolis sharh va tanqid' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '13-14' }]
+
+- slug: actual-malice
+  term: 'Actual malice'
+  definition: 'The US Supreme Court standard: actual knowledge that a statement is false, or reckless disregard for the truth.'
+  translations: { ru: 'фактический злой умысел (actual malice)', uz: 'haqiqiy gʻaraz (actual malice)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '15' }]
+
+- slug: invasion-of-privacy
+  term: 'Invasion of privacy'
+  definition: 'A violation of a persons right to be left alone: intrusion into private areas, portraying someone in a false light, disclosing offensive private facts, or using a name or picture for advertising. Defenses: consent and newsworthiness.'
+  translations: { ru: 'вторжение в частную жизнь', uz: 'shaxsiy hayotga tajovuz' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '17-19' }]
+
+- slug: false-light
+  term: 'False light'
+  definition: 'Invading someones privacy by publishing misleading information or images that portray them falsely, e.g. reusing a careful pedestrians photo in a story about careless pedestrians.'
+  translations: { ru: '«ложный свет»', uz: '«yolgʻon yorugʻlik»' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '21' }]
+
+- slug: fair-use
+  term: 'Fair use'
+  definition: 'A limitation on the exclusive rights of copyright owners: quoting small excerpts from a copyrighted work without permission may be allowed.'
+  translations: { ru: 'добросовестное использование (fair use)', uz: 'xolis foydalanish (fair use)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:fc8002d1d924cd34b82fe519af45d387247a90d6e32dbd8a0fa18351ce024c7d', pages: '22' }]
+
+- slug: communication-process-model
+  term: 'Communication process model'
+  definition: 'The conventional eight-step model: the sender has an idea, encodes it as a message, produces it in a medium and transmits it through a channel; the audience receives it, decodes it, responds and may give feedback.'
+  translations: { ru: 'модель коммуникационного процесса', uz: 'kommunikatsiya jarayoni modeli' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4782ad023eec0ab12054d54795d7bff50f8fc2115ecce034b3f04185c3dc07d0', pages: '28' }]
+
+- slug: social-communication-model
+  term: 'Social communication model'
+  definition: 'A model in which social media tools create an interactive, participative environment where all parties can join the conversation, unlike the conventional model with its often passive receivers.'
+  translations: { ru: 'социальная модель коммуникации', uz: 'ijtimoiy kommunikatsiya modeli' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4782ad023eec0ab12054d54795d7bff50f8fc2115ecce034b3f04185c3dc07d0', pages: '28' }]
+
+- slug: ethical-dilemma
+  term: 'Ethical dilemma'
+  definition: 'A situation in which the choice is unclear because two or more alternatives seem equally right or equally wrong.'
+  translations: { ru: 'этическая дилемма', uz: 'axloqiy dilemma' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4782ad023eec0ab12054d54795d7bff50f8fc2115ecce034b3f04185c3dc07d0', pages: '28' }]
+
+- slug: ethical-lapse
+  term: 'Ethical lapse'
+  definition: 'A conscious choice that is clearly unethical.'
+  translations: { ru: 'этический проступок', uz: 'axloqiy xato (ongli axloqsiz tanlov)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4782ad023eec0ab12054d54795d7bff50f8fc2115ecce034b3f04185c3dc07d0', pages: '28' }]
+
+- slug: goodwill
+  term: 'Goodwill'
+  definition: 'The positive feeling and trust between a writer or organization and its audience; building goodwill is one of the three basic purposes of business messages and one of the five criteria of good business writing.'
+  translations: { ru: 'доброжелательность, деловая репутация (goodwill)', uz: 'xayrixohlik (goodwill)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e209bf2bfe66b061c8046d153a569198947f3e9db7afc89840ed75fd365fae12', pages: '14' }]
+
+- slug: paiboc
+  term: 'PAIBOC'
+  definition: 'Six questions for analyzing a business communication problem: purpose, audience, information, benefits, objections and context.'
+  translations: { ru: 'PAIBOC (цель, аудитория, информация, выгоды, возражения, контекст)', uz: 'PAIBOC (maqsad, auditoriya, axborot, foyda, eʼtirozlar, kontekst)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e209bf2bfe66b061c8046d153a569198947f3e9db7afc89840ed75fd365fae12', pages: '14' }]
+
+- slug: primary-audience
+  term: 'primary audience'
+  definition: 'The audience that will make a decision or act on the basis of a message.'
+  translations: { ru: 'основная аудитория', uz: 'asosiy auditoriya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '14' }]
+
+- slug: gatekeeper-audience
+  term: 'gatekeeper'
+  definition: 'A reader who controls whether a message gets to the primary audience.'
+  translations: { ru: 'привратник (gatekeeper)', uz: 'darvozabon (gatekeeper)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '14' }]
+
+- slug: watchdog-audience
+  term: 'watchdog audience'
+  definition: 'An audience with political, social or economic power that may base future actions on its evaluation of a message.'
+  translations: { ru: 'аудитория-наблюдатель (watchdog)', uz: 'kuzatuvchi auditoriya (watchdog)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '14' }]
+
+- slug: communication-noise
+  term: 'noise'
+  definition: 'Anything that interferes with communication; it can be physical or psychological.'
+  translations: { ru: 'шум (помехи в коммуникации)', uz: 'shovqin (kommunikatsiyadagi xalaqit)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '14' }]
+
+- slug: information-overload
+  term: 'information overload'
+  definition: 'A situation in which the receiver cannot process all the messages that arrive.'
+  translations: { ru: 'информационная перегрузка', uz: 'axborot ortiqcha yuklanishi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '14-15' }]
+
+- slug: discourse-community
+  term: 'discourse community'
+  definition: 'A group that shares assumptions about which channels, formats and styles to use, what topics to discuss and how, and what counts as evidence.'
+  translations: { ru: 'дискурсивное сообщество', uz: 'diskurs hamjamiyati' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '15' }]
+
+- slug: organizational-culture
+  term: 'organizational culture'
+  definition: 'An organization''s values, attitudes and philosophies, shown verbally in myths, stories and heroes and nonverbally in how space, money and power are allocated.'
+  translations: { ru: 'организационная культура', uz: 'tashkilot madaniyati' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7178208e1a0c565bd4d7db36d80c898b08bd272f6fa6ba7ee8917d0ad1f04e62', pages: '15' }]
+
+- slug: psychological-safety
+  term: 'psychological safety'
+  definition: 'A team environment in which people can share information, propose unproven ideas and express vulnerability without fear of repercussion.'
+  translations: { ru: 'психологическая безопасность', uz: 'psixologik xavfsizlik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '4' }]
+
+- slug: groupthink
+  term: 'groupthink'
+  definition: 'A situation in which peer pressure causes team members to withhold contrary or unpopular opinions and go along with decisions they do not believe in.'
+  translations: { ru: 'групповое мышление (groupthink)', uz: 'guruhiy fikrlash (groupthink)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '3,31' }]
+
+- slug: hidden-agenda
+  term: 'hidden agenda'
+  definition: 'A private, counterproductive motive of a team member, such as a desire to take control of the group or undermine someone.'
+  translations: { ru: 'скрытые мотивы (hidden agenda)', uz: 'yashirin niyat (hidden agenda)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '3,31' }]
+
+- slug: tuckman-model
+  term: 'Tuckman model'
+  definition: 'A model of team development with phases of forming, storming, norming, performing and, for temporary teams, adjourning.'
+  translations: { ru: 'модель Такмана', uz: 'Takman modeli' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '4-5' }]
+
+- slug: virtual-team
+  term: 'virtual team'
+  definition: 'A team whose members work in at least two different locations and rely on technology to communicate and collaborate.'
+  translations: { ru: 'виртуальная команда', uz: 'virtual jamoa' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '6,31' }]
+
+- slug: constructive-feedback
+  term: 'constructive feedback'
+  definition: 'Critique that focuses on the process and outcomes of communication, not on the people involved.'
+  translations: { ru: 'конструктивная обратная связь', uz: 'konstruktiv fikr-mulohaza' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '8,31' }]
+
+- slug: destructive-feedback
+  term: 'destructive feedback'
+  definition: 'Criticism delivered with no guidance to stimulate improvement.'
+  translations: { ru: 'деструктивная критика', uz: 'destruktiv tanqid' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '9,31' }]
+
+- slug: active-listening
+  term: 'active listening'
+  definition: 'Making a conscious effort to turn off filters and biases in order to truly hear and understand what someone is saying.'
+  translations: { ru: 'активное слушание', uz: 'faol tinglash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '22,31' }]
+
+- slug: critical-listening
+  term: 'critical listening'
+  definition: 'Listening to understand and evaluate the meaning of the speaker''s message: its logic, evidence, conclusions, implications and omissions.'
+  translations: { ru: 'критическое слушание', uz: 'tanqidiy tinglash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '21,31' }]
+
+- slug: empathic-listening
+  term: 'empathic listening'
+  definition: 'Listening to understand the speaker''s feelings, needs and wants so that you can appreciate their point of view.'
+  translations: { ru: 'эмпатическое слушание', uz: 'empatik tinglash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '22,31' }]
+
+- slug: nonverbal-communication
+  term: 'nonverbal communication'
+  definition: 'Information sent and received, intentionally or not, without using written or spoken language.'
+  translations: { ru: 'невербальная коммуникация', uz: 'noverbal kommunikatsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '31-32' }]
+
+- slug: etiquette
+  term: 'etiquette'
+  definition: 'The expected norms of polite behaviour in any situation.'
+  translations: { ru: 'этикет', uz: 'odob-axloq qoidalari (etiket)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:7a64381aaa3c999c3b8a6da967e2bd94a06345a9c626e4e29b0da5ec9913322b', pages: '31-32' }]
+
+- slug: gaslighting
+  term: 'gaslighting'
+  definition: 'A form of emotional and psychological abuse in which someone deliberately tries to confuse or manipulate another person or make them doubt themselves and their sense of reality.'
+  translations: { ru: 'газлайтинг', uz: 'gaslayting' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cfa822b7131cf8bde395a0555f3ef1d74804196cbb2b63baa76cdc58496c8e87', pages: '1-2' }]
+
+- slug: intercultural-communication
+  term: 'intercultural communication'
+  definition: 'Sending and receiving messages between people whose cultural backgrounds could lead them to interpret verbal and nonverbal signs differently.'
+  translations: { ru: 'межкультурная коммуникация', uz: 'madaniyatlararo kommunikatsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '21' }]
+
+- slug: culture
+  term: 'culture'
+  definition: 'A shared system of symbols, beliefs, attitudes, values, expectations and norms for behaviour.'
+  translations: { ru: 'культура', uz: 'madaniyat' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '21' }]
+
+- slug: cultural-competency
+  term: 'cultural competency'
+  definition: 'An appreciation for cultural differences that affect communication and the ability to adjust your communication style so that messages get across cultural boundaries.'
+  translations: { ru: 'культурная компетентность', uz: 'madaniy kompetensiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '21' }]
+
+- slug: ethnocentrism
+  term: 'ethnocentrism'
+  definition: 'The tendency to judge other groups according to the standards, behaviours and customs of your own group.'
+  translations: { ru: 'этноцентризм', uz: 'etnotsentrizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '4,21' }]
+
+- slug: xenophobia
+  term: 'xenophobia'
+  definition: 'Fear of strangers and foreigners.'
+  translations: { ru: 'ксенофобия', uz: 'ksenofobiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '4,21' }]
+
+- slug: stereotyping
+  term: 'stereotyping'
+  definition: 'Assigning generalized attributes to an individual on the basis of membership in a particular culture or social group.'
+  translations: { ru: 'стереотипизация', uz: 'stereotiplashtirish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '4,21' }]
+
+- slug: cultural-pluralism
+  term: 'cultural pluralism'
+  definition: 'The practice of accepting multiple cultures on their own terms.'
+  translations: { ru: 'культурный плюрализм', uz: 'madaniy plyuralizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '4,21' }]
+
+- slug: high-context-culture
+  term: 'high-context culture'
+  definition: 'A culture in which people rely less on verbal communication and more on nonverbal actions and the setting to convey meaning.'
+  translations: { ru: 'высококонтекстная культура', uz: 'yuqori kontekstli madaniyat' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '5,21' }]
+
+- slug: low-context-culture
+  term: 'low-context culture'
+  definition: 'A culture in which people rely more on verbal communication and less on circumstances and nonverbal cues to convey meaning.'
+  translations: { ru: 'низкоконтекстная культура', uz: 'past kontekstli madaniyat' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '5,21' }]
+
+- slug: idiomatic-phrase
+  term: 'idiomatic phrase'
+  definition: 'A saying that means more than the sum of its literal parts; such phrases can be hard for nonnative speakers to understand.'
+  translations: { ru: 'идиома (устойчивое выражение)', uz: 'idioma (turgʻun ibora)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '17,21' }]
+
+- slug: responsible-knowledge
+  term: 'responsible knowledge'
+  definition: 'Knowing the main points of concern about a topic, what experts believe about them, the most recent events or discoveries, and how they affect listeners.'
+  translations: { ru: 'ответственное знание темы', uz: 'mavzuni masʼuliyat bilan bilish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:921f28d202a37e5bbb680fa3b495f5fb64b2ad1d413a2175edcbb43abd950ac1', pages: '20' }]
+
+- slug: communication-anxiety
+  term: 'communication anxiety'
+  definition: 'The fear of speaking in public; the textbook prefers this term to stage fright because public speaking should be communication, not a performance.'
+  translations: { ru: 'коммуникативная тревога (страх выступления)', uz: 'kommunikativ xavotir (nutq qoʻrquvi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '19' }]
+
+- slug: anxiety-sensitivity
+  term: 'anxiety sensitivity'
+  definition: 'The tendency to label weak symptoms of anxiety as fear and then over-respond to them; the fear of fear itself.'
+  translations: { ru: 'тревожная чувствительность («страх страха»)', uz: 'xavotirga sezgirlik («qoʻrquvdan qoʻrqish»)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '9-10' }]
+
+- slug: perfectionism
+  term: 'perfectionism'
+  definition: 'The dread of making a mistake, which puts too much pressure on a speaker.'
+  translations: { ru: 'перфекционизм', uz: 'perfeksionizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '10' }]
+
+- slug: selective-relaxation
+  term: 'selective relaxation'
+  definition: 'The technique of tightening and relaxing muscles on command, used to reduce communication anxiety.'
+  translations: { ru: 'выборочная (прогрессивная) релаксация', uz: 'tanlab boʻshashish (mushak relaksatsiyasi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '14' }]
+
+- slug: communication-orientation
+  term: 'communication orientation'
+  definition: 'An attitude that focuses on communicating the message to listeners rather than on giving a performance.'
+  translations: { ru: 'ориентация на общение (а не на выступление)', uz: 'muloqotga yoʻnalganlik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '15-16' }]
+
+- slug: cognitive-restructuring
+  term: 'cognitive restructuring'
+  definition: 'Replacing negative messages to yourself with positive ones.'
+  translations: { ru: 'когнитивная перестройка', uz: 'kognitiv qayta qurish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '16,19' }]
+
+- slug: visualization
+  term: 'visualization'
+  definition: 'Systematically imagining yourself succeeding as a speaker, following a script for success, and practising with that image in mind.'
+  translations: { ru: 'визуализация', uz: 'vizualizatsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:eea2a9122d64d98cd216ba0326c6cfe95c2bc93001916fa8ac8154cd0e1b19db', pages: '17' }]
+
+- slug: ethos
+  term: 'ethos'
+  definition: 'The impressions of competence, integrity, goodwill and dynamism that listeners form of a speaker; Aristotle''s term.'
+  translations: { ru: 'этос (доверие к оратору)', uz: 'etos (notiqqa ishonch)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373', pages: '14,23' }]
+
+- slug: extemporaneous-presentation
+  term: 'extemporaneous presentation'
+  definition: 'A presentation that is carefully prepared and practised but not written out or memorized.'
+  translations: { ru: 'экстемпоральное выступление (подготовленное, но не заученное)', uz: 'ekstempore taqdimot (tayyorlangan, lekin yodlanmagan)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373', pages: '13' }]
+
+- slug: self-awareness-inventory
+  term: 'self-awareness inventory'
+  definition: 'A list of questions about your background, environment, influential people, experiences, activities, work, purpose and values, used to find material for a speech of introduction.'
+  translations: { ru: '«инвентаризация себя» (самоанализ для речи-представления)', uz: 'oʻzini anglash roʻyxati' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373', pages: '19,23' }]
+
+- slug: categorical-design
+  term: 'categorical design'
+  definition: 'A speech design that develops a subject according to its natural or customary divisions.'
+  translations: { ru: 'структура по категориям', uz: 'toifalar boʻyicha tuzilma' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373', pages: '9' }]
+
+- slug: narrative-design
+  term: 'narrative design'
+  definition: 'A speech design that develops a story from beginning to end as a sequence of scenes in which characters interact.'
+  translations: { ru: 'повествовательная структура', uz: 'hikoya shaklidagi tuzilma' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ff0326de4f669b1fec8cd986c9a63ea039c5f52d6c330b080d05d2a2f9bad373', pages: '10' }]
+
+- slug: discriminative-listening
+  term: 'discriminative listening'
+  definition: 'The phase of listening in which you are able to hear the message.'
+  translations: { ru: 'различающее слушание', uz: 'farqlovchi tinglash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '23' }]
+
+- slug: appreciative-listening
+  term: 'appreciative listening'
+  definition: 'The phase of listening in which you enjoy the speaker''s skill in structuring messages and wording ideas.'
+  translations: { ru: 'слушание с оценкой мастерства (appreciative)', uz: 'mahoratni qadrlovchi tinglash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '23' }]
+
+- slug: constructive-listening
+  term: 'constructive listening'
+  definition: 'Listening as an active participant in the communication process.'
+  translations: { ru: 'конструктивное слушание', uz: 'konstruktiv tinglash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '23' }]
+
+- slug: receiver-apprehension
+  term: 'receiver apprehension'
+  definition: 'Fear of misinterpreting or inadequately processing a message.'
+  translations: { ru: 'страх неверно понять сообщение', uz: 'xabarni notoʻgʻri tushunishdan qoʻrqish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '11' }]
+
+- slug: trigger-words
+  term: 'trigger words'
+  definition: 'Words that set off strong positive or negative emotional reactions in listeners and derail understanding.'
+  translations: { ru: 'слова-триггеры', uz: 'trigger soʻzlar' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '12' }]
+
+- slug: filtering
+  term: 'filtering'
+  definition: 'Listening to only part of a message, the part the listener wants to hear.'
+  translations: { ru: 'фильтрация (избирательное слушание)', uz: 'filtrlash (tanlab tinglash)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6b620e75f7193116eef60a4ca5bd24d6a0b3fab3843b1b9d9e202bb8b08bd6b1', pages: '13' }]
+
+- slug: audience-demographics
+  term: 'audience demographics'
+  definition: 'Specific characteristics of listeners, such as age, gender, educational level, group membership and sociocultural makeup.'
+  translations: { ru: 'демографические характеристики аудитории', uz: 'auditoriya demografiyasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9705a9fa12997945b8e90931a6db8935a32db40818240e0acc028d7afed976f2', pages: '25' }]
+
+- slug: audience-dynamics
+  term: 'audience dynamics'
+  definition: 'The motivations, attitudes, beliefs and values that influence the behaviour of listeners.'
+  translations: { ru: 'динамика аудитории (мотивы, установки, убеждения, ценности)', uz: 'auditoriya dinamikasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9705a9fa12997945b8e90931a6db8935a32db40818240e0acc028d7afed976f2', pages: '9' }]
+
+- slug: preliminary-tuning-effect
+  term: 'preliminary tuning effect'
+  definition: 'The way previous speeches or other situational factors predispose an audience to respond positively or negatively to a speech.'
+  translations: { ru: 'эффект предварительной настройки аудитории', uz: 'dastlabki sozlash effekti' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9705a9fa12997945b8e90931a6db8935a32db40818240e0acc028d7afed976f2', pages: '23' }]
+
+- slug: brainstorming
+  term: 'brainstorming'
+  definition: 'A nondirective technique that encourages the free play of the mind in search of topics.'
+  translations: { ru: 'мозговой штурм', uz: 'aqliy hujum' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- slug: interest-chart
+  term: 'interest chart'
+  definition: 'A directive technique that uses probe questions to record your interests and your listeners'' interests and find where they meet.'
+  translations: { ru: 'карта (таблица) интересов', uz: 'qiziqishlar jadvali' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- slug: mind-mapping
+  term: 'mind mapping'
+  definition: 'Exploring a topic area by placing it at the centre of a system of associated ideas.'
+  translations: { ru: 'ментальная карта (mind map)', uz: 'aqliy xarita (mind map)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- slug: topic-analysis
+  term: 'topic analysis'
+  definition: 'Exploring a topic area with a set of specific questions, such as what, why, when, where, who and how.'
+  translations: { ru: 'анализ темы', uz: 'mavzu tahlili' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- slug: general-purpose
+  term: 'general purpose'
+  definition: 'The broad aim of a speech: to inform, to persuade or to celebrate.'
+  translations: { ru: 'общая цель речи', uz: 'nutqning umumiy maqsadi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- slug: specific-purpose
+  term: 'specific purpose'
+  definition: 'A precise statement of what you want listeners to understand, believe, feel or do.'
+  translations: { ru: 'конкретная цель речи', uz: 'nutqning aniq maqsadi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- slug: thesis-statement
+  term: 'thesis statement'
+  definition: 'A single sentence that summarizes the meaning or message of a speech.'
+  translations: { ru: 'тезис (главная мысль речи)', uz: 'tezis (nutqning asosiy gʻoyasi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- slug: topic-briefing
+  term: 'topic briefing'
+  definition: 'A short speech or written exercise in which you convince listeners of the importance of a topic you propose to develop.'
+  translations: { ru: 'брифинг темы (обоснование выбора темы)', uz: 'mavzu brifingi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9eeabc6775efddbde8b690d520699be237e9e68643abb9c928b12cff3d3a622d', pages: '20' }]
+
+- slug: advocacy-website
+  term: 'advocacy website'
+  definition: 'A website whose purpose is to change attitudes or behaviour, for example by asking for contributions, influencing votes or promoting a cause.'
+  translations: { ru: 'сайт-агитатор (advocacy website)', uz: 'targʻibot sayti (advocacy website)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '10' }]
+
+- slug: source-card
+  term: 'source card'
+  definition: 'A note card with the publication information for an article, book or internet source used in research.'
+  translations: { ru: 'карточка источника', uz: 'manba kartochkasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '25' }]
+
+- slug: information-card
+  term: 'information card'
+  definition: 'A note card that preserves a quotation or a precise piece of information from research.'
+  translations: { ru: 'информационная карточка', uz: 'axborot kartochkasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '25' }]
+
+- slug: expert-testimony
+  term: 'expert testimony'
+  definition: 'Testimony from recognized authorities on a subject.'
+  translations: { ru: 'экспертное свидетельство', uz: 'ekspert guvohligi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6', pages: '26' }]
+
+- slug: lay-testimony
+  term: 'lay testimony'
+  definition: 'Testimony from ordinary people, representing "the voice of the people".'
+  translations: { ru: 'свидетельство обычных людей', uz: 'oddiy odamlar guvohligi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6', pages: '26' }]
+
+- slug: prestige-testimony
+  term: 'prestige testimony'
+  definition: 'Testimony that connects the message with the words of an esteemed figure.'
+  translations: { ru: 'свидетельство авторитетного лица', uz: 'nufuzli shaxs guvohligi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6', pages: '26' }]
+
+- slug: hypothetical-example
+  term: 'hypothetical example'
+  definition: 'An example invented by the speaker to represent reality.'
+  translations: { ru: 'гипотетический пример', uz: 'faraziy misol' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6', pages: '26' }]
+
+- slug: analogy
+  term: 'analogy'
+  definition: 'A technique that combines comparison and contrast to heighten awareness, often explaining the unfamiliar through the familiar.'
+  translations: { ru: 'аналогия', uz: 'analogiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6', pages: '26' }]
+
+- slug: spatial-design
+  term: 'spatial design'
+  definition: 'A speech design that arranges main points as they occur in physical space, often as an orderly imaginary tour.'
+  translations: { ru: 'пространственная структура', uz: 'fazoviy tuzilma' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '8' }]
+
+- slug: sequential-design
+  term: 'sequential design'
+  definition: 'A speech design that explains the steps of a process in the order in which they should be taken.'
+  translations: { ru: 'последовательная структура (по шагам)', uz: 'ketma-ket tuzilma (bosqichma-bosqich)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '8' }]
+
+- slug: causation-design
+  term: 'causation design'
+  definition: 'A speech design that addresses the causes and/or consequences of a situation, from cause to effect or effect to cause.'
+  translations: { ru: 'причинно-следственная структура', uz: 'sabab-oqibat tuzilmasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '9' }]
+
+- slug: refutative-design
+  term: 'refutative design'
+  definition: 'A speech design that argues for or against an issue by rejecting opposing arguments and positions.'
+  translations: { ru: 'опровергающая структура', uz: 'raddiya tuzilmasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '9' }]
+
+- slug: internal-summary
+  term: 'internal summary'
+  definition: 'A transition that reminds listeners of the points made in one part of a speech before moving on to another.'
+  translations: { ru: 'промежуточное резюме', uz: 'oraliq xulosa' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '13,27' }]
+
+- slug: working-outline
+  term: 'working outline'
+  definition: 'A tentative plan of a speech that clarifies how ideas relate, shows their relative importance and reveals gaps in research.'
+  translations: { ru: 'рабочий план речи', uz: 'nutqning ishchi rejasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ee43d88aa75b37276049c7516174047db5b06eb6c3f70ec979be751e61cf9def', pages: '23' }]
+
+- slug: formal-outline
+  term: 'formal outline'
+  definition: 'A complete outline that follows the conventions of coordination and subordination and ends with a list of works cited or consulted.'
+  translations: { ru: 'формальный (полный) план речи', uz: 'rasmiy (toʻliq) reja' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ee43d88aa75b37276049c7516174047db5b06eb6c3f70ec979be751e61cf9def', pages: '23-24' }]
+
+- slug: coordination
+  term: 'coordination'
+  definition: 'The outlining rule that statements alike in type and importance appear at the same level.'
+  translations: { ru: 'координация (равные пункты на одном уровне)', uz: 'koordinatsiya (teng bandlar bir darajada)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ee43d88aa75b37276049c7516174047db5b06eb6c3f70ec979be751e61cf9def', pages: '23' }]
+
+- slug: subordination
+  term: 'subordination'
+  definition: 'The outlining rule that statements descend in importance from main points to subpoints and sub-subpoints, becoming more specific.'
+  translations: { ru: 'субординация (подчинение пунктов)', uz: 'subordinatsiya (bandlarning boʻysunishi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ee43d88aa75b37276049c7516174047db5b06eb6c3f70ec979be751e61cf9def', pages: '23' }]
+
+- slug: key-word-outline
+  term: 'key-word outline'
+  definition: 'An outline reduced to a few essential words or phrases that remind the speaker of the content and design of the speech.'
+  translations: { ru: 'план из ключевых слов', uz: 'kalit soʻzli reja' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ee43d88aa75b37276049c7516174047db5b06eb6c3f70ec979be751e61cf9def', pages: '24' }]
+
+- slug: presentation-aid
+  term: 'presentation aid'
+  definition: 'A visual or auditory illustration intended to enhance the clarity and effectiveness of a presentation.'
+  translations: { ru: 'наглядное пособие', uz: 'koʻrgazmali vosita' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41d35817ec40ae2d5d7c3e6f55d4ecdb317eb5118dcd1951bcd36063c754954e', pages: '3' }]
+
+- slug: pie-graph
+  term: 'pie graph'
+  definition: 'A circle graph that shows the size of a subject''s parts in relation to each other and to the whole; best with six or fewer segments.'
+  translations: { ru: 'круговая диаграмма', uz: 'doiraviy diagramma' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41d35817ec40ae2d5d7c3e6f55d4ecdb317eb5118dcd1951bcd36063c754954e', pages: '10' }]
+
+- slug: bar-graph
+  term: 'bar graph'
+  definition: 'A graph that shows comparisons and contrasts between two or more items or groups.'
+  translations: { ru: 'столбчатая диаграмма', uz: 'ustunli diagramma' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41d35817ec40ae2d5d7c3e6f55d4ecdb317eb5118dcd1951bcd36063c754954e', pages: '10' }]
+
+- slug: line-graph
+  term: 'line graph'
+  definition: 'A graph that shows changes across time.'
+  translations: { ru: 'линейный график', uz: 'chiziqli grafik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41d35817ec40ae2d5d7c3e6f55d4ecdb317eb5118dcd1951bcd36063c754954e', pages: '10-11' }]
+
+- slug: textual-graphic
+  term: 'textual graphic'
+  definition: 'A presentation aid made of lists of phrases, words or numbers, such as a bulleted list or an acronym.'
+  translations: { ru: 'текстовая графика', uz: 'matnli grafika' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41d35817ec40ae2d5d7c3e6f55d4ecdb317eb5118dcd1951bcd36063c754954e', pages: '12' }]
+
+- slug: jargon
+  term: 'jargon'
+  definition: 'The technical language of a profession, which a general audience may not understand.'
+  translations: { ru: 'жаргон (профессиональная лексика)', uz: 'jargon (kasbiy atamalar)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '11' }]
+
+- slug: euphemism
+  term: 'euphemism'
+  definition: 'A softened word or phrase that can be used to evade or obscure the truth.'
+  translations: { ru: 'эвфемизм', uz: 'evfemizm' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '12' }]
+
+- slug: amplification
+  term: 'amplification'
+  definition: 'Developing an idea by restating it in different ways, giving listeners more time to absorb it.'
+  translations: { ru: 'амплификация (развёртывание мысли)', uz: 'amplifikatsiya (fikrni kengaytirish)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '13' }]
+
+- slug: malapropism
+  term: 'malapropism'
+  definition: 'A language error in which a word is confused with another word that sounds like it.'
+  translations: { ru: 'малапропизм (путаница похожих слов)', uz: 'malapropizm (oʻxshash soʻzlarni adashtirish)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '15' }]
+
+- slug: metaphor
+  term: 'metaphor'
+  definition: 'A figure of speech that makes an implied, often surprising comparison between unlike things.'
+  translations: { ru: 'метафора', uz: 'metafora' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '19-20,27' }]
+
+- slug: simile
+  term: 'simile'
+  definition: 'A figure of speech that makes a comparison explicit with words such as "like" or "as".'
+  translations: { ru: 'сравнение (simile)', uz: 'oʻxshatish (simile)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '21' }]
+
+- slug: culturetype
+  term: 'culturetype'
+  definition: 'A term that expresses the values and goals of a group''s culture.'
+  translations: { ru: 'культуротип', uz: 'madaniy timsol (culturetype)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '22' }]
+
+- slug: ideograph
+  term: 'ideograph'
+  definition: 'A compact expression of a group''s basic political faith; an especially potent kind of culturetype.'
+  translations: { ru: 'идеограф', uz: 'ideograf' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '23' }]
+
+- slug: antithesis
+  term: 'antithesis'
+  definition: 'A technique that places opposing ideas in the same or adjoining sentences to create a striking contrast.'
+  translations: { ru: 'антитеза', uz: 'antiteza' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '24' }]
+
+- slug: alliteration
+  term: 'alliteration'
+  definition: 'The repetition of initial sounds in a closely connected pattern of words.'
+  translations: { ru: 'аллитерация', uz: 'alliteratsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '25-26' }]
+
+- slug: onomatopoeia
+  term: 'onomatopoeia'
+  definition: 'The use of words that sound like the subjects they signify.'
+  translations: { ru: 'звукоподражание (ономатопея)', uz: 'tovushga taqlid (onomatopeya)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '26' }]

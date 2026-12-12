@@ -1,0 +1,140 @@
+# Questions: ec-sentences-paragraphs · sources: 2.1 sentence patterns, 2.2 paragraph patterns · AI-assisted, need review
+# All example sentences are new, written for these exercises.
+- id: q-ec-sentences-paragraphs-001
+  topic: ec-sentences-paragraphs
+  type: single
+  prompt: 'Which sentence pattern is this? "The server crashed; consequently, the team lost a day of work."'
+  options:
+    - { id: a, text: 'Independent clause; independent marker, independent clause (compound)' }
+    - { id: b, text: 'Independent clause, coordinating conjunction independent clause (compound)' }
+    - { id: c, text: 'Dependent clause, independent clause (complex)' }
+    - { id: d, text: 'Two independent clauses and one dependent clause (compound-complex)' }
+  answer: a
+  explanation: '"Consequently" is an independent marker: it follows a semicolon and is followed by a comma, joining two independent clauses. That is pattern four, a compound sentence.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd13b4b05c199175b63276890c5a30e13be543222e9cca5dd478855bc86fc708', pages: '5' }]
+
+- id: q-ec-sentences-paragraphs-002
+  topic: ec-sentences-paragraphs
+  type: single
+  prompt: 'Which of these is a complex sentence (a dependent clause followed by an independent clause)?'
+  options:
+    - { id: a, text: 'Although the prototype failed, the engineers learned a lot.' }
+    - { id: b, text: 'The prototype failed, but the engineers learned a lot.' }
+    - { id: c, text: 'The prototype failed; the engineers learned a lot.' }
+    - { id: d, text: 'The prototype failed.' }
+  answer: a
+  explanation: '"Although" is a dependent marker, so "although the prototype failed" cannot stand alone; a comma then introduces the independent clause. Options b and c are compound sentences, and d is a simple sentence.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd13b4b05c199175b63276890c5a30e13be543222e9cca5dd478855bc86fc708', pages: '2-6' }]
+
+- id: q-ec-sentences-paragraphs-003
+  topic: ec-sentences-paragraphs
+  type: multi
+  prompt: 'Which of these are coordinating conjunctions in the slides'' list?'
+  options:
+    - { id: a, text: 'and' }
+    - { id: b, text: 'yet' }
+    - { id: c, text: 'so' }
+    - { id: d, text: 'therefore' }
+    - { id: e, text: 'because' }
+  answer: [a, b, c]
+  explanation: 'The coordinating conjunctions are and, but, for, or, nor, so, yet. "Therefore" is an independent marker (used after a semicolon); "because" is a dependent marker.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd13b4b05c199175b63276890c5a30e13be543222e9cca5dd478855bc86fc708', pages: '3,5-6' }]
+
+- id: q-ec-sentences-paragraphs-004
+  topic: ec-sentences-paragraphs
+  type: fill
+  prompt: 'Which punctuation mark can join two independent clauses on its own, without a conjunction, as in pattern three? (one word)'
+  answer: ['semicolon', 'a semicolon', ';']
+  explanation: 'Pattern three is independent clause; independent clause. A comma alone cannot join two independent clauses; it needs a coordinating conjunction.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd13b4b05c199175b63276890c5a30e13be543222e9cca5dd478855bc86fc708', pages: '4' }]
+
+- id: q-ec-sentences-paragraphs-005
+  topic: ec-sentences-paragraphs
+  type: single
+  prompt: 'Which sentence is compound-complex?'
+  options:
+    - { id: a, text: 'When the alarm rang, everyone left the lab, but the robot kept working.' }
+    - { id: b, text: 'When the alarm rang, everyone left the lab.' }
+    - { id: c, text: 'The alarm rang, and everyone left the lab.' }
+    - { id: d, text: 'The alarm rang; therefore, everyone left the lab.' }
+  answer: a
+  explanation: 'A compound-complex sentence has two independent clauses ("everyone left the lab", "the robot kept working") and one dependent clause ("when the alarm rang"). Option b is complex; c and d are compound.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd13b4b05c199175b63276890c5a30e13be543222e9cca5dd478855bc86fc708', pages: '7' }]
+
+- id: q-ec-sentences-paragraphs-006
+  topic: ec-sentences-paragraphs
+  type: single
+  prompt: 'A paragraph explains how to calibrate a temperature sensor: first switch off the power, then connect the reference probe, then adjust the offset. Which paragraph pattern is it?'
+  options:
+    - { id: a, text: 'Process analysis' }
+    - { id: b, text: 'Narration' }
+    - { id: c, text: 'Classification' }
+    - { id: d, text: 'Definition' }
+  answer: a
+  explanation: 'Process analysis explains to the reader how to do or make something in a sequence of steps. Narration also follows time order, but it tells a story rather than giving instructions.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6c17ff6de9ae9c44e2e1ec3f47b31f7b6ecb6b41b46a9a03538ff4d02abf267f', pages: '4,7' }]
+
+- id: q-ec-sentences-paragraphs-007
+  topic: ec-sentences-paragraphs
+  type: single
+  prompt: 'A paragraph sorts a company''s documents into four groups (restricted, confidential, internal and public) so that staff know how to handle each one. Which pattern is it?'
+  options:
+    - { id: a, text: 'Classification' }
+    - { id: b, text: 'Comparison and contrast' }
+    - { id: c, text: 'Exemplification' }
+    - { id: d, text: 'Cause and effect' }
+  answer: a
+  explanation: 'Classification separates many things into categories so that they are easier to manage or understand; the slides use levels of data classification as their example.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6c17ff6de9ae9c44e2e1ec3f47b31f7b6ecb6b41b46a9a03538ff4d02abf267f', pages: '11' }]
+
+- id: q-ec-sentences-paragraphs-008
+  topic: ec-sentences-paragraphs
+  type: single
+  prompt: 'In academic writing, what is an argument paragraph built on, according to the slides?'
+  options:
+    - { id: a, text: 'A main idea, called a claim or thesis statement, backed up with evidence that supports it' }
+    - { id: b, text: 'A story told in chronological order' }
+    - { id: c, text: 'Vivid words that appeal to the senses' }
+    - { id: d, text: 'An informal explanation of what a term means' }
+  answer: a
+  explanation: 'An argument makes a challenging point and defends it with a series of solid points: a claim or thesis statement plus supporting evidence. The other options describe narration, description and definition.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:6c17ff6de9ae9c44e2e1ec3f47b31f7b6ecb6b41b46a9a03538ff4d02abf267f', pages: '12' }]
+
+- id: q-ec-sentences-paragraphs-009
+  topic: ec-sentences-paragraphs
+  type: open
+  prompt: 'Combine the two simple sentences "The battery was old." and "The drone landed early." in three ways: (1) a compound sentence with a coordinating conjunction, (2) a compound sentence with a semicolon and an independent marker, (3) a complex sentence that starts with a dependent marker. Punctuate each one correctly.'
+  rubric:
+    - 'Compound with a coordinating conjunction: comma before and/but/so etc. (e.g. "The battery was old, so the drone landed early.")'
+    - 'Compound with an independent marker: semicolon, then therefore/consequently/thus etc., then a comma'
+    - 'Complex: dependent marker (because/since/as) + dependent clause, comma, independent clause'
+    - 'The logical relation (cause and effect) is kept in all three'
+  sampleAnswer: '(1) The battery was old, so the drone landed early. (2) The battery was old; therefore, the drone landed early. (3) Because the battery was old, the drone landed early.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bd13b4b05c199175b63276890c5a30e13be543222e9cca5dd478855bc86fc708', pages: '2-7' }]

@@ -1,0 +1,162 @@
+# Questions: ec-intercultural · source: 7.8.1 Communication challenges in a diverse, global marketplace · AI-assisted, need review
+# Situations are new, written for these exercises.
+- id: q-ec-intercultural-001
+  topic: ec-intercultural
+  type: single
+  prompt: 'A manager says: "People from that region are all bad with deadlines, so I won''t give the new engineer from there any urgent tasks." What is this an example of?'
+  options:
+    - { id: a, text: 'Stereotyping' }
+    - { id: b, text: 'Xenophobia' }
+    - { id: c, text: 'Cultural pluralism' }
+    - { id: d, text: 'Cultural competency' }
+  answer: a
+  explanation: 'Stereotyping is assigning generalized attributes to an individual on the basis of membership in a group. Xenophobia is fear of strangers and foreigners; cultural pluralism and competency are the positive alternatives.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '4' }]
+
+- id: q-ec-intercultural-002
+  topic: ec-intercultural
+  type: single
+  prompt: 'What is ethnocentrism?'
+  options:
+    - { id: a, text: 'The tendency to judge other groups by the standards, behaviours and customs of your own group' }
+    - { id: b, text: 'The fear of strangers and foreigners' }
+    - { id: c, text: 'The practice of accepting multiple cultures on their own terms' }
+    - { id: d, text: 'The pattern of cues that conveys meaning inside a culture' }
+  answer: a
+  explanation: 'Ethnocentrism is judging others by your own group''s standards; people who do so often conclude that their own culture is superior. Option b is xenophobia, c cultural pluralism, d cultural context.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '4,21' }]
+
+- id: q-ec-intercultural-003
+  topic: ec-intercultural
+  type: multi
+  prompt: 'Which habits does the textbook recommend for developing cultural pluralism?'
+  options:
+    - { id: a, text: 'Avoid assumptions' }
+    - { id: b, text: 'Avoid judgments' }
+    - { id: c, text: 'Acknowledge distinctions' }
+    - { id: d, text: 'Ignore cultural differences so that everyone is treated the same' }
+    - { id: e, text: 'Expect others to adopt your communication style' }
+  answer: [a, b, c]
+  explanation: 'Cultural pluralism grows from avoiding assumptions, avoiding judgments and acknowledging distinctions. Ignoring differences is the opposite of acknowledging them.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '4' }]
+
+- id: q-ec-intercultural-004
+  topic: ec-intercultural
+  type: single
+  prompt: 'During a business visit, the hosts spend the first two days on dinners, tours and conversations about family, and only briefly discuss the contract. According to the textbook, which kind of culture does this suggest?'
+  options:
+    - { id: a, text: 'A high-context culture, where building relationships is as important as exchanging information' }
+    - { id: b, text: 'A low-context culture, where rules are spelled out in explicit statements' }
+    - { id: c, text: 'A culture that does not value business' }
+    - { id: d, text: 'An ethnocentric culture' }
+  answer: a
+  explanation: 'In high-context cultures communication can be as much about building relationships as exchanging information, and negotiators may spend most of their time building relationships. The textbook stresses that these are generalizations.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '5' }]
+
+- id: q-ec-intercultural-005
+  topic: ec-intercultural
+  type: multi
+  prompt: 'Which of these are among the eight dimensions of cultural diversity listed in the textbook?'
+  options:
+    - { id: a, text: 'Contextual differences' }
+    - { id: b, text: 'Legal and ethical differences' }
+    - { id: c, text: 'Ability differences' }
+    - { id: d, text: 'Differences in climate' }
+    - { id: e, text: 'Differences in software preferences' }
+  answer: [a, b, c]
+  explanation: 'The eight dimensions are contextual, legal and ethical, social, nonverbal, age, gender, religious and ability differences.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '21' }]
+
+- id: q-ec-intercultural-006
+  topic: ec-intercultural
+  type: single
+  prompt: 'What does the textbook say about the Golden Rule ("treat people the way you want to be treated") when adapting to another business culture?'
+  options:
+    - { id: a, text: 'Ignore it and treat people the way they want to be treated' }
+    - { id: b, text: 'Follow it strictly, because it works in every culture' }
+    - { id: c, text: 'Apply it only to customers' }
+    - { id: d, text: 'Apply it only in low-context cultures' }
+  answer: a
+  explanation: 'One of the four guidelines is to ignore the Golden Rule and treat people the way they want to be treated, since their preferences may differ from yours.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '21' }]
+
+- id: q-ec-intercultural-007
+  topic: ec-intercultural
+  type: single
+  prompt: 'A US company emails a supplier in Uzbekistan: "Deliver the parts by 03-04-27." What is the risk, and what is the safest fix?'
+  options:
+    - { id: a, text: 'The reader may take it as 3 April instead of 4 March; write the month as a word, e.g. 4 March 2027' }
+    - { id: b, text: 'There is no risk, because date formats are the same everywhere' }
+    - { id: c, text: 'The reader may think it is a phone number; add the time zone' }
+    - { id: d, text: 'The year is unclear; write 27 in full as twenty-seven' }
+  answer: a
+  explanation: 'Countries use different date formats: in the US 12-05-22 is December 5, but in many countries it is May 12. Cite dates in the reader''s format or write the month as a word so only one reading is possible.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '16' }]
+
+- id: q-ec-intercultural-008
+  topic: ec-intercultural
+  type: single
+  prompt: 'Which sentence is best for a reader whose first language is not English?'
+  options:
+    - { id: a, text: '"The new sensor passed all five tests and costs 20% less than the old one."' }
+    - { id: b, text: '"The new sensor knocked it out of the park and gives us more bang for the buck."' }
+    - { id: c, text: '"The new sensor is a killer piece of kit, no kidding."' }
+    - { id: d, text: '"Long story short, the new sensor is the real deal."' }
+  answer: a
+  explanation: 'Slang and idiomatic phrases mean more than the sum of their literal parts and usually do not travel well across languages. Option a states the facts in short, literal words.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '17' }]
+
+- id: q-ec-intercultural-009
+  topic: ec-intercultural
+  type: single
+  prompt: 'Which of these is NOT one of the six steps the textbook gives for improving intercultural communication skills?'
+  options:
+    - { id: a, text: 'Insist that everyone use your communication style to save time' }
+    - { id: b, text: 'Study other languages' }
+    - { id: c, text: 'Respect your audience''s preferences for communication style' }
+    - { id: d, text: 'Help others adapt to your culture' }
+  answer: a
+  explanation: 'The six steps are: study other cultures, study other languages, respect the audience''s preferred style, write clearly, speak and listen carefully, and help others adapt to your culture.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '21' }]
+
+- id: q-ec-intercultural-010
+  topic: ec-intercultural
+  type: open
+  prompt: 'Rewrite this email (written for this exercise) for a partner company in another country whose staff read English as a second language, and list three changes you made with reasons: "Hey guys! Long story short, our prototype totally nailed it, so we''re ready to roll. Can you guys ship the boards ASAP, like by 05/06? We''ll touch base next week. Cheers!"'
+  rubric:
+    - 'Replaces slang and idioms (nailed it, ready to roll, touch base, long story short) with literal words'
+    - 'Replaces the ambiguous date 05/06 with an unambiguous one (month as a word) and ASAP with a concrete deadline'
+    - 'Uses short sentences, an appropriate greeting and closing, and a clear request: who does what by when'
+    - 'Gives reasons tied to the textbook: idioms do not travel well, date formats differ, clarity helps translation'
+  sampleAnswer: 'Dear Ms Karimova, Our prototype passed all its tests. We are now ready to start production. Could you please ship the circuit boards by 5 June 2027? I will call you on Tuesday, 25 May, to confirm the details. Thank you. Changes: (1) I removed idioms such as "nailed it" and "touch base", because idiomatic phrases usually do not travel well across languages; (2) I wrote the date with the month as a word, because 05/06 can mean 6 May or 5 June depending on the country; (3) I used short sentences, a polite greeting and a clear request with a deadline, so the message is easy to read and to translate.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:25e554c1b025a82051e711a0acde0c5cbb42bebc1f7a43529a70ffe593fd7a9b', pages: '16-17,20' }]

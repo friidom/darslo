@@ -1,0 +1,162 @@
+# Questions: ec-news-values-pyramid · sources: 5.1 nature of news, 5.2 inverted pyramid checklist · AI-assisted, need review
+# All example stories and sentences are new, written for these exercises.
+- id: q-ec-news-values-pyramid-001
+  topic: ec-news-values-pyramid
+  type: single
+  prompt: 'According to the slides, which three words summarize the criteria that reporters and editors use to decide what news is?'
+  options:
+    - { id: a, text: 'Relevance, usefulness, interest' }
+    - { id: b, text: 'Who, what, where' }
+    - { id: c, text: 'Clear, concise, coherent' }
+    - { id: d, text: 'Impact, conflict, novelty' }
+  answer: a
+  explanation: 'The three criteria are relevance, usefulness and interest. Impact, conflict and novelty are three of the more specific elements reporters then look for in a story.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4aaa72a866db0d08f33cd233540d2a39707f52fd8b93805ed69b0b7a9a8a64bc', pages: '3' }]
+
+- id: q-ec-news-values-pyramid-002
+  topic: ec-news-values-pyramid
+  type: multi
+  prompt: 'Which of these appear in the slides'' list of elements of a good news story?'
+  options:
+    - { id: a, text: 'Prominence' }
+    - { id: b, text: 'Proximity' }
+    - { id: c, text: 'Timeliness' }
+    - { id: d, text: 'Length' }
+    - { id: e, text: 'Neutrality' }
+  answer: [a, b, c]
+  explanation: 'The eight elements are impact, conflict, novelty, prominence, proximity, timeliness, engagement and solutions. Length and neutrality are not on the list.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4aaa72a866db0d08f33cd233540d2a39707f52fd8b93805ed69b0b7a9a8a64bc', pages: '4' }]
+
+- id: q-ec-news-values-pyramid-003
+  topic: ec-news-values-pyramid
+  type: single
+  prompt: 'A new rule will raise public transport fares for about two million city residents next month. Which element of news does the question "how many people are affected, and how seriously?" measure?'
+  options:
+    - { id: a, text: 'Impact' }
+    - { id: b, text: 'Novelty' }
+    - { id: c, text: 'Prominence' }
+    - { id: d, text: 'Conflict' }
+  answer: a
+  explanation: 'Impact measures relevance and usefulness by how many people are affected and how seriously; the wider and heavier the impact, the better the story, even when it is not exciting.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4aaa72a866db0d08f33cd233540d2a39707f52fd8b93805ed69b0b7a9a8a64bc', pages: '5' }]
+
+- id: q-ec-news-values-pyramid-004
+  topic: ec-news-values-pyramid
+  type: single
+  prompt: 'A national report on air pollution is rewritten for a Tashkent newspaper to show what it means for Tashkent residents. Which element of news does this use?'
+  options:
+    - { id: a, text: 'Proximity' }
+    - { id: b, text: 'Prominence' }
+    - { id: c, text: 'Novelty' }
+    - { id: d, text: 'Conflict' }
+  answer: a
+  explanation: 'Proximity: people care most about what happens close to home, and they want to know how national or international news relates to their own community.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4aaa72a866db0d08f33cd233540d2a39707f52fd8b93805ed69b0b7a9a8a64bc', pages: '9' }]
+
+- id: q-ec-news-values-pyramid-005
+  topic: ec-news-values-pyramid
+  type: single
+  prompt: 'In an inverted-pyramid news story, how is the information ordered?'
+  options:
+    - { id: a, text: 'In descending order of importance' }
+    - { id: b, text: 'In chronological order, from the first event to the last' }
+    - { id: c, text: 'From background and context to the main news at the end' }
+    - { id: d, text: 'In alphabetical order of the people quoted' }
+  answer: a
+  explanation: 'The checklist states that information should be presented in descending order of importance; the second paragraph should not drop the story into a chronological narrative.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:435d35e28dc85f4dc886c26a4314a7952c6e20937645b231764d8b15bfd995c7', pages: '1' }]
+
+- id: q-ec-news-values-pyramid-006
+  topic: ec-news-values-pyramid
+  type: single
+  prompt: 'What does the inverted-pyramid checklist require of the lead?'
+  options:
+    - { id: a, text: 'One sentence of 30–35 words at most that tells the most important information with specific facts' }
+    - { id: b, text: 'Two or three sentences that set the scene before the main facts' }
+    - { id: c, text: 'A direct quotation from the most important source' }
+    - { id: d, text: 'A question that makes the reader curious' }
+  answer: a
+  explanation: 'The lead is one sentence, 30–35 words maximum, and tells the most important information with specific facts.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:435d35e28dc85f4dc886c26a4314a7952c6e20937645b231764d8b15bfd995c7', pages: '1' }]
+
+- id: q-ec-news-values-pyramid-007
+  topic: ec-news-values-pyramid
+  type: single
+  prompt: 'Which sentence punctuates the name and title correctly, following the checklist?'
+  options:
+    - { id: a, text: 'Bekzod Aliev, the site manager, stopped the work.' }
+    - { id: b, text: 'Site manager, Bekzod Aliev, stopped the work.' }
+    - { id: c, text: 'Bekzod Aliev the site manager stopped the work.' }
+    - { id: d, text: 'Site manager Bekzod Aliev, stopped the work.' }
+  answer: a
+  explanation: 'When the name comes before the title, the title is set off by commas. When the title comes before the name, no commas separate them: "Site manager Bekzod Aliev stopped the work."'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:435d35e28dc85f4dc886c26a4314a7952c6e20937645b231764d8b15bfd995c7', pages: '1' }]
+
+- id: q-ec-news-values-pyramid-008
+  topic: ec-news-values-pyramid
+  type: single
+  prompt: 'Which sentence contains a comma splice?'
+  options:
+    - { id: a, text: 'The bridge closed at noon, drivers moved to the ring road.' }
+    - { id: b, text: 'The bridge closed at noon, so drivers moved to the ring road.' }
+    - { id: c, text: 'The bridge closed at noon; drivers moved to the ring road.' }
+    - { id: d, text: 'When the bridge closed at noon, drivers moved to the ring road.' }
+  answer: a
+  explanation: 'A comma splice joins two independent clauses with a comma alone; the checklist calls this grammatically incorrect. Options b, c and d join the clauses correctly.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:435d35e28dc85f4dc886c26a4314a7952c6e20937645b231764d8b15bfd995c7', pages: '1' }]
+
+- id: q-ec-news-values-pyramid-009
+  topic: ec-news-values-pyramid
+  type: multi
+  prompt: 'Which of these follow the inverted-pyramid checklist?'
+  options:
+    - { id: a, text: 'Write the story in the past tense' }
+    - { id: b, text: 'Attribute all major information unless it is common knowledge' }
+    - { id: c, text: 'Keep a direct quotation to no more than two sentences' }
+    - { id: d, text: 'Open sentences with "There is…" or "It is…" to sound neutral' }
+    - { id: e, text: 'Use the wording of the information sheet so that the facts stay exact' }
+  answer: [a, b, c]
+  explanation: 'The checklist asks for the past tense, attribution of major information and short quotations. It says to avoid "it is…/there is…/there are…" structures as passive and vague, and not to copy the wording of the information sheet.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:435d35e28dc85f4dc886c26a4314a7952c6e20937645b231764d8b15bfd995c7', pages: '1' }]
+
+- id: q-ec-news-values-pyramid-010
+  topic: ec-news-values-pyramid
+  type: open
+  prompt: 'Facts (written for this exercise): A fire broke out in a chemistry lab at a university in Tashkent at 10:15 on Tuesday. All 40 students were evacuated; nobody was hurt. Firefighters put it out in 20 minutes. The cause was a faulty heater, said the fire service. The lab will stay closed for two weeks. "We practised the evacuation last month, and it paid off," said the dean, Nodira Saidova. Write the lead and the second paragraph of an inverted-pyramid story.'
+  rubric:
+    - 'Lead: one sentence, at most 30–35 words, with the most important facts first (fire, no injuries, evacuation, where, when)'
+    - 'Second paragraph develops an idea from the lead (e.g. cause or closure) instead of retelling events in time order'
+    - 'Information is attributed (the fire service, the dean); the quote is short and in the order quote, speaker, verb, punctuated correctly'
+    - 'Past tense, no comma splices, name and title punctuated correctly, wording not copied from the fact sheet'
+  sampleAnswer: 'Forty students escaped unhurt Tuesday morning when a faulty heater started a fire in a university chemistry lab in Tashkent, the city fire service said. Firefighters needed 20 minutes to put out the blaze, and the lab will remain closed for two weeks. "We practised the evacuation last month, and it paid off," said Dean Nodira Saidova.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:435d35e28dc85f4dc886c26a4314a7952c6e20937645b231764d8b15bfd995c7', pages: '1' }]

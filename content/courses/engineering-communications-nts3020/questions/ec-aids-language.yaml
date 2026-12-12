@@ -1,0 +1,164 @@
+# Questions: ec-aids-language · sources: 11.0 Presentation aids, 12.0 Using language effectively (Osborn, ch. 11-12) · AI-assisted, need review
+# Situations are new, written for these exercises.
+- id: q-ec-aids-language-001
+  topic: ec-aids-language
+  type: multi
+  prompt: 'Which of these are advantages of presentation aids, according to the textbook?'
+  options:
+    - { id: a, text: 'They increase understanding' }
+    - { id: b, text: 'They help establish the authenticity of your words' }
+    - { id: c, text: 'Neat, well-designed aids enhance your credibility' }
+    - { id: d, text: 'They remove the need to practise the speech' }
+    - { id: e, text: 'They increase eye contact when you read from the slide' }
+  answer: [a, b, c]
+  explanation: 'Aids increase understanding, make the message memorable, add authenticity, improve credibility and delivery, and add variety. They do not replace practice, and talking to the aid reduces eye contact, which is one of their disadvantages.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41d35817ec40ae2d5d7c3e6f55d4ecdb317eb5118dcd1951bcd36063c754954e', pages: '3-5' }]
+
+- id: q-ec-aids-language-002
+  topic: ec-aids-language
+  type: single
+  prompt: 'A student wants to show how a club''s yearly budget is divided between events, equipment, travel and printing. Which graph fits best?'
+  options:
+    - { id: a, text: 'A pie graph' }
+    - { id: b, text: 'A line graph' }
+    - { id: c, text: 'A flow chart' }
+    - { id: d, text: 'A map' }
+  answer: a
+  explanation: 'A pie graph shows the relationship between parts and a whole; the most effective pie graphs have six or fewer segments. Line graphs show change over time; flow charts show steps or authority relationships.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41d35817ec40ae2d5d7c3e6f55d4ecdb317eb5118dcd1951bcd36063c754954e', pages: '10,27' }]
+
+- id: q-ec-aids-language-003
+  topic: ec-aids-language
+  type: multi
+  prompt: 'Which are the basic principles of design for presentation aids named in the textbook?'
+  options:
+    - { id: a, text: 'Simplicity' }
+    - { id: b, text: 'Visibility' }
+    - { id: c, text: 'Emphasis' }
+    - { id: d, text: 'Balance' }
+    - { id: e, text: 'Decoration' }
+  answer: [a, b, c, d]
+  explanation: 'A good aid is simple, easy to see, focuses on what is important and is well balanced. Decorative details and cuteness are to be avoided.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41d35817ec40ae2d5d7c3e6f55d4ecdb317eb5118dcd1951bcd36063c754954e', pages: '21-22' }]
+
+- id: q-ec-aids-language-004
+  topic: ec-aids-language
+  type: single
+  prompt: 'A slide has twelve bullet points, each a full sentence, in a small decorative script font. What is the best advice?'
+  options:
+    - { id: a, text: 'Split it into simpler slides with at most six lines of about six words each, in a plain, easy-to-read font' }
+    - { id: b, text: 'Keep it and read every line aloud' }
+    - { id: c, text: 'Add pictures in the corners to make it lively' }
+    - { id: d, text: 'Hand it out during the speech so people can follow' }
+  answer: a
+  explanation: 'The aid violates simplicity and visibility. The textbook limits slides to six lines and six words per line, recommends plain fonts and suggests a series of aids instead of one busy one.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41d35817ec40ae2d5d7c3e6f55d4ecdb317eb5118dcd1951bcd36063c754954e', pages: '12,21,24' }]
+
+- id: q-ec-aids-language-005
+  topic: ec-aids-language
+  type: single
+  prompt: 'When does the textbook say you should usually distribute handouts?'
+  options:
+    - { id: a, text: 'After the speech, unless listeners need to refer to them while you speak' }
+    - { id: b, text: 'During the speech, at the moment you mention them' }
+    - { id: c, text: 'Before the speech, always' }
+    - { id: d, text: 'Never; handouts are not allowed' }
+  answer: a
+  explanation: 'Handouts given before the speech compete with your words, and you should never distribute them during the speech. Give them out afterwards; before only when listeners must refer to them during the presentation.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41d35817ec40ae2d5d7c3e6f55d4ecdb317eb5118dcd1951bcd36063c754954e', pages: '16,25' }]
+
+- id: q-ec-aids-language-006
+  topic: ec-aids-language
+  type: single
+  prompt: 'To make a small rise in canteen prices look dramatic, a speaker starts the vertical axis of a bar graph just below the old price and does not mention it. What does the textbook say about this?'
+  options:
+    - { id: a, text: 'It is unethical: charts and graphs must not distort information' }
+    - { id: b, text: 'It is acceptable because the numbers are real' }
+    - { id: c, text: 'It is good emphasis, one of the principles of design' }
+    - { id: d, text: 'It is fine if the source is cited' }
+  answer: a
+  explanation: 'Ethical use of aids means charts and graphs do not distort information and images are never manipulated to deceive. Citing the source does not fix a distorted picture.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:41d35817ec40ae2d5d7c3e6f55d4ecdb317eb5118dcd1951bcd36063c754954e', pages: '25,27' }]
+
+- id: q-ec-aids-language-007
+  topic: ec-aids-language
+  type: single
+  prompt: 'Speaking to first-year students from many faculties, an IT student says: "The portal''s latency spikes when the load balancer fails over." Which of the six C''s is most at risk?'
+  options:
+    - { id: a, text: 'Clarity: the speaker uses jargon that a lay audience may not understand' }
+    - { id: b, text: 'Correctness: the sentence is a malapropism' }
+    - { id: c, text: 'Color: the sentence is too emotional' }
+    - { id: d, text: 'Cultural sensitivity: the sentence is offensive' }
+  answer: a
+  explanation: 'Jargon is the technical language of a profession. Clear language is simple and direct; before a general audience the speaker must translate jargon into lay language.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '11,27' }]
+
+- id: q-ec-aids-language-008
+  topic: ec-aids-language
+  type: single
+  prompt: '"My inbox fills up like a bathtub with the tap left on." Which technique is this?'
+  options:
+    - { id: a, text: 'Simile' }
+    - { id: b, text: 'Antithesis' }
+    - { id: c, text: 'Ideograph' }
+    - { id: d, text: 'Inversion' }
+  answer: a
+  explanation: 'A simile signals and softens the comparison with words such as "like" or "as". A metaphor makes the comparison implied.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '21,27' }]
+
+- id: q-ec-aids-language-009
+  topic: ec-aids-language
+  type: single
+  prompt: '"A good slide supports the speaker; a bad slide replaces the speaker." Which technique does this sentence use?'
+  options:
+    - { id: a, text: 'Antithesis' }
+    - { id: b, text: 'Onomatopoeia' }
+    - { id: c, text: 'Personification' }
+    - { id: d, text: 'Euphemism' }
+  answer: a
+  explanation: 'Antithesis arranges opposing ideas in the same or adjoining sentences to create a striking contrast. It is one of the techniques that alter the natural order of words, with inversion and parallel construction.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '24,27' }]
+
+- id: q-ec-aids-language-010
+  topic: ec-aids-language
+  type: open
+  prompt: 'You are giving a five-minute informative speech on how to sort waste in the dormitory. (1) Choose one or two presentation aids and explain how you would design them by the principles of design and how you would use them during the speech. (2) Write a closing sentence that uses two techniques for magnifying language and name them.'
+  rubric:
+    - 'Aid choice fits the content (e.g. a simple textual graphic or photographs of the bins, a real object or a flow chart of the sorting steps)'
+    - 'Design: simplicity (one idea per aid, six lines by six words), visibility from the back row, emphasis on what the speech emphasizes, balance and contrast'
+    - 'Use: practised, shown only when referred to, speaker stands aside and keeps eye contact, any handout given after the speech, no distortion, source cited'
+    - 'Closing sentence correctly uses and names two techniques (e.g. alliteration, parallel construction, antithesis, metaphor), sounding natural'
+  sampleAnswer: '(1) I would use a slide with three photographs of our dormitory bins, each labelled with one word (paper, plastic, other) in a large plain font, strong colours with good contrast and plenty of white space, and a second slide with a simple flow chart: rinse, sort, drop. I would show each slide only while I talk about it, stand to the side, point to the bin I am describing and keep eye contact. A small card with the three steps would be handed out after the speech. (2) "Rinse it, sort it, drop it: small steps today, a cleaner dorm tomorrow." This uses parallel construction (the repeated "verb + it" pattern) and antithesis (small steps today against a cleaner dorm tomorrow).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources:
+    - { sourceId: 'sha256:41d35817ec40ae2d5d7c3e6f55d4ecdb317eb5118dcd1951bcd36063c754954e', pages: '21-25' }
+    - { sourceId: 'sha256:8b90f3be3adcfe0ee28a030424184570561ead83fd7165f89fd4b40c4e5a0056', pages: '24-27' }

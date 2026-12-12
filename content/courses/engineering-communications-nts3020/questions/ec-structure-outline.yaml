@@ -1,0 +1,206 @@
+# Questions: ec-structure-outline · sources: 9.0 Structuring your speech, 10.0 Outlining your speech (Osborn, ch. 9-10) · AI-assisted, need review
+# Situations are new, written for these exercises.
+- id: q-ec-structure-outline-fill-01
+  topic: ec-structure-outline
+  type: fill
+  prompt: 'A speech design that arranges main points as they occur in physical space is called ____ design.'
+  answer: ['spatial', 'spatial design']
+  explanation: 'Spatial design arranges main points by physical location, often as an orderly imaginary tour.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '8' }]
+
+- id: q-ec-structure-outline-fill-02
+  topic: ec-structure-outline
+  type: fill
+  prompt: 'A speech design that explains the steps of a process in the order in which they should be taken is called ____ design.'
+  answer: ['sequential', 'sequential design']
+  explanation: 'Sequential design follows the order in which the steps of a process should be taken.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '8' }]
+
+- id: q-ec-structure-outline-fill-03
+  topic: ec-structure-outline
+  type: fill
+  prompt: 'A speech design that argues for or against an issue by rejecting opposing arguments and positions is called ____ design.'
+  answer: ['refutative', 'refutative design']
+  explanation: 'Refutative design argues a position by rejecting the opposing arguments.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '9' }]
+
+- id: q-ec-structure-outline-fill-04
+  topic: ec-structure-outline
+  type: fill
+  prompt: 'A transition that reminds listeners of the points made in one part of a speech before moving on to another is called an ____.'
+  answer: ['internal summary']
+  explanation: 'An internal summary reviews what has been said before the speech moves to the next part.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '13,27' }]
+
+- id: q-ec-structure-outline-001
+  topic: ec-structure-outline
+  type: multi
+  prompt: 'Which three qualities make up good form in a speech, according to the textbook?'
+  options:
+    - { id: a, text: 'Simplicity' }
+    - { id: b, text: 'Balance' }
+    - { id: c, text: 'Order' }
+    - { id: d, text: 'Length' }
+    - { id: e, text: 'Humour' }
+  answer: [a, b, c]
+  explanation: 'A well-structured speech is simple (few main points, repeated, clear language), balanced (major parts get proper emphasis) and orderly (a consistent pattern).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '27' }]
+
+- id: q-ec-structure-outline-002
+  topic: ec-structure-outline
+  type: single
+  prompt: 'A speech explains how to replace a bicycle tyre: remove the wheel, take off the old tyre, fit the new one, inflate it. Which design is this?'
+  options:
+    - { id: a, text: 'Sequential' }
+    - { id: b, text: 'Spatial' }
+    - { id: c, text: 'Refutative' }
+    - { id: d, text: 'Comparative' }
+  answer: a
+  explanation: 'A sequential design explains the steps of a process in the order they should be taken; most how-to speeches use it.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '8' }]
+
+- id: q-ec-structure-outline-003
+  topic: ec-structure-outline
+  type: single
+  prompt: 'Why does the textbook advise structuring the body of the speech before the introduction and conclusion?'
+  options:
+    - { id: a, text: 'So that you can fashion an introduction and conclusion that fit the message' }
+    - { id: b, text: 'Because the body is the shortest part' }
+    - { id: c, text: 'Because the introduction does not matter' }
+    - { id: d, text: 'Because the conclusion should introduce new points' }
+  answer: a
+  explanation: 'Structure the body first so that the introduction and conclusion can be shaped to fit the message.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '27' }]
+
+- id: q-ec-structure-outline-004
+  topic: ec-structure-outline
+  type: multi
+  prompt: 'What should an introduction do, according to the textbook?'
+  options:
+    - { id: a, text: 'Arouse listeners'' interest' }
+    - { id: b, text: 'Establish the speaker''s credibility' }
+    - { id: c, text: 'Focus and preview the message' }
+    - { id: d, text: 'Present all the evidence in detail' }
+    - { id: e, text: 'Call for immediate action' }
+  answer: [a, b, c]
+  explanation: 'The introduction arouses interest, establishes credibility and previews the message. Detailed evidence belongs in the body; a call to action usually belongs in the conclusion.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '27' }]
+
+- id: q-ec-structure-outline-005
+  topic: ec-structure-outline
+  type: single
+  prompt: 'A speaker opens with the sound of a dripping tap and ends by playing the same sound: "Next time you hear this, you will know what to do." Which concluding technique is used?'
+  options:
+    - { id: a, text: 'Echoing the introduction' }
+    - { id: b, text: 'A rhetorical question' }
+    - { id: c, text: 'An internal summary' }
+    - { id: d, text: 'A refutative design' }
+  answer: a
+  explanation: 'Echoing the introduction ties the conclusion to the opening and makes the speech feel symmetrical and complete.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '27-28' }]
+
+- id: q-ec-structure-outline-006
+  topic: ec-structure-outline
+  type: single
+  prompt: '"So far we have seen that the river is drying up because of irrigation and a hotter climate. Now let us look at what this means for farmers." What is the first sentence?'
+  options:
+    - { id: a, text: 'An internal summary' }
+    - { id: b, text: 'A thesis statement' }
+    - { id: c, text: 'A preview' }
+    - { id: d, text: 'Lay testimony' }
+  answer: a
+  explanation: 'An internal summary is a transition that reminds listeners of the points just made before moving to another part; it is especially useful in causation and problem-solution speeches.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf6312c4ff24188f379209716e005229f91c97832410acc1468cc9afcbe492cc', pages: '13,27' }]
+
+- id: q-ec-structure-outline-007
+  topic: ec-structure-outline
+  type: single
+  prompt: 'In a formal outline, what does the principle of coordination require?'
+  options:
+    - { id: a, text: 'Statements alike in type and importance are placed at the same level' }
+    - { id: b, text: 'Every main point must have exactly three subpoints' }
+    - { id: c, text: 'Subpoints become more general than main points' }
+    - { id: d, text: 'Quotations are written in full in the outline' }
+  answer: a
+  explanation: 'Coordination puts statements of the same type and importance at the same level; subordination makes statements descend in importance from main points to subpoints, becoming more specific.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ee43d88aa75b37276049c7516174047db5b06eb6c3f70ec979be751e61cf9def', pages: '23' }]
+
+- id: q-ec-structure-outline-008
+  topic: ec-structure-outline
+  type: single
+  prompt: 'Which main point is worded as the textbook recommends for a formal outline?'
+  options:
+    - { id: a, text: '"Shorter showers save the most water."' }
+    - { id: b, text: '"Showers."' }
+    - { id: c, text: '"Showers, taps, and why leaks are bad and how to report them?"' }
+    - { id: d, text: '"Water and also energy and money."' }
+  answer: a
+  explanation: 'Main points should be simple declarative sentences containing only one idea. Option b is a key word, c is a question with several ideas, and d is a fragment with several ideas.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ee43d88aa75b37276049c7516174047db5b06eb6c3f70ec979be751e61cf9def', pages: '24' }]
+
+- id: q-ec-structure-outline-009
+  topic: ec-structure-outline
+  type: single
+  prompt: 'What is a key-word outline used for?'
+  options:
+    - { id: a, text: 'Reminding you of the content and design of your speech during delivery, with a few essential words and presentation cues' }
+    - { id: b, text: 'Listing the works cited in MLA format' }
+    - { id: c, text: 'Replacing research with guesses' }
+    - { id: d, text: 'Writing out the speech word for word' }
+  answer: a
+  explanation: 'A key-word outline reduces the formal outline to a few essential words or phrases (with notes on presentation) so that you speak extemporaneously instead of reading.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ee43d88aa75b37276049c7516174047db5b06eb6c3f70ec979be751e61cf9def', pages: '24' }]
+
+- id: q-ec-structure-outline-010
+  topic: ec-structure-outline
+  type: open
+  prompt: 'Write a short formal outline for a five-minute speech persuading classmates to use the university library''s quiet study rooms. Include the specific purpose, the thesis, an introduction, two or three main points with subpoints and a conclusion, and name the design you chose.'
+  rubric:
+    - 'Specific purpose and one-sentence thesis are present and consistent'
+    - 'Introduction gains attention and previews the points; conclusion summarizes and calls for action, ideally echoing the introduction'
+    - 'Main points are coordinated, parallel, one-idea declarative sentences; subpoints are properly subordinated and specific'
+    - 'A suitable design is named (e.g. problem-solution) and supporting materials are indicated; works cited mentioned'
+  sampleAnswer: 'Specific purpose: I want my classmates to book the library''s quiet study rooms. Thesis: The quiet rooms help you study better and they are free and easy to book. Design: problem-solution. INTRODUCTION I. Attention: "Where did you study last night, and how many times were you interrupted?" II. Preview: the problem of noisy study places and the solution. BODY I. Noisy places reduce concentration. A. Example: studying in the dormitory kitchen. B. Testimony from a library staff member. II. The quiet rooms solve this problem. A. Description of the rooms. B. How to book them online in one minute. CONCLUSION I. Summary: noise is the problem, quiet rooms are the solution. II. Call to action: book a room this week, and next time you are interrupted, remember my first question. WORKS CITED in APA format.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:ee43d88aa75b37276049c7516174047db5b06eb6c3f70ec979be751e61cf9def', pages: '23-24' }]

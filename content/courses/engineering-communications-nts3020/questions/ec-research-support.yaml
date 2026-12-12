@@ -1,0 +1,403 @@
+# Questions: ec-research-support · sources: 7.0 Researching your topic, 8.0 Supporting your ideas (Osborn, ch. 7-8) · AI-assisted, need review
+# Situations are new, written for these exercises.
+- id: q-ec-research-support-tf-01
+  topic: ec-research-support
+  type: tf
+  prompt: 'Responsible knowledge includes the main issues of a topic, what respected authorities say about it, its latest developments and its related local applications.'
+  answer: true
+  explanation: 'Responsible knowledge is defined as the most comprehensive understanding of a topic you can develop in the time available, covering these four things.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '3' }]
+
+- id: q-ec-research-support-tf-02
+  topic: ec-research-support
+  type: tf
+  prompt: 'Personal knowledge and experience are usually enough on their own to serve as the basis for a public speech.'
+  answer: false
+  explanation: 'The chapter says personal experience is seldom adequate as the basis for a speech, so it should be supplemented by research.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '3,5' }]
+
+- id: q-ec-research-support-tf-03
+  topic: ec-research-support
+  type: tf
+  prompt: 'The first step of the three-step strategic research plan is to assess your personal knowledge and experience.'
+  answer: true
+  explanation: 'The plan begins by assessing what you already know, which shows what additional information you need.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '4' }]
+
+- id: q-ec-research-support-tf-04
+  topic: ec-research-support
+  type: tf
+  prompt: 'Research for a speech can safely begin only a few days before the speech is scheduled.'
+  answer: false
+  explanation: 'The chapter advises starting well before the scheduled time, because a rushed search may miss valuable information.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '3' }]
+
+- id: q-ec-research-support-tf-05
+  topic: ec-research-support
+  type: tf
+  prompt: 'A personal knowledge summary sheet records what you know about a topic, where or how you learned it, and what you still need to find out.'
+  answer: true
+  explanation: 'The summary sheet, shown in Figure 7.1, is used to direct your research.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '5' }]
+
+- id: q-ec-research-support-tf-06
+  topic: ec-research-support
+  type: tf
+  prompt: 'The online catalog lists only the books in a library, not its periodicals.'
+  answer: false
+  explanation: 'The catalog lists both the books and the periodicals available in the library and shows whether an item is available.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '6' }]
+
+- id: q-ec-research-support-tf-07
+  topic: ec-research-support
+  type: tf
+  prompt: 'A metasearch engine searches several general search engines at the same time.'
+  answer: true
+  explanation: 'That is the defining feature of a metasearch engine, which expands the scope of your research.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '7' }]
+
+- id: q-ec-research-support-tf-08
+  topic: ec-research-support
+  type: tf
+  prompt: 'Subject directories are compiled by humans, so their entries are handpicked and tend to be well annotated.'
+  answer: true
+  explanation: 'The chapter contrasts subject directories with general search engines, whose results are not screened for quality.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '8' }]
+
+- id: q-ec-research-support-tf-09
+  topic: ec-research-support
+  type: tf
+  prompt: 'Because there is little overlap among search tools, you should try at least three search engines.'
+  answer: true
+  explanation: 'The chapter advises trying at least three different search engines to get the best results.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '8' }]
+
+- id: q-ec-research-support-tf-10
+  topic: ec-research-support
+  type: tf
+  prompt: 'The main purpose of an advocacy Web site is to change attitudes or behaviors.'
+  answer: true
+  explanation: 'An advocacy site may ask for contributions, try to influence voting or simply promote a cause.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '10' }]
+
+- id: q-ec-research-support-tf-11
+  topic: ec-research-support
+  type: tf
+  prompt: 'The five criteria the chapter suggests for evaluating Internet research are authority, accuracy, objectivity, currency and coverage.'
+  answer: true
+  explanation: 'The criteria were suggested by Alexander and Tate, and the chapter says they are useful for evaluating material from any source.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '12-13' }]
+
+- id: q-ec-research-support-tf-12
+  topic: ec-research-support
+  type: tf
+  prompt: 'Material used in a speech should be relevant, representative, recent and reliable.'
+  answer: true
+  explanation: 'These are the basic criteria for research material, taken from the chapter on critical listening and thinking.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '9' }]
+
+- id: q-ec-research-support-tf-13
+  topic: ec-research-support
+  type: tf
+  prompt: 'The main purpose of an information Web site is to promote a cause and ask visitors for donations.'
+  answer: false
+  explanation: 'An information Web site is designed to provide factual information on a specific topic; asking for donations is typical of advocacy sites.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '11' }]
+
+- id: q-ec-research-support-tf-14
+  topic: ec-research-support
+  type: tf
+  prompt: 'Personal Web sites are subject to strict editorial controls before anything is published on them.'
+  answer: false
+  explanation: 'The chapter says there are absolutely no controls over what can be published on personal home pages.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '12' }]
+
+- id: q-ec-research-support-tf-15
+  topic: ec-research-support
+  type: tf
+  prompt: 'Mainline newspapers are generally considered more credible than tabloids.'
+  answer: true
+  explanation: 'For most audiences, mainline newspapers are considered more credible than tabloids; the chapter applies this to the ethos of the publication.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '10' }]
+
+- id: q-ec-research-support-tf-16
+  topic: ec-research-support
+  type: tf
+  prompt: 'Popular magazines are generally seen as more credible than professional journals.'
+  answer: false
+  explanation: 'The chapter says professional journals are generally seen as more credible than popular periodicals.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '10' }]
+
+- id: q-ec-research-support-tf-17
+  topic: ec-research-support
+  type: tf
+  prompt: 'General search engines screen the sites they list for quality before showing them.'
+  answer: false
+  explanation: 'The chapter notes that the references cited by general search engines are not screened for quality.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '7' }]
+
+- id: q-ec-research-support-tf-18
+  topic: ec-research-support
+  type: tf
+  prompt: 'Invisible web databases are included in the searches of the most popular general search engines.'
+  answer: false
+  explanation: 'The invisible web consists of databases that are not included in the searches of general or metasearch engines.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '8' }]
+
+- id: q-ec-research-support-tf-19
+  topic: ec-research-support
+  type: tf
+  prompt: 'In a Boolean search, the NOT operator broadens the search to include more results.'
+  answer: false
+  explanation: 'NOT is used to restrict or narrow a search.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '9' }]
+
+- id: q-ec-research-support-tf-20
+  topic: ec-research-support
+  type: tf
+  prompt: 'Wikipedia is reliable for verifying facts, because its entries are checked by formal peer review by topic-area experts.'
+  answer: false
+  explanation: 'The chapter warns against sources such as Wikipedia, which allow almost anyone to edit entries and do not rely on formal peer review.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '15' }]
+
+- id: q-ec-research-support-fill-15
+  topic: ec-research-support
+  type: fill
+  prompt: 'Testimony from recognized authorities on a subject is called ____ testimony.'
+  answer: ['expert', 'expert testimony']
+  explanation: 'Expert testimony comes from recognized authorities on the subject.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6', pages: '26' }]
+
+- id: q-ec-research-support-fill-16
+  topic: ec-research-support
+  type: fill
+  prompt: 'Testimony that connects the message with the words of an esteemed figure is called ____ testimony.'
+  answer: ['prestige', 'prestige testimony']
+  explanation: 'Prestige testimony borrows the authority of an esteemed figure to support the message.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6', pages: '26' }]
+
+- id: q-ec-research-support-001
+  topic: ec-research-support
+  type: single
+  prompt: 'Why does the textbook advise searching the internet with at least three different search engines?'
+  options:
+    - { id: a, text: 'Because there is little overlap in the material different search engines cover' }
+    - { id: b, text: 'Because one search engine always gives false results' }
+    - { id: c, text: 'Because instructors require exactly three sources' }
+    - { id: d, text: 'Because search engines show only advocacy websites' }
+  answer: a
+  explanation: 'Different search engines cover different material with little overlap, so using at least three gives a fuller picture.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '25' }]
+
+- id: q-ec-research-support-002
+  topic: ec-research-support
+  type: single
+  prompt: 'A website about a proposed new motorway asks visitors to sign a petition, donate and vote against the project. What type of website is it?'
+  options:
+    - { id: a, text: 'An advocacy website' }
+    - { id: b, text: 'An information website' }
+    - { id: c, text: 'A personal website' }
+    - { id: d, text: 'A metasearch engine' }
+  answer: a
+  explanation: 'An advocacy website aims to change attitudes or behaviour: it may ask for contributions, try to influence voting or promote a cause. Information websites provide factual information.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '10-11' }]
+
+- id: q-ec-research-support-003
+  topic: ec-research-support
+  type: multi
+  prompt: 'By which criteria does the textbook say you should evaluate research material?'
+  options:
+    - { id: a, text: 'Authority' }
+    - { id: b, text: 'Accuracy' }
+    - { id: c, text: 'Objectivity' }
+    - { id: d, text: 'Currency' }
+    - { id: e, text: 'Number of pictures' }
+  answer: [a, b, c, d]
+  explanation: 'Evaluate all material by authority, accuracy, objectivity, currency, and breadth and depth of coverage.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '25' }]
+
+- id: q-ec-research-support-004
+  topic: ec-research-support
+  type: single
+  prompt: 'What is the difference between a source card and an information card?'
+  options:
+    - { id: a, text: 'A source card records publication details; an information card preserves quotations or precise bits of information' }
+    - { id: b, text: 'A source card holds quotations; an information card holds the bibliography' }
+    - { id: c, text: 'A source card is used only for interviews; an information card only for books' }
+    - { id: d, text: 'There is no difference' }
+  answer: a
+  explanation: 'Prepare source cards with publication information for each article, book or web entry, and information cards to keep quotations or precise information.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '25' }]
+
+- id: q-ec-research-support-005
+  topic: ec-research-support
+  type: single
+  prompt: 'Which type of supporting material does the textbook call the most objective, especially useful for unfamiliar or controversial topics?'
+  options:
+    - { id: a, text: 'Facts and statistics' }
+    - { id: b, text: 'Narratives' }
+    - { id: c, text: 'Hypothetical examples' }
+    - { id: d, text: 'Prestige testimony' }
+  answer: a
+  explanation: 'Facts and statistics are the most objective type of supporting material; facts are verifiable by independent observers.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6', pages: '26' }]
+
+- id: q-ec-research-support-006
+  topic: ec-research-support
+  type: single
+  prompt: 'In a speech about a new bus route, a student quotes a pensioner who says, "Now I can visit my grandchildren without changing buses three times." What kind of testimony is this?'
+  options:
+    - { id: a, text: 'Lay testimony' }
+    - { id: b, text: 'Expert testimony' }
+    - { id: c, text: 'Prestige testimony' }
+    - { id: d, text: 'A statistic' }
+  answer: a
+  explanation: 'Lay testimony represents "the voice of the people". Expert testimony comes from recognized authorities; prestige testimony links the message to an esteemed figure.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6', pages: '26' }]
+
+- id: q-ec-research-support-007
+  topic: ec-research-support
+  type: single
+  prompt: '"Imagine a first-year student who arrives in Tashkent knowing nobody..." The speaker then describes this invented student''s first week. What kind of example is it?'
+  options:
+    - { id: a, text: 'An extended hypothetical example' }
+    - { id: b, text: 'A brief factual example' }
+    - { id: c, text: 'Expert testimony' }
+    - { id: d, text: 'A statistic' }
+  answer: a
+  explanation: 'Hypothetical examples are invented by the speaker to represent reality; extended examples contain more detail than brief ones, which mention a specific instance.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6', pages: '26' }]
+
+- id: q-ec-research-support-008
+  topic: ec-research-support
+  type: single
+  prompt: 'What rule does the textbook give for using testimony?'
+  options:
+    - { id: a, text: 'Check that sources are free from bias, present their credentials and never quote them out of context' }
+    - { id: b, text: 'Use only famous people, whatever their field' }
+    - { id: c, text: 'Hide the source''s name so the audience focuses on the idea' }
+    - { id: d, text: 'Change the quotation to fit your argument' }
+  answer: a
+  explanation: 'Make sure cited sources are free from bias, give their credentials as you introduce their testimony, and never quote them out of context.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6', pages: '26' }]
+
+- id: q-ec-research-support-009
+  topic: ec-research-support
+  type: single
+  prompt: 'A speaker explains computer memory by saying that RAM is like a desk where you keep the papers you are working on now, while the hard drive is like a filing cabinet. Which technique is this?'
+  options:
+    - { id: a, text: 'Analogy' }
+    - { id: b, text: 'Lay testimony' }
+    - { id: c, text: 'A statistic' }
+    - { id: d, text: 'Narrative' }
+  answer: a
+  explanation: 'An analogy combines comparison and contrast to make something unfamiliar understandable through something the audience already knows.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:bac870b6884087cfa81c2e46da3aca732e3e6d03fbee5d3cae0e4bf1cd58a0a6', pages: '26' }]
+
+- id: q-ec-research-support-010
+  topic: ec-research-support
+  type: open
+  prompt: 'You are preparing a speech persuading classmates to back up their files regularly. Describe your research plan in the textbook''s five steps and name four different types of supporting material you would use, with one concrete idea for each.'
+  rubric:
+    - 'Research plan: overview, bibliography, in-depth knowledge, checking currency, local applications'
+    - 'Mentions evaluating sources (authority, accuracy, objectivity, currency, coverage) and possibly an interview'
+    - 'Four distinct supporting materials: facts or statistics, testimony (expert, lay or prestige), example (factual or hypothetical), narrative'
+    - 'Ideas are concrete and relevant to student listeners; uses comparison, contrast or analogy where helpful'
+  sampleAnswer: 'First I would get an overview of data loss and backup methods, then build a bibliography of articles from reliable technology and university IT sources, read the best of them in depth, check that the information is current, and find a local application, for example by interviewing our university IT staff about lost-file cases. I would judge each source by authority, accuracy, objectivity, currency and coverage. For support, I would use a statistic on how often laptops fail or are stolen from a reliable survey, expert testimony from the IT staff, a factual example of a classmate who lost a term paper the night before the deadline (with permission), and a short narrative of my own lost files told with dialogue. An analogy would help: a backup is like a spare key you leave with a friend.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:68cdb1981135e24ea7f76aedc3dedea74fc497cf656e5e469e3235acdaa8608d', pages: '25' }]

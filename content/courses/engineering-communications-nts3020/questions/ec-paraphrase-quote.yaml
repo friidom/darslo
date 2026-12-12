@@ -1,0 +1,157 @@
+# Questions: ec-paraphrase-quote · sources: 1.1–1.3, 2.3, quotation-marks handout · AI-assisted, need review
+# All passages and sentences below are new, written for these exercises (not copied from the drills).
+- id: q-ec-paraphrase-quote-001
+  topic: ec-paraphrase-quote
+  type: single
+  prompt: 'According to the Harvard tutorial, which of these makes a correct paraphrase?'
+  options:
+    - { id: a, text: 'Understanding the passage and restating its important points in your own words and your own sentence structure, with a citation' }
+    - { id: b, text: 'Replacing most of the words with synonyms while keeping the sentence order' }
+    - { id: c, text: 'Reordering the sentences of the paragraph and changing the punctuation' }
+    - { id: d, text: 'Omitting a few words and adding the author''s name at the end' }
+  answer: a
+  explanation: 'Changing a few words, using synonyms, reordering words, phrases or sentences, omitting words and changing punctuation are all listed as NOT enough. A paraphrase means understanding, internalizing and restating the meaning in your own voice, and it still needs a citation.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:94081f6f319f48d4faf14ebe286733f0c4237cc5dd02c38e768f262fe31f9865', pages: '5' }, { sourceId: 'sha256:cbc373001d2622e5cca84315a7e74de7bf18ea6a7509558da022baffcb19ec9e', pages: '3-5' }]
+
+- id: q-ec-paraphrase-quote-002
+  topic: ec-paraphrase-quote
+  type: single
+  prompt: 'A passage written for this exercise: "Smart meters let utility companies see how much electricity each home uses every hour. With this information, they can plan production more accurately and warn customers about unusually high use." Which version is an acceptable paraphrase?'
+  options:
+    - { id: a, text: 'Because hourly readings show the consumption of each household, power companies can match generation to demand more precisely and alert people whose usage suddenly climbs (source, year).' }
+    - { id: b, text: 'Smart meters allow power companies to see how much electricity every house uses each hour. With these data, they can plan generation more precisely and warn clients about unusually heavy use (source, year).' }
+    - { id: c, text: 'Smart meters let utility companies see how much electricity each home uses every hour. With this information, they can plan production more accurately (source, year).' }
+    - { id: d, text: 'Smart meters let utility companies control how much electricity each home may use, so customers can no longer use more than planned (source, year).' }
+  answer: a
+  explanation: 'Option b keeps the original structure and swaps words for synonyms: the plagiarized pattern from the course slides. Option c copies the exact words without quotation marks. Option d changes the meaning. Option a restates the idea in new words and a new structure and cites the source.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cbc373001d2622e5cca84315a7e74de7bf18ea6a7509558da022baffcb19ec9e', pages: '2-6' }, { sourceId: 'sha256:94081f6f319f48d4faf14ebe286733f0c4237cc5dd02c38e768f262fe31f9865', pages: '5' }]
+
+- id: q-ec-paraphrase-quote-003
+  topic: ec-paraphrase-quote
+  type: multi
+  prompt: 'In APA style as the tutorial presents it, what must a short direct quotation (fewer than 40 words) include?'
+  options:
+    - { id: a, text: 'Quotation marks around the exact words' }
+    - { id: b, text: 'The author''s last name' }
+    - { id: c, text: 'The year of publication' }
+    - { id: d, text: 'The page number(s)' }
+    - { id: e, text: 'Your own sentence structure in place of the author''s' }
+  answer: [a, b, c, d]
+  explanation: 'A short quote needs quotation marks, the author''s last name, the year and the page. Your own words and structure are required for a summary or a paraphrase; in a quote they are not allowed.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:94081f6f319f48d4faf14ebe286733f0c4237cc5dd02c38e768f262fe31f9865', pages: '7,13' }]
+
+- id: q-ec-paraphrase-quote-004
+  topic: ec-paraphrase-quote
+  type: single
+  prompt: 'You want to quote 55 words from a newspaper article in APA style. What should you do?'
+  options:
+    - { id: a, text: 'Set it off as a block quote without quotation marks and give the page after it' }
+    - { id: b, text: 'Put it in quotation marks inside your paragraph, like any other quote' }
+    - { id: c, text: 'Split it into two quotes of fewer than 40 words each so that you can use quotation marks' }
+    - { id: d, text: 'Quote it without a page number, because block quotes do not need one' }
+  answer: a
+  explanation: 'Quotes of 40 words or more are block quotes, set off from the text without quotation marks; the page number still follows. Quotes of 39 words or fewer go in quotation marks.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:94081f6f319f48d4faf14ebe286733f0c4237cc5dd02c38e768f262fe31f9865', pages: '8-9,13' }]
+
+- id: q-ec-paraphrase-quote-005
+  topic: ec-paraphrase-quote
+  type: single
+  prompt: 'Which sentence is punctuated correctly in American English?'
+  options:
+    - { id: a, text: 'The supervisor said, "The test starts at noon."' }
+    - { id: b, text: 'The supervisor said, "The test starts at noon".' }
+    - { id: c, text: 'The supervisor said "the test starts at noon."' }
+    - { id: d, text: '"The test starts at noon", the supervisor said.' }
+  answer: a
+  explanation: 'A comma comes before the opening quotation mark, a quoted full sentence starts with a capital letter, and in American English the period or comma goes inside the closing mark. Option b is the British placement; option d needs "The test starts at noon," with the comma inside.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:72a1ac877c705df8cfc9f5831e81c17b96443581eacac6081888782e16201670', pages: '1-2' }]
+
+- id: q-ec-paraphrase-quote-006
+  topic: ec-paraphrase-quote
+  type: single
+  prompt: 'Which sentence places the question mark or exclamation point correctly?'
+  options:
+    - { id: a, text: 'Did the director really call the plan a "temporary solution"?' }
+    - { id: b, text: 'Did the director really call the plan a "temporary solution?"' }
+    - { id: c, text: 'The intern asked, "Where is the lab"?' }
+    - { id: d, text: 'The guard shouted, "Stop"!' }
+  answer: a
+  explanation: 'A question mark or exclamation point goes inside the closing mark only when it belongs to the quoted words. In a, the whole sentence is the question, so the mark goes outside. In c and d the marks belong to the quotations and must go inside: "Where is the lab?" and "Stop!"'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:72a1ac877c705df8cfc9f5831e81c17b96443581eacac6081888782e16201670', pages: '2' }]
+
+- id: q-ec-paraphrase-quote-007
+  topic: ec-paraphrase-quote
+  type: fill
+  prompt: 'Which punctuation mark shows that words have been left out of a quotation? (one word)'
+  answer: ['ellipsis', 'ellipses', 'an ellipsis', '...', '…']
+  explanation: 'An ellipsis (…) marks omitted words. Square brackets do the opposite: they add your own clarifying words to a quotation.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:94081f6f319f48d4faf14ebe286733f0c4237cc5dd02c38e768f262fe31f9865', pages: '9-10' }]
+
+- id: q-ec-paraphrase-quote-008
+  topic: ec-paraphrase-quote
+  type: single
+  prompt: 'What are the "Four Rs" for avoiding the perils of paraphrasing?'
+  options:
+    - { id: a, text: 'Reword, rephrase, restructure, recheck' }
+    - { id: b, text: 'Read, record, rewrite, reference' }
+    - { id: c, text: 'Reduce, reuse, recycle, repeat' }
+    - { id: d, text: 'Research, reflect, revise, repeat' }
+  answer: a
+  explanation: 'The tutorial recaps paraphrasing as understanding, internalizing and restating, and gives four Rs: reword, rephrase, restructure, recheck. You must also cite your sources.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:94081f6f319f48d4faf14ebe286733f0c4237cc5dd02c38e768f262fe31f9865', pages: '17,20' }]
+
+- id: q-ec-paraphrase-quote-009
+  topic: ec-paraphrase-quote
+  type: multi
+  prompt: 'Which of these should go in quotation marks, according to the handout?'
+  options:
+    - { id: a, text: 'The title of a short story' }
+    - { id: b, text: 'The title of a chapter within a book' }
+    - { id: c, text: 'The title of an article in a journal' }
+    - { id: d, text: 'A word used in its ordinary meaning in your own sentence' }
+    - { id: e, text: 'Your paraphrase of an expert''s idea' }
+  answer: [a, b, c]
+  explanation: 'Quotation marks set off the titles of songs, essays, poems, short stories, one-act plays, chapters, TV episodes and articles. A word in its ordinary meaning needs no marks (only a word used as a word, or ironically, does), and a paraphrase is never put in quotation marks.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:72a1ac877c705df8cfc9f5831e81c17b96443581eacac6081888782e16201670', pages: '1' }]
+
+- id: q-ec-paraphrase-quote-010
+  topic: ec-paraphrase-quote
+  type: open
+  prompt: 'Read this passage, written for this exercise: "Wind turbines produce no emissions while they run, but they need a lot of open land and steady wind. For this reason, most large wind farms are built along coasts, on plains or in shallow seas." Write (1) a one-sentence summary, (2) a paraphrase and (3) a sentence that quotes part of the passage correctly. Use (Author, year) for the citation.'
+  rubric:
+    - 'Summary: the main point only (turbines are clean but need open, windy places), in your own words, cited'
+    - 'Paraphrase: keeps the details, with new words and a new sentence structure; no copied phrase without quotation marks; cited'
+    - 'Quote: the exact words in quotation marks, with author, year and page or (n.d.); correct comma and period placement'
+    - 'The meaning is unchanged and nothing is added that the passage does not say'
+  sampleAnswer: 'Summary: Wind farms are clean but must be placed in open, windy areas (Author, year). Paraphrase: Although turbines release nothing into the air while operating, they depend on constant wind and large empty spaces, which is why big wind farms usually stand on coastlines, on flat plains or in shallow water (Author, year). Quote: According to Author (year), "most large wind farms are built along coasts, on plains or in shallow seas" (p. 4).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:94081f6f319f48d4faf14ebe286733f0c4237cc5dd02c38e768f262fe31f9865', pages: '10-13' }, { sourceId: 'sha256:898c7f0c95c88d8f9e522c7a624d7e71e9ba6d8986e81e1fe853143ba1458106', pages: '1' }]
