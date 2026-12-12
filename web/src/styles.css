@@ -35,6 +35,17 @@
 
   --color-callout-from: #fff8ef;
   --color-callout-to: #fdf1e3;
+  /* подложки уроков: блок «Key points», полосы и наведение в таблицах, код, подсветка заметок, термины */
+  --color-tint: #eef5fc;
+  --color-tint-alt: #f1f9f6;
+  --color-stripe: #f8fafc;
+  --color-code: #f7f9fb;
+  --color-code-chip: #f1f5fa;
+  --color-code-ink: #1c4f8f;
+  --color-mark: #fde7c8;
+  --color-mark-strong: #f9c784;
+  --color-term: #1d5fb8;
+  --color-term-line: rgb(29 95 184 / 0.45);
 }
 
 /* Тёмная тема: те же токены, другие значения. Атрибут data-theme="dark" на <html> ставит theme.ts (по умолчанию — как в системе). */
@@ -59,6 +70,16 @@
   --color-warning-soft: #3d2c15;
   --color-callout-from: #2a2216;
   --color-callout-to: #1f1a12;
+  --color-tint: #1b2e44;
+  --color-tint-alt: #173331;
+  --color-stripe: #1a2636;
+  --color-code: #0c141e;
+  --color-code-chip: #22344a;
+  --color-code-ink: #a9c8f0;
+  --color-mark: #5a4216;
+  --color-mark-strong: #7a5a1f;
+  --color-term: #82b6f2;
+  --color-term-line: rgb(130 182 242 / 0.6);
 }
 
 @layer base {
@@ -195,14 +216,14 @@
 .lesson code {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  color: #1c4f8f;
-  background: #f1f5fa;
+  color: var(--color-code-ink);
+  background: var(--color-code-chip);
   border: 1px solid var(--color-divider);
   border-radius: 4px;
   padding: 0.05em 0.35em;
 }
 .lesson pre {
-  background: #f7f9fb;
+  background: var(--color-code);
   border: 1px solid var(--color-divider);
   border-radius: 10px;
   padding: 1rem;
@@ -249,10 +270,10 @@
   font-weight: 600;
 }
 .lesson tbody tr:nth-child(even) td {
-  background: #f8fafc;
+  background: var(--color-stripe);
 }
 .lesson tbody tr:hover td {
-  background: #eef5fc;
+  background: var(--color-tint);
 }
 .lesson .katex-display {
   overflow-x: auto;
@@ -290,7 +311,7 @@
   pointer-events: none;
 }
 .lesson-box--key {
-  background: linear-gradient(135deg, #eef5fc, #f1f9f6);
+  background: linear-gradient(135deg, var(--color-tint), var(--color-tint-alt));
 }
 .lesson-box--key ul:not([class]) > li::before {
   content: '✓';
@@ -316,11 +337,11 @@
 
 /* термин: цветной, с пунктиром; клик — карточка с определением */
 .term {
-  color: var(--color-action);
+  color: var(--color-term);
   font-weight: 500;
   text-decoration-line: underline;
   text-decoration-style: dashed;
-  text-decoration-color: rgb(29 95 184 / 0.45);
+  text-decoration-color: var(--color-term-line);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
   border-radius: 4px;
@@ -336,7 +357,7 @@
   background: var(--color-accent);
   color: var(--color-navy);
   text-decoration-style: solid;
-  text-decoration-color: var(--color-action);
+  text-decoration-color: var(--color-term);
 }
 .term-pop {
   transform-origin: var(--radix-popover-content-transform-origin);
@@ -357,6 +378,8 @@
   display: block;
   margin: 0 auto;
   height: auto;
+  /* подписи осей xychart (80000, 0.012…) Mermaid считает без запаса и обрезает по viewBox; отступ рамки их вмещает */
+  overflow: visible;
 }
 /* у слоёв пошаговой схемы своя прозрачность — анимация появления только у обычных схем и у сцены целиком */
 .diagram-svg:not(.steps-layer),
@@ -674,15 +697,15 @@ html {
 /* ---------- Заметки и выделения ---------- */
 
 ::highlight(note-mark) {
-  background-color: #fde7c8;
+  background-color: var(--color-mark);
 }
 ::highlight(note-text) {
-  background-color: #fde7c8;
+  background-color: var(--color-mark);
   text-decoration: underline 2px #e08a3c;
   text-underline-offset: 3px;
 }
 ::highlight(note-active) {
-  background-color: #f9c784;
+  background-color: var(--color-mark-strong);
 }
 
 .sel-toolbar {
@@ -784,7 +807,7 @@ html {
   transition: background-color 0.15s;
 }
 :is(a, button).note-quote:hover {
-  background: #fde7c8;
+  background: var(--color-mark);
 }
 .note-action {
   display: inline-flex;
