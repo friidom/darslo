@@ -12,6 +12,7 @@
 
 - Конфиг: `render.yaml` (Blueprint) и `deploy/render.Dockerfile`. Один Docker-сервис `darslo` (API и собранный web на одном домене) и управляемый Postgres `darslo-db`.
 - Создание: Render → New → Blueprint → выбрать репозиторий. `SESSION_SECRET` и `ADMIN_PASSWORD` генерирует Render, видны в Environment сервиса. Смена `SESSION_SECRET` разлогинит всех.
+- Регион `singapore` задан в `render.yaml` и для сервиса, и для базы. Регион нельзя поменять после создания, а сервис и база в разных регионах не видят друг друга по внутреннему URL.
 - Планы платные: бесплатный Postgres удаляется через 30 дней, бесплатный web засыпает через 15 минут. Цены проверьте на странице тарифов Render.
 - Контент: по умолчанию `--no-demo`, то есть вопросы-черновики (`review: draft`) видны и помечены как непроверенные. Если нужны только одобренные: в `deploy/render.Dockerfile` поставьте `ARG CONTENT_FLAGS=--prod` (тогда экзамен EC будет пустым).
 - Проверка сервиса: `/api/health` (healthCheckPath).

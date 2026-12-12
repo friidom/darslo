@@ -2,10 +2,13 @@
 # Запуск: Render → New → Blueprint → выбрать репозиторий. Секреты генерирует Render.
 # Планы платные: бесплатный Postgres удаляется через 30 дней, бесплатный web засыпает через 15 минут.
 # Цены проверьте на странице тарифов Render перед созданием.
+# Регион нельзя поменять после создания. singapore — ближе всего к Корее (курсы Inha University).
+# Сервис и база в одном регионе: иначе внутренний URL базы не работает.
 services:
   - type: web
     name: darslo
     runtime: docker
+    region: singapore
     plan: 0.5c-512mb
     dockerfilePath: ./deploy/render.Dockerfile
     healthCheckPath: /api/health
@@ -22,5 +25,6 @@ services:
 
 databases:
   - name: darslo-db
+    region: singapore
     plan: 0.1c-256mb
     databaseName: darslo
