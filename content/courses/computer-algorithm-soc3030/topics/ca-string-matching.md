@@ -17,7 +17,7 @@ sources:
   - sourceId: 'sha256:85a90bccacfeb460c597cb8274435703c68135c34f16f3eeb6b3b6237f4b1b33'
     pages: '1-27'
     note: 'Slides 23 — String matching: definitions, naive algorithm, KMP prefix function and matcher, analysis. Slides 20, 21 and 23 are pictures (pseudocode and the worked example); their content was read from the images.'
-  - sourceId: 'sha256:354e3de278bede585a657510d305627c90ac50d7f1aa4c1dfde38d10776dad3b'
+  - sourceId: 'sha256:51e5f304f5798d2b95d241a6133dff6a0621a658cc30195c1c2f435c14f0a851'
     pages: '1'
     note: 'Syllabus week 13: string matching scenarios, brute force, KMP, Boyer-Moore, comparison'
   - sourceId: 'sha256:bb1b7bbb20b70d898076fe14dc221f58eb2809873a3b28bacdb09107617ed35d'

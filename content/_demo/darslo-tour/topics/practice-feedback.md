@@ -3,6 +3,10 @@ id: practice-feedback
 title: 'Практика и разбор ошибок'
 examStatus: likely
 estMinutes: 4
+summary:
+  en: 'In practice you answer first and see the explanation afterwards, because recalling strengthens memory more than rereading. Question types: single answer, multiple answers, typed answer and open answer with self-assessment by criteria. Each answer updates your mastery of the topic; low-scoring topics appear as weak topics.'
+  ru: 'В практике вы сначала отвечаете, а потом видите разбор: попытка вспомнить укрепляет память сильнее, чем перечитывание. Типы вопросов: один ответ, несколько ответов, ввод ответа и развёрнутый ответ с самооценкой по критериям. Каждый ответ обновляет уровень владения темой; темы с низким результатом попадают в «слабые темы».'
+  uz: 'Amaliyotda avval javob berasiz, keyin tahlilni koʻrasiz: eslashga urinish qayta oʻqishdan koʻra xotirani kuchliroq mustahkamlaydi. Savol turlari: bitta javob, bir nechta javob, javobni yozish va mezonlar boʻyicha oʻzini baholaydigan kengaytirilgan javob. Har bir javob mavzuni oʻzlashtirish darajasini yangilaydi; past natijali mavzular «zaif mavzular»ga tushadi.'
 terms: [mastery]
 review: { status: approved, reviewer: 'demo', reviewedAt: '2026-12-02' }
 ---

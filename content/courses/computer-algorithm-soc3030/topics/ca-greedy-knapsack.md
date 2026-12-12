@@ -17,7 +17,7 @@ sources:
   - sourceId: 'sha256:fa8f43f9ac05b1d990b4c15dcbdd9bc5236a780621558b4e78ff0b97e69cb3eb'
     pages: '1-8'
     note: 'Slides 17 — Greedy Method: Solving Knapsack Problem'
-  - sourceId: 'sha256:354e3de278bede585a657510d305627c90ac50d7f1aa4c1dfde38d10776dad3b'
+  - sourceId: 'sha256:51e5f304f5798d2b95d241a6133dff6a0621a658cc30195c1c2f435c14f0a851'
     pages: '1'
     note: 'Syllabus week 11: fractional knapsack problem'
   - sourceId: 'sha256:bb1b7bbb20b70d898076fe14dc221f58eb2809873a3b28bacdb09107617ed35d'

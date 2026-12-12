@@ -17,7 +17,7 @@ sources:
   - sourceId: 'sha256:0408e07dad226267ca9a77d0c86a595fe725839df8758cfec762405877831166'
     pages: '1-34'
     note: 'Slides 14 — Splay Trees (rotations, splay vs move-to-root, operations, split/join); several slides are images'
-  - sourceId: 'sha256:354e3de278bede585a657510d305627c90ac50d7f1aa4c1dfde38d10776dad3b'
+  - sourceId: 'sha256:51e5f304f5798d2b95d241a6133dff6a0621a658cc30195c1c2f435c14f0a851'
     pages: '1'
     note: 'Syllabus week 9 lists splay trees'
 resources:

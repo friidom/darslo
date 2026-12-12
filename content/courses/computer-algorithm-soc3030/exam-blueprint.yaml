@@ -6,7 +6,7 @@ durationMinutes: 60
 notes: 'From the instructor''s whiteboard (photo, 2026-12-07): final exam 25 marks, 60 minutes. Section A: 20 MCQ × 0.5 = 10 marks. Section B: 3 questions × 1 mark + 3 questions × 2 marks = 9 marks; the label next to it is cut off in the photo (it looks like short questions). Section C: 6 marks, apparently 2 questions × 3 marks; part of the board is hidden. 25 marks matches the 25 % weight of the final in the syllabus. The board does not say which weeks the final covers, so the simulator draws from all units. Not an official document: check E-class or ask the instructor.'
 sources:
   - { sourceId: 'sha256:ab15b7e889bf8ef54f246f1f6108387c91b2b6c8f2ee3a6dc516ed20e4e6fddb', pages: '1' }
-  - { sourceId: 'sha256:354e3de278bede585a657510d305627c90ac50d7f1aa4c1dfde38d10776dad3b', pages: '1' }
+  - { sourceId: 'sha256:51e5f304f5798d2b95d241a6133dff6a0621a658cc30195c1c2f435c14f0a851', pages: '1' }
 sections:
   - id: section-a
     title: 'Section A: multiple choice (20 × 0.5 marks)'

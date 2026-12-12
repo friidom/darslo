@@ -17,7 +17,7 @@ sources:
   - sourceId: 'sha256:41faedba6217f12b53dc3ede2f23e308a7b7ae5082dab9c46c688bdafb76dcb0'
     pages: '1-23'
     note: 'Slides 20 — Dynamic Programming (optimization, memoization, Fibonacci, 0/1 knapsack by DP)'
-  - sourceId: 'sha256:354e3de278bede585a657510d305627c90ac50d7f1aa4c1dfde38d10776dad3b'
+  - sourceId: 'sha256:51e5f304f5798d2b95d241a6133dff6a0621a658cc30195c1c2f435c14f0a851'
     pages: '1'
     note: 'Syllabus week 12: dynamic programming, 0/1 knapsack'
   - sourceId: 'sha256:1074f5a12b4bff80f02428e29f011425cebee49f2dbef582ff297c31fa82c3b6'

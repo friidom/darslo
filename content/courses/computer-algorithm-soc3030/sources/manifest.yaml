@@ -425,23 +425,6 @@ sources:
     publishable: false
     permissionNote: ""
     notes: ""
-  - id: sha256:354e3de278bede585a657510d305627c90ac50d7f1aa4c1dfde38d10776dad3b
-    title: syllabus-eclass-SOC3030-002
-    fileName: syllabus-eclass-SOC3030-002.md
-    mime: text/markdown
-    bytes: 4181
-    parts: 1
-    locator: file
-    kind: syllabus
-    kindConfidence: 0.85
-    kindConfirmed: false
-    extraction: text
-    partsNeedingOcr: []
-    origin: local-inbox
-    addedAt: 2026-12-03T12:02:14.699Z
-    publishable: false
-    permissionNote: ""
-    notes: ""
   - id: sha256:1803c7cf48e103987ec2245b733eebd63e674ac0dff8ae0cd3f45ff2b5e809ad
     title: 'Slides 26 — Floyd Warshall, all-pairs shortest path (text extracted from .ppt)'
     fileName: 26-floyd-warshall-text-extracted-from-ppt.txt
@@ -622,6 +605,23 @@ sources:
     partsNeedingOcr: []
     origin: local-inbox
     addedAt: 2026-12-10T03:18:12.146Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:51e5f304f5798d2b95d241a6133dff6a0621a658cc30195c1c2f435c14f0a851
+    title: syllabus-eclass-SOC3030-002
+    fileName: syllabus-eclass-SOC3030-002.md
+    mime: text/markdown
+    bytes: 4328
+    parts: 1
+    locator: file
+    kind: syllabus
+    kindConfidence: 1
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-12T15:51:36.290Z
     publishable: false
     permissionNote: ""
     notes: ""

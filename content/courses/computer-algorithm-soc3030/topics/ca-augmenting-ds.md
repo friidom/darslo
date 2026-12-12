@@ -17,7 +17,7 @@ sources:
   - sourceId: 'sha256:b2020442ee1be12bcce041614d2d480798748e542bfa01d48a33b4c981f2a202'
     pages: '1-30'
     note: 'Slides 15 — Augmenting Data Structures (OS-SELECT, OS-RANK, size maintenance, interval trees)'
-  - sourceId: 'sha256:354e3de278bede585a657510d305627c90ac50d7f1aa4c1dfde38d10776dad3b'
+  - sourceId: 'sha256:51e5f304f5798d2b95d241a6133dff6a0621a658cc30195c1c2f435c14f0a851'
     pages: '1'
     note: 'Syllabus week 9: principles of augmenting DS, order statistic trees, rank of a node, splay trees'
   - sourceId: 'sha256:bb1b7bbb20b70d898076fe14dc221f58eb2809873a3b28bacdb09107617ed35d'
