@@ -3,6 +3,8 @@ node_modules/
 dist/
 *.tsbuildinfo
 web/dist/
+# копия контента для статической версии (web/scripts/sync-bundle.mjs), генерируется при сборке
+web/public/data/
 server/src/generated/
 
 # compiled content bundle (rebuilt by `npm run content:build`)

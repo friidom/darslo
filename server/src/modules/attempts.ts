@@ -1,9 +1,8 @@
 import { Router, type Response } from 'express'
 import { z } from 'zod'
-import { sectionPool, Slug, toPublicQuestion, type Question } from '@darslo/shared'
+import { grade, sectionPool, Slug, solution, toPublicQuestion, type Question } from '@darslo/shared'
 import { content, course, question } from '../content.ts'
 import { db } from '../db.ts'
-import { grade, solution } from '../grading.ts'
 import { HttpError, parse } from '../http.ts'
 import { requireUser, userId } from '../session.ts'
 

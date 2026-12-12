@@ -1,0 +1,47 @@
+# Публикация статической версии на GitHub Pages. Сервера нет: контент — готовый JSON, прогресс — в браузере.
+# Нужно один раз в Settings → Pages: Source = "GitHub Actions".
+name: Pages
+
+on:
+  push:
+    branches: [main, content/ca-textbook-sources]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # демо-курсы в публичную версию не входят
+      - run: npm run content:build -- --no-demo
+      # сайт в подпапке репозитория: https://<owner>.github.io/<repo>/
+      - run: npm run build -w web -- --base=/${{ github.event.repository.name }}/
+      # GitHub Pages отдаёт 404.html на неизвестные пути; это SPA, копия index.html откроет нужную страницу по адресу
+      - run: cp web/dist/index.html web/dist/404.html && touch web/dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

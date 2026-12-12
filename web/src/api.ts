@@ -1,26 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
 import type { ExamBlueprint, Mastery, PublicQuestion, Resource } from '@darslo/shared'
-import { tr } from './i18n.ts'
+import { localApi } from './static-backend.ts'
 
-export class ApiError extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-  ) {
-    super(message)
-  }
-}
+export { ApiError } from './static-backend.ts'
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api${path}`, {
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
-    ...init,
-  })
-  const body = await res.json().catch(() => ({}))
-  // сервер отвечает русской строкой — она же ключ перевода (словарь в i18n-dict.ts)
-  if (!res.ok) throw new ApiError(res.status, body.error ? tr(body.error) : tr('Ошибка {n}', { n: res.status }))
-  return body as T
+// Статическая версия: запросы идут не в сервер, а в локальный обработчик (static-backend.ts).
+// Пути и формы ответов те же, что у прежнего /api — хуки и компоненты не меняются.
+// Текст ошибок уже переведён через tr() в static-backend.ts.
+function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const body = typeof init?.body === 'string' ? JSON.parse(init.body) : undefined
+  return localApi<T>(init?.method ?? 'GET', path, body)
 }
 
 export const get = <T>(path: string) => request<T>(path)

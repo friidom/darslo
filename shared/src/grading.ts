@@ -1,6 +1,8 @@
-import type { Question } from '@darslo/shared'
 import { z } from 'zod'
-import { HttpError, parse } from './http.ts'
+import type { Question } from './content.ts'
+
+/** Ответ клиента не в том формате. Сервер переводит в 400, статическая версия показывает как ошибку. */
+export class InvalidResponse extends Error {}
 
 const normalize = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ').replace(/ё/g, 'е')
 const asNumber = (s: string) => {
@@ -16,21 +18,27 @@ const Responses = {
   open: z.object({ text: z.string().max(10_000), selfScore: z.union([z.literal(0), z.literal(0.5), z.literal(1)]).optional() }),
 }
 
+function check<T>(schema: z.ZodType<T>, raw: unknown): T {
+  const r = schema.safeParse(raw)
+  if (!r.success) throw new InvalidResponse(z.prettifyError(r.error))
+  return r.data
+}
+
 export type Graded = { score: number | null; response: unknown }
 
 /** 0 / 0.5 / 1. null — развёрнутый ответ без самооценки (пока не оценён). */
 export function grade(q: Question, raw: unknown): Graded {
   switch (q.type) {
     case 'single': {
-      const r = parse(Responses.single, raw)
+      const r = check(Responses.single, raw)
       return { score: r.choice === q.answer ? 1 : 0, response: r }
     }
     case 'tf': {
-      const r = parse(Responses.single, raw)
+      const r = check(Responses.single, raw)
       return { score: r.choice === (q.answer ? 'true' : 'false') ? 1 : 0, response: r }
     }
     case 'multi': {
-      const r = parse(Responses.multi, raw)
+      const r = check(Responses.multi, raw)
       const picked = new Set(r.choices)
       const right = new Set(q.answer)
       const wrong = [...picked].some((c) => !right.has(c))
@@ -39,7 +47,7 @@ export function grade(q: Question, raw: unknown): Graded {
       return { score, response: r }
     }
     case 'fill': {
-      const r = parse(Responses.fill, raw)
+      const r = check(Responses.fill, raw)
       const given = normalize(r.text)
       const num = asNumber(given)
       const ok = q.answer.some((a) => {
@@ -50,11 +58,9 @@ export function grade(q: Question, raw: unknown): Graded {
       return { score: ok ? 1 : 0, response: r }
     }
     case 'open': {
-      const r = parse(Responses.open, raw)
+      const r = check(Responses.open, raw)
       return { score: r.selfScore ?? null, response: r }
     }
-    default:
-      throw new HttpError(400, 'неизвестный тип вопроса')
   }
 }
 

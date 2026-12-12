@@ -1,4 +1,5 @@
 export * from './content.ts'
+export * from './grading.ts'
 export * from './mastery.ts'
 export * from './terms.ts'
 export * from './steps.ts'

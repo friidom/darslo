@@ -10,7 +10,7 @@ export type Draft = { choice?: string; choices?: string[]; text?: string }
 export const isAnswered = (q: PublicQuestion, d: Draft = {}) =>
   q.type === 'single' || q.type === 'tf' ? Boolean(d.choice) : q.type === 'multi' ? Boolean(d.choices?.length) : Boolean(d.text?.trim())
 
-/** Черновик → тело запроса, как его ждёт server/src/grading.ts. */
+/** Черновик → тело запроса, как его ждёт shared/src/grading.ts. */
 export function toResponse(q: PublicQuestion, d: Draft = {}, selfScore?: 0 | 0.5 | 1) {
   if (q.type === 'single' || q.type === 'tf') return { choice: d.choice ?? '' }
   if (q.type === 'multi') return { choices: d.choices ?? [] }

@@ -26,6 +26,9 @@ const page =
   <M extends Record<string, unknown>>(load: () => Promise<M>, name: keyof M) =>
   async () => ({ Component: (await load())[name] as ComponentType })
 
+// Сайт может лежать в подпапке (GitHub Pages: /<repo>/). Vite подставляет BASE_URL из --base при сборке.
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
 const router = createBrowserRouter([
   {
     element: <AppShell />,
@@ -48,7 +51,7 @@ const router = createBrowserRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
-])
+], { basename: BASE })
 
 // Строки интерфейса считаются при рендере, а элементы маршрутов созданы один раз — поэтому смена языка
 // перемонтирует дерево. ponytail: теряется локальное состояние страниц; LangSwitch предупреждает, если идёт попытка.
