@@ -90,7 +90,8 @@ const withStepClasses = (code: string) => (/^\s*(%%\{.*?\}%%\s*)?(flowchart|grap
 
 function Frame({ children, onExpand }: { children: ReactNode; onExpand?: () => void }) {
   return (
-    <div className="diagram-frame relative overflow-x-auto rounded-xl border border-divider bg-surface p-4 sm:p-5">
+    // ponytail: сверху резервируем полосу под кнопку «развернуть», иначе она закрывает подписи в углу схемы
+    <div className={cx('diagram-frame relative overflow-x-auto rounded-xl border border-divider bg-surface p-4 sm:p-5', onExpand && 'pt-12 sm:pt-12')}>
       {children}
       {onExpand && (
         <button type="button" onClick={onExpand} className="diagram-expand" aria-label={tr('Развернуть диаграмму')} title={tr('Развернуть')}>
