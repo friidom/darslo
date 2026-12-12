@@ -1,0 +1,60 @@
+# System Analysis (SOC3070-001), Inha University in Tashkent, Fall 2026.
+# Built from E-class materials downloaded 2026-12-03 (syllabus page and PDF, lectures 1_1, 1_2, 2_1_2, 3_1, 8_1, 10_1, Practice 1)
+# and from notes taken while reading the view-only lectures 4_1, 5_1, 6_1, 6_2 in the E-class viewer (not downloadable).
+# Rule: nothing invented. Final-exam scope and date are not announced → topics are likely/unverified, date null.
+
+id: system-analysis-soc3070 # immutable after publishing
+title: 'System Analysis'
+shortTitle: 'System Analysis'
+description: 'Systems analysis and design with UML: SDLC and methodologies, Scrum/Kanban/DevOps, project initiation and feasibility, project management and staffing, requirements determination and gathering, functional modeling (use cases, activity diagrams) and structural modeling (CRC cards, class diagrams).'
+language: en # exam language (D4)
+demo: false
+status: draft
+instructors: ['Andrei Dragunov']
+
+exam:
+  date: null
+  dateStatus: unverified
+  formats: []
+  durationMinutes: null
+  notes: >-
+    Final exam in week 15 (E-class calendar: 12–18 Dec 2026); date is not announced. A past final (CIE 2220, 2025) was provided on 2026-12-09: 60 minutes, no calculators, Part A 20 items × 3 points (no partial credit), Part B two 20-point problems (implement a class diagram; draw a state machine). This is treated as the likely format for this term, not confirmed.
+    The syllabus PDF calls it "one comprehensive final examination" covering traditional and AI-integrated
+    system analysis, so earlier weeks may be included. Lecture files were uploaded only up to week 10;
+    weeks 11–14 (behavioral modeling, system design, architecture, development) have no files yet.
+    The week 4–6 lectures (project management, staffing, requirements determination 1–2) are view-only
+    on E-class; their lessons are built from notes taken in the E-class viewer. Weight: final 40%, midterm 40%, attendance 10%, quizzes 10%
+    (Quiz 2 in week 13). Textbook: Dennis, Wixom, Roth, System Analysis and Design, 8th ed. (Wiley, 2021).
+  sources:
+    - sourceId: 'sha256:d970840ae125ac750d47fd5a4e7f4a3ec68ee306640c4e99af3886c836471988'
+      pages: '1'
+      note: 'E-class syllabus page: grading table, weekly plan, course page notes'
+    - sourceId: 'sha256:3f416a64d3191823d542f02fb46706ccfe73bbb699ac79ab89e1775965b77a59'
+      pages: '1,3-4'
+      note: 'Syllabus PDF: evaluation criteria, "comprehensive final examination", weekly outline'
+    - sourceId: 'sha256:30df5068d28c3c8457758c583e914ed415641179890ff0d7b9c30976758645ca'
+      pages: '1'
+      note: 'Past final CIE 2220 (2025), provided by the student on 2026-12-09: format only, no items copied'
+
+units:
+  - id: functional-modeling
+    title: 'Requirements and functional modeling (week 9)'
+    topics: [sa-requirements, sa-use-cases, sa-activity-diagrams]
+  - id: structural-modeling
+    title: 'Structural modeling (week 10)'
+    topics: [sa-structural-modeling-crc, sa-class-diagrams]
+  - id: behavioral-modeling
+    title: 'Behavioral modeling (week 11): interaction diagrams and state machines'
+    topics: [sa-behavioral-interaction-diagrams, sa-behavioral-state-machines]
+  - id: design-architecture
+    title: 'System design and user interface (weeks 12–13)'
+    topics: [sa-design-strategies-architecture, sa-ui-design]
+  - id: implementation
+    title: 'Implementation, testing and transition (week 14)'
+    topics: [sa-implementation-transition]
+  - id: planning-requirements
+    title: 'Project management and requirements determination (weeks 4–6, midterm material)'
+    topics: [sa-project-management-tools, sa-scope-schedule-risk, sa-staffing-environment, sa-requirements-analysis-strategies, sa-requirements-gathering]
+  - id: foundations-review
+    title: 'Foundations review (weeks 1–4, midterm material)'
+    topics: [sa-sdlc-methodologies, sa-agile-scrum, sa-project-initiation]

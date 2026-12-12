@@ -1,0 +1,129 @@
+# Questions: sa-structural-modeling-crc · source: Lecture 10_1 (sha256:1ff92634…) · AI-assisted drafts, need review
+- id: q-sa-structural-modeling-crc-001
+  topic: sa-structural-modeling-crc
+  type: single
+  prompt: 'Textual analysis of a use case: "The librarian checks out a borrowed book." Which mapping follows the lecture''s guidelines?'
+  options:
+    - { id: a, text: '"librarian" and "book" → classes; "checks out" → operation; "borrowed" → attribute' }
+    - { id: b, text: '"librarian" → attribute; "book" → operation' }
+    - { id: c, text: '"checks out" → class; "borrowed" → class' }
+    - { id: d, text: 'Every word → a class' }
+  answer: a
+  explanation: 'Common nouns imply classes, doing/transitive verbs imply operations, adjectives imply attributes.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '14-15' }]
+
+- id: q-sa-structural-modeling-crc-002
+  topic: sa-structural-modeling-crc
+  type: single
+  prompt: 'On a CRC card, what is the difference between "knowing" and "doing" responsibilities?'
+  options:
+    - { id: a, text: 'Knowing = the class''s attribute values and relationships; doing = operations it runs or asks a collaborator to run' }
+    - { id: b, text: 'Knowing = the operations; doing = the attributes' }
+    - { id: c, text: 'Knowing = the use cases; doing = the actors' }
+    - { id: d, text: 'There is no difference' }
+  answer: a
+  explanation: 'An instance knows its attributes and relationships, and does work by executing its operations or requesting another instance to execute one.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '33' }]
+
+- id: q-sa-structural-modeling-crc-003
+  topic: sa-structural-modeling-crc
+  type: single
+  prompt: '"A door is a part of a car." Which relationship is this?'
+  options:
+    - { id: a, text: 'Generalization ("is a kind of")' }
+    - { id: b, text: 'Aggregation ("is a part of")' }
+    - { id: c, text: 'Association (catch-all)' }
+    - { id: d, text: 'Realization' }
+  answer: b
+  explanation: 'Aggregation captures a-part-of relationships; generalization is a-kind-of (Employee is a kind of Person); association covers everything else.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '9-12' }]
+
+- id: q-sa-structural-modeling-crc-004
+  topic: sa-structural-modeling-crc
+  type: multi
+  prompt: 'Which are the four common approaches to identifying candidate objects for a structural model? Select all that apply.'
+  options:
+    - { id: a, text: 'Textual analysis' }
+    - { id: b, text: 'Brainstorming' }
+    - { id: c, text: 'Common object lists' }
+    - { id: d, text: 'Patterns' }
+    - { id: e, text: 'Net present value' }
+  answer: [a, b, c, d]
+  explanation: 'Analysts usually combine textual analysis, brainstorming, common object lists and patterns so nothing important is missed.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '13' }]
+
+- id: q-sa-structural-modeling-crc-005
+  topic: sa-structural-modeling-crc
+  type: single
+  prompt: 'The Singleton pattern makes sure only one object of a class is created. Which category of design pattern is it?'
+  options:
+    - { id: a, text: 'Creational' }
+    - { id: b, text: 'Structural' }
+    - { id: c, text: 'Behavioural' }
+    - { id: d, text: 'Architectural (MVC)' }
+  answer: a
+  explanation: 'Singleton and Factory are creational; Decorator is structural; Visitor is behavioural.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '21-27' }]
+
+- id: q-sa-structural-modeling-crc-006
+  topic: sa-structural-modeling-crc
+  type: single
+  prompt: 'Textual analysis of the sentence "A premium member reserves a study room." What does the adjective "premium" suggest?'
+  options:
+    - { id: a, text: 'A new class' }
+    - { id: b, text: 'An attribute of the member' }
+    - { id: c, text: 'An operation' }
+    - { id: d, text: 'An aggregation relationship' }
+  answer: b
+  explanation: 'By the guidelines, a common noun implies a class (member, study room), a doing or transitive verb implies an operation (reserve), and an adjective implies an attribute of an object.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '14-15' }]
+
+- id: q-sa-structural-modeling-crc-007
+  topic: sa-structural-modeling-crc
+  type: single
+  prompt: 'The Decorator pattern wraps an existing class to add functionality without changing its structure. Which category does it belong to?'
+  options:
+    - { id: a, text: 'Creational' }
+    - { id: b, text: 'Structural' }
+    - { id: c, text: 'Behavioral' }
+    - { id: d, text: 'It is not a design pattern' }
+  answer: b
+  explanation: 'Decorator acts as a wrapper and keeps the method signatures intact, so it is a structural pattern. Factory and Singleton are creational; Visitor is behavioral.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '21,23,25,27' }]
+
+- id: q-sa-structural-modeling-crc-008
+  topic: sa-structural-modeling-crc
+  type: single
+  prompt: 'What does the principle of substitutability require in a generalization relationship?'
+  options:
+    - { id: a, text: 'The superclass can replace any subclass' }
+    - { id: b, text: 'The subclass can be used anywhere the superclass is used' }
+    - { id: c, text: 'Two classes with the same attributes must be merged' }
+    - { id: d, text: 'Every part can exist without its whole' }
+  answer: b
+  explanation: 'Generalization is "is a kind of" (an Employee is a kind of Person). To keep the semantics right, a subclass must be able to stand in for its superclass wherever the superclass is used.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '10' }]

@@ -1,0 +1,95 @@
+# Questions: sa-use-cases · sources: Lecture 8_1 (sha256:82381229…), Practice 1 (sha256:19b126cd…) · AI-assisted drafts, need review
+- id: q-sa-use-cases-001
+  topic: sa-use-cases
+  type: single
+  prompt: 'Appointment system: when no suitable slot is available, a patient may choose to join a waiting list. "Schedule Appointment" is complete without it. How is "Join Waiting List" related to "Schedule Appointment"?'
+  options:
+    - { id: a, text: '«include»' }
+    - { id: b, text: '«extend»' }
+    - { id: c, text: 'Generalization' }
+    - { id: d, text: 'It is a business rule, not a use case' }
+  answer: b
+  explanation: '«extend» inserts optional behaviour at an extension point when a condition holds; the base use case stays meaningful without it.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '28,47' }]
+
+- id: q-sa-use-cases-002
+  topic: sa-use-cases
+  type: single
+  prompt: '"Schedule Appointment" and "Reschedule Appointment" both always perform the same substantial availability check. How is this best modeled?'
+  options:
+    - { id: a, text: 'Both «include» a "Check Availability" use case' }
+    - { id: b, text: '"Check Availability" «extend»s both' }
+    - { id: c, text: 'Add an actor "Availability"' }
+    - { id: d, text: 'Duplicate the steps in both use cases and draw nothing' }
+  answer: a
+  explanation: '«include» is for behaviour the base use case always executes, typically shared and reused by several use cases.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '28,46' }]
+
+- id: q-sa-use-cases-003
+  topic: sa-use-cases
+  type: single
+  prompt: 'What does an actor in a use-case diagram represent?'
+  options:
+    - { id: a, text: 'A specific named person' }
+    - { id: b, text: 'A role a user (or another system) plays when interacting with the system' }
+    - { id: c, text: 'A class in the database' }
+    - { id: d, text: 'A step of the normal course' }
+  answer: b
+  explanation: 'An actor is a role, not a specific user, and can also be another system (a rectangle with «actor»). Actors sit outside the subject boundary.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '39' }]
+
+- id: q-sa-use-cases-004
+  topic: sa-use-cases
+  type: multi
+  prompt: 'Which are typical errors in AI-generated use-case diagrams that the lecture tells you to audit for? Select all that apply.'
+  options:
+    - { id: a, text: 'Invented actors that the text never mentions' }
+    - { id: b, text: 'Business rules promoted to use cases' }
+    - { id: c, text: 'Missing or misused «include»/«extend» relationships' }
+    - { id: d, text: 'Use-case names written as verb–noun phrases' }
+  answer: [a, b, c]
+  explanation: 'Invented actors, rules turned into use cases, wrong include/extend and scope creep are the classic failures. Verb–noun names are the recommended style, not an error.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '64,72-73' }]
+
+- id: q-sa-use-cases-005
+  topic: sa-use-cases
+  type: single
+  prompt: 'Which part of a use-case description lists error conditions that may occur while the steps are performed?'
+  options:
+    - { id: a, text: 'Preconditions' }
+    - { id: b, text: 'Normal course' }
+    - { id: c, text: 'Exceptions' }
+    - { id: d, text: 'Postconditions' }
+  answer: c
+  explanation: 'Exceptions describe error conditions; alternative courses are other paths that still end in success; postconditions are the final products.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '29-34' }]
+
+- id: q-sa-use-cases-006
+  topic: sa-use-cases
+  type: open
+  prompt: 'Practice 1 (Campus Study Room Reservation System): name the actors and five to seven use cases for the use-case diagram, and say which rules must NOT become use cases.'
+  rubric:
+    - 'Actors: Student and Library Coordinator (university portal/login is outside the scope)'
+    - 'Use cases are actor goals with verb–noun names, e.g. Browse rooms, Request reservation, Change reservation, Cancel reservation, Join waiting list, Maintain room schedule'
+    - 'Business rules (active profile, at most two reservations, 60/120-minute slots, 7-day window, 60-minute notice, one waiting request) stay rules, not use cases'
+    - 'Any «include»/«extend» is justified (e.g. a shared eligibility check), not added for every validation step'
+  sampleAnswer: 'Actors: Student, Library Coordinator. Use cases: Browse Rooms, Request Reservation, Change Reservation, Cancel Reservation, Join Waiting List (Student); Maintain Room Schedule (Coordinator). Request and Change may «include» Verify Eligibility. BR-01…BR-06 are business rules inside these use cases, not separate use cases.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:19b126cdc5510e49420c2a4ed7c62589d8647ac2b13407c55b9e14b59ae046ab', pages: '2-8' }]

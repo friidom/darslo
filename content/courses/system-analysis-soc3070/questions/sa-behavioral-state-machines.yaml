@@ -1,0 +1,47 @@
+# Questions: sa-behavioral-state-machines · source: Lecture 12_1 (sha256:aedd3c31…) · AI-assisted new scenarios, need review
+- id: q-sa-behavioral-state-machines-001
+  topic: sa-behavioral-state-machines
+  type: single
+  prompt: 'A transition is labeled withdraw [balance ≥ amount] / balance = balance − amount. Which part is the guard?'
+  options:
+    - { id: a, text: 'withdraw' }
+    - { id: b, text: 'balance ≥ amount' }
+    - { id: c, text: 'balance = balance − amount' }
+    - { id: d, text: 'The target state' }
+  answer: b
+  explanation: 'The notation is trigger[guard] / action. withdraw is the trigger (event), the bracketed Boolean expression is the guard, and the part after the slash is the action.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:aedd3c315935313616dfeb85fb86d280971401c5caf58f670b7ff46bbe2eddfa', pages: '9-10' }]
+
+- id: q-sa-behavioral-state-machines-002
+  topic: sa-behavioral-state-machines
+  type: multi
+  prompt: 'Which statements about a behavioral state machine are true?'
+  options:
+    - { id: a, text: 'A guard is a Boolean expression on attribute values' }
+    - { id: b, text: 'The guards [x ≥ 0] and [x ≤ 0] are mutually exclusive' }
+    - { id: c, text: 'An action can be interrupted while it runs' }
+    - { id: d, text: 'Every transition should be tied to an event (a message and an operation)' }
+  answer: [a, d]
+  explanation: 'Guards are Boolean. [x ≥ 0] and [x ≤ 0] overlap at x = 0, so they are not mutually exclusive. An action is atomic and cannot be interrupted. Without an event, the object''s state can never change.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:aedd3c315935313616dfeb85fb86d280971401c5caf58f670b7ff46bbe2eddfa', pages: '3, 16' }]
+
+- id: q-sa-behavioral-state-machines-003
+  topic: sa-behavioral-state-machines
+  type: open
+  prompt: 'A door object has the states Closed, Open and Locked. Events are open, close, lock and unlock; lock needs the key, unlock needs the key, and open is allowed only when the door is not locked. Describe the transitions and check the machine for black hole and miracle states.'
+  rubric:
+    - 'Names the initial state and a final state, and gives at least one transition for each event'
+    - 'Writes at least one transition in trigger[guard] / action form, with the guard on the key'
+    - 'Checks reachability: every state can be reached and every state except the final one can be left'
+    - 'Says whether any black hole state (no way out) or miracle state (no way in) exists, and why'
+  sampleAnswer: 'Initial state: Closed. Possible final state: none needed for a door, but if one is added it must be reachable. Transitions: Closed --open[not locked]--> Open; Open --close--> Closed; Closed --lock[key present]--> Locked; Locked --unlock[key present]--> Closed. Check: Closed, Open and Locked are all reachable from Closed; each can be left. There is no black hole state, because Locked leaves through unlock. There is no miracle state, because every state is entered from Closed or leads back to it. Guards on lock and unlock are mutually exclusive with the state they start from.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:aedd3c315935313616dfeb85fb86d280971401c5caf58f670b7ff46bbe2eddfa', pages: '16-17, 21' }]

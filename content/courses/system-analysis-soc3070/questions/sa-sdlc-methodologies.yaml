@@ -1,0 +1,128 @@
+# Questions: sa-sdlc-methodologies · source: Lecture 1_2 (sha256:c6670b04…) · AI-assisted drafts, need review
+- id: q-sa-sdlc-methodologies-001
+  topic: sa-sdlc-methodologies
+  type: single
+  prompt: 'When is the waterfall model appropriate according to the lecture?'
+  options:
+    - { id: a, text: 'When requirements are unclear and will change often' }
+    - { id: b, text: 'When requirements are well understood and changes during design will be limited' }
+    - { id: c, text: 'When the system must be delivered in two weeks' }
+    - { id: d, text: 'Never; it is obsolete' }
+  answer: b
+  explanation: 'Its inflexible stages make change hard, so it fits stable requirements (and large multi-site engineering projects where the plan helps coordinate).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c6670b0423f65f01c65a9a691635652373dca39951562d937bff7915653f0864', pages: '21-23' }]
+
+- id: q-sa-sdlc-methodologies-002
+  topic: sa-sdlc-methodologies
+  type: single
+  prompt: 'What is the major drawback of phased development?'
+  options:
+    - { id: a, text: 'Nothing is delivered until the very end' }
+    - { id: b, text: 'Users work with systems that are intentionally incomplete' }
+    - { id: c, text: 'It cannot use prototypes' }
+    - { id: d, text: 'It needs no analysis phase' }
+  answer: b
+  explanation: 'Each version adds features, so the most useful ones must go into version 1 and user expectations must be managed.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c6670b0423f65f01c65a9a691635652373dca39951562d937bff7915653f0864', pages: '31-32' }]
+
+- id: q-sa-sdlc-methodologies-003
+  topic: sa-sdlc-methodologies
+  type: single
+  prompt: 'Why should throwaway prototypes be discarded rather than turned into the production system?'
+  options:
+    - { id: a, text: 'They are too expensive to keep' }
+    - { id: b, text: 'They are undocumented, degraded by rapid change, hard to tune for non-functional requirements and below quality standards' }
+    - { id: c, text: 'Users never see them' }
+    - { id: d, text: 'They are written in a different language by law' }
+  answer: b
+  explanation: 'Throwaway prototypes explore unclear requirements; their structure is not a good basis for a production system.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c6670b0423f65f01c65a9a691635652373dca39951562d937bff7915653f0864', pages: '38' }]
+
+- id: q-sa-sdlc-methodologies-004
+  topic: sa-sdlc-methodologies
+  type: single
+  prompt: 'What characterizes a plan-driven process?'
+  options:
+    - { id: a, text: 'Planning is incremental and changes are welcomed at any time' }
+    - { id: b, text: 'All process activities are planned in advance and progress is measured against the plan' }
+    - { id: c, text: 'There is no planning at all' }
+    - { id: d, text: 'Only the customer plans' }
+  answer: b
+  explanation: 'Agile processes plan incrementally; in practice most processes mix both approaches.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c6670b0423f65f01c65a9a691635652373dca39951562d937bff7915653f0864', pages: '16' }]
+
+- id: q-sa-sdlc-methodologies-005
+  topic: sa-sdlc-methodologies
+  type: single
+  prompt: 'What is the primary advantage of parallel development?'
+  options:
+    - { id: a, text: 'Users get a first working version very early' }
+    - { id: b, text: 'It reduces the time to deliver the system, so business changes are less likely to cause rework' }
+    - { id: c, text: 'It needs no general design for the whole system' }
+    - { id: d, text: 'The subprojects never have to be integrated' }
+  answer: b
+  explanation: 'After a general design, the project is split into subprojects that are designed and implemented in parallel and then integrated. The shorter delivery time lowers the chance that the business environment changes first.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c6670b0423f65f01c65a9a691635652373dca39951562d937bff7915653f0864', pages: '24' }]
+
+- id: q-sa-sdlc-methodologies-006
+  topic: sa-sdlc-methodologies
+  type: single
+  prompt: 'In phased (iterative) development, which requirements go into version 1?'
+  options:
+    - { id: a, text: 'All requirements, delivered at once' }
+    - { id: b, text: 'The most important and fundamental requirements' }
+    - { id: c, text: 'The easiest requirements, whatever their importance' }
+    - { id: d, text: 'Only non-functional requirements' }
+  answer: b
+  explanation: 'The analysis phase sorts the requirements into a series of versions, and the most important and fundamental ones are bundled into version 1. Later versions add the rest plus ideas from users'' experience with earlier versions.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c6670b0423f65f01c65a9a691635652373dca39951562d937bff7915653f0864', pages: '27' }]
+
+- id: q-sa-sdlc-methodologies-007
+  topic: sa-sdlc-methodologies
+  type: multi
+  prompt: 'Which methodologies does the lecture place in the Rapid Application Development (RAD) class?'
+  options:
+    - { id: a, text: 'Phased development' }
+    - { id: b, text: 'Prototyping' }
+    - { id: c, text: 'Waterfall development' }
+    - { id: d, text: 'Scrum' }
+  answer: [a, b]
+  explanation: 'Structured development: waterfall and parallel. RAD: phased and prototyping. Agile development: eXtreme Programming and Scrum.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c6670b0423f65f01c65a9a691635652373dca39951562d937bff7915653f0864', pages: '17,26' }]
+
+- id: q-sa-sdlc-methodologies-008
+  topic: sa-sdlc-methodologies
+  type: single
+  prompt: 'At the end of which SDLC phase must the system proposal be prepared and approved by the steering committee?'
+  options:
+    - { id: a, text: 'Planning' }
+    - { id: b, text: 'Analysis' }
+    - { id: c, text: 'Design' }
+    - { id: d, text: 'Implementation' }
+  answer: b
+  explanation: 'The analysis phase gathers and elicits functional and non-functional requirements and may produce functional, structural and behavioural models. It ends with the system proposal approved by the steering committee.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c6670b0423f65f01c65a9a691635652373dca39951562d937bff7915653f0864', pages: '4' }]

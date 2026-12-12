@@ -1,0 +1,326 @@
+# Реестр оригинальных документов курса. Заполняется командой:
+#   npm run ingest -- add <файл или папка> --course <course-id>
+# Здесь только метаданные. Сами файлы и извлечённый текст лежат в storage/ (не в Git).
+# После добавления проверьте вручную: title, kind (+ kindConfirmed: true), publishable.
+sources:
+  - id: sha256:6f3a36b255ddbb5c52307734c9ee24f2004b069500506df9a8f023b551f30623
+    title: "C++ primer material (E-class: C++ Premier)"
+    fileName: C++ Premier.pdf
+    mime: application/pdf
+    bytes: 1775774
+    parts: 800
+    locator: page
+    kind: other
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:10.773Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c
+    title: "Textbook — Database System Concepts, 7th ed. (E-class: Textbook)"
+    fileName: Database System Concepts, Seventh Edition.pdf
+    mime: application/pdf
+    bytes: 17841203
+    parts: 1573
+    locator: page
+    kind: textbook
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 5
+      - 7
+      - 15
+      - 65
+      - 211
+      - 269
+      - 331
+      - 391
+      - 393
+      - 431
+      - 493
+      - 495
+      - 547
+      - 587
+      - 615
+      - 715
+      - 717
+      - 771
+      - 825
+      - 827
+      - 987
+      - 989
+      - 1031
+      - 1125
+      - 1201
+      - 1203
+      - 1279
+      - 1345
+      - 1359
+      - 1381
+      - 1455
+      - 1515
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:12.978Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:f12dc003c722ed09cfa8f6fd17de7a13e0560a0e7d4e2919278744ecc528ec94
+    title: Database Systems
+    fileName: lecture01.pdf
+    mime: application/pdf
+    bytes: 3676536
+    parts: 65
+    locator: page
+    kind: lecture
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:13.018Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:f1f134f9f8fcac79f352eedf9ea54226c1e83259c5c0741da17daafd3886cc8d
+    title: "Lecture 2: Modern SQL"
+    fileName: lecture02.pdf
+    mime: application/pdf
+    bytes: 4361881
+    parts: 72
+    locator: page
+    kind: lecture
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:13.060Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:7f9809b2bcb3092d74530775613752d485ba7457bbc161a0d82cef2cdcbbb660
+    title: "Lecture 3: Database Storage"
+    fileName: lecture03.pdf
+    mime: application/pdf
+    bytes: 6517267
+    parts: 144
+    locator: page
+    kind: lecture
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:13.161Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:b66e19a73e5e29849d716054f6666bcbff41dabc32eb60ae10173cfb63bb03d2
+    title: "Lecture 4: Storage Models, Compression & Buffer Pools"
+    fileName: lecture04.pdf
+    mime: application/pdf
+    bytes: 16398909
+    parts: 234
+    locator: page
+    kind: lecture
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:13.267Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:a588e96ac1145c639266659ba9db60b99f171bd1fa7add4139953a61a380c703
+    title: "Lecture 5: Hash Tables"
+    fileName: lecture05.pdf
+    mime: application/pdf
+    bytes: 9386927
+    parts: 133
+    locator: page
+    kind: lecture
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:13.323Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:d57bedb96723972de8682517bfa88d0b04a52f756afa0f3a76f69fdc7e2cd252
+    title: "Lecture 6: B+Trees"
+    fileName: lecture06.pdf
+    mime: application/pdf
+    bytes: 8384992
+    parts: 124
+    locator: page
+    kind: lecture
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:13.378Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:d8e1415262a5aa87467e402119207cca216f3a0d75f0153ba73e7fbb419d780a
+    title: "Lecture 7: Indexes & Filters"
+    fileName: lecture07.pdf
+    mime: application/pdf
+    bytes: 13913913
+    parts: 124
+    locator: page
+    kind: lecture
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:13.439Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc
+    title: "Lecture 8: Index Concurrency Control"
+    fileName: lecture08.pdf
+    mime: application/pdf
+    bytes: 16708838
+    parts: 231
+    locator: page
+    kind: lecture
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:13.523Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4
+    title: Lecture 9 Sorting, Aggregation, and Join Algorithms
+    fileName: lecture09.pdf
+    mime: application/pdf
+    bytes: 33387305
+    parts: 324
+    locator: page
+    kind: lecture
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:13.982Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2
+    title: Lecture 10 Query Execution
+    fileName: lecture10.pdf
+    mime: application/pdf
+    bytes: 27806024
+    parts: 204
+    locator: page
+    kind: lecture
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.071Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:10bafad977e218df6c6e0d04661e3a41bd0f93023170161702fbfeab4a4edb03
+    title: Lecture 11 Query Planning and Optimization
+    fileName: lecture11.pdf
+    mime: application/pdf
+    bytes: 8410437
+    parts: 162
+    locator: page
+    kind: lecture
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.143Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458
+    title: Lecture 12 Concurrency Control Theory and Two-Phase Locking
+    fileName: lecture12.pdf
+    mime: application/pdf
+    bytes: 29507663
+    parts: 330
+    locator: page
+    kind: lecture
+    kindConfidence: 0.7
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:14.269Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b
+    title: Lecture 13 Timestamp Ordering and Multi-Version Concurrency Control
+    fileName: lecture13.pdf
+    mime: application/pdf
+    bytes: 10141669
+    parts: 173
+    locator: page
+    kind: lecture
+    kindConfidence: 1
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-09T17:34:29.745Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:dbe416e719a38b408577c0e1b7bb28184e0f39668c5f79a7e42cfd1600b05bc0
+    title: Lecture 14 Database Logging and Recovery
+    fileName: lecture14.pdf
+    mime: application/pdf
+    bytes: 13332114
+    parts: 171
+    locator: page
+    kind: lecture
+    kindConfidence: 1
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-09T19:38:18.904Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:7de0970ad40d3336265a67dceac8d988f29ff0ad74d6191fc303f35eaa8d4d05
+    title: syllabus-eclass-SOC3020-002
+    fileName: syllabus-eclass-SOC3020-002.md
+    mime: text/markdown
+    bytes: 8925
+    parts: 1
+    locator: file
+    kind: syllabus
+    kindConfidence: 1
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-12T15:51:36.612Z
+    publishable: false
+    permissionNote: ""
+    notes: ""

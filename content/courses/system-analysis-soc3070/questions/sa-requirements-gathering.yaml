@@ -1,0 +1,126 @@
+# Questions: sa-requirements-gathering · sources: Lecture 6_1 / 6_2 viewer notes · AI-assisted drafts, need review
+- id: q-sa-requirements-gathering-001
+  topic: sa-requirements-gathering
+  type: single
+  prompt: 'An interviewee gives an unclear answer, and the analyst asks a follow-up to get them to expand on it and confirm it. What type of question is this?'
+  options:
+    - { id: a, text: 'Closed-ended question' }
+    - { id: b, text: 'Open-ended question' }
+    - { id: c, text: 'Probing question' }
+    - { id: d, text: 'Structured question' }
+  answer: c
+  explanation: 'Probing questions follow up on what was just discussed, encourage the interviewee to expand on or confirm a response, and show the interviewer is listening.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slide 38' }]
+
+- id: q-sa-requirements-gathering-002
+  topic: sa-requirements-gathering
+  type: single
+  prompt: 'At the very start of a project the as-is process is still unclear. Which kind of interview should the analyst begin with?'
+  options:
+    - { id: a, text: 'A structured interview with mostly closed-ended questions' }
+    - { id: b, text: 'An unstructured interview seeking broad, roughly defined information' }
+    - { id: c, text: 'A questionnaire sent to a sample' }
+    - { id: d, text: 'A bottom-up interview with only specific questions' }
+  answer: b
+  explanation: 'Unstructured interviews come first, when the as-is is unclear; structured interviews with prepared, more closed-ended questions come later, when specific details are needed.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slide 39' }]
+
+- id: q-sa-requirements-gathering-003
+  topic: sa-requirements-gathering
+  type: single
+  prompt: 'What is the role of the facilitator in a JAD session?'
+  options:
+    - { id: a, text: 'To present the analyst''s own solution and convince the users' }
+    - { id: b, text: 'To set the agenda and guide the discussion while staying neutral, without contributing ideas or opinions' }
+    - { id: c, text: 'To record notes in a CASE tool' }
+    - { id: d, text: 'To approve the final budget' }
+  answer: b
+  explanation: 'The facilitator sets the agenda, guides the discussion and stays neutral; one or two scribes record notes. The facilitator must be expert in group process and in systems analysis and design.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c15bf9eb7b6cdc7ce000484dc2292ab067f5552c763d833ec53aafb9bb6942c4', note: 'Lecture 6_2 slide 6' }]
+
+- id: q-sa-requirements-gathering-004
+  topic: sa-requirements-gathering
+  type: single
+  prompt: 'During document analysis, what is the most powerful indication that the existing system needs to be changed?'
+  options:
+    - { id: a, text: 'The technical documentation is out of date' }
+    - { id: b, text: 'Users create their own forms or add extra information to existing ones' }
+    - { id: c, text: 'The organization chart has changed' }
+    - { id: d, text: 'The policy manual is long' }
+  answer: b
+  explanation: 'Home-made forms and added fields show that the current system does not meet users'' needs; users needing several reports is another sign.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c15bf9eb7b6cdc7ce000484dc2292ab067f5552c763d833ec53aafb9bb6942c4', note: 'Lecture 6_2 slide 21' }]
+
+- id: q-sa-requirements-gathering-005
+  topic: sa-requirements-gathering
+  type: multi
+  prompt: 'According to the table of requirements-gathering techniques, which techniques give HIGH breadth of information? Select all that apply.'
+  options:
+    - { id: a, text: 'Interviews' }
+    - { id: b, text: 'JAD' }
+    - { id: c, text: 'Questionnaires' }
+    - { id: d, text: 'Document analysis' }
+    - { id: e, text: 'Observation' }
+  answer: [c, d]
+  explanation: 'Breadth: interviews low, JAD medium, questionnaires high, document analysis high, observation low. Interviews and JAD win on depth instead.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c15bf9eb7b6cdc7ce000484dc2292ab067f5552c763d833ec53aafb9bb6942c4', note: 'Lecture 6_2 slide 34' }]
+
+- id: q-sa-requirements-gathering-006
+  topic: sa-requirements-gathering
+  type: multi
+  prompt: 'Which of these are requirements checks listed in the validation slides? Select all that apply.'
+  options:
+    - { id: a, text: 'Validity' }
+    - { id: b, text: 'Consistency' }
+    - { id: c, text: 'Completeness' }
+    - { id: d, text: 'Realism' }
+    - { id: e, text: 'Verifiability' }
+    - { id: f, text: 'Popularity among developers' }
+  answer: [a, b, c, d, e]
+  explanation: 'Requirements checking: validity, consistency, completeness, realism and verifiability. Fixing a requirements error after delivery can cost up to 100× an implementation error.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c15bf9eb7b6cdc7ce000484dc2292ab067f5552c763d833ec53aafb9bb6942c4', note: 'Lecture 6_2 slides 25–26' }]
+
+- id: q-sa-requirements-gathering-007
+  topic: sa-requirements-gathering
+  type: single
+  prompt: 'In the system proposal template, where do CRC cards, the class diagram and object diagrams belong?'
+  options:
+    - { id: a, text: 'Functional model' }
+    - { id: b, text: 'Structural models' }
+    - { id: c, text: 'Behavioral models' }
+    - { id: d, text: 'Feasibility analysis' }
+  answer: b
+  explanation: 'Functional model = activity diagram, use-case descriptions and diagram; structural models = CRC cards, class and object diagrams; behavioral models = sequence and communication diagrams, state machines, CRUDE matrix.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c15bf9eb7b6cdc7ce000484dc2292ab067f5552c763d833ec53aafb9bb6942c4', note: 'Lecture 6_2 slides 35–37' }]
+
+- id: q-sa-requirements-gathering-008
+  topic: sa-requirements-gathering
+  type: fill
+  prompt: 'Within how many hours after an interview should the interview report be written? Enter a number.'
+  answer: ['48']
+  explanation: 'Write it within forty-eight hours, because the longer you wait the more you forget; then send it to the interviewee for clarifications.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slide 44' }]

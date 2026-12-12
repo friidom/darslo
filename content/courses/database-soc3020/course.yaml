@@ -1,0 +1,41 @@
+# Database (SOC3020-002), Inha University in Tashkent, Fall 2026.
+# Built from E-class materials downloaded 2026-12-03 (syllabus page, lectures 1–14, textbook).
+# Rule: nothing invented. Exam date is not announced → null / unverified.
+
+id: database-soc3020 # immutable after publishing
+title: 'Database'
+shortTitle: 'Database'
+description: 'Single-node DBMS internals for the final exam: operator algorithms, query execution and optimization, concurrency control, MVCC, logging and recovery.'
+language: en # exam language (D4)
+demo: false
+status: draft
+instructors: ['Sarvar Abdullaev']
+
+exam:
+  date: null
+  dateStatus: unverified
+  formats: []
+  durationMinutes: null
+  notes: >-
+    Final exam in week 15 (E-class calendar: 12–18 Dec 2026); the exact date and format are not announced.
+    Syllabus: the final covers weeks 8–14 with emphasis on query execution, optimization, transactions,
+    logging/recovery and end-to-end reasoning; exams assess algorithm traces, invariants, cost calculations
+    and transaction/recovery reasoning. Weight: final 30%, midterm 30%, homework 20%, quizzes 10%, attendance 10%.
+  sources:
+    - sourceId: 'sha256:7de0970ad40d3336265a67dceac8d988f29ff0ad74d6191fc303f35eaa8d4d05'
+      pages: '1'
+      note: 'Methods of Evaluation; week 15'
+
+units:
+  - id: query-processing
+    title: 'Query processing (weeks 8–10)'
+    topics: [db-sorting-aggregation, db-join-algorithms, db-query-execution, db-query-optimization]
+  - id: transactions
+    title: 'Transactions and concurrency control (weeks 11–12)'
+    topics: [db-concurrency-control-2pl, db-timestamp-occ, db-mvcc, db-isolation-phantoms]
+  - id: recovery
+    title: 'Logging and recovery (weeks 13–14)'
+    topics: [db-logging, db-recovery-aries, db-shadow-paging]
+  - id: index-concurrency
+    title: 'Index concurrency control (lecture 8, taught after the midterm)'
+    topics: [db-index-concurrency]

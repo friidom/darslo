@@ -1,0 +1,64 @@
+# Questions: sa-implementation-transition · source: Lecture 14 implementation (sha256:2d118c98…) · AI-assisted new scenarios, need review
+- id: q-sa-implementation-transition-001
+  topic: sa-implementation-transition
+  type: single
+  prompt: 'Which test level is usually run by the systems analysts to check that all classes work together as a whole system?'
+  options:
+    - { id: a, text: 'Unit test' }
+    - { id: b, text: 'Integration test' }
+    - { id: c, text: 'System test' }
+    - { id: d, text: 'Acceptance test' }
+  answer: c
+  explanation: 'System testing is broader than integration testing and is usually conducted by the analysts. Acceptance testing is done by the users.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2d118c9853e82fc651283cc6681c1283117ec92be2f0b4a31f0626a0ce4561c3', pages: '18-21' }]
+
+- id: q-sa-implementation-transition-002
+  topic: sa-implementation-transition
+  type: single
+  prompt: 'A team writes the unit tests for a Booking class. What should be the basis of the black-box tests?'
+  options:
+    - { id: a, text: 'What the programmer believes the code does' }
+    - { id: b, text: 'The class''s CRC card, state machine and contract' }
+    - { id: c, text: 'The database tables the class uses' }
+    - { id: d, text: 'The screens on the ISD' }
+  answer: b
+  explanation: 'Black-box tests are driven by the specification of the class: its CRC card, its behavioral state machine and its contracts. Tests written from the code would only confirm what the code already does.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2d118c9853e82fc651283cc6681c1283117ec92be2f0b4a31f0626a0ce4561c3', pages: '18' }]
+
+- id: q-sa-implementation-transition-003
+  topic: sa-implementation-transition
+  type: single
+  prompt: 'A new version of the app is released by gradually moving traffic from the old version to the new one, while keeping the old version running so the team can roll back. Which conversion strategy is this?'
+  options:
+    - { id: a, text: 'Big bang' }
+    - { id: b, text: 'Blue–green or canary' }
+    - { id: c, text: 'Parallel operation' }
+    - { id: d, text: 'Phased by department' }
+  answer: b
+  explanation: 'Blue–green and canary releases shift traffic gradually and keep the old version available for rollback. Big bang switches everyone at once; phased rollout goes by users or modules, not by traffic share.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2d118c9853e82fc651283cc6681c1283117ec92be2f0b4a31f0626a0ce4561c3', pages: '33-34' }]
+
+- id: q-sa-implementation-transition-004
+  topic: sa-implementation-transition
+  type: multi
+  prompt: 'Which items belong in the migration plan for a new hotel booking system? Select all that apply.'
+  options:
+    - { id: a, text: 'The conversion strategy and its risk reasoning' }
+    - { id: b, text: 'Data migration with reconciliation of old and new records' }
+    - { id: c, text: 'A rollback plan with trigger conditions defined before release' }
+    - { id: d, text: 'The class names in the programmers'' coding style guide' }
+  answer: [a, b, c]
+  explanation: 'The migration plan covers the conversion strategy, data migration with reconciliation, and rollback. The coding style guide is not part of the transition.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2d118c9853e82fc651283cc6681c1283117ec92be2f0b4a31f0626a0ce4561c3', pages: '30-36' }]

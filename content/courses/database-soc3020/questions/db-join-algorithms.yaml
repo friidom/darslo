@@ -1,0 +1,96 @@
+# Questions: db-join-algorithms · source: Lecture 9 pp. 180–324 (sha256:4da2fbc4…) · AI-assisted drafts, need review
+- id: q-db-join-algorithms-001
+  topic: db-join-algorithms
+  type: single
+  prompt: 'Block nested loop join, $R$ is the outer table. $M = 1000$ pages, $N = 500$ pages, $B = 102$ buffer pages. What is the I/O cost?'
+  options:
+    - { id: a, text: '1500' }
+    - { id: b, text: '5500' }
+    - { id: c, text: '6000' }
+    - { id: d, text: '50,001,000' }
+  answer: c
+  explanation: 'Cost $= M + \lceil M/(B-2) \rceil \cdot N = 1000 + \lceil 1000/100 \rceil \cdot 500 = 1000 + 10 \cdot 500 = 6000$. 5500 is the cost with $S$ as the outer table; 1500 applies only if the outer table fits in memory.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '218-222' }]
+
+- id: q-db-join-algorithms-002
+  topic: db-join-algorithms
+  type: fill
+  prompt: 'Partitioned (GRACE) hash join with no recursive partitioning: $M = 1000$, $N = 500$. What is the I/O cost? Enter a number.'
+  answer: ['4500', '4,500']
+  explanation: 'Partition phase reads and writes both tables: $2(M+N) = 3000$. Probe phase reads every partition once: $M + N = 1500$. Total $3(M+N) = 4500$ I/Os.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '315-316' }]
+
+- id: q-db-join-algorithms-003
+  topic: db-join-algorithms
+  type: single
+  prompt: 'When does the **merge** phase of a sort-merge join reach its worst case of $M \cdot N$ I/Os?'
+  options:
+    - { id: a, text: 'When both tables are already sorted' }
+    - { id: b, text: 'When every tuple in both tables has the same join-key value' }
+    - { id: c, text: 'When the outer table is larger than the inner table' }
+    - { id: d, text: 'When fewer than 3 buffer pages are available' }
+  answer: b
+  explanation: 'With a single shared key value, every tuple of $R$ matches every tuple of $S$, so the inner cursor backtracks over all of $S$ for every outer tuple: $M \cdot N$ plus the sort cost.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '228-229, 259' }]
+
+- id: q-db-join-algorithms-004
+  topic: db-join-algorithms
+  type: fill
+  prompt: 'Block nested loop join with $B = 12$ buffers, $M = 1000$ pages ($R$), $N = 500$ pages ($S$). Choose the better outer table. What is the I/O cost of the cheaper order? Enter a number.'
+  answer: ['50500', '50,500']
+  explanation: '$B - 2 = 10$ pages per block. $R$ outer: $1000 + 100 \cdot 500 = 51{,}000$. $S$ outer: $500 + 50 \cdot 1000 = 50{,}500$. The smaller table (by pages) as outer is cheaper.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '217-222' }]
+
+- id: q-db-join-algorithms-005
+  topic: db-join-algorithms
+  type: multi
+  prompt: 'Which statements about hash joins are correct? Select all that apply.'
+  options:
+    - { id: a, text: 'Only the outer table (or its partitions) must fit in memory; the inner table can be any size' }
+    - { id: b, text: 'If a GRACE partition does not fit in memory, it is recursively partitioned with a different hash function' }
+    - { id: c, text: 'A Bloom-filter probe filter is checked before probing the hash table because it fits in CPU cache' }
+    - { id: d, text: 'Hash join produces output sorted on the join key' }
+  answer: [a, b, c]
+  explanation: 'a, b and c are stated in the lecture. Hashing scatters keys, so the output is not sorted — that is exactly when sort-merge is preferred.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '275-280, 305, 321, 323' }]
+
+- id: q-db-join-algorithms-006
+  topic: db-join-algorithms
+  type: fill
+  prompt: 'Sort-merge join with $B = 100$: $M = 1000$, $N = 500$. Both tables sort in two passes. What is the total I/O cost? Enter a number.'
+  answer: ['7500', '7,500']
+  explanation: 'Sort R: $2 \cdot 1000 \cdot 2 = 4000$. Sort S: $2 \cdot 500 \cdot 2 = 2000$. Merge: $1000 + 500 = 1500$. Total 7500.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '230-258' }]
+
+- id: q-db-join-algorithms-007
+  topic: db-join-algorithms
+  type: open
+  prompt: 'A query joins two large tables and must return the result `ORDER BY` the join key. The data is heavily skewed on that key. Which join algorithm would you choose, sort-merge or hash join? Justify using the lecture.'
+  rubric:
+    - 'Chooses sort-merge join'
+    - 'Reason 1: output must be sorted on the join key, and sort-merge produces sorted output (hash join would need an extra sort)'
+    - 'Reason 2: sorting handles non-uniform/skewed data better; skew creates oversized hash partitions that need recursive partitioning or BNLJ fallback'
+    - 'Mentions the general rule that hashing is otherwise usually cheaper (3(M+N) vs sort cost + M+N)'
+  sampleAnswer: 'Sort-merge join. Hashing is usually cheaper ($3(M+N)$), but the lecture lists two exceptions, and both apply: the result must be sorted on the join key, which sort-merge gives for free, and the data is skewed, which makes some hash partitions too big for memory (forcing recursive partitioning or a block nested loop fallback for hot keys). Sort-merge avoids both problems.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '260, 305, 323' }]

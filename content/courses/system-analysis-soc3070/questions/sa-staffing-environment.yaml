@@ -1,0 +1,91 @@
+# Questions: sa-staffing-environment · source: Lecture 5_1 viewer notes (sha256:e92b3347…) · AI-assisted drafts, need review
+- id: q-sa-staffing-environment-001
+  topic: sa-staffing-environment
+  type: fill
+  prompt: 'A project needs 60 person-months of effort and the optimal schedule is 12 months. How many full-time staff members should the team have on average? Enter a number.'
+  answer: ['5']
+  explanation: 'Average staff = total person-months ÷ optimal schedule = 60 ÷ 12 = 5 (the slide example is 40 person-months in 10 months → 4).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slide 14' }]
+
+- id: q-sa-staffing-environment-002
+  topic: sa-staffing-environment
+  type: single
+  prompt: 'Which of the following is NOT one of the five characteristics of a jelled team (DeMarco and Lister)?'
+  options:
+    - { id: a, text: 'Very low turnover during the project' }
+    - { id: b, text: 'A strong sense of identity and eliteness' }
+    - { id: c, text: 'Each member personally owns the parts of the system they wrote' }
+    - { id: d, text: 'Members really enjoy doing their work' }
+  answer: c
+  explanation: 'In a jelled team the team, not any individual member, owns the system being developed. The other options are characteristics from the slides.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slides 8–10' }]
+
+- id: q-sa-staffing-environment-003
+  topic: sa-staffing-environment
+  type: single
+  prompt: 'Suggestions for motivating a project team include all of these EXCEPT:'
+  options:
+    - { id: a, text: 'Setting realistic deadlines' }
+    - { id: b, text: 'Giving all team members the same bonus on a project' }
+    - { id: c, text: 'Recognizing and rewarding good efforts' }
+    - { id: d, text: 'Having a good working environment' }
+  answer: b
+  explanation: 'Giving everyone the same reward is a motivational don''t: high-quality people conclude that mediocrity is rewarded and resent it.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slides 24–25' }]
+
+- id: q-sa-staffing-environment-004
+  topic: sa-staffing-environment
+  type: single
+  prompt: 'Which kind of CASE tool mainly supports the design workflow and can generate code for database tables and system functionality?'
+  options:
+    - { id: a, text: 'Upper CASE' }
+    - { id: b, text: 'Lower CASE' }
+    - { id: c, text: 'The CASE repository' }
+    - { id: d, text: 'A Gantt chart tool' }
+  answer: b
+  explanation: 'Upper CASE supports analysis (integrated diagrams); lower CASE supports design and code generation; I-CASE combines both.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slide 29' }]
+
+- id: q-sa-staffing-environment-005
+  topic: sa-staffing-environment
+  type: single
+  prompt: '"All modules of code should include a header that lists the programmer, last date of update, and a short description of the purpose." Which type of standard is this?'
+  options:
+    - { id: a, text: 'Documentation standard' }
+    - { id: b, text: 'Coding standard' }
+    - { id: c, text: 'Procedural standard' }
+    - { id: d, text: 'User interface design standard' }
+  answer: b
+  explanation: 'Coding standards cover module headers, indentation and commenting; procedural standards cover how work is reported and approved.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slide 33' }]
+
+- id: q-sa-staffing-environment-006
+  topic: sa-staffing-environment
+  type: single
+  prompt: 'What is the Ringelmann effect?'
+  options:
+    - { id: a, text: 'Adding people to a late project always makes it on time' }
+    - { id: b, text: 'Individual members become less productive as the size of their group increases' }
+    - { id: c, text: 'Jelled teams produce more than the sum of their members' }
+    - { id: d, text: 'Intrinsic motivation fades when money is offered' }
+  answer: b
+  explanation: 'Discovered by Maximilien Ringelmann (tug-of-war example): as more people share a task, each feels their own effort is less critical, so average performance drops.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slide 6' }]

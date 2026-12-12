@@ -1,0 +1,96 @@
+# Questions: sa-class-diagrams · source: Lecture 10_1 (sha256:1ff92634…) · AI-assisted drafts, need review
+- id: q-sa-class-diagrams-001
+  topic: sa-class-diagrams
+  type: single
+  prompt: 'In a UML class diagram, an attribute is written as "# balance : double". What does # mean?'
+  options:
+    - { id: a, text: 'Public — any class can access it' }
+    - { id: b, text: 'Protected — the class and its subclasses can access it' }
+    - { id: c, text: 'Package — classes in the same package can access it' }
+    - { id: d, text: 'Private — only the class itself can access it' }
+  answer: b
+  explanation: 'UML visibility: + public, # protected, ~ package, − private.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '40-48' }]
+
+- id: q-sa-class-diagrams-002
+  topic: sa-class-diagrams
+  type: single
+  prompt: 'Which notation shows composition, the strongest whole–part relationship?'
+  options:
+    - { id: a, text: 'An empty (hollow) diamond at the owning class' }
+    - { id: b, text: 'A filled diamond at the owning class' }
+    - { id: c, text: 'A hollow triangle pointing to the parent' }
+    - { id: d, text: 'A dashed arrow' }
+  answer: b
+  explanation: 'Aggregation uses an empty diamond (owned, possibly shared parts); composition uses a filled diamond; a hollow triangle is generalization.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '70-72' }]
+
+- id: q-sa-class-diagrams-003
+  topic: sa-class-diagrams
+  type: single
+  prompt: 'How is a static attribute (one copy shared by all objects of the class, e.g. accountCounter) shown in UML?'
+  options:
+    - { id: a, text: 'In italics' }
+    - { id: b, text: 'Underlined' }
+    - { id: c, text: 'With a ~ prefix' }
+    - { id: d, text: 'In capital letters' }
+  answer: b
+  explanation: 'Static members belong to the class itself and are underlined. Italics mark abstract operations.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '59-62' }]
+
+- id: q-sa-class-diagrams-004
+  topic: sa-class-diagrams
+  type: single
+  prompt: 'Which statement about abstract classes and interfaces is correct?'
+  options:
+    - { id: a, text: 'Both can be instantiated directly' }
+    - { id: b, text: 'Neither can be instantiated; subclasses implement the abstract operations, and classes realize the interface' }
+    - { id: c, text: 'Interfaces can be instantiated, abstract classes cannot' }
+    - { id: d, text: 'Abstract classes cannot have any implemented operations' }
+  answer: b
+  explanation: 'Both have missing implementations. BlogStore extends the abstract Store; SMTPMailSystem realizes (implements) the EmailSystem interface.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '78-86' }]
+
+- id: q-sa-class-diagrams-005
+  topic: sa-class-diagrams
+  type: single
+  prompt: 'An OCL constraint is checked before a method executes, for example to validate its input parameters. What type of constraint is it?'
+  options:
+    - { id: a, text: 'Invariant' }
+    - { id: b, text: 'Precondition' }
+    - { id: c, text: 'Postcondition' }
+    - { id: d, text: 'Multiplicity' }
+  answer: b
+  explanation: 'Invariants must always hold (on attributes); preconditions are checked before a method, postconditions after it.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '75-77' }]
+
+- id: q-sa-class-diagrams-006
+  topic: sa-class-diagrams
+  type: single
+  prompt: 'You find yourself saying "a Manager is a type of Employee". Which relationship should you draw?'
+  options:
+    - { id: a, text: 'Association' }
+    - { id: b, text: 'Aggregation' }
+    - { id: c, text: 'Generalization (inheritance)' }
+    - { id: d, text: 'Composition' }
+  answer: c
+  explanation: '"Is a type of" signals generalization; "has a" signals association, aggregation or composition.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '72' }]

@@ -1,0 +1,101 @@
+# Questions: db-sorting-aggregation · source: Lecture 9 (sha256:4da2fbc4…) · AI-assisted drafts, need review
+- id: q-db-sorting-aggregation-001
+  topic: db-sorting-aggregation
+  type: single
+  prompt: 'External merge sort: a table has $N = 108$ pages and the DBMS has $B = 5$ buffer pages. How many passes are needed?'
+  options:
+    - { id: a, text: '3' }
+    - { id: b, text: '4' }
+    - { id: c, text: '5' }
+    - { id: d, text: '7' }
+  answer: b
+  explanation: 'Pass 0 creates ⌈108/5⌉ = 22 runs. Each later pass merges B−1 = 4 runs: 22 → 6 → 2 → 1, i.e. 3 merge passes. Total = 1 + ⌈log₄ 22⌉ = 4.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '79-85' }]
+
+- id: q-db-sorting-aggregation-002
+  topic: db-sorting-aggregation
+  type: fill
+  prompt: 'Same setting ($N = 108$, $B = 5$). What is the total I/O cost of the external merge sort? Enter a number.'
+  answer: ['864']
+  explanation: 'Every pass reads and writes all N pages: 2N · passes = 2 · 108 · 4 = 864 I/Os.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '79-85' }]
+
+- id: q-db-sorting-aggregation-003
+  topic: db-sorting-aggregation
+  type: single
+  prompt: 'A table must be sorted on attribute `k`, and a B+Tree index on `k` exists. In which case is using the index **always** better than an external merge sort?'
+  options:
+    - { id: a, text: 'The index is clustered' }
+    - { id: b, text: 'The index is unclustered' }
+    - { id: c, text: 'In both cases' }
+    - { id: d, text: 'Never; external sort is always cheaper' }
+  answer: a
+  explanation: 'With a clustered index the DBMS walks the leaf pages in order: no sorting work and sequential I/O. With an unclustered index each record may need a separate page read (≈ one I/O per record), which is usually worse.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '105-131' }]
+
+- id: q-db-sorting-aggregation-004
+  topic: db-sorting-aggregation
+  type: single
+  prompt: 'Which statement about **double buffering** in external sorting is correct?'
+  options:
+    - { id: a, text: 'It removes the need for pass 0' }
+    - { id: b, text: 'It overlaps CPU work with I/O, but halves the number of buffers available to the sort' }
+    - { id: c, text: 'It doubles the fan-in of each merge pass' }
+    - { id: d, text: 'It only works with a clustered B+Tree' }
+  answer: b
+  explanation: 'The next run is prefetched into a second buffer while the current one is processed, so the disk stays busy. The price is that each logical buffer needs two physical ones.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '86-103' }]
+
+- id: q-db-sorting-aggregation-005
+  topic: db-sorting-aggregation
+  type: multi
+  prompt: 'In which situations is a **hashing** aggregate a natural choice over a sorting aggregate? Select all that apply.'
+  options:
+    - { id: a, text: '`SELECT DISTINCT cid FROM enrolled` (no ORDER BY)' }
+    - { id: b, text: '`GROUP BY` without any required output order' }
+    - { id: c, text: 'The query result must be returned sorted on the grouping key' }
+    - { id: d, text: 'Duplicates only need to be removed, not ordered' }
+  answer: [a, b, d]
+  explanation: 'Hashing only brings equal keys together and does not order them, which is enough for DISTINCT and unordered GROUP BY. If the result must be sorted anyway, sorting does both jobs at once.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '132-143, 179' }]
+
+- id: q-db-sorting-aggregation-006
+  topic: db-sorting-aggregation
+  type: open
+  prompt: 'Explain the two phases of an **external hashing aggregate** for `SELECT cid, COUNT(*) FROM enrolled GROUP BY cid` when the table does not fit in memory.'
+  rubric:
+    - 'Partition phase: hash function h1 on cid splits tuples into partitions; B−1 output buffers, 1 input buffer; full partitions are spilled to disk'
+    - 'Rehash phase: each partition is read back and an in-memory hash table is built with a second hash function h2'
+    - 'The table stores (GroupKey → RunningValue) and the running COUNT is updated for each tuple of the group'
+    - 'Mentions the assumption that each partition fits in memory'
+  sampleAnswer: 'Phase 1 (partition): scan the table with one input buffer and use h1(cid) to route each tuple to one of B−1 output buffers; when a buffer fills, it is written to its partition on disk. All tuples with the same cid end up in the same partition. Phase 2 (rehash): read each partition back, build an in-memory hash table using a different hash function h2, and keep pairs (cid → running count); for every tuple, increment the count of its cid or insert a new entry. Then emit the pairs. This assumes every partition fits in memory.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '144-178' }]
+
+- id: q-db-sorting-aggregation-007
+  topic: db-sorting-aggregation
+  type: fill
+  prompt: 'External merge sort with $N = 1000$ pages and $B = 100$ buffers. How many passes are needed? Enter a number.'
+  answer: ['2']
+  explanation: 'Pass 0: ⌈1000/100⌉ = 10 runs. One merge pass with fan-in 99 merges all 10 runs. Passes = 1 + ⌈log₉₉ 10⌉ = 2 (the lecture uses the same numbers for the sort cost of table R in sort-merge join: 2·1000·2 = 4000 I/Os).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '79, 258' }]

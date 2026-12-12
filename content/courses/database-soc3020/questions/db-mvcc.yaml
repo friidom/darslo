@@ -1,0 +1,127 @@
+# Questions: db-mvcc · source: Textbook §18.7–18.8 (sha256:219abe1a…) · AI-assisted drafts, need review
+- id: q-db-mvcc-001
+  topic: db-mvcc
+  type: single
+  prompt: 'MVTO. Item $Q$ has versions with $W\text{-}ts$ = 5, 12 and 20. Transaction $T$ with $TS(T) = 15$ issues `read(Q)`. Which version does it read?'
+  options:
+    - { id: a, text: 'The version with W-ts = 5' }
+    - { id: b, text: 'The version with W-ts = 12' }
+    - { id: c, text: 'The version with W-ts = 20' }
+    - { id: d, text: 'None — T is rolled back' }
+  answer: b
+  explanation: 'A read returns the version with the largest W-timestamp ≤ TS(T): 12 ≤ 15 < 20. Under MVTO a read never fails and never waits.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '899-900' }]
+
+- id: q-db-mvcc-002
+  topic: db-mvcc
+  type: single
+  prompt: 'MVTO. $T$ with $TS(T) = 15$ wants to `write(Q)`. The version it would follow has $W\text{-}ts = 12$ and $R\text{-}ts = 18$. What happens?'
+  options:
+    - { id: a, text: 'A new version with W-ts = 15 is created' }
+    - { id: b, text: 'The version with W-ts = 12 is overwritten' }
+    - { id: c, text: 'T is rolled back' }
+    - { id: d, text: 'The write is ignored' }
+  answer: c
+  explanation: '$TS(T) = 15 < R\text{-}ts = 18$: a younger transaction (18) already read version 12 and would have needed T''s value. T is "too late" and must roll back.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '899' }]
+
+- id: q-db-mvcc-003
+  topic: db-mvcc
+  type: single
+  prompt: 'Under snapshot isolation, $T_i$ reads $A$ and $B$ and sets $A := B$; concurrently $T_j$ reads $A$ and $B$ and sets $B := A$. Both commit. What is this anomaly called?'
+  options:
+    - { id: a, text: 'Lost update' }
+    - { id: b, text: 'Dirty read' }
+    - { id: c, text: 'Write skew' }
+    - { id: d, text: 'Halloween problem' }
+  answer: c
+  explanation: 'Each transaction reads an item the other writes, but their write sets are disjoint, so neither first-committer-wins nor first-updater-wins detects a conflict. The values get swapped, which no serial order produces — write skew.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '904-905' }]
+
+- id: q-db-mvcc-004
+  topic: db-mvcc
+  type: single
+  prompt: 'Snapshot isolation with **first committer wins**. When does $T_i$ abort at validation?'
+  options:
+    - { id: a, text: 'If any item T_i read was changed after StartTS(T_i)' }
+    - { id: b, text: 'If an item T_i wants to write has a version with timestamp between StartTS(T_i) and CommitTS(T_i)' }
+    - { id: c, text: 'If another transaction is still active' }
+    - { id: d, text: 'Never — snapshot isolation never aborts update transactions' }
+  answer: b
+  explanation: 'A version created in that interval means a concurrent transaction already committed a write to the same item; letting T_i commit would cause a lost update, so T_i aborts. Reads are not checked, which is why write skew slips through.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '903' }]
+
+- id: q-db-mvcc-005
+  topic: db-mvcc
+  type: multi
+  prompt: 'Which techniques can prevent the non-serializable executions that plain snapshot isolation allows? Select all that apply.'
+  options:
+    - { id: a, text: 'Serializable snapshot isolation (track read-write conflicts and roll back on a dangerous pattern)' }
+    - { id: b, text: 'Adding SELECT … FOR UPDATE to the reads that matter' }
+    - { id: c, text: 'Running update transactions at the serializable isolation level' }
+    - { id: d, text: 'Increasing the garbage-collection frequency' }
+  answer: [a, b, c]
+  explanation: 'SSI, artificial conflicts via FOR UPDATE, and running updaters at the serializable level are the textbook''s solutions. Garbage collection only removes versions nobody can read; it does not affect correctness.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '907-908' }]
+
+- id: q-db-mvcc-006
+  topic: db-mvcc
+  type: single
+  prompt: 'Versions $Q_a$ ($W\text{-}ts$ = 3) and $Q_b$ ($W\text{-}ts$ = 7) exist, and the oldest active transaction has timestamp 10. Which version can be garbage-collected?'
+  options:
+    - { id: a, text: 'Q_a' }
+    - { id: b, text: 'Q_b' }
+    - { id: c, text: 'Both' }
+    - { id: d, text: 'Neither' }
+  answer: a
+  explanation: 'Both versions are older than the oldest active transaction, so every current and future reader picks Q_b (or newer). The older version Q_a will never be read again and can be deleted.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '899-900' }]
+
+- id: q-db-mvcc-007
+  topic: db-mvcc
+  type: open
+  prompt: 'Why is snapshot isolation attractive for a system that runs long analytical reads alongside short update transactions, compared with two-phase locking? Mention one risk.'
+  rubric:
+    - 'Under SI a reader works on a snapshot (versions as of its start) and never takes read locks'
+    - 'So long read-only transactions never block updaters and are never blocked or aborted by them'
+    - 'Under 2PL the long reader would hold S locks and block updates for a long time'
+    - 'Risk: SI is not serializable — write skew (or phantom-like anomalies) can violate constraints; mitigations SSI / FOR UPDATE'
+  sampleAnswer: 'With SI, each transaction reads the latest committed versions as of its start timestamp, so a long analytical query needs no read locks: it never waits for updaters and updaters never wait for it. Under 2PL the same query would hold shared locks on everything it scanned and block updates for its whole duration. The risk is that SI does not guarantee serializability: concurrent transactions that read overlapping data but write different items (write skew) can both commit and break an invariant; serializable SI or SELECT … FOR UPDATE can prevent this.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '902-908' }]
+
+- id: q-db-mvcc-008
+  topic: db-mvcc
+  type: single
+  prompt: 'Which statement about MVCC deletes is true?'
+  options:
+    - { id: a, text: 'A deleted tuple is removed physically as soon as its delete commits' }
+    - { id: b, text: 'A tuple is removed physically only when none of its versions is visible to any transaction' }
+    - { id: c, text: 'A deleted tuple can receive a new version after its newest version' }
+    - { id: d, text: 'Two concurrent deletes of the same tuple both succeed' }
+  answer: b
+  explanation: 'The DBMS removes a tuple physically only when all its versions are invisible. A logically deleted tuple cannot get a newer version, and MVCC uses first-writer-wins, so one of two concurrent deletes must fail.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '169-170' }]

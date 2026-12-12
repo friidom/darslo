@@ -1,0 +1,102 @@
+# Questions: db-query-optimization · source: Lecture 11 (sha256:10bafad9…) · AI-assisted drafts, need review
+- id: q-db-query-optimization-001
+  topic: db-query-optimization
+  type: fill
+  prompt: 'A car table has 10 distinct makes and 100 distinct models. Under the **uniformity and independence** assumptions, what selectivity does the optimizer estimate for `make = ''Honda'' AND model = ''Accord''`? Enter a decimal.'
+  answer: ['0.001', '1/1000']
+  tolerance: 0.00001
+  explanation: 'Independence multiplies the selectivities: $1/10 \times 1/100 = 0.001$. The real selectivity is $1/100 = 0.01$ because only Honda makes Accords — the attributes are correlated.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:10bafad977e218df6c6e0d04661e3a41bd0f93023170161702fbfeab4a4edb03', pages: '142-144' }]
+
+- id: q-db-query-optimization-002
+  topic: db-query-optimization
+  type: multi
+  prompt: 'Which of the following are **heuristic / rule-based** optimizations (they need no data statistics)? Select all that apply.'
+  options:
+    - { id: a, text: 'Predicate pushdown' }
+    - { id: b, text: 'Replacing a Cartesian product followed by a join predicate with a join' }
+    - { id: c, text: 'Projection pushdown' }
+    - { id: d, text: 'Choosing the join order with the lowest estimated I/O cost' }
+  answer: [a, b, c]
+  explanation: 'Pushdowns and replacing Cartesian products are pattern-matching rewrites on the logical plan. Choosing a join order by estimated cost is cost-based search and needs statistics.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:10bafad977e218df6c6e0d04661e3a41bd0f93023170161702fbfeab4a4edb03', pages: '46-61' }]
+
+- id: q-db-query-optimization-003
+  topic: db-query-optimization
+  type: single
+  prompt: 'How does the classic **IBM System R** optimizer choose a join order?'
+  options:
+    - { id: a, text: 'Top-down branch-and-bound search with enforcer rules' }
+    - { id: b, text: 'Bottom-up dynamic programming that builds a left-deep join tree with minimum estimated cost' }
+    - { id: c, text: 'It always joins tables in the order written in the FROM clause' }
+    - { id: d, text: 'Random sampling of join orders' }
+  answer: b
+  explanation: 'System R picks access paths per table, enumerates join orderings, and uses dynamic programming to construct the cheapest left-deep tree. Top-down search with enforcers is the Volcano/Cascades approach.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:10bafad977e218df6c6e0d04661e3a41bd0f93023170161702fbfeab4a4edb03', pages: '62-83' }]
+
+- id: q-db-query-optimization-004
+  topic: db-query-optimization
+  type: single
+  prompt: 'What distinguishes an **equi-depth** histogram from an equi-width histogram?'
+  options:
+    - { id: a, text: 'All buckets cover the same range of values' }
+    - { id: b, text: 'Bucket widths vary so that every bucket holds roughly the same number of occurrences' }
+    - { id: c, text: 'It stores an exact count for every distinct value' }
+    - { id: d, text: 'It is a probabilistic sketch like HyperLogLog' }
+  answer: b
+  explanation: 'Equi-width fixes the value range per bucket; equi-depth fixes (roughly) the count per bucket, which describes skewed data better.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:10bafad977e218df6c6e0d04661e3a41bd0f93023170161702fbfeab4a4edb03', pages: '149-154' }]
+
+- id: q-db-query-optimization-005
+  topic: db-query-optimization
+  type: single
+  prompt: 'Which sketch estimates the **number of distinct elements** in a set?'
+  options:
+    - { id: a, text: 'Count-Min Sketch' }
+    - { id: b, text: 'HyperLogLog' }
+    - { id: c, text: 'Zone map' }
+    - { id: d, text: 'Equi-width histogram' }
+  answer: b
+  explanation: 'HyperLogLog (2007) approximates the number of distinct elements. Count-Min Sketch (1988) approximates the frequency of a given element.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:10bafad977e218df6c6e0d04661e3a41bd0f93023170161702fbfeab4a4edb03', pages: '155' }]
+
+- id: q-db-query-optimization-006
+  topic: db-query-optimization
+  type: fill
+  prompt: 'A table has 200 tuples, and the value `dept = ''CS''` occurs in 10 of them. What is $\text{sel}(dept = ''CS'')$? Enter a decimal.'
+  answer: ['0.05', '1/20']
+  tolerance: 0.0001
+  explanation: 'For an equality predicate, selectivity = occurrences / |R| = 10 / 200 = 0.05.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:10bafad977e218df6c6e0d04661e3a41bd0f93023170161702fbfeab4a4edb03', pages: '136-141' }]
+
+- id: q-db-query-optimization-007
+  topic: db-query-optimization
+  type: open
+  prompt: 'Rewrite the correlated sub-query `SELECT name FROM sailors AS S WHERE EXISTS (SELECT * FROM reserves AS R WHERE S.sid = R.sid AND R.day = ''2022-10-25'')` as a single-block query, and explain why optimizers prefer to flatten nested queries.'
+  rubric:
+    - 'Gives the flattened join: SELECT name FROM sailors S, reserves R WHERE S.sid = R.sid AND R.day = ''2022-10-25'''
+    - 'Explains that optimizing each block separately misses global plans; one block lets single-block optimization (join ordering, access paths) consider everything together'
+    - 'Mentions the alternative: decompose into blocks / temporary tables when flattening is impossible'
+  sampleAnswer: '`SELECT name FROM sailors AS S, reserves AS R WHERE S.sid = R.sid AND R.day = ''2022-10-25''`. Treating the sub-query as a function evaluated per outer tuple optimizes each block in isolation; once flattened, the optimizer can apply its normal single-block methods (choose join order and algorithms across both tables). When a query cannot be flattened, the optimizer decomposes it and stores inner-block results in temporary tables. (Strictly, the join can return a sailor more than once if they have several reservations that day; the lecture shows this rewrite directly.)'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:10bafad977e218df6c6e0d04661e3a41bd0f93023170161702fbfeab4a4edb03', pages: '105-116' }]

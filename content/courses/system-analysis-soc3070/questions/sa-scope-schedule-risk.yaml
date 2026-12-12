@@ -1,0 +1,113 @@
+# Questions: sa-scope-schedule-risk · sources: Lecture 4_1 / 5_1 viewer notes, Lecture 3_1 · AI-assisted drafts, need review
+- id: q-sa-scope-schedule-risk-001
+  topic: sa-scope-schedule-risk
+  type: single
+  prompt: 'What is the most common reason for schedule and cost overruns on a development project?'
+  options:
+    - { id: a, text: 'Team conflict' }
+    - { id: b, text: 'Lack of support by the sponsor and champion' }
+    - { id: c, text: 'Scope creep' }
+    - { id: d, text: 'Lack of communication from the project manager' }
+  answer: c
+  explanation: 'Scope creep — new requirements added after the scope was defined and frozen — is the most common reason for overruns, and it occurs after the project is under way.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources:
+    - { sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slide 33' }
+    - { sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slide 2 (review question)' }
+
+- id: q-sa-scope-schedule-risk-002
+  topic: sa-scope-schedule-risk
+  type: single
+  prompt: 'In timeboxing, what happens to functionality that cannot be provided within the time frame?'
+  options:
+    - { id: a, text: 'The delivery date is moved until it fits' }
+    - { id: b, text: 'It is postponed; the system is delivered with the core functionality and refinements are added in later iterations' }
+    - { id: c, text: 'More people are added so everything is finished on time' }
+    - { id: d, text: 'It is dropped from the project permanently' }
+  answer: b
+  explanation: 'Timeboxing fixes the delivery date, builds the most important functionality first, postpones what does not fit, delivers the core and repeats to add enhancements.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slides 34–35' }]
+
+- id: q-sa-scope-schedule-risk-003
+  topic: sa-scope-schedule-risk
+  type: single
+  prompt: 'A new project manager estimates during planning that a project will cost \$50,000 and take 20 weeks. According to the margin-of-error guidelines for well-done estimates, what range should be expected?'
+  options:
+    - { id: a, text: '\$0–\$100,000 and 15–25 weeks' }
+    - { id: b, text: '\$25,000–\$75,000 and 10–30 weeks' }
+    - { id: c, text: '\$0–\$100,000 and 0–40 weeks' }
+    - { id: d, text: '\$10,000–\$60,000 and 12–28 weeks' }
+  answer: a
+  explanation: 'A well-done plan at the end of inception has about a 100% margin of error for cost (±\$50,000) and 25% for schedule (±5 weeks).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources:
+    - { sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slide 37 (hurricane model)' }
+    - { sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slide 3 (review question)' }
+
+- id: q-sa-scope-schedule-risk-004
+  topic: sa-scope-schedule-risk
+  type: single
+  prompt: 'A team missed a scheduled date. The manager concludes the original estimates were too optimistic and the rest of the project is as complex as the late part. Which response does the lecture recommend, and what is its risk level?'
+  options:
+    - { id: a, text: 'Do not change the schedule — high risk' }
+    - { id: b, text: 'Add the lost weeks to the end of the schedule — moderate risk' }
+    - { id: c, text: 'Increase all remaining estimates by the percentage the team is behind (reduce scope if the date becomes unacceptable) — low risk' }
+    - { id: d, text: 'Cancel the project — no risk' }
+  answer: c
+  explanation: 'If the rest of the project is as complex as the late part, all future dates are underestimated by the same percentage, so the whole schedule is increased by that percentage. This is the low-risk option.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slides 39–41' }]
+
+- id: q-sa-scope-schedule-risk-005
+  topic: sa-scope-schedule-risk
+  type: fill
+  prompt: 'A team is two weeks late on a part of the project that was supposed to take eight weeks, and the original estimates were too optimistic. By what percentage should all remaining time estimates be increased? Enter a number.'
+  answer: ['25', '25%']
+  explanation: '2 / 8 = 0.25, so every remaining estimate grows by 25% (the low-risk response).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slide 41' }]
+
+- id: q-sa-scope-schedule-risk-006
+  topic: sa-scope-schedule-risk
+  type: multi
+  prompt: 'Which items does a risk assessment record for each risk? Select all that apply.'
+  options:
+    - { id: a, text: 'A description of the risk' }
+    - { id: b, text: 'The likelihood of the risk' }
+    - { id: c, text: 'The potential impact on the project' }
+    - { id: d, text: 'Ways to address the risk' }
+    - { id: e, text: 'The name of the person who caused it' }
+  answer: [a, b, c, d]
+  explanation: 'The slide example lists RISK 1, likelihood of risk, potential impact on the project, and ways to address this risk.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slide 44' }]
+
+- id: q-sa-scope-schedule-risk-007
+  topic: sa-scope-schedule-risk
+  type: open
+  prompt: 'Variant V2 from the lecture: development costs are office space \$40,000, vendor installation \$50,000 and data conversion tools \$20,000; operational costs are software upgrades \$20,000, operational team salaries \$10,000 and user training \$10,000; benefits are increased sales \$40,000, reduction in staff \$40,000 and better supplier prices \$30,000. Assume development costs fall in year 0 and operational costs and benefits occur in each of years 1–3. Compute ROI, break-even point and NPV at a 10% rate of return, and say whether the project is acceptable.'
+  rubric:
+    - 'Totals: development $110,000 in year 0; operational $40,000 and benefits $110,000 per year; net cash flow $70,000 per year'
+    - 'ROI = (330,000 − 230,000) / 230,000 ≈ 43.5%'
+    - 'Cumulative flow −110k, −40k, +30k, so BEP ≈ 1 + 40/70 ≈ 1.57 years'
+    - 'NPV = 70,000·(1/1.1 + 1/1.1² + 1/1.1³) − 110,000 ≈ $64,080 > 0, so the project is acceptable at 10%'
+  sampleAnswer: 'Net cash flow is 110k − 40k = 70k per year after a 110k investment. ROI = (330k − 230k)/230k ≈ 43.5%. Cumulative: −110k, −40k, +30k → break-even after about 1.57 years. PV of 70k for 3 years at 10% ≈ 174.1k, so NPV ≈ 64.1k > 0: economically acceptable.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources:
+    - { sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slide 3 (Q1 V2 data)' }
+    - { sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '26-32' }

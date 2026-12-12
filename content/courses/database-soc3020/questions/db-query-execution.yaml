@@ -1,0 +1,127 @@
+# Questions: db-query-execution · source: Lecture 10 (sha256:4fba93eb…) · AI-assisted drafts, need review
+- id: q-db-query-execution-001
+  topic: db-query-execution
+  type: single
+  prompt: 'In which processing model does every call to `Next()` return a **batch** of tuples instead of a single tuple?'
+  options:
+    - { id: a, text: 'Iterator (Volcano) model' }
+    - { id: b, text: 'Materialization model' }
+    - { id: c, text: 'Vectorized / batch model' }
+    - { id: d, text: 'Push-based model' }
+  answer: c
+  explanation: 'The vectorized model keeps the iterator interface but returns a batch per call, which cuts the number of operator invocations and lets tight loops over arrays be optimized by the compiler — ideal for OLAP.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '41-49' }]
+
+- id: q-db-query-execution-002
+  topic: db-query-execution
+  type: single
+  prompt: 'What is the standard fix for the **Halloween problem**?'
+  options:
+    - { id: a, text: 'Run every UPDATE with a sequential scan instead of an index scan' }
+    - { id: b, text: 'Track the record IDs already modified by the query' }
+    - { id: c, text: 'Defer all constraint checks to commit time' }
+    - { id: d, text: 'Use the materialization model for UPDATE queries' }
+  answer: b
+  explanation: 'The anomaly happens when an update moves a tuple so the scan visits it again. Remembering which record IDs the query has already modified prevents updating the same tuple twice.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '86-100' }]
+
+- id: q-db-query-execution-003
+  topic: db-query-execution
+  type: multi
+  prompt: 'Which of these are **pipeline breakers**? Select all that apply.'
+  options:
+    - { id: a, text: 'The build side of a hash join' }
+    - { id: b, text: '`ORDER BY`' }
+    - { id: c, text: 'A filter (selection) on `age > 30`' }
+    - { id: d, text: 'A subquery whose result the parent needs in full' }
+  answer: [a, b, d]
+  explanation: 'A pipeline breaker cannot finish until its children emit all their tuples. The lecture lists the join build side, subqueries and ORDER BY. A filter handles each tuple independently and keeps the pipeline flowing.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '2-3' }]
+
+- id: q-db-query-execution-004
+  topic: db-query-execution
+  type: open
+  prompt: 'Table `people` has an index on `age` and an index on `dept`. Describe how a **multi-index scan** executes `SELECT * FROM people WHERE age < 30 AND dept = ''CS'' AND country = ''US''`.'
+  rubric:
+    - 'Use the age index to get the set of record IDs with age < 30'
+    - 'Use the dept index to get the set of record IDs with dept = CS'
+    - 'Intersect the two sets (AND); bitmaps or hash tables make this efficient'
+    - 'Fetch the remaining records and check country = US (no index on country)'
+  sampleAnswer: 'Probe index #1 for age < 30 and collect those record IDs; probe index #2 for dept = CS and collect those record IDs. Because the predicates are joined by AND, take the intersection of the two sets (efficiently with a bitmap or hash table). Then fetch only the records in the intersection and apply the remaining predicate country = US, which no index covers.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '80-85' }]
+
+- id: q-db-query-execution-005
+  topic: db-query-execution
+  type: single
+  prompt: 'Which exchange operator type shuffles **multiple input streams across multiple output streams**?'
+  options:
+    - { id: a, text: 'Gather' }
+    - { id: b, text: 'Distribute' }
+    - { id: c, text: 'Repartition' }
+    - { id: d, text: 'Materialize' }
+  answer: c
+  explanation: 'Gather: many → one. Distribute: one → many. Repartition: many → many (a shuffle).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '176' }]
+
+- id: q-db-query-execution-006
+  topic: db-query-execution
+  type: single
+  prompt: 'What does a **zone map** let a sequential scan do?'
+  options:
+    - { id: a, text: 'Return approximate results from a sample of the table' }
+    - { id: b, text: 'Skip pages whose precomputed aggregates (e.g. min/max) show that no tuple can match' }
+    - { id: c, text: 'Read pages from several disks in parallel' }
+    - { id: d, text: 'Avoid the Halloween problem' }
+  answer: b
+  explanation: 'Zone maps store per-page aggregates for an attribute; the DBMS checks them first and reads the page only if it can contain matches. This is lossless data skipping, unlike approximate (sampled) queries.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '69-74' }]
+
+- id: q-db-query-execution-007
+  topic: db-query-execution
+  type: single
+  prompt: 'Which statement about the **pull (top-to-bottom)** plan processing direction is correct?'
+  options:
+    - { id: a, text: 'It makes it hard to implement sort-merge join' }
+    - { id: b, text: 'It gives easy output control via LIMIT, but each Next() call has virtual-function and branching overhead' }
+    - { id: c, text: 'It is rarely used in real systems' }
+    - { id: d, text: 'It fuses operators into a single for-loop' }
+  answer: b
+  explanation: 'Pull is the most common direction: LIMIT is easy, but the parent blocks on the child and every Next() is a virtual call with branching. Operator fusion and difficulty with sort-merge join belong to the push model.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '51-63' }]
+
+- id: q-db-query-execution-008
+  topic: db-query-execution
+  type: single
+  prompt: 'In **intra-operator (horizontal)** parallelism…'
+  options:
+    - { id: a, text: 'different queries run at the same time on different cores' }
+    - { id: b, text: 'an operator is split into independent instances that do the same work on different subsets of the data' }
+    - { id: c, text: 'different operators of a plan run at the same time and stream data to each other' }
+    - { id: d, text: 'the DBMS runs inside the application process' }
+  answer: b
+  explanation: 'Horizontal = same operator, different data partitions, combined by exchange operators. (a) is inter-query parallelism, (c) is inter-operator (vertical/pipelined) parallelism, (d) is the embedded process model.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '152-177' }]

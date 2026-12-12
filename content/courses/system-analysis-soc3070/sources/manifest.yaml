@@ -1,0 +1,385 @@
+# Реестр оригинальных документов курса. Заполняется командой:
+#   npm run ingest -- add <файл или папка> --course <course-id>
+# Здесь только метаданные. Сами файлы и извлечённый текст лежат в storage/ (не в Git).
+# После добавления проверьте вручную: title, kind (+ kindConfirmed: true), publishable.
+sources:
+  - id: sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4
+    title: "Lecture — Structural Modeling (E-class: STRUCTURAL VIEW)"
+    fileName: 10_1 STRUCTURAL MODELING.pdf
+    mime: application/pdf
+    bytes: 1602622
+    parts: 86
+    locator: page
+    kind: lecture
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 22
+      - 24
+      - 26
+      - 29
+      - 31
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:15.481Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:d4adf506cc1e929936934535dd4a4b3bba7d5a60ba42285c8d8d8999c09cb4b1
+    title: "Lecture 1_1 — Introduction to Systems Analysis and Design"
+    fileName: 1_1 Introduction_1.pdf
+    mime: application/pdf
+    bytes: 870227
+    parts: 17
+    locator: page
+    kind: lecture
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 5
+      - 6
+      - 11
+      - 13
+      - 15
+      - 17
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:15.507Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c6670b0423f65f01c65a9a691635652373dca39951562d937bff7915653f0864
+    title: "Lecture 1_2 — System Development Methodologies"
+    fileName: 1_2 Sys Development Methodologies.pdf
+    mime: application/pdf
+    bytes: 1050763
+    parts: 57
+    locator: page
+    kind: lecture
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:15.550Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816
+    title: "Lecture 2_1_2 — Agile (Scrum, Kanban, DevOps)"
+    fileName: 2_1_2 Agile.pdf
+    mime: application/pdf
+    bytes: 1254983
+    parts: 63
+    locator: page
+    kind: lecture
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:15.598Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04
+    title: "Lecture 3_1 — Planning Phase (project initiation, feasibility)"
+    fileName: 3_1 Planing phase.pdf
+    mime: application/pdf
+    bytes: 2746499
+    parts: 41
+    locator: page
+    kind: lecture
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 2
+      - 13
+      - 14
+      - 15
+      - 23
+      - 34
+      - 38
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:15.631Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01
+    title: "Lecture — Business Process and Functional Modeling (E-class: Functional view)"
+    fileName: 8_1_Business_Process_Functional_Modeling_2026.pdf
+    mime: application/pdf
+    bytes: 2825940
+    parts: 122
+    locator: page
+    kind: lecture
+    kindConfidence: 0.2
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:15.712Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:19b126cdc5510e49420c2a4ed7c62589d8647ac2b13407c55b9e14b59ae046ab
+    title: Practice 1 — Study Room Requirements Definition (student handout)
+    fileName: Study_Room_Requirements_Definition_Student.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 41103
+    parts: 8
+    locator: section
+    kind: assignment
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:15.715Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:3f416a64d3191823d542f02fb46706ccfe73bbb699ac79ab89e1775965b77a59
+    title: "Syllabus PDF — System Analysis (course ID CIE2220, version 4.0, 2026.06; uploaded to SOC3070 E-class)"
+    fileName: Syllabus - 37 (CIE2220) System Analysis v3.0.pdf
+    mime: application/pdf
+    bytes: 174383
+    parts: 4
+    locator: page
+    kind: syllabus
+    kindConfidence: 0.85
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T12:02:15.733Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090
+    title: "Lecture 4_1 — Project Management (viewer notes; E-class view-only, slides 1–47)"
+    fileName: viewer-notes-4_1-project-management.md
+    mime: text/markdown
+    bytes: 6881
+    parts: 1
+    locator: file
+    kind: lecture
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T17:52:18.042Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e
+    title: "Lecture 5_1 — Staffing the Project; Environment and Infrastructure Management (viewer notes; slides 1–33)"
+    fileName: viewer-notes-5_1-staffing-environment.md
+    mime: text/markdown
+    bytes: 5660
+    parts: 1
+    locator: file
+    kind: lecture
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T17:52:18.052Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0
+    title: "Lecture 6_1 — Requirements Determination (viewer notes; slides 1–45)"
+    fileName: viewer-notes-6_1-requirements-determination.md
+    mime: text/markdown
+    bytes: 7027
+    parts: 1
+    locator: file
+    kind: lecture
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T17:52:18.058Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:c15bf9eb7b6cdc7ce000484dc2292ab067f5552c763d833ec53aafb9bb6942c4
+    title: "Lecture 6_2 — Requirements Determination 2 (viewer notes; slides 1–37)"
+    fileName: viewer-notes-6_2-requirements-determination-2.md
+    mime: text/markdown
+    bytes: 6123
+    parts: 1
+    locator: file
+    kind: lecture
+    kindConfidence: 0.55
+    kindConfirmed: false
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-03T17:52:18.061Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:1ef4126f3016df44caba3e4f5e9b5ae72b6b7a55ff5188139a2926d7152beb18
+    title: "Lecture 10_1 — Structural modeling (updated, with patterns and OCL)"
+    fileName: 10_1 STRUCTURAL MODELING.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 2417830
+    parts: 86
+    locator: slide
+    kind: lecture
+    kindConfidence: 0.5
+    kindConfirmed: true
+    extraction: partial-ocr
+    partsNeedingOcr:
+      - 22
+      - 24
+      - 26
+      - 29
+      - 31
+    origin: local-inbox
+    addedAt: 2026-12-09T16:44:40.421Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:1b8d5d9c832befa8f21630be3ff14f047425378e35003c57867052aed5e54b23
+    title: "Lecture 11_2 — Behavioral modeling (sequence, communication, state machines overview)"
+    fileName: 11_2 BEHEVIORAL MODELING.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 1348394
+    parts: 31
+    locator: slide
+    kind: lecture
+    kindConfidence: 0.5
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-09T16:44:40.436Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5
+    title: "Lecture 12-13 — Design (design strategies, physical architecture, cloud, non-functional requirements)"
+    fileName: 12-13_Design_2026_Updated.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 4618866
+    parts: 103
+    locator: slide
+    kind: lecture
+    kindConfidence: 0.5
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-09T16:44:40.454Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:aedd3c315935313616dfeb85fb86d280971401c5caf58f670b7ff46bbe2eddfa
+    title: "Lecture 12_1 — Behavioral state machines"
+    fileName: 12_1 STATE MACHINE.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 1265725
+    parts: 34
+    locator: slide
+    kind: lecture
+    kindConfidence: 0.5
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-09T16:44:40.460Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:9c3944a9a1589fe6dff4a34f0eb128f6e55d6072097f18272cf4edf4d9c1a6dc
+    title: "Lecture 13 — Design: user interface"
+    fileName: 13_Design_UI_2026_Updated.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 2152835
+    parts: 52
+    locator: slide
+    kind: lecture
+    kindConfidence: 0.5
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-09T16:44:40.467Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:2d118c9853e82fc651283cc6681c1283117ec92be2f0b4a31f0626a0ce4561c3
+    title: "Lecture 14 — Implementation, testing and transition"
+    fileName: 14_Implementation_2026_Updated.pptx
+    mime: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    bytes: 1330715
+    parts: 44
+    locator: slide
+    kind: lecture
+    kindConfidence: 0.5
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-09T16:44:40.475Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:30df5068d28c3c8457758c583e914ed415641179890ff0d7b9c30976758645ca
+    title: "Past final CIE 2220 (2025) — format sample"
+    fileName: 2025CIE2220_Final.docx
+    mime: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    bytes: 537766
+    parts: 1
+    locator: section
+    kind: past-exam
+    kindConfidence: 0.2
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-09T16:44:40.480Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:bd0f4319fa99785d291e3de2e724aad05904fb7f1952d935e4ad04776efb04c9
+    title: "Lecture 14 — Implementation, testing and transition (PDF version)"
+    fileName: 14_Implementation_2026_Updated.pdf
+    mime: application/pdf
+    bytes: 626912
+    parts: 49
+    locator: page
+    kind: lecture
+    kindConfidence: 1
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-10T03:40:38.385Z
+    publishable: false
+    permissionNote: ""
+    notes: ""
+  - id: sha256:d970840ae125ac750d47fd5a4e7f4a3ec68ee306640c4e99af3886c836471988
+    title: syllabus-eclass-SOC3070-001
+    fileName: syllabus-eclass-SOC3070-001.md
+    mime: text/markdown
+    bytes: 4473
+    parts: 1
+    locator: file
+    kind: syllabus
+    kindConfidence: 1
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-12T15:51:35.954Z
+    publishable: false
+    permissionNote: ""
+    notes: ""

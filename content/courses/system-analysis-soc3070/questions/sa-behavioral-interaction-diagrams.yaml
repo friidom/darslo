@@ -1,0 +1,32 @@
+# Questions: sa-behavioral-interaction-diagrams · source: Lecture 11_2 (sha256:1b8d5d9c…) · AI-assisted new scenarios, need review
+- id: q-sa-behavioral-interaction-diagrams-001
+  topic: sa-behavioral-interaction-diagrams
+  type: single
+  prompt: 'In a sequence diagram, what does the dashed vertical line below an object represent?'
+  options:
+    - { id: a, text: 'Its lifeline: the period during which the object exists in the interaction' }
+    - { id: b, text: 'The association between the object and its class' }
+    - { id: c, text: 'The return value of its operations' }
+    - { id: d, text: 'The guard condition on its transitions' }
+  answer: a
+  explanation: 'The lifeline shows the object''s existence during the interaction; an X at its end marks where it stops existing. The thin execution occurrence on top of it shows when the object is active.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b8d5d9c832befa8f21630be3ff14f047425378e35003c57867052aed5e54b23', pages: '19' }]
+
+- id: q-sa-behavioral-interaction-diagrams-002
+  topic: sa-behavioral-interaction-diagrams
+  type: single
+  prompt: 'The team needs to see which objects collaborate to support one use case and how dependent they are on each other, not the order of the messages. Which diagram fits best?'
+  options:
+    - { id: a, text: 'Sequence diagram' }
+    - { id: b, text: 'Communication diagram' }
+    - { id: c, text: 'Behavioral state machine' }
+    - { id: d, text: 'Use-case diagram' }
+  answer: b
+  explanation: 'A communication diagram emphasizes the flow of messages through a set of collaborating objects and shows how dependent they are. A sequence diagram would emphasize the time order, which is not what was asked.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b8d5d9c832befa8f21630be3ff14f047425378e35003c57867052aed5e54b23', pages: '27' }]

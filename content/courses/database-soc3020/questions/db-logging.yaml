@@ -1,0 +1,107 @@
+# Questions: db-logging · source: Textbook Ch. 19 (sha256:219abe1a…) · AI-assisted drafts, need review
+- id: q-db-logging-001
+  topic: db-logging
+  type: single
+  prompt: 'A DBMS uses the **steal + no-force** buffer policy. What must its recovery algorithm be able to do?'
+  options:
+    - { id: a, text: 'Only undo' }
+    - { id: b, text: 'Only redo' }
+    - { id: c, text: 'Both undo and redo' }
+    - { id: d, text: 'Neither — the buffer policy makes recovery unnecessary' }
+  answer: c
+  explanation: 'Steal lets uncommitted changes reach disk, so they may have to be undone. No-force lets a transaction commit before its pages are on disk, so committed changes may have to be redone.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '956' }]
+
+- id: q-db-logging-002
+  topic: db-logging
+  type: single
+  prompt: 'What exactly does the **write-ahead logging (WAL) rule** require?'
+  options:
+    - { id: a, text: 'All dirty pages of a transaction are written to disk before it commits' }
+    - { id: b, text: 'Before a data block is written to disk, all log records for data in that block are on stable storage' }
+    - { id: c, text: 'The log is written to disk only at checkpoints' }
+    - { id: d, text: 'Each log record is written to disk immediately when it is created' }
+  answer: b
+  explanation: 'WAL = log before data, so undo information is always available for anything that reached disk. (a) is the force policy; (d) is not required — log records are buffered and forced in blocks.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '955-956' }]
+
+- id: q-db-logging-003
+  topic: db-logging
+  type: fill
+  prompt: 'Writing one log block to disk takes 5 ms, and the commit records of 10 transactions fit in one block. With **group commit**, at most how many transactions can commit per second? Enter a number.'
+  answer: ['2000', '2,000']
+  explanation: '5 ms per block → 200 block writes per second. Each block commits 10 transactions → 2000 commits/s (versus 200 without group commit).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '954' }]
+
+- id: q-db-logging-004
+  topic: db-logging
+  type: single
+  prompt: 'At which moment is transaction $T_i$ considered **committed**?'
+  options:
+    - { id: a, text: 'When its last write is applied to the buffer pool' }
+    - { id: b, text: 'When all pages it modified have been written to disk' }
+    - { id: c, text: 'When its ⟨Ti commit⟩ log record has been output to stable storage' }
+    - { id: d, text: 'At the next checkpoint' }
+  answer: c
+  explanation: 'Writing the block that contains the commit record is the single atomic action that commits the transaction; the data blocks can be written later (no-force).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '946' }]
+
+- id: q-db-logging-005
+  topic: db-logging
+  type: multi
+  prompt: 'Which statements about **fuzzy checkpoints** are correct? Select all that apply.'
+  options:
+    - { id: a, text: 'Transactions may keep updating while modified blocks are being written out' }
+    - { id: b, text: 'The on-disk last-checkpoint pointer is updated only after all blocks dirty at checkpoint time are on disk' }
+    - { id: c, text: 'The WAL rule no longer applies during a fuzzy checkpoint' }
+    - { id: d, text: 'ARIES checkpoints record the dirty page table and active transactions without forcing dirty pages' }
+  answer: [a, b, d]
+  explanation: 'Fuzzy checkpoints avoid stopping transaction processing; an incomplete checkpoint is never used because the last-checkpoint pointer moves only at the end. WAL must still be followed for every block output.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '951, 959, 970, 972' }]
+
+- id: q-db-logging-006
+  topic: db-logging
+  type: single
+  prompt: 'What is **physiological** logging?'
+  options:
+    - { id: a, text: 'Logging the before- and after-image of every byte of the page' }
+    - { id: b, text: 'Logging only the SQL statement' }
+    - { id: c, text: 'Physical to a page (the page is identified exactly) but logical within the page, e.g. "delete record 3 on page 4894"' }
+    - { id: d, text: 'Logging that is written directly by the hardware' }
+  answer: c
+  explanation: 'Physiological records are much smaller than physical ones for slotted pages (no need to log all shifted bytes). They are not idempotent, so ARIES compares LSNs with PageLSN before redoing.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '970-971' }]
+
+- id: q-db-logging-007
+  topic: db-logging
+  type: single
+  prompt: 'Simple checkpoint scheme. The most recent checkpoint record is ⟨checkpoint {T2, T3}⟩. After it the log contains: ⟨T4 start⟩, ⟨T2 commit⟩, ⟨T4 commit⟩, ⟨T5 start⟩ — then the system crashes. What does recovery do?'
+  options:
+    - { id: a, text: 'Redo T2 and T4; undo T3 and T5' }
+    - { id: b, text: 'Redo T2, T3, T4; undo T5' }
+    - { id: c, text: 'Undo T2, T3, T4, T5' }
+    - { id: d, text: 'Redo T4 only; undo T5 only' }
+  answer: a
+  explanation: 'Only transactions in L = {T2, T3} or started after the checkpoint (T4, T5) matter. Those with a commit/abort record (T2, T4) are redone; those without (T3, T5) are undone.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '949-950' }]

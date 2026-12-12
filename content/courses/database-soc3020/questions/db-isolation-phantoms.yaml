@@ -1,0 +1,64 @@
+# Questions: db-isolation-phantoms · source: Lecture 13 slides 54–80 (sha256:0a9725db…) · AI-assisted new items, need review
+- id: q-db-isolation-phantoms-001
+  topic: db-isolation-phantoms
+  type: single
+  prompt: 'T1 runs the same range query twice. Between the two runs, T2 inserts a new row that matches the query condition and commits. T1 locked only the rows that existed at the first run. What anomaly is T1 exposed to?'
+  options:
+    - { id: a, text: 'Dirty read' }
+    - { id: b, text: 'Unrepeatable read' }
+    - { id: c, text: 'Lost update' }
+    - { id: d, text: 'Phantom read' }
+  answer: d
+  explanation: 'A new row appears inside a range that T1 scanned twice. Conflict serializability on existing items does not protect a set of objects that can grow, which is the phantom problem. A dirty read would be reading uncommitted data, an unrepeatable read is the same row changing, and a lost update is two writes overwriting each other.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '54-58' }]
+
+- id: q-db-isolation-phantoms-002
+  topic: db-isolation-phantoms
+  type: single
+  prompt: 'Which of the four SQL-92 isolation levels is the strongest: no phantoms, all reads repeatable, and no dirty reads?'
+  options:
+    - { id: a, text: 'READ UNCOMMITTED' }
+    - { id: b, text: 'READ COMMITTED' }
+    - { id: c, text: 'REPEATABLE READS' }
+    - { id: d, text: 'SERIALIZABLE' }
+  answer: d
+  explanation: 'SERIALIZABLE is the only level in the lecture that allows none of the anomalies: no phantoms, repeatable reads and no dirty reads. REPEATABLE READS still allows phantoms.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '75' }]
+
+- id: q-db-isolation-phantoms-003
+  topic: db-isolation-phantoms
+  type: multi
+  prompt: 'Which statements about isolation levels are true? Select all that apply.'
+  options:
+    - { id: a, text: 'READ COMMITTED may allow phantom reads' }
+    - { id: b, text: 'REPEATABLE READS guarantees that no phantom reads happen' }
+    - { id: c, text: 'READ UNCOMMITTED may allow dirty reads' }
+    - { id: d, text: 'SERIALIZABLE may allow lost updates' }
+  answer: [a, c]
+  explanation: 'READ COMMITTED allows phantoms, unrepeatable reads and lost updates. READ UNCOMMITTED allows all anomalies, including dirty reads. REPEATABLE READS does not protect against phantoms, and SERIALIZABLE allows none of the four anomalies.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '75, 77' }]
+
+- id: q-db-isolation-phantoms-004
+  topic: db-isolation-phantoms
+  type: single
+  prompt: 'A transaction must stop a new row from being inserted into a range of index keys, including the empty gap between two existing keys. Which locking scheme does this?'
+  options:
+    - { id: a, text: 'Key-value lock on one key' }
+    - { id: b, text: 'Key-range lock on a key and the gap to the next key' }
+    - { id: c, text: 'Shared lock on the whole table' }
+    - { id: d, text: 'Dirty-read lock on uncommitted rows' }
+  answer: b
+  explanation: 'A key-range lock covers a key value and the gap up to the next key value, so it protects the empty space where a phantom would be inserted. A key-value lock covers only one existing key, which is why it cannot prevent a phantom.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '64-66' }]

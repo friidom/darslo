@@ -1,0 +1,862 @@
+# Glossary — System Analysis (SOC3070). Definitions are AI-assisted paraphrases of the lectures (drafts, need review).
+# Translations: ru and uz (AI-assisted drafts, need review).
+
+- slug: sdlc
+  term: 'SDLC (systems development life cycle)'
+  definition: 'The process of building an information system through planning, analysis, design and implementation; a methodology is a formalized way of carrying it out.'
+  translations: { ru: 'жизненный цикл разработки системы', uz: 'tizimni ishlab chiqishning hayotiy sikli (SDLC)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c6670b0423f65f01c65a9a691635652373dca39951562d937bff7915653f0864', pages: '4,12-13' }]
+
+- slug: plan-driven-process
+  term: 'Plan-driven process'
+  definition: 'A software process where all activities are planned in advance and progress is measured against the plan; contrasted with agile processes that plan incrementally.'
+  translations: { ru: 'процесс, управляемый планом', uz: 'rejaga asoslangan jarayon' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c6670b0423f65f01c65a9a691635652373dca39951562d937bff7915653f0864', pages: '15-16' }]
+
+- slug: waterfall-model
+  term: 'Waterfall model'
+  definition: 'Structured, plan-driven methodology in which phases follow one another in strict sequence; suitable only when requirements are well understood and stable.'
+  translations: { ru: 'каскадная (водопадная) модель', uz: 'sharshara (kaskad) modeli' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c6670b0423f65f01c65a9a691635652373dca39951562d937bff7915653f0864', pages: '18-23' }]
+
+- slug: prototyping
+  term: 'Prototyping'
+  definition: 'RAD methodology that performs analysis, design and implementation concurrently and repeatedly on a quick working prototype; throwaway prototypes are discarded after exploring unclear requirements.'
+  translations: { ru: 'прототипирование', uz: 'prototiplash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c6670b0423f65f01c65a9a691635652373dca39951562d937bff7915653f0864', pages: '33-39' }]
+
+- slug: agile-manifesto
+  term: 'Agile manifesto'
+  definition: 'Statement of agile values: individuals and interactions over processes and tools, working software over comprehensive documentation, customer collaboration over contract negotiation, responding to change over following a plan.'
+  translations: { ru: 'Agile-манифест', uz: 'Agile manifesti' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '3-5' }]
+
+- slug: scrum
+  term: 'Scrum'
+  definition: 'Agile framework with three roles (Product Owner, Development Team, Scrum Master), time-boxed events (Sprint, Sprint Planning, Daily Scrum, Review, Retrospective) and artifacts (Product Backlog, Sprint Backlog, Increment).'
+  translations: { ru: 'Scrum (скрам)', uz: 'Scrum' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '8,16-46' }]
+
+- slug: sprint
+  term: 'Sprint'
+  definition: 'A fixed time-box of one month or less in which a "Done", usable, potentially releasable product increment is created; it contains all other Scrum events.'
+  translations: { ru: 'спринт', uz: 'sprint' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '29-30' }]
+
+- slug: product-backlog
+  term: 'Product Backlog'
+  definition: 'An ordered list of all desired work on the product, each item ideally valuable to users; managed and prioritized by the Product Owner.'
+  translations: { ru: 'бэклог продукта', uz: 'mahsulot bekloggi (Product Backlog)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '40,43' }]
+
+- slug: kanban
+  term: 'Kanban'
+  definition: 'Agile/DevOps framework (from Toyota; "visual board") that visualizes the workflow as columns of cards and limits work in progress (WIP limits) to expose bottlenecks.'
+  translations: { ru: 'канбан', uz: 'kanban' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '48-56' }]
+
+- slug: devops
+  term: 'DevOps'
+  definition: 'A set of practices, tools and a cultural philosophy that automate and integrate the processes between software development and IT operations.'
+  translations: { ru: 'DevOps', uz: 'DevOps' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '57-63' }]
+
+- slug: system-request
+  term: 'System request'
+  definition: 'A document, usually completed by the project sponsor, that describes the business reasons for building a system and its expected value: project sponsor, business need, business requirements, business value, special issues.'
+  translations: { ru: 'запрос на систему', uz: 'tizimga soʻrov (system request)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '12' }]
+
+- slug: feasibility-analysis
+  term: 'Feasibility analysis'
+  definition: 'Assessment of a proposed system''s technical ("Can we build it?"), economic ("Should we build it?") and organizational ("If we build it, will they come?") feasibility.'
+  translations: { ru: 'анализ осуществимости (технико-экономическое обоснование)', uz: 'amalga oshirish imkoniyatini tahlil qilish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '16-37' }]
+
+- slug: return-on-investment
+  term: 'Return on investment (ROI)'
+  definition: 'Net benefits (total benefits − total costs) divided by total costs; simple but hard to interpret and should not be the only measure of a project''s worth.'
+  translations: { ru: 'окупаемость инвестиций (ROI)', uz: 'investitsiyalar rentabelligi (ROI)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '26' }]
+
+- slug: break-even-point
+  term: 'Break-even point'
+  definition: 'Also called the payback method: the number of years it takes to recover the original investment from net cash flows.'
+  translations: { ru: 'точка безубыточности (срок окупаемости)', uz: 'zararsizlik nuqtasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '27' }]
+
+- slug: net-present-value
+  term: 'Net present value (NPV)'
+  definition: 'Total present value of benefits minus total present value of costs at a required rate of return; a project is economically acceptable when NPV > 0.'
+  translations: { ru: 'чистая приведённая стоимость (NPV)', uz: 'sof joriy qiymat (NPV)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '28-32' }]
+
+- slug: functional-requirement
+  term: 'Functional requirement'
+  definition: 'A statement of what the system should (or should not) do — a capability users or external systems can achieve; locally verifiable.'
+  translations: { ru: 'функциональное требование', uz: 'funksional talab' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '9-10' }]
+
+- slug: nonfunctional-requirement
+  term: 'Non-functional (quality) requirement'
+  definition: 'A property of the system as a whole, such as performance, usability, security or reliability; constraints on how it is built are often counted here too.'
+  translations: { ru: 'нефункциональное требование', uz: 'nofunksional (sifat) talabi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '9' }]
+
+- slug: joint-application-design
+  term: 'JAD (Joint Application Design)'
+  definition: 'A requirements elicitation technique: facilitated, structured group sessions in which stakeholders and analysts define requirements together.'
+  translations: { ru: 'совместная разработка приложений (JAD)', uz: 'ilovani birgalikda loyihalash (JAD)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources:
+    - { sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '7-8' }
+    - { sourceId: 'sha256:c15bf9eb7b6cdc7ce000484dc2292ab067f5552c763d833ec53aafb9bb6942c4', note: 'Lecture 6_2 slides 4–12 (JAD, e-JAD, five steps)' }
+
+- slug: business-rule
+  term: 'Business rule'
+  definition: 'A constraint on how a business function may be carried out (e.g. at most two active reservations); recorded in the use-case specification, not modeled as a separate use case.'
+  translations: { ru: 'бизнес-правило', uz: 'biznes-qoida' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '48' }]
+
+- slug: use-case
+  term: 'Use case'
+  definition: 'A description of system functionality — a sequence of actions triggered by an event — that yields an observable result of value to an actor; named with a verb–noun phrase and drawn as an oval.'
+  translations: { ru: 'вариант использования (use case)', uz: 'foydalanish holati (use case)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '13,18-19,42' }]
+
+- slug: actor
+  term: 'Actor'
+  definition: 'A role (not a specific person) that a user or another system plays when interacting with the system; drawn as a stick figure outside the subject boundary.'
+  translations: { ru: 'актёр (действующее лицо)', uz: 'aktyor (ishtirokchi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '39' }]
+
+- slug: subject-boundary
+  term: 'Subject boundary'
+  definition: 'The box around the use cases in a use-case diagram that defines the scope of the system: use cases inside, actors outside.'
+  translations: { ru: 'граница системы', uz: 'tizim chegarasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '44' }]
+
+- slug: include-relationship
+  term: '«include» relationship'
+  definition: 'A base use case always executes the included use case as part of its behaviour; used for shared, reusable functionality.'
+  translations: { ru: 'отношение включения «include»', uz: '«include» (kiritish) munosabati' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '28,46' }]
+
+- slug: extend-relationship
+  term: '«extend» relationship'
+  definition: 'An extending use case inserts optional behaviour into a base use case at an extension point when a condition holds; the base use case is complete without it.'
+  translations: { ru: 'отношение расширения «extend»', uz: '«extend» (kengaytirish) munosabati' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '28,47' }]
+
+- slug: activity-diagram
+  term: 'Activity diagram'
+  definition: 'A UML diagram that models a business process or the logic of a use case as actions, control and object flows, and control nodes (initial, final, decision, merge, fork, join).'
+  translations: { ru: 'диаграмма деятельности', uz: 'faoliyat diagrammasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '14,82-95' }]
+
+- slug: fork-join
+  term: 'Fork and join nodes'
+  definition: 'A fork splits a flow into parallel, concurrent flows that are all executed; a join waits for them and merges them back into one flow.'
+  translations: { ru: 'узлы разветвления и соединения (fork/join)', uz: 'tarmoqlanish va birlashish tugunlari (fork/join)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '95' }]
+
+- slug: swimlane
+  term: 'Swimlane'
+  definition: 'A column or row in an activity diagram that assigns the activities in it to the role, person or system responsible for them.'
+  translations: { ru: 'дорожка (swimlane)', uz: 'yoʻlak (swimlane)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '97' }]
+
+- slug: bpmn
+  term: 'BPMN (Business Process Model and Notation)'
+  definition: 'A notation for end-to-end business processes built from four basic elements: events, tasks, gateways and pools/lanes.'
+  translations: { ru: 'нотация BPMN', uz: 'BPMN notatsiyasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '98-100' }]
+
+- slug: process-mining
+  term: 'Process mining'
+  definition: 'Analyzing event logs (case ID, activity, timestamp) to discover how a process is actually performed and check its conformance with the intended model.'
+  translations: { ru: 'анализ процессов (process mining)', uz: 'jarayonlarni tahlil qilish (process mining)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '109-110' }]
+
+- slug: structural-model
+  term: 'Structural (data) model'
+  definition: 'A formal representation of the things a business system captures information about — classes, attributes, operations — and the relationships among them.'
+  translations: { ru: 'структурная модель', uz: 'strukturaviy model' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '3-8' }]
+
+- slug: textual-analysis
+  term: 'Textual analysis'
+  definition: 'Identifying candidate classes from use-case text: nouns suggest classes, adjectives attributes, doing verbs operations, having verbs aggregation or association.'
+  translations: { ru: 'текстовый анализ', uz: 'matn tahlili' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '14-15' }]
+
+- slug: crc-card
+  term: 'CRC card'
+  definition: 'Class–Responsibility–Collaboration card documenting one class''s knowing and doing responsibilities and the classes it collaborates with.'
+  translations: { ru: 'CRC-карточка', uz: 'CRC-kartochka' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '32-37' }]
+
+- slug: design-pattern
+  term: 'Design pattern'
+  definition: 'A reusable group of collaborating classes that solves a common problem, e.g. Factory and Singleton (creational), Decorator (structural), Visitor (behavioural), MVC.'
+  translations: { ru: 'паттерн проектирования', uz: 'loyihalash shabloni (design pattern)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '19-30' }]
+
+- slug: class-diagram
+  term: 'Class diagram'
+  definition: 'A static UML model of the classes (name, attributes, operations) and the relationships among them that remain constant over time.'
+  translations: { ru: 'диаграмма классов', uz: 'sinflar diagrammasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '39' }]
+
+- slug: visibility
+  term: 'Visibility'
+  definition: 'Who may access an attribute or operation: + public, # protected, ~ package, − private.'
+  translations: { ru: 'видимость (модификатор доступа)', uz: 'koʻrinuvchanlik (kirish modifikatori)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '40-48' }]
+
+- slug: multiplicity
+  term: 'Multiplicity'
+  definition: 'How many objects an attribute or association end represents, e.g. [*] for any number (like an array).'
+  translations: { ru: 'кратность', uz: 'karralilik (multiplicity)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '52-53' }]
+
+- slug: aggregation
+  term: 'Aggregation'
+  definition: 'A whole–part ("is a part of") relationship, stronger than association: the owner holds objects of another class but they may be shared; drawn with an empty diamond at the owner.'
+  translations: { ru: 'агрегация', uz: 'agregatsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '11,70' }]
+
+- slug: composition
+  term: 'Composition'
+  definition: 'A stronger form of aggregation in which the parts belong to one whole; drawn with a filled diamond at the owning class.'
+  translations: { ru: 'композиция', uz: 'kompozitsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '71' }]
+
+- slug: generalization
+  term: 'Generalization'
+  definition: 'An "is a kind of" relationship in which a subclass inherits the attributes and operations of its superclass; drawn with a hollow triangle pointing to the parent.'
+  translations: { ru: 'обобщение (наследование)', uz: 'umumlashtirish (meros)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '10,72-74' }]
+
+- slug: abstract-class
+  term: 'Abstract class'
+  definition: 'A class that leaves some operations unimplemented (abstract operations, written in italics) and therefore cannot be instantiated; subclasses provide the implementations.'
+  translations: { ru: 'абстрактный класс', uz: 'abstrakt sinf' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '78-81' }]
+
+- slug: interface
+  term: 'Interface'
+  definition: 'A declaration of operations without implementation that classes realize (implement); it cannot be instantiated. Shown as a stereotyped class or with ball notation.'
+  translations: { ru: 'интерфейс', uz: 'interfeys' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1ff92634a027494b9f96c810b0f44a04c44065195ebfc459af2ba0bc8131dcb4', pages: '82-86' }]
+
+# --- Weeks 4–6 (view-only lectures, from viewer notes) ---
+
+- slug: work-breakdown-structure
+  term: 'Work breakdown structure (WBS)'
+  definition: 'A hierarchically numbered list of project tasks, built top-down; at minimum it records each task''s duration, current status and dependencies.'
+  translations: { ru: 'иерархическая структура работ (WBS)', uz: 'ishlar ierarxik tuzilmasi (WBS)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slides 12, 15–17' }]
+
+- slug: workplan
+  term: 'Workplan'
+  definition: 'A dynamic, sequential list of all tasks needed to complete a project; in iterative development it is itself iterative and incremental.'
+  translations: { ru: 'план работ', uz: 'ish rejasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slide 28' }]
+
+- slug: gantt-chart
+  term: 'Gantt chart'
+  definition: 'A horizontal bar chart that shows the WBS tasks on a time line; milestones are upside-down triangles or diamonds, and arrows show dependencies.'
+  translations: { ru: 'диаграмма Ганта', uz: 'Gant diagrammasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slides 18–21' }]
+
+- slug: pert
+  term: 'PERT (Program Evaluation and Review Technique)'
+  definition: 'A network-analysis technique for uncertain task durations that uses three estimates: optimistic, most likely and pessimistic.'
+  translations: { ru: 'метод оценки и анализа программ (PERT)', uz: 'PERT (dasturlarni baholash va tahlil qilish usuli)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slide 22' }]
+
+- slug: critical-path-method
+  term: 'Critical path method (CPM)'
+  definition: 'Identifies the critical path — the longest path from project start to completion; any delay on a critical task delays the whole project.'
+  translations: { ru: 'метод критического пути', uz: 'kritik yoʻl usuli (CPM)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slide 25' }]
+
+- slug: scope-creep
+  term: 'Scope creep'
+  definition: 'New requirements added after the project scope was defined and frozen; the most common reason for schedule and cost overruns.'
+  translations: { ru: 'расползание границ проекта', uz: 'loyiha doirasining kengayib ketishi (scope creep)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slides 33, 45' }]
+
+- slug: timeboxing
+  term: 'Timeboxing'
+  definition: 'A time-oriented approach: fix the delivery date, build and deliver the most important functionality, postpone the rest and add it in later iterations.'
+  translations: { ru: 'тайм-боксинг (фиксированный срок)', uz: 'vaqtni cheklash (timeboxing)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slides 34–35' }]
+
+- slug: risk-management
+  term: 'Risk management'
+  definition: 'The process of assessing and addressing the risks of developing a project; a risk assessment records each risk''s likelihood, potential impact and ways to address it.'
+  translations: { ru: 'управление рисками', uz: 'xavflarni boshqarish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slides 42–44' }]
+
+- slug: staffing-plan
+  term: 'Staffing plan'
+  definition: 'Describes how many and what kinds of people will work on the project and the overall reporting structure (project manager, functional lead, technical lead).'
+  translations: { ru: 'план укомплектования', uz: 'xodimlar bilan taʼminlash rejasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slides 4, 17' }]
+
+- slug: project-charter
+  term: 'Project charter'
+  definition: 'A document describing the project''s objectives and rules: norms and ground rules such as working hours, meetings, communication and workplan updates.'
+  translations: { ru: 'устав проекта', uz: 'loyiha nizomi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slides 4, 26' }]
+
+- slug: jelled-team
+  term: 'Jelled team'
+  definition: 'A team so strongly knit that the whole is greater than the sum of its parts (DeMarco and Lister): low turnover, strong identity, eliteness, shared ownership, enjoyment.'
+  translations: { ru: 'сплочённая команда', uz: 'jipslashgan jamoa' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slides 5, 8–10' }]
+
+- slug: ringelmann-effect
+  term: 'Ringelmann effect'
+  definition: 'The tendency for individual group members to become less productive as the size of the group increases.'
+  translations: { ru: 'эффект Рингельмана', uz: 'Ringelman effekti' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slide 6' }]
+
+- slug: case-tool
+  term: 'CASE (computer-aided software engineering)'
+  definition: 'Software that automates all or part of the development process: upper CASE supports analysis, lower CASE supports design and code generation, I-CASE both.'
+  translations: { ru: 'CASE-средства (автоматизированная разработка ПО)', uz: 'CASE vositalari' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slides 29–30' }]
+
+- slug: case-repository
+  term: 'CASE repository'
+  definition: 'The central component of a CASE tool (information repository, data dictionary) that stores diagrams, screen and report designs and how they fit together.'
+  translations: { ru: 'репозиторий CASE (словарь данных)', uz: 'CASE repozitoriysi (maʼlumotlar lugʻati)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:e92b33471255051a2593c7853442eb94864764f5b0ae0e7d2b53393d2bce229e', note: 'Lecture 5_1 slide 31' }]
+
+- slug: requirements-definition
+  term: 'Requirements definition'
+  definition: 'A straightforward text report that lists the functional and nonfunctional requirements of the new system in outline format.'
+  translations: { ru: 'определение требований', uz: 'talablarni aniqlash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slides 11, 16' }]
+
+- slug: as-is-system
+  term: 'As-is system'
+  definition: 'The current system and its business processes, examined before identifying improvements.'
+  translations: { ru: 'текущая система (as-is)', uz: 'joriy tizim (as-is)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slides 18, 21' }]
+
+- slug: to-be-system
+  term: 'To-be system'
+  definition: 'The concept of the new system that the requirements describe after improvements are identified.'
+  translations: { ru: 'целевая система (to-be)', uz: 'maqsadli tizim (to-be)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slides 18, 21' }]
+
+- slug: business-process-automation
+  term: 'Business process automation (BPA)'
+  definition: 'Leaves the way the organization works unchanged and uses technology to do some of the work; small change, least impact; uses problem and root cause analysis.'
+  translations: { ru: 'автоматизация бизнес-процессов (BPA)', uz: 'biznes-jarayonlarni avtomatlashtirish (BPA)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slides 22–23' }]
+
+- slug: business-process-improvement
+  term: 'Business process improvement (BPI)'
+  definition: 'Makes moderate changes to exploit new technology or copy competitors, improving efficiency and effectiveness; uses duration analysis, activity-based costing, informal benchmarking.'
+  translations: { ru: 'улучшение бизнес-процессов (BPI)', uz: 'biznes-jarayonlarni takomillashtirish (BPI)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slide 24' }]
+
+- slug: business-process-reengineering
+  term: 'Business process reengineering (BPR)'
+  definition: 'Changes the fundamental way the organization operates, with little time spent on the as-is; uses outcome analysis, technology analysis and activity elimination.'
+  translations: { ru: 'реинжиниринг бизнес-процессов (BPR)', uz: 'biznes-jarayonlarni reinjiniring qilish (BPR)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slides 29–32' }]
+
+- slug: root-cause-analysis
+  term: 'Root cause analysis'
+  definition: 'A BPA technique that looks past proposed solutions, which often treat symptoms, to find the true cause of a problem.'
+  translations: { ru: 'анализ первопричин', uz: 'asosiy sabablarni tahlil qilish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slide 23' }]
+
+- slug: duration-analysis
+  term: 'Duration analysis'
+  definition: 'A BPI technique comparing the total time of a process with the sum of its steps (e.g. 30 days to approve a mortgage that needs 8 hours of work).'
+  translations: { ru: 'анализ продолжительности', uz: 'davomiylik tahlili' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slides 25–26' }]
+
+- slug: activity-based-costing
+  term: 'Activity-based costing'
+  definition: 'A BPI technique that finds the cost of each step of a business process and focuses improvement on the most costly ones.'
+  translations: { ru: 'функционально-стоимостной анализ (ABC)', uz: 'faoliyatga asoslangan xarajatlar hisobi (ABC)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slide 27' }]
+
+- slug: informal-benchmarking
+  term: 'Informal benchmarking'
+  definition: 'A BPI technique: studying how other organizations perform a business process, often by visiting them as a customer.'
+  translations: { ru: 'неформальный бенчмаркинг', uz: 'norasmiy benchmarking' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slide 28' }]
+
+- slug: probing-question
+  term: 'Probing question'
+  definition: 'A follow-up interview question that asks the interviewee to expand on or confirm a previous answer.'
+  translations: { ru: 'уточняющий вопрос', uz: 'aniqlashtiruvchi savol' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slide 38' }]
+
+- slug: structured-interview
+  term: 'Structured interview'
+  definition: 'An interview with specific questions prepared in advance, mostly closed-ended, used once the analyst needs precise details; unstructured interviews come earlier.'
+  translations: { ru: 'структурированное интервью', uz: 'tuzilmali intervyu' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slide 39' }]
+
+- slug: questionnaire
+  term: 'Questionnaire'
+  definition: 'A set of written questions used to get information from many people; mostly closed-ended, with typical return rates of 30–50% (paper/e-mail) and 5–30% (web).'
+  translations: { ru: 'анкета', uz: 'soʻrovnoma (anketa)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c15bf9eb7b6cdc7ce000484dc2292ab067f5552c763d833ec53aafb9bb6942c4', note: 'Lecture 6_2 slides 13–18' }]
+
+- slug: document-analysis
+  term: 'Document analysis'
+  definition: 'Reviewing existing documentation, reports, manuals, forms and the current interface to understand the as-is system.'
+  translations: { ru: 'анализ документов', uz: 'hujjatlar tahlili' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c15bf9eb7b6cdc7ce000484dc2292ab067f5552c763d833ec53aafb9bb6942c4', note: 'Lecture 6_2 slides 19–21' }]
+
+- slug: ethnography
+  term: 'Ethnography (observation)'
+  definition: 'Deriving requirements by observing how people actually work; good for existing processes but cannot identify new features.'
+  translations: { ru: 'этнографический метод (наблюдение)', uz: 'etnografik usul (kuzatish)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c15bf9eb7b6cdc7ce000484dc2292ab067f5552c763d833ec53aafb9bb6942c4', note: 'Lecture 6_2 slides 22–24' }]
+
+- slug: requirements-validation
+  term: 'Requirements validation'
+  definition: 'Showing that the requirements define the system the customer really wants; checks validity, consistency, completeness, realism and verifiability.'
+  translations: { ru: 'валидация требований', uz: 'talablarni validatsiya qilish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c15bf9eb7b6cdc7ce000484dc2292ab067f5552c763d833ec53aafb9bb6942c4', note: 'Lecture 6_2 slides 25–29' }]
+
+- slug: system-proposal
+  term: 'System proposal'
+  definition: 'The document that ends analysis, combining the revised system request, workplan and feasibility analysis with the requirements definition and the functional, structural and behavioral models.'
+  translations: { ru: 'системное предложение', uz: 'tizim taklifi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c15bf9eb7b6cdc7ce000484dc2292ab067f5552c763d833ec53aafb9bb6942c4', note: 'Lecture 6_2 slides 35–37' }]
+
+- slug: sequence-diagram
+  term: 'Sequence diagram'
+  definition: 'An interaction diagram that shows the messages passed between objects for one use case or scenario, in time order, with lifelines and execution occurrences.'
+  translations: { ru: 'диаграмма последовательности', uz: 'ketma-ketlik diagrammasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b8d5d9c832befa8f21630be3ff14f047425378e35003c57867052aed5e54b23', pages: '4-10' }]
+
+- slug: communication-diagram
+  term: 'Communication diagram'
+  definition: 'An interaction diagram with the same messages as a sequence diagram, emphasizing the flow of messages through a set of collaborating objects rather than their time order.'
+  translations: { ru: 'диаграмма коммуникации', uz: 'kommunikatsiya diagrammasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b8d5d9c832befa8f21630be3ff14f047425378e35003c57867052aed5e54b23', pages: '27-30' }]
+
+- slug: execution-occurrence
+  term: 'Execution occurrence'
+  definition: 'A thin rectangle overlaid on a lifeline that shows when an object is sending or receiving messages.'
+  translations: { ru: 'фокус управления (execution occurrence)', uz: 'faollik toʻrtburchagi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b8d5d9c832befa8f21630be3ff14f047425378e35003c57867052aed5e54b23', pages: '13' }]
+
+- slug: lifeline
+  term: 'Lifeline'
+  definition: 'The dashed vertical line below an object or actor in a sequence diagram, showing its existence during the interaction.'
+  translations: { ru: 'линия жизни', uz: 'hayot chizigʻi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b8d5d9c832befa8f21630be3ff14f047425378e35003c57867052aed5e54b23', pages: '19' }]
+
+- slug: interaction-diagram
+  term: 'Interaction diagram'
+  definition: 'A behavioral UML diagram (sequence or communication) that models how objects collaborate to carry out a use case.'
+  translations: { ru: 'диаграмма взаимодействия', uz: 'oʻzaro taʼsir diagrammasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:1b8d5d9c832befa8f21630be3ff14f047425378e35003c57867052aed5e54b23', pages: '6-8' }]
+
+- slug: behavioral-state-machine
+  term: 'Behavioral state machine'
+  definition: 'A dynamic model showing the states through which one object of a class passes during its life in response to events, with its actions.'
+  translations: { ru: 'поведенческий конечный автомат', uz: 'xulq-atvor holatlar mashinasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:aedd3c315935313616dfeb85fb86d280971401c5caf58f670b7ff46bbe2eddfa', pages: '2-3' }]
+
+- slug: state
+  term: 'State'
+  definition: 'A set of values describing an object at one point in time, representing a condition it satisfies, an action it performs or something it waits for.'
+  translations: { ru: 'состояние', uz: 'holat' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:aedd3c315935313616dfeb85fb86d280971401c5caf58f670b7ff46bbe2eddfa', pages: '7-8' }]
+
+- slug: transition
+  term: 'Transition'
+  definition: 'A movement of an object from a source state to a target state, written as trigger[guard] / action.'
+  translations: { ru: 'переход', uz: 'oʻtish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:aedd3c315935313616dfeb85fb86d280971401c5caf58f670b7ff46bbe2eddfa', pages: '9-10' }]
+
+- slug: event
+  term: 'Event'
+  definition: 'Something that happens at a point in time and changes the values that describe an object, which can change its state.'
+  translations: { ru: 'событие', uz: 'hodisa' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:aedd3c315935313616dfeb85fb86d280971401c5caf58f670b7ff46bbe2eddfa', pages: '3' }]
+
+- slug: guard-condition
+  term: 'Guard condition'
+  definition: 'A Boolean expression on attribute values that allows a transition to occur only if it is true.'
+  translations: { ru: 'охранное условие (guard)', uz: 'guard sharti' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:aedd3c315935313616dfeb85fb86d280971401c5caf58f670b7ff46bbe2eddfa', pages: '3,16' }]
+
+- slug: black-hole-state
+  term: 'Black hole state'
+  definition: 'A state that an object goes into and never leaves; usually a missing final state.'
+  translations: { ru: 'состояние «чёрная дыра»', uz: '«qora chuqur» holat' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:aedd3c315935313616dfeb85fb86d280971401c5caf58f670b7ff46bbe2eddfa', pages: '16' }]
+
+- slug: miracle-state
+  term: 'Miracle state'
+  definition: 'A state that an object leaves but never entered; usually a missing initial state.'
+  translations: { ru: 'состояние-«чудо»', uz: '«moʻjiza» holat' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:aedd3c315935313616dfeb85fb86d280971401c5caf58f670b7ff46bbe2eddfa', pages: '16' }]
+
+- slug: design-strategy
+  term: 'Design strategy'
+  definition: 'The choice of how to acquire the system: custom development, packaged software or outsourcing, often combined as build, buy, outsource and configure.'
+  translations: { ru: 'стратегия проектирования', uz: 'loyihalash strategiyasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '5-9' }]
+
+- slug: alternative-matrix
+  term: 'Alternative matrix'
+  definition: 'A grid with the design alternatives across the top and the criteria down the side, used to compare them with pros and cons.'
+  translations: { ru: 'матрица альтернатив', uz: 'muqobillar matritsasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '18' }]
+
+- slug: decision-matrix
+  term: 'Decision matrix'
+  definition: 'An alternative matrix with weights on the criteria and scores for each alternative, multiplied and summed to choose the best option.'
+  translations: { ru: 'матрица решений', uz: 'qaror matritsasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '19-20' }]
+
+- slug: client-server-architecture
+  term: 'Client-server architecture'
+  definition: 'A physical architecture in which clients request services and a server performs the shared work.'
+  translations: { ru: 'клиент-серверная архитектура', uz: 'mijoz-server arxitekturasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '22-26' }]
+
+- slug: three-tier-architecture
+  term: 'Three-tier architecture'
+  definition: 'A client-server design split into presentation logic, application logic and data storage/access logic.'
+  translations: { ru: 'трёхуровневая архитектура', uz: 'uch qatlamli arxitektura' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '26-28' }]
+
+- slug: thin-client
+  term: 'Thin client'
+  definition: 'A mobile or client application whose business logic runs mostly on the server.'
+  translations: { ru: 'тонкий клиент', uz: 'yupqa mijoz' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '30-36' }]
+
+- slug: thick-client
+  term: 'Thick client'
+  definition: 'A mobile or client application whose business logic runs mostly on the device.'
+  translations: { ru: 'толстый клиент', uz: 'qalin mijoz' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '30-36' }]
+
+- slug: iaas
+  term: 'IaaS'
+  definition: 'Infrastructure as a Service: the provider gives servers, storage and network; the customer manages the operating system and everything above.'
+  translations: { ru: 'IaaS (инфраструктура как услуга)', uz: 'IaaS (infratuzilma xizmati sifatida)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '40-42' }]
+
+- slug: paas
+  term: 'PaaS'
+  definition: 'Platform as a Service: the provider gives a platform to run code; the customer manages the applications and data.'
+  translations: { ru: 'PaaS (платформа как услуга)', uz: 'PaaS (platforma xizmati sifatida)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '40-42' }]
+
+- slug: saas
+  term: 'SaaS'
+  definition: 'Software as a Service: the provider gives a complete application; the customer manages configuration and data.'
+  translations: { ru: 'SaaS (программное обеспечение как услуга)', uz: 'SaaS (dastur xizmati sifatida)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '40-42' }]
+
+- slug: user-interface
+  term: 'User interface'
+  definition: 'The part of the system users perceive, made of input, output and navigation mechanisms, driven by the requirements.'
+  translations: { ru: 'пользовательский интерфейс', uz: 'foydalanuvchi interfeysi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9c3944a9a1589fe6dff4a34f0eb128f6e55d6072097f18272cf4edf4d9c1a6dc', pages: '3-8' }]
+
+- slug: usability
+  term: 'Usability'
+  definition: 'How quickly and effectively users complete needed tasks with the interface; specified with measurable outcomes.'
+  translations: { ru: 'удобство использования', uz: 'foydalanish qulayligi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9c3944a9a1589fe6dff4a34f0eb128f6e55d6072097f18272cf4edf4d9c1a6dc', pages: '24-25' }]
+
+- slug: interface-structure-diagram
+  term: 'Interface structure diagram (ISD)'
+  definition: 'A diagram of the screens of a system and how they connect; each screen is a rectangle with an ID, a name and the related DFD process.'
+  translations: { ru: 'диаграмма структуры интерфейса (ISD)', uz: 'interfeys tuzilma diagrammasi (ISD)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9c3944a9a1589fe6dff4a34f0eb128f6e55d6072097f18272cf4edf4d9c1a6dc', pages: '47-49' }]
+
+- slug: wireframe
+  term: 'Wireframe'
+  definition: 'A low-fidelity sketch of a screen''s layout and content, used to test an interface before it is built.'
+  translations: { ru: 'wireframe (каркас экрана)', uz: 'wireframe (ekran karkasi)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9c3944a9a1589fe6dff4a34f0eb128f6e55d6072097f18272cf4edf4d9c1a6dc', pages: '14-16' }]
+
+- slug: wcag
+  term: 'WCAG'
+  definition: 'Web Content Accessibility Guidelines, a W3C standard whose 2.2 version is the baseline for accessible interfaces.'
+  translations: { ru: 'WCAG (рекомендации по доступности)', uz: 'WCAG (kirish imkoniyati qoidalari)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9c3944a9a1589fe6dff4a34f0eb128f6e55d6072097f18272cf4edf4d9c1a6dc', pages: '12-13' }]
+
+- slug: three-click-rule
+  term: 'Three-click rule'
+  definition: 'A historical interface heuristic: users should reach any needed information from the main menu in at most three clicks or keystrokes.'
+  translations: { ru: 'правило трёх кликов', uz: 'uch bosish qoidasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9c3944a9a1589fe6dff4a34f0eb128f6e55d6072097f18272cf4edf4d9c1a6dc', pages: '31-32' }]
+
+- slug: unit-test
+  term: 'Unit test'
+  definition: 'A test of a single class, usually black-box and driven by its CRC card, state machine and contract.'
+  translations: { ru: 'модульный тест', uz: 'modul sinovi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2d118c9853e82fc651283cc6681c1283117ec92be2f0b4a31f0626a0ce4561c3', pages: '18' }]
+
+- slug: integration-test
+  term: 'Integration test'
+  definition: 'A test that checks that a set of classes that must work together do so without error.'
+  translations: { ru: 'интеграционный тест', uz: 'integratsiya sinovi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2d118c9853e82fc651283cc6681c1283117ec92be2f0b4a31f0626a0ce4561c3', pages: '19-20' }]
+
+- slug: system-test
+  term: 'System test'
+  definition: 'A test of the whole system with all classes together, usually run by systems analysts; broader than integration testing.'
+  translations: { ru: 'системный тест', uz: 'tizim sinovi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2d118c9853e82fc651283cc6681c1283117ec92be2f0b4a31f0626a0ce4561c3', pages: '21' }]
+
+- slug: acceptance-test
+  term: 'Acceptance test'
+  definition: 'A test by users, with the team''s support, that confirms the system meets the business need: alpha with made-up data, then beta with real data.'
+  translations: { ru: 'приёмочный тест', uz: 'qabul sinovi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2d118c9853e82fc651283cc6681c1283117ec92be2f0b4a31f0626a0ce4561c3', pages: '22' }]
+
+- slug: conversion-strategy
+  term: 'Conversion strategy'
+  definition: 'The way users move from the old system to the new one: big bang, phased or pilot, blue-green or canary, or parallel operation.'
+  translations: { ru: 'стратегия перехода (конверсии)', uz: 'oʻtish strategiyasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2d118c9853e82fc651283cc6681c1283117ec92be2f0b4a31f0626a0ce4561c3', pages: '32-34' }]
+
+- slug: migration-plan
+  term: 'Migration plan'
+  definition: 'The plan for moving to the new system: conversion strategy, data migration with reconciliation, training, schedule and rollback.'
+  translations: { ru: 'план миграции', uz: 'migratsiya rejasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2d118c9853e82fc651283cc6681c1283117ec92be2f0b4a31f0626a0ce4561c3', pages: '30-35' }]
+
+- slug: rollback-plan
+  term: 'Rollback plan'
+  definition: 'A plan to return to the previous system if the release fails, with trigger conditions defined before the release.'
+  translations: { ru: 'план отката', uz: 'qaytarish rejasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:2d118c9853e82fc651283cc6681c1283117ec92be2f0b4a31f0626a0ce4561c3', pages: '35-36' }]

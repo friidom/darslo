@@ -1,0 +1,117 @@
+# Questions: db-recovery-aries · source: Textbook §19.3–19.4, §19.9 (sha256:219abe1a…) · AI-assisted drafts, need review
+- id: q-db-recovery-aries-001
+  topic: db-recovery-aries
+  type: single
+  prompt: 'In which order does ARIES run its restart passes?'
+  options:
+    - { id: a, text: 'Undo → Redo → Analysis' }
+    - { id: b, text: 'Analysis → Redo → Undo' }
+    - { id: c, text: 'Redo → Analysis → Undo' }
+    - { id: d, text: 'Analysis → Undo → Redo' }
+  answer: b
+  explanation: 'Analysis finds the loser transactions, the dirty pages and RedoLSN; Redo repeats history to the crash state; Undo rolls back the losers.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '973' }]
+
+- id: q-db-recovery-aries-002
+  topic: db-recovery-aries
+  type: fill
+  prompt: 'At the end of the ARIES analysis pass the dirty page table is: P1 (RecLSN 120), P2 (RecLSN 95), P3 (RecLSN 140). The last checkpoint record has LSN 110. At which LSN does the redo pass start? Enter a number.'
+  answer: ['95']
+  explanation: 'RedoLSN = minimum RecLSN in the DPT = 95. It can be earlier than the checkpoint because ARIES checkpoints do not flush dirty pages.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '973-974' }]
+
+- id: q-db-recovery-aries-003
+  topic: db-recovery-aries
+  type: single
+  prompt: 'During ARIES redo, the update record with LSN 200 touches page P. P is in the dirty page table with RecLSN 150. After fetching P from disk, its PageLSN is 210. What does redo do?'
+  options:
+    - { id: a, text: 'Redoes the update, because 200 ≥ RecLSN 150' }
+    - { id: b, text: 'Skips the record, because PageLSN 210 ≥ 200 — the update is already on the page' }
+    - { id: c, text: 'Undoes the update' }
+    - { id: d, text: 'Writes a CLR for the update' }
+  answer: b
+  explanation: 'The first test passes (page is dirty and 200 ≥ RecLSN), so the page is fetched; but PageLSN ≥ LSN means the effect is already reflected, and physiological records must not be applied twice.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '971, 973-974' }]
+
+- id: q-db-recovery-aries-004
+  topic: db-recovery-aries
+  type: single
+  prompt: 'What is the purpose of the **UndoNextLSN** field of a compensation log record (CLR)?'
+  options:
+    - { id: a, text: 'It points to the next log record of the transaction that still needs to be undone, so already-undone work is skipped' }
+    - { id: b, text: 'It stores the LSN of the next checkpoint' }
+    - { id: c, text: 'It tells redo where to start' }
+    - { id: d, text: 'It links the CLR to the page''s PageLSN' }
+  answer: a
+  explanation: 'When undo (possibly after a second crash) meets a CLR, it jumps to UndoNextLSN = PrevLSN of the record the CLR compensated. CLRs themselves are redo-only and never undone.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '971, 974' }]
+
+- id: q-db-recovery-aries-005
+  topic: db-recovery-aries
+  type: fill
+  prompt: 'Log on stable storage at the crash: ⟨T0 start⟩, ⟨T0, A, 1000, 950⟩, ⟨T0, B, 2000, 2050⟩, ⟨T0 commit⟩, ⟨T1 start⟩, ⟨T1, C, 700, 600⟩. After recovery, what is the value of C? Enter a number.'
+  answer: ['700']
+  explanation: 'Redo replays all three updates; T1 has no commit/abort record, so it stays in undo-list and is undone: C is restored to its old value 700 (a CLR ⟨T1, C, 700⟩ and ⟨T1 abort⟩ are written). A = 950, B = 2050.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '946-949, 951-952' }]
+
+- id: q-db-recovery-aries-006
+  topic: db-recovery-aries
+  type: multi
+  prompt: 'Which statements about "**repeating history**" in the redo phase are true? Select all that apply.'
+  options:
+    - { id: a, text: 'Redo replays updates of transactions that will later be rolled back' }
+    - { id: b, text: 'Redo also replays redo-only records (CLRs) written by earlier rollbacks' }
+    - { id: c, text: 'Redo applies only the updates of committed transactions' }
+    - { id: d, text: 'After redo, the database is in the state it was in just before the crash' }
+  answer: [a, b, d]
+  explanation: 'Redo brings the database back to its exact pre-crash state, including the work of losers and earlier rollbacks; only then does undo roll back the incomplete transactions.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '952-953, 973' }]
+
+- id: q-db-recovery-aries-007
+  topic: db-recovery-aries
+  type: open
+  prompt: 'Trace the basic recovery algorithm on this log (crash after the last record): ⟨checkpoint {T1}⟩, ⟨T1, X, 10, 20⟩, ⟨T2 start⟩, ⟨T2, Y, 5, 7⟩, ⟨T1 commit⟩, ⟨T3 start⟩, ⟨T3, Z, 1, 2⟩, ⟨T2 commit⟩. List what the redo and undo phases do and the final values of X, Y, Z.'
+  rubric:
+    - 'Redo phase scans forward from the checkpoint and redoes X := 20, Y := 7, Z := 2'
+    - 'undo-list evolves: {T1} → +T2 → −T1 → +T3 → −T2, ending as {T3}'
+    - 'Undo phase scans backward, restores Z := 1, writes CLR ⟨T3, Z, 1⟩ and ⟨T3 abort⟩'
+    - 'Final values: X = 20, Y = 7, Z = 1'
+  sampleAnswer: 'Redo (forward from the checkpoint): undo-list starts as {T1}; redo X = 20; ⟨T2 start⟩ adds T2; redo Y = 7; ⟨T1 commit⟩ removes T1; ⟨T3 start⟩ adds T3; redo Z = 2; ⟨T2 commit⟩ removes T2. undo-list = {T3}. Undo (backward from the end): ⟨T3, Z, 1, 2⟩ → set Z = 1 and log the CLR ⟨T3, Z, 1⟩; at ⟨T3 start⟩ log ⟨T3 abort⟩; undo-list is empty, stop. Final: X = 20, Y = 7, Z = 1.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '951-953' }]
+
+- id: q-db-recovery-aries-008
+  topic: db-recovery-aries
+  type: single
+  prompt: 'During the redo phase, which of these does NOT cause an update to be skipped?'
+  options:
+    - { id: a, text: 'The page is not in the dirty page table' }
+    - { id: b, text: 'The record LSN is below the page recLSN' }
+    - { id: c, text: 'The record LSN is at most the page pageLSN' }
+    - { id: d, text: 'The transaction was still active at the crash' }
+  answer: d
+  explanation: 'Redo repeats history, including transactions that will abort. An update is skipped when the page is not dirty, when the change already reached disk (record LSN below recLSN), or when the page already has it (record LSN at most pageLSN).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:dbe416e719a38b408577c0e1b7bb28184e0f39668c5f79a7e42cfd1600b05bc0', pages: '142, 154-155' }]

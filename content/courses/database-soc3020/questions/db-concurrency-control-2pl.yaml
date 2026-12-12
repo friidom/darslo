@@ -1,0 +1,148 @@
+# Questions: db-concurrency-control-2pl · source: Lecture 12 (sha256:c8d52d01…), textbook §18.3 · AI-assisted drafts, need review
+- id: q-db-concurrency-control-2pl-001
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'Schedule: $R_1(A),\ R_2(A),\ W_1(A),\ W_2(A)$. Is it conflict serializable?'
+  options:
+    - { id: a, text: 'Yes, equivalent to the serial order T1, T2' }
+    - { id: b, text: 'Yes, equivalent to the serial order T2, T1' }
+    - { id: c, text: 'No: the dependency graph has the cycle T1 → T2 → T1' }
+    - { id: d, text: 'It cannot be decided without the values of A' }
+  answer: c
+  explanation: '$R_1(A)$ before $W_2(A)$ gives T1 → T2; $R_2(A)$ before $W_1(A)$ gives T2 → T1. The graph has a cycle, so the schedule is not conflict serializable (it is a lost update: T2 overwrites T1''s write).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '63-67, 86-96' }]
+
+- id: q-db-concurrency-control-2pl-002
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'A **dirty read** is caused by which type of conflict?'
+  options:
+    - { id: a, text: 'Read–Write' }
+    - { id: b, text: 'Write–Read' }
+    - { id: c, text: 'Write–Write' }
+    - { id: d, text: 'Read–Read' }
+  answer: b
+  explanation: 'Dirty read = a transaction reads data written by another transaction that has not committed (W→R). Read–Write gives unrepeatable reads, Write–Write gives lost updates; Read–Read never conflicts.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '65-82' }]
+
+- id: q-db-concurrency-control-2pl-003
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'What does **strong strict 2PL** add to basic 2PL, and what problem does it remove?'
+  options:
+    - { id: a, text: 'Locks are released only after the transaction commits or aborts; this removes cascading aborts' }
+    - { id: b, text: 'Locks are acquired in timestamp order; this removes deadlocks' }
+    - { id: c, text: 'Shared locks are never used; this removes unrepeatable reads only' }
+    - { id: d, text: 'Transactions validate before commit; this removes lock overhead' }
+  answer: a
+  explanation: 'Under SS2PL (rigorous 2PL) nobody reads or overwrites a value until its writer finishes, so an abort never forces other transactions to abort. Deadlocks are still possible.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '202-214' }]
+
+- id: q-db-concurrency-control-2pl-004
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: '$T_1$ (timestamp 10, older) requests a lock held by $T_2$ (timestamp 20). What happens under **Wait-Die** and under **Wound-Wait**?'
+  options:
+    - { id: a, text: 'Wait-Die: T1 waits. Wound-Wait: T2 aborts' }
+    - { id: b, text: 'Wait-Die: T1 aborts. Wound-Wait: T1 waits' }
+    - { id: c, text: 'Both schemes: T1 waits' }
+    - { id: d, text: 'Wait-Die: T2 aborts. Wound-Wait: T1 waits' }
+  answer: a
+  explanation: 'Older timestamp = higher priority. Wait-Die ("old waits for young"): the higher-priority requester waits. Wound-Wait ("young waits for old"): the higher-priority requester wounds the holder, so T2 aborts and releases the lock.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '268-278' }]
+
+- id: q-db-concurrency-control-2pl-005
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'Now the younger $T_2$ (timestamp 20) requests a lock held by the older $T_1$ (timestamp 10). What happens?'
+  options:
+    - { id: a, text: 'Wait-Die: T2 waits. Wound-Wait: T1 aborts' }
+    - { id: b, text: 'Wait-Die: T2 aborts. Wound-Wait: T2 waits' }
+    - { id: c, text: 'Both schemes: T2 aborts' }
+    - { id: d, text: 'Both schemes: T1 aborts' }
+  answer: b
+  explanation: 'The requester has lower priority. Wait-Die: a younger requester dies (aborts). Wound-Wait: a younger requester waits. When T2 restarts it keeps timestamp 20, so it does not starve.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '269-278' }]
+
+- id: q-db-concurrency-control-2pl-006
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'In hierarchical locking, a transaction wants an **X lock on one tuple** of table R. What is the weakest lock it must hold on R first?'
+  options:
+    - { id: a, text: 'IS' }
+    - { id: b, text: 'IX' }
+    - { id: c, text: 'S' }
+    - { id: d, text: 'X' }
+  answer: b
+  explanation: 'To get X, IX or SIX on a node, the transaction must hold at least IX on the parent. IS on the parent is only enough for S or IS below.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources:
+    - { sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '285-288' }
+    - { sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '885' }
+
+- id: q-db-concurrency-control-2pl-007
+  topic: db-concurrency-control-2pl
+  type: multi
+  prompt: 'Which pairs of lock modes held by **different** transactions on the same node are compatible? Select all that apply.'
+  options:
+    - { id: a, text: 'IS and SIX' }
+    - { id: b, text: 'IX and IX' }
+    - { id: c, text: 'S and IX' }
+    - { id: d, text: 'SIX and SIX' }
+  answer: [a, b]
+  explanation: 'IS is compatible with everything except X. IX is compatible with IS and IX. S conflicts with IX (someone below is writing). SIX is compatible only with IS.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources:
+    - { sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '286-287' }
+    - { sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '884-885' }
+
+- id: q-db-concurrency-control-2pl-008
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'Which lock sequence of a single transaction **violates** two-phase locking?'
+  options:
+    - { id: a, text: 'X(A), X(B), W(A), W(B), U(A), U(B)' }
+    - { id: b, text: 'S(A), R(A), X(B), U(A), W(B), U(B)' }
+    - { id: c, text: 'X(A), W(A), U(A), S(B), R(B), U(B)' }
+    - { id: d, text: 'S(A), S(B), R(A), R(B), U(B), U(A)' }
+  answer: c
+  explanation: 'In (c) the transaction releases A and then acquires a new lock on B — acquiring after the shrinking phase started is forbidden. In (b) the last lock (X(B)) is taken before the first unlock, so it is still 2PL.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '185-189' }]
+
+- id: q-db-concurrency-control-2pl-009
+  topic: db-concurrency-control-2pl
+  type: open
+  prompt: 'Explain how a DBMS using 2PL **detects and resolves** a deadlock. Mention the data structure, how a victim is chosen, and the trade-off involved.'
+  rubric:
+    - 'Waits-for graph: nodes are transactions, edge Ti → Tj when Ti waits for a lock held by Tj'
+    - 'Periodically checks the graph for cycles; a cycle means deadlock'
+    - 'Chooses a victim to roll back using criteria such as age/timestamp, progress, number of locks held, number of transactions that must roll back with it, and number of previous restarts (starvation)'
+    - 'Rollback can be complete or partial (savepoints)'
+    - 'Trade-off: checking frequently costs CPU; checking rarely makes transactions wait longer in a deadlock'
+  sampleAnswer: 'The lock manager maintains a waits-for graph with one node per transaction and an edge Ti → Tj whenever Ti waits for a lock held by Tj. A background check periodically searches the graph for cycles. When it finds one, it selects a victim — for example the youngest transaction, the one with the least progress or the fewest locks, the one whose rollback cascades least, while also considering how many times it was already restarted to avoid starvation — and rolls it back completely or partially to a savepoint, which breaks the cycle. The checking frequency is a trade-off between detection overhead and how long deadlocked transactions wait.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '253-267' }]

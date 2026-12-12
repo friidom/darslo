@@ -1,0 +1,48 @@
+# Questions: sa-ui-design · source: Lecture 13 UI design (sha256:9c3944a9…) · AI-assisted new scenarios, need review
+- id: q-sa-ui-design-001
+  topic: sa-ui-design
+  type: single
+  prompt: 'Which part of the user interface lets the user move between screens and tasks?'
+  options:
+    - { id: a, text: 'Input' }
+    - { id: b, text: 'Output' }
+    - { id: c, text: 'Navigation' }
+    - { id: d, text: 'Storage' }
+  answer: c
+  explanation: 'The three fundamental parts are input (data and commands in), output (results shown) and navigation (movement between screens and tasks).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9c3944a9a1589fe6dff4a34f0eb128f6e55d6072097f18272cf4edf4d9c1a6dc', pages: '3-5' }]
+
+- id: q-sa-ui-design-002
+  topic: sa-ui-design
+  type: single
+  prompt: 'In an interface structure diagram, a screen is drawn as a three-section rectangle. What does the bottom section hold?'
+  options:
+    - { id: a, text: 'The screen''s sequential ID number' }
+    - { id: b, text: 'The screen''s unique name' }
+    - { id: c, text: 'The number of the related DFD process (optional)' }
+    - { id: d, text: 'The list of its input fields' }
+  answer: c
+  explanation: 'The top section holds the unique ID, the middle holds the name, and the bottom (optional) holds the number of the related process from the DFD. A screen that is not tied to a process has only two sections.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9c3944a9a1589fe6dff4a34f0eb128f6e55d6072097f18272cf4edf4d9c1a6dc', pages: '48' }]
+
+- id: q-sa-ui-design-003
+  topic: sa-ui-design
+  type: single
+  prompt: 'An analyst needs to show how the information of a student portal is organized into sections such as Courses, Grades and Help. Which artifact fits?'
+  options:
+    - { id: a, text: 'Interface structure diagram' }
+    - { id: b, text: 'Site map' }
+    - { id: c, text: 'User flow' }
+    - { id: d, text: 'Activity diagram' }
+  answer: b
+  explanation: 'A site map answers "how is information organized?". The ISD shows which screens exist, a user flow shows how a task is completed, and an activity diagram models a process.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:9c3944a9a1589fe6dff4a34f0eb128f6e55d6072097f18272cf4edf4d9c1a6dc', pages: '49' }]

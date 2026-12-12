@@ -1,0 +1,143 @@
+# Questions: db-index-concurrency · source: Lecture 8 (sha256:90e36c79…) · AI-assisted drafts, need review
+- id: q-db-index-concurrency-001
+  topic: db-index-concurrency
+  type: single
+  prompt: 'During an **insert** with basic latch crabbing, the worker has write-latched internal node B (which has a free slot) and then its child D. When may it release the latch on B?'
+  options:
+    - { id: a, text: 'Immediately after latching D, always' }
+    - { id: b, text: 'Only if D is safe for insert (not full); otherwise B must stay latched in case D splits' }
+    - { id: c, text: 'Only after the whole insert finishes' }
+    - { id: d, text: 'Before latching D' }
+  answer: b
+  explanation: 'Ancestors are released once the current node is safe. If D is full, a split of D would push a separator into B, so B must stay write-latched. Releasing a parent before latching the child is never allowed.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc', pages: '113-114, 139-162' }]
+
+- id: q-db-index-concurrency-002
+  topic: db-index-concurrency
+  type: multi
+  prompt: 'Which statements correctly contrast **locks** and **latches**? Select all that apply.'
+  options:
+    - { id: a, text: 'Locks protect the database''s logical contents from conflicting transactions' }
+    - { id: b, text: 'Latches protect short critical sections inside DBMS data structures' }
+    - { id: c, text: 'Latches have a rollback mechanism' }
+    - { id: d, text: 'Lock deadlocks can be handled by the DBMS; latch deadlocks must be avoided by the code' }
+  answer: [a, b, d]
+  explanation: 'Locks span transactions and may need rollback; latches are held briefly by workers, have no rollback, and the index code must prevent cycles because there is no latch deadlock detector.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc', pages: '7-9, 223' }]
+
+- id: q-db-index-concurrency-003
+  topic: db-index-concurrency
+  type: single
+  prompt: 'In **optimistic** latch crabbing, an insert descends with read latches and write-latches the target leaf, which turns out to be **full**. What happens next?'
+  options:
+    - { id: a, text: 'It upgrades the read latches on the internal nodes to write latches' }
+    - { id: b, text: 'It splits the leaf without touching the parent' }
+    - { id: c, text: 'It releases its latches and restarts from the root with the pessimistic write-latch protocol' }
+    - { id: d, text: 'It waits until another worker deletes a key from the leaf' }
+  answer: c
+  explanation: 'The optimistic attempt only works when the leaf is safe. A full leaf may split and change its parent, so the worker restarts with write latches from the root.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc', pages: '168-169, 181-189' }]
+
+- id: q-db-index-concurrency-004
+  topic: db-index-concurrency
+  type: single
+  prompt: 'What problem does optimistic crabbing solve compared with basic crabbing?'
+  options:
+    - { id: a, text: 'Searches missing keys after a concurrent delete' }
+    - { id: b, text: 'Every update write-latching the root, so updates to different leaves queue at the same node' }
+    - { id: c, text: 'Deadlocks between two read-only scans' }
+    - { id: d, text: 'The need for latches on leaf pages' }
+  answer: b
+  explanation: 'With basic crabbing every insert/delete takes a write latch on the root, causing contention. Optimistic crabbing takes only read latches on internal nodes on the first attempt.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc', pages: '163-169' }]
+
+- id: q-db-index-concurrency-005
+  topic: db-index-concurrency
+  type: open
+  prompt: 'A forward leaf scan holds a read latch on leaf B and cannot get a read latch on its sibling C because a delete holds C in write mode. Why shouldn''t the scan simply wait, and what does the no-wait protocol do instead?'
+  rubric:
+    - 'Waiting could deadlock: the writer may next need B, which the scan holds, giving a cycle'
+    - 'Index latches have no deadlock detector, so the code must prevent cycles'
+    - 'The scan cannot safely kill the writer (it has no record of the writer''s work)'
+    - 'No-wait: request the sibling latch without waiting; on failure release own latches (B) and restart the operation from a valid search position'
+  sampleAnswer: 'Sideways movement breaks the top-down acquisition order that normally prevents latch deadlocks. If the scan waits on C while holding B, and the delete then needs B (e.g. to borrow or merge), each waits for the other forever — and there is no latch deadlock detector. Aborting the writer is unsafe because the scan knows nothing about its partial structural change. So the scan requests C in no-wait mode; when that fails it releases B and restarts its own operation, which the application normally never notices.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc', pages: '190-223' }]
+
+- id: q-db-index-concurrency-006
+  topic: db-index-concurrency
+  type: single
+  prompt: 'In a static linear-probing hash table, a worker finishes probing one page and needs the next. Why does it release the current page latch before waiting for the next one?'
+  options:
+    - { id: a, text: 'To let the table resize itself' }
+    - { id: b, text: 'Holding one latch while waiting for another could create a cycle of waiting workers' }
+    - { id: c, text: 'Because read latches expire automatically' }
+    - { id: d, text: 'To roll back the changes made on that page' }
+  answer: b
+  explanation: 'All workers probe in the same direction and hold at most one page or slot latch at a time, so no waiting cycle can form. Resizing needs a global write latch instead, and latches have no rollback.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc', pages: '53,64-71' }]
+
+- id: q-db-index-concurrency-007
+  topic: db-index-concurrency
+  type: multi
+  prompt: 'Basic B+tree latch crabbing: which statements are correct?'
+  options:
+    - { id: a, text: 'For an insert, a node is safe if it has room for another entry' }
+    - { id: b, text: 'For a delete, a node is safe if it is more than half full before the deletion' }
+    - { id: c, text: 'A find takes write latches on every node along the path' }
+    - { id: d, text: 'A worker releases the parent latch before it acquires the child latch' }
+  answer: [a, b]
+  explanation: 'A safe node can absorb the change without a split or merge reaching its parent, so the ancestors can be released. A find uses read latches. The child latch is acquired first and only then is the parent released.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc', pages: '113-114' }]
+
+- id: q-db-index-concurrency-008
+  topic: db-index-concurrency
+  type: single
+  prompt: 'Two readers hold a reader-writer latch and a writer is waiting. A third reader arrives. What does the lecture''s example policy do, and why?'
+  options:
+    - { id: a, text: 'Admits the new reader immediately, because read latches are compatible' }
+    - { id: b, text: 'Queues the new reader behind the waiting writer, so that the writer is not starved' }
+    - { id: c, text: 'Aborts the writer' }
+    - { id: d, text: 'Upgrades one reader to a writer' }
+  answer: b
+  explanation: 'Read latches are compatible, but if new readers kept joining, the writer might never get in. The admission policy has to consider starvation, so here the new reader waits behind the writer.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc', pages: '40,49-52' }]
+
+- id: q-db-index-concurrency-009
+  topic: db-index-concurrency
+  type: single
+  prompt: 'What is the main drawback of a test-and-set spin latch under heavy contention?'
+  options:
+    - { id: a, text: 'It cannot protect a critical section' }
+    - { id: b, text: 'Repeated attempts burn CPU time and move cache lines between cores' }
+    - { id: c, text: 'It always makes a system call to the operating system' }
+    - { id: d, text: 'It allows two writers at once' }
+  answer: b
+  explanation: 'The uncontended path is very short, which is the strength of a spin latch. Under contention the retries waste CPU and cause cache-line traffic; a blocking OS mutex instead lets a waiting worker sleep.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc', pages: '18,31' }]

@@ -1,0 +1,466 @@
+# Glossary — Database (SOC3020). Definitions are AI-assisted paraphrases of the lectures (drafts, need review).
+# Translations: ru and uz (AI-assisted drafts, need review).
+
+- slug: external-merge-sort
+  term: 'External merge sort'
+  definition: 'Sorting algorithm for data larger than memory: pass 0 sorts B-page chunks into runs, later passes merge B−1 runs at a time. Cost 2N · (1 + ⌈log_{B−1}⌈N/B⌉⌉) I/Os.'
+  translations: { ru: 'внешняя сортировка слиянием', uz: 'tashqi birlashtirib saralash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '35, 79' }]
+
+- slug: sorted-run
+  term: 'Sorted run'
+  definition: 'A sorted list of key/value pairs produced during external sorting; the value is the tuple (early materialization) or a record ID (late materialization).'
+  translations: { ru: 'отсортированный прогон (run)', uz: 'saralangan qism (run)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '36-40' }]
+
+- slug: double-buffering
+  term: 'Double buffering'
+  definition: 'Prefetching the next run into a second buffer while the current run is processed, so CPU work and disk I/O overlap; it halves the effective number of buffers.'
+  translations: { ru: 'двойная буферизация', uz: 'ikki tomonlama buferlash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '86-103' }]
+
+- slug: hash-aggregation
+  term: 'Hashing aggregate'
+  definition: 'Computing GROUP BY / DISTINCT with a hash table instead of sorting. Externally: partition with h1, then rehash each partition with h2 keeping (GroupKey → RunningValue).'
+  translations: { ru: 'агрегация хешированием', uz: 'xeshlash orqali agregatsiya' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '141-178' }]
+
+- slug: block-nested-loop-join
+  term: 'Block nested loop join'
+  definition: 'For every block of B−2 pages of the outer table, scan the inner table once. Cost M + ⌈M/(B−2)⌉ · N I/Os.'
+  translations: { ru: 'блочное соединение вложенными циклами', uz: 'bloklangan ichma-ich sikllar bilan birlashtirish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '215-222' }]
+
+- slug: index-nested-loop-join
+  term: 'Index nested loop join'
+  definition: 'For every outer tuple, probe an existing index on the inner table instead of scanning it. Cost M + m · C, where C is the cost of one index probe.'
+  translations: { ru: 'соединение вложенными циклами по индексу', uz: 'indeks boʻyicha ichma-ich sikllar bilan birlashtirish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '223-226' }]
+
+- slug: sort-merge-join
+  term: 'Sort-merge join'
+  definition: 'Sort both tables on the join key, then step through them with two cursors and emit matches. Cost = sort cost + (M + N); worst case M · N when all keys are equal.'
+  translations: { ru: 'соединение сортировкой-слиянием', uz: 'saralab-birlashtirish usulidagi join' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '228-260' }]
+
+- slug: hash-join
+  term: 'Hash join'
+  definition: 'Build a hash table on the outer table with h1 (build phase), then hash each inner tuple with h1 and look up matches (probe phase).'
+  translations: { ru: 'хеш-соединение', uz: 'xesh orqali birlashtirish (hash join)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '261-274' }]
+
+- slug: grace-hash-join
+  term: 'Partitioned (GRACE) hash join'
+  definition: 'Hash join for tables that do not fit in memory: partition both tables with the same hash function, then join matching partitions pair by pair. Cost 3(M + N) without recursive partitioning.'
+  translations: { ru: 'секционированное хеш-соединение (GRACE)', uz: 'boʻlimlarga ajratilgan xesh-join (GRACE)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '281-316' }]
+
+- slug: probe-filter
+  term: 'Probe filter (Bloom filter)'
+  definition: 'A Bloom filter built on the outer table during the hash-join build phase and checked before every probe; it fits in CPU cache, so non-matching probes are cheap (sideways information passing).'
+  translations: { ru: 'фильтр зондирования (фильтр Блума)', uz: 'tekshiruv filtri (Blum filtri)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '275-280' }]
+
+- slug: pipeline-breaker
+  term: 'Pipeline breaker'
+  definition: 'An operator that cannot finish until its children have emitted all their tuples, e.g. the build side of a join, a subquery, ORDER BY.'
+  translations: { ru: 'разрыв конвейера (pipeline breaker)', uz: 'konveyer uzilishi (pipeline breaker)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '2-3' }]
+
+- slug: iterator-model
+  term: 'Iterator (Volcano) model'
+  definition: 'Processing model where every operator implements Open(), Next() and Close(); each Next() returns one tuple or EOF. The most common model.'
+  translations: { ru: 'итераторная модель (Volcano)', uz: 'iterator modeli (Volcano)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '8-27' }]
+
+- slug: vectorized-model
+  term: 'Vectorized (batch) model'
+  definition: 'Like the iterator model, but each Next() returns a batch of tuples; fewer operator invocations and tight loops make it ideal for OLAP.'
+  translations: { ru: 'векторизованная (пакетная) модель', uz: 'vektorlashtirilgan (paketli) model' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '41-49' }]
+
+- slug: zone-map
+  term: 'Zone map'
+  definition: 'Precomputed per-page aggregates (min, max, …) for an attribute; the DBMS checks them to skip pages that cannot contain matching tuples (lossless data skipping).'
+  translations: { ru: 'зональная карта (zone map)', uz: 'zona xaritasi (zone map)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '69-74' }]
+
+- slug: halloween-problem
+  term: 'Halloween problem'
+  definition: 'Anomaly where an update moves a tuple so the scan visits and updates it again. Fixed by tracking the record IDs already modified by the query.'
+  translations: { ru: 'проблема Хэллоуина', uz: 'Xellouin muammosi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '100' }]
+
+- slug: exchange-operator
+  term: 'Exchange operator'
+  definition: 'Operator inserted into a parallel plan to move data between workers: Gather (many → one), Distribute (one → many), Repartition (many → many).'
+  translations: { ru: 'оператор обмена (exchange)', uz: 'almashinuv operatori (exchange)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '161, 176' }]
+
+- slug: predicate-pushdown
+  term: 'Predicate pushdown'
+  definition: 'Rule-based rewrite that applies selections as early as possible in the plan (below joins) so later operators process fewer tuples.'
+  translations: { ru: 'проталкивание предикатов', uz: 'predikatlarni pastga surish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:10bafad977e218df6c6e0d04661e3a41bd0f93023170161702fbfeab4a4edb03', pages: '46-53' }]
+
+- slug: left-deep-join-tree
+  term: 'Left-deep join tree'
+  definition: 'Join tree in which the right input of every join is a base table; the System R optimizer builds the cheapest such tree with dynamic programming.'
+  translations: { ru: 'левостороннее дерево соединений', uz: 'chapga chuqur join daraxti' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:10bafad977e218df6c6e0d04661e3a41bd0f93023170161702fbfeab4a4edb03', pages: '66-68' }]
+
+- slug: selectivity
+  term: 'Selectivity'
+  definition: 'Fraction of tuples that satisfy a predicate; for A = constant it is (number of occurrences) / |R|. Estimated under uniformity, independence and inclusion assumptions.'
+  translations: { ru: 'селективность', uz: 'selektivlik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:10bafad977e218df6c6e0d04661e3a41bd0f93023170161702fbfeab4a4edb03', pages: '136-144' }]
+
+- slug: equi-depth-histogram
+  term: 'Equi-depth histogram'
+  definition: 'Histogram whose bucket widths vary so that each bucket contains roughly the same number of occurrences (unlike equi-width, where every bucket covers the same value range).'
+  translations: { ru: 'гистограмма равной глубины', uz: 'teng chuqurlikdagi gistogramma' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:10bafad977e218df6c6e0d04661e3a41bd0f93023170161702fbfeab4a4edb03', pages: '149-154' }]
+
+- slug: acid
+  term: 'ACID'
+  definition: 'Correctness criteria for transactions: Atomicity (all or nothing), Consistency (integrity constraints hold), Isolation (each txn runs as if alone), Durability (committed changes persist).'
+  translations: { ru: 'ACID (атомарность, согласованность, изолированность, долговечность)', uz: 'ACID (atomarlik, izchillik, izolyatsiya, chidamlilik)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '26-30, 140' }]
+
+- slug: conflict-serializability
+  term: 'Conflict serializability'
+  definition: 'A schedule is conflict serializable if it is conflict equivalent to some serial schedule, i.e. it can be turned into one by swapping adjacent non-conflicting operations; equivalently, its dependency graph is acyclic.'
+  translations: { ru: 'сериализуемость по конфликтам', uz: 'konfliktlar boʻyicha serializatsiyalanuvchanlik' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '86-87' }]
+
+- slug: dependency-graph
+  term: 'Dependency (precedence) graph'
+  definition: 'One node per transaction; an edge Ti → Tj if an operation of Ti conflicts with a later operation of Tj. The schedule is conflict serializable iff the graph is acyclic.'
+  translations: { ru: 'граф зависимостей (предшествования)', uz: 'bogʻliqlik (ustuvorlik) grafi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '87' }]
+
+- slug: two-phase-locking
+  term: 'Two-phase locking (2PL)'
+  definition: 'Locking protocol with a growing phase (acquire/upgrade locks) followed by a shrinking phase (only release/downgrade). Guarantees conflict serializability but allows cascading aborts and deadlocks.'
+  translations: { ru: 'двухфазная блокировка (2PL)', uz: 'ikki fazali bloklash (2PL)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '185-202' }]
+
+- slug: strong-strict-2pl
+  term: 'Strong strict 2PL (rigorous 2PL)'
+  definition: 'Variant of 2PL in which a transaction releases its locks only after it commits or aborts; produces strict schedules with no cascading aborts.'
+  translations: { ru: 'строгая строгая 2PL (rigorous 2PL)', uz: 'kuchli qatʼiy 2PL (rigorous 2PL)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '212-214' }]
+
+- slug: cascading-abort
+  term: 'Cascading abort'
+  definition: 'When one transaction aborts, every transaction that read its uncommitted writes must abort too.'
+  translations: { ru: 'каскадный откат', uz: 'kaskadli bekor qilish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '202-209' }]
+
+- slug: waits-for-graph
+  term: 'Waits-for graph'
+  definition: 'Deadlock-detection graph: nodes are transactions, an edge Ti → Tj if Ti waits for a lock held by Tj. A cycle means a deadlock.'
+  translations: { ru: 'граф ожидания', uz: 'kutish grafi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '254' }]
+
+- slug: intention-lock
+  term: 'Intention lock (IS, IX, SIX)'
+  definition: 'Lock on a higher node of the lock hierarchy that signals explicit locking at a finer level: IS (S locks below), IX (X locks below), SIX (S on the subtree plus X locks below).'
+  translations: { ru: 'блокировка намерения (IS, IX, SIX)', uz: 'niyat blokirovkasi (IS, IX, SIX)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '285-288' }]
+
+- slug: timestamp-ordering
+  term: 'Timestamp ordering (T/O)'
+  definition: 'Protocol that serializes transactions in timestamp order using R-ts and W-ts per item: a read is rejected if TS < W-ts; a write is rejected if TS < R-ts or TS < W-ts. Deadlock-free; rejected transactions restart with a new timestamp.'
+  translations: { ru: 'упорядочение по временным меткам', uz: 'vaqt belgilari boʻyicha tartiblash (T/O)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '890-893' }]
+
+- slug: thomas-write-rule
+  term: 'Thomas'' write rule'
+  definition: 'Modification of timestamp ordering: an obsolete write (TS < W-ts, but TS ≥ R-ts) is ignored instead of rolling the transaction back; allows view-serializable schedules.'
+  translations: { ru: 'правило записи Томаса', uz: 'Tomas yozish qoidasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '893-895' }]
+
+- slug: optimistic-concurrency-control
+  term: 'Optimistic concurrency control (validation)'
+  definition: 'Transactions run in read, validation and write phases: writes go to private copies, a validation test checks read/write sets against overlapping transactions, and only validated writes are installed.'
+  translations: { ru: 'оптимистичное управление параллелизмом (валидация)', uz: 'optimistik parallellikni boshqarish (validatsiya)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '895-898' }]
+
+- slug: mvcc
+  term: 'Multi-version concurrency control (MVCC)'
+  definition: 'Each write creates a new version of the item and each read is served from an appropriate version, so readers do not block writers and writers do not block readers.'
+  translations: { ru: 'многоверсионное управление параллелизмом (MVCC)', uz: 'koʻp versiyali parallellikni boshqarish (MVCC)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '898-901' }]
+
+- slug: snapshot-isolation
+  term: 'Snapshot isolation'
+  definition: 'Each transaction reads the latest committed versions with timestamp ≤ its StartTS; concurrent writes to the same item are rejected (first committer / first updater wins). Not serializable: allows write skew.'
+  translations: { ru: 'изоляция снимков (snapshot isolation)', uz: 'snapshot izolyatsiyasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '901-905' }]
+
+- slug: first-committer-wins
+  term: 'First committer wins'
+  definition: 'Snapshot-isolation validation rule: Ti aborts if an item it wants to write has a version created between StartTS(Ti) and CommitTS(Ti) by a concurrent transaction.'
+  translations: { ru: 'побеждает первый зафиксировавший', uz: '«birinchi tasdiqlagan yutadi» qoidasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '903' }]
+
+- slug: write-skew
+  term: 'Write skew'
+  definition: 'Anomaly under snapshot isolation: two concurrent transactions each read data the other writes, but their write sets are disjoint, so both commit and the result is not serializable.'
+  translations: { ru: 'перекос записи (write skew)', uz: 'yozish qiyshayishi (write skew)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '905-906' }]
+
+- slug: write-ahead-logging
+  term: 'Write-ahead logging (WAL)'
+  definition: 'Rule that all log records describing changes to a data block must reach stable storage before the block itself is written to disk; a transaction commits only after all its log records, ending with the commit record, are on stable storage.'
+  translations: { ru: 'журналирование с упреждающей записью (WAL)', uz: 'oldindan yoziladigan jurnal (WAL)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '955-956' }]
+
+- slug: steal-no-force
+  term: 'Steal / no-force'
+  definition: 'Buffer policies: steal lets dirty pages of uncommitted transactions be written to disk (requires undo); no-force lets a transaction commit before its pages are written (requires redo). Steal + no-force is the standard choice.'
+  translations: { ru: 'политики steal / no-force', uz: 'steal / no-force siyosatlari' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '956' }]
+
+- slug: group-commit
+  term: 'Group commit'
+  definition: 'Forcing the commit records of several transactions to the log in one block write instead of one write per commit, which raises commit throughput at the cost of a small delay.'
+  translations: { ru: 'групповая фиксация', uz: 'guruhli tasdiqlash (group commit)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '954' }]
+
+- slug: fuzzy-checkpoint
+  term: 'Fuzzy checkpoint'
+  definition: 'Checkpoint during which transactions may continue updating; the last-checkpoint pointer is updated only after the blocks that were dirty have been written. ARIES records only the dirty page table and active transactions.'
+  translations: { ru: 'нечёткая (fuzzy) контрольная точка', uz: 'noaniq (fuzzy) nazorat nuqtasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '951, 959, 970' }]
+
+- slug: physiological-logging
+  term: 'Physiological logging'
+  definition: 'Log records that are physical with respect to the page (the page is identified exactly) but logical within it (e.g. delete record 3 on page 4894); compact but not idempotent.'
+  translations: { ru: 'физиологическое журналирование', uz: 'fiziologik jurnallash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '970-971' }]
+
+- slug: lsn
+  term: 'Log sequence number (LSN)'
+  definition: 'Monotonically increasing identifier of a log record. Each page stores PageLSN (last update applied); each record stores PrevLSN (previous record of the same transaction).'
+  translations: { ru: 'порядковый номер записи журнала (LSN)', uz: 'jurnal yozuvining tartib raqami (LSN)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '970-971' }]
+
+- slug: compensation-log-record
+  term: 'Compensation log record (CLR)'
+  definition: 'Redo-only log record written when an update is undone; it is never undone itself, and in ARIES its UndoNextLSN points to the next record of the transaction to undo.'
+  translations: { ru: 'компенсирующая запись журнала (CLR)', uz: 'kompensatsion jurnal yozuvi (CLR)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '951, 971' }]
+
+- slug: dirty-page-table
+  term: 'Dirty page table (DPT)'
+  definition: 'ARIES table of buffer pages modified since they were fetched, each with RecLSN (first LSN that dirtied it). RedoLSN = minimum RecLSN.'
+  translations: { ru: 'таблица грязных страниц', uz: 'iflos sahifalar jadvali (DPT)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '971-973' }]
+
+- slug: repeating-history
+  term: 'Repeating history'
+  definition: 'Redo strategy that replays every logged action (including those of transactions that will be rolled back and CLRs) to rebuild the exact pre-crash state before the undo pass.'
+  translations: { ru: 'повторение истории', uz: 'tarixni takrorlash' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '953, 973' }]
+
+- slug: latch
+  term: 'Latch'
+  definition: 'Short-term read/write protection of an in-memory DBMS data structure (page, node) held by a worker thread; unlike a lock it has no rollback and no deadlock detector.'
+  translations: { ru: 'защёлка (latch)', uz: 'latch (qisqa muddatli qulf)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc', pages: '7-11' }]
+
+- slug: latch-crabbing
+  term: 'Latch crabbing (coupling)'
+  definition: 'B+tree traversal protocol: latch the parent, latch the child while still holding the parent, and release ancestors once the child is safe.'
+  translations: { ru: 'сцепленные защёлки (latch crabbing)', uz: 'latchlarni zanjirli olish (latch crabbing)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc', pages: '113-114' }]
+
+- slug: safe-node
+  term: 'Safe node'
+  definition: 'A B+tree node whose update cannot cause a structural change reaching its parent: not full for an insert, more than half full for a delete.'
+  translations: { ru: 'безопасный узел', uz: 'xavfsiz tugun' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc', pages: '113' }]
+
+- slug: no-wait-latching
+  term: 'No-wait sibling latching'
+  definition: 'During leaf scans a sibling latch is requested without waiting; if it is not granted, the worker releases its own latches and restarts the operation, preventing latch deadlocks.'
+  translations: { ru: 'захват соседней защёлки без ожидания', uz: 'qoʻshni latchni kutmasdan olish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:90e36c796987ae45382f29badbfd3a12dfd1f99641b4d321aefae39a24eaefbc', pages: '222-223' }]
+
+- slug: phantom-read
+  term: 'Phantom read'
+  definition: 'A row that appears inside a range that a transaction scans twice, because another transaction inserted or removed a matching row between the scans.'
+  translations: { ru: 'фантомное чтение', uz: 'fantom oʻqish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '54-58' }]
+
+- slug: predicate-locking
+  term: 'Predicate locking'
+  definition: 'A lock on the predicate of a WHERE clause: a shared lock for SELECT and an exclusive lock for UPDATE, INSERT or DELETE, which prevents phantoms but is hard to implement efficiently.'
+  translations: { ru: 'предикатная блокировка', uz: 'predikat qulfi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '61' }]
+
+- slug: gap-lock
+  term: 'Gap lock'
+  definition: 'A lock on the empty gap between two adjacent keys of an index, so that a new key cannot be inserted into it.'
+  translations: { ru: 'блокировка промежутка (gap lock)', uz: 'oraliq qulfi (gap lock)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '65' }]
+
+- slug: key-range-lock
+  term: 'Key-range lock'
+  definition: 'A lock that covers one key value and the gap up to the next key value in one index, protecting the range against phantoms.'
+  translations: { ru: 'блокировка диапазона ключей', uz: 'kalitlar diapazoni qulfi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '66' }]
+
+- slug: isolation-level
+  term: 'Isolation level'
+  definition: 'How far a transaction is exposed to the actions of concurrent transactions; weaker levels allow more concurrency and more anomalies.'
+  translations: { ru: 'уровень изоляции', uz: 'izolyatsiya darajasi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '73-78' }]
+
+- slug: dirty-read
+  term: 'Dirty read'
+  definition: 'Reading a value written by a transaction that has not yet committed.'
+  translations: { ru: 'грязное чтение', uz: 'xom oʻqish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '74' }]
+
+- slug: unrepeatable-read
+  term: 'Unrepeatable read'
+  definition: 'Reading the same row twice in one transaction and getting different values, because another transaction changed and committed it.'
+  translations: { ru: 'неповторяемое чтение', uz: 'takroriy boʻlmagan oʻqish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '74' }]
+
+- slug: lost-update
+  term: 'Lost update'
+  definition: 'Two transactions read the same value and both write it, so one of the two updates is overwritten and lost.'
+  translations: { ru: 'потерянное обновление', uz: 'yoʻqolgan yangilanish' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '74' }]
+
+- slug: shadow-paging
+  term: 'Shadow paging'
+  definition: 'A recovery scheme that copies pages on write into a shadow copy and commits by switching the root pointer to it. Undo just discards the shadow pages, and redo is not needed.'
+  translations: { ru: 'теневые страницы (shadow paging)', uz: 'soya sahifalash (shadow paging)' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:dbe416e719a38b408577c0e1b7bb28184e0f39668c5f79a7e42cfd1600b05bc0', pages: '27-28, 40-42' }]
+
+- slug: no-steal-force
+  term: 'No-steal + force'
+  definition: 'A buffer policy in which dirty pages of uncommitted transactions are never written to disk, and all changes are flushed at commit. Neither undo nor redo is needed, but write sets larger than memory are not supported.'
+  translations: { ru: 'NO-STEAL + FORCE: без вытеснения грязных страниц и с принудительной записью при фиксации', uz: 'NO-STEAL + FORCE: fiksatsiyagacha iflos sahifalar chiqarilmaydi, fiksatsiyada majburan yoziladi' }
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:dbe416e719a38b408577c0e1b7bb28184e0f39668c5f79a7e42cfd1600b05bc0', pages: '27' }]

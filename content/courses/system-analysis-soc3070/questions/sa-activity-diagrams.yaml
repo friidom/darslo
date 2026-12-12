@@ -1,0 +1,129 @@
+# Questions: sa-activity-diagrams · source: Lecture 8_1 (sha256:82381229…) · AI-assisted drafts, need review
+- id: q-sa-activity-diagrams-001
+  topic: sa-activity-diagrams
+  type: single
+  prompt: 'In a UML activity diagram, what is the difference between an activity final node (bull''s-eye) and a flow final node (circle with an X)?'
+  options:
+    - { id: a, text: 'There is no difference' }
+    - { id: b, text: 'Activity final ends all flows in the activity; flow final ends only the flow that reaches it' }
+    - { id: c, text: 'Flow final ends all flows; activity final ends only one path' }
+    - { id: d, text: 'Activity final starts the process; flow final ends it' }
+  answer: b
+  explanation: 'Per UML 2.5.1, reaching an activity final stops every action immediately; a flow final stops one path while parallel paths continue.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '85,92' }]
+
+- id: q-sa-activity-diagrams-002
+  topic: sa-activity-diagrams
+  type: single
+  prompt: 'How does a fork node differ from a decision node?'
+  options:
+    - { id: a, text: 'A fork chooses one path by a guard condition; a decision runs all paths' }
+    - { id: b, text: 'A fork splits into parallel flows that are all executed; a decision picks one of several mutually exclusive paths' }
+    - { id: c, text: 'They are two symbols for the same node' }
+    - { id: d, text: 'A fork ends the activity' }
+  answer: b
+  explanation: 'Decision paths are mutually exclusive and labelled with guard conditions (rejoined by a merge). Fork paths run concurrently and are rejoined by a join.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '92-95' }]
+
+- id: q-sa-activity-diagrams-003
+  topic: sa-activity-diagrams
+  type: single
+  prompt: 'What are swimlanes used for in an activity diagram?'
+  options:
+    - { id: a, text: 'To show parallel execution' }
+    - { id: b, text: 'To assign each activity to the role, person or system responsible for it' }
+    - { id: c, text: 'To mark the start and end of the process' }
+    - { id: d, text: 'To show object flows' }
+  answer: b
+  explanation: 'Swimlanes split the diagram (vertically or horizontally) by who performs each activity.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '97' }]
+
+- id: q-sa-activity-diagrams-004
+  topic: sa-activity-diagrams
+  type: single
+  prompt: 'What does process mining work from?'
+  options:
+    - { id: a, text: 'Interviews with managers' }
+    - { id: b, text: 'Event logs with a case ID, an activity and a timestamp for each event' }
+    - { id: c, text: 'Class diagrams' }
+    - { id: d, text: 'The project budget' }
+  answer: b
+  explanation: 'Event logs reveal the observed process (variants, rework loops), which is compared with the intended model (conformance).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '109-110' }]
+
+- id: q-sa-activity-diagrams-005
+  topic: sa-activity-diagrams
+  type: multi
+  prompt: 'Which are the four basic elements of a BPMN process according to the lecture? Select all that apply.'
+  options:
+    - { id: a, text: 'Event' }
+    - { id: b, text: 'Task' }
+    - { id: c, text: 'Gateway' }
+    - { id: d, text: 'Pool / lane' }
+    - { id: e, text: 'Class' }
+  answer: [a, b, c, d]
+  explanation: 'Event (start, wait, end), task (work), gateway (branch, merge, parallel) and pool/lane (responsibility). Classes belong to structural models.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '99' }]
+
+- id: q-sa-activity-diagrams-006
+  topic: sa-activity-diagrams
+  type: single
+  prompt: 'What is the difference between an action and an activity in an activity diagram?'
+  options:
+    - { id: a, text: 'An action is manual and an activity is computerized' }
+    - { id: b, text: 'An activity can be decomposed into further activities or actions; an action cannot be decomposed' }
+    - { id: c, text: 'An action is drawn as a rectangle and an activity as a diamond' }
+    - { id: d, text: 'There is no difference' }
+  answer: b
+  explanation: 'Both are drawn as rounded rectangles named verb + noun (for example Make Payment Arrangements) and can be manual or computerized. Only an activity can be broken down further; business process models usually show activities.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '86' }]
+
+- id: q-sa-activity-diagrams-007
+  topic: sa-activity-diagrams
+  type: single
+  prompt: 'What must label each path that leaves a decision node?'
+  options:
+    - { id: a, text: 'A guard condition, the value of the test for which that path is taken' }
+    - { id: b, text: 'The name of the swimlane' }
+    - { id: c, text: 'An object node' }
+    - { id: d, text: 'Nothing; decision paths are unlabeled' }
+  answer: a
+  explanation: 'The decision node represents the test, and each exiting path carries a guard condition such as [ID valid] or [ID invalid]. A merge node later brings the mutually exclusive paths back together.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '92-93' }]
+
+- id: q-sa-activity-diagrams-008
+  topic: sa-activity-diagrams
+  type: single
+  prompt: 'Why does the lecture suggest putting complex business rules into a decision table instead of drawing every rule in the process diagram?'
+  options:
+    - { id: a, text: 'Decision tables replace use cases' }
+    - { id: b, text: 'It makes the rules explicit and testable and keeps them independent of the diagram''s complexity' }
+    - { id: c, text: 'BPMN cannot show any decisions' }
+    - { id: d, text: 'Decision tables are only used for as-is processes' }
+  answer: b
+  explanation: 'The process diagram can show one gateway (for example, check the booking limit) while the detailed combinations of conditions and outcomes live in the table, or in DMN for larger rule sets.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '100-101' }]

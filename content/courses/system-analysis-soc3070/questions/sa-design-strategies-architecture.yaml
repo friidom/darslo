@@ -1,0 +1,60 @@
+# Questions: sa-design-strategies-architecture · source: Lectures 12-13 (sha256:cf68624e…) · AI-assisted new scenarios, need review
+- id: q-sa-design-strategies-architecture-001
+  topic: sa-design-strategies-architecture
+  type: single
+  prompt: 'Which matrix adds weights to the criteria and scores to each alternative so that the best option can be chosen?'
+  options:
+    - { id: a, text: 'Alternative matrix' }
+    - { id: b, text: 'Decision matrix' }
+    - { id: c, text: 'Interface structure diagram' }
+    - { id: d, text: 'CRUD matrix' }
+  answer: b
+  explanation: 'The alternative matrix only lists the options and their characteristics. The decision matrix adds weights on the criteria and scores, which are multiplied and summed.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '18-20' }]
+
+- id: q-sa-design-strategies-architecture-002
+  topic: sa-design-strategies-architecture
+  type: fill
+  prompt: 'A decision matrix has three criteria with weights: requirement fit 40%, time to deploy 30%, cost 30%. Alternative A scores 4 on requirement fit, 2 on time to deploy and 5 on cost (scale 1–5). What is its weighted score? Enter a number.'
+  answer: ['3.7']
+  tolerance: 0.01
+  explanation: 'Weighted score = 0.40 × 4 + 0.30 × 2 + 0.30 × 5 = 1.6 + 0.6 + 1.5 = 3.7.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '19-20' }]
+
+- id: q-sa-design-strategies-architecture-003
+  topic: sa-design-strategies-architecture
+  type: single
+  prompt: 'In a three-tier system, which tier holds the business rules, such as checking a booking against the room''s capacity?'
+  options:
+    - { id: a, text: 'Presentation logic' }
+    - { id: b, text: 'Application logic' }
+    - { id: c, text: 'Data storage' }
+    - { id: d, text: 'Network logic' }
+  answer: b
+  explanation: 'Application logic holds the rules of the business. Presentation logic only shows the interface; data storage holds the data and does not decide what is allowed.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '26-28' }]
+
+- id: q-sa-design-strategies-architecture-004
+  topic: sa-design-strategies-architecture
+  type: single
+  prompt: 'A company rents a complete scheduling application from a provider. The provider runs the servers, the operating system and the application; the company manages its own settings and data. Which cloud service model is this?'
+  options:
+    - { id: a, text: 'IaaS' }
+    - { id: b, text: 'PaaS' }
+    - { id: c, text: 'SaaS' }
+    - { id: d, text: 'On-premise hosting' }
+  answer: c
+  explanation: 'SaaS gives the customer a complete application; the provider manages everything below it, and the customer manages configuration and data. IaaS would leave the operating system and applications to the customer, and PaaS would leave the applications to the customer.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:cf68624ece19d95a85e513b079a11f874954ed95cabed173fda9323e074dd7e5', pages: '40-42' }]

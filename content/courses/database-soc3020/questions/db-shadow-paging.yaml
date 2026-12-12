@@ -1,0 +1,64 @@
+# Questions: db-shadow-paging · source: Lecture 14 slides 27–110 (sha256:dbe416e7…) · AI-assisted new items, need review
+- id: q-db-shadow-paging-001
+  topic: db-shadow-paging
+  type: single
+  prompt: 'Under NO-STEAL + FORCE, which recovery steps are never needed?'
+  options:
+    - { id: a, text: 'Undo of aborted transactions and redo of committed transactions' }
+    - { id: b, text: 'Undo of aborted transactions only' }
+    - { id: c, text: 'Redo of committed transactions only' }
+    - { id: d, text: 'Any write to non-volatile storage at commit' }
+  answer: a
+  explanation: 'No-steal means an aborted transaction never wrote its changes to disk, so nothing needs undoing. Force means all changes are on disk at commit, so nothing needs redoing (assuming atomic page writes). Option d describes FORCE itself, which is the opposite of what is asked.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:dbe416e719a38b408577c0e1b7bb28184e0f39668c5f79a7e42cfd1600b05bc0', pages: '27' }]
+
+- id: q-db-shadow-paging-002
+  topic: db-shadow-paging
+  type: single
+  prompt: 'With shadow paging, what does undo of an uncommitted transaction involve?'
+  options:
+    - { id: a, text: 'Replaying the log from the last checkpoint' }
+    - { id: b, text: 'Removing the shadow pages and leaving the master and the root pointer unchanged' }
+    - { id: c, text: 'Copying the master pages into the shadow pages' }
+    - { id: d, text: 'Pointing the root at the shadow pages' }
+  answer: b
+  explanation: 'The shadow pages hold the uncommitted changes, so discarding them is the undo. The master is never touched, and redo is not needed at all. Pointing the root at the shadow would install uncommitted changes, which is what commit does, not undo.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:dbe416e719a38b408577c0e1b7bb28184e0f39668c5f79a7e42cfd1600b05bc0', pages: '40' }]
+
+- id: q-db-shadow-paging-003
+  topic: db-shadow-paging
+  type: multi
+  prompt: 'Which statements about shadow paging are true? Select all that apply.'
+  options:
+    - { id: a, text: 'Commit must flush every updated page, the page table and the root' }
+    - { id: b, text: 'Updated data can become fragmented, which hurts sequential scans' }
+    - { id: c, text: 'It removes the need for garbage collection' }
+    - { id: d, text: 'It lets many writer transactions run at the same time' }
+  answer: [a, b]
+  explanation: 'Commit overhead and fragmentation are the costs the lecture lists. Old page versions still need garbage collection, and the scheme supports only one writer at a time or transactions in batches.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:dbe416e719a38b408577c0e1b7bb28184e0f39668c5f79a7e42cfd1600b05bc0', pages: '41' }]
+
+- id: q-db-shadow-paging-004
+  topic: db-shadow-paging
+  type: single
+  prompt: 'Shadow paging writes random, non-contiguous pages to disk. Which mechanism lets the DBMS turn most of this into sequential writes?'
+  options:
+    - { id: a, text: 'A write-ahead log, whose flushes are sequential' }
+    - { id: b, text: 'More random writes to the master pages' }
+    - { id: c, text: 'Removing the root pointer' }
+    - { id: d, text: 'Triggers that fire on every table' }
+  answer: a
+  explanation: 'The lecture asks for a way to convert random writes into sequential ones and answers with the WAL. Log records are appended to a separate log, and log flushes are sequential, synchronous writes to disk.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:dbe416e719a38b408577c0e1b7bb28184e0f39668c5f79a7e42cfd1600b05bc0', pages: '52-53, 110' }]

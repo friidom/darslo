@@ -1,0 +1,114 @@
+# Questions: sa-requirements-analysis-strategies · source: Lecture 6_1 viewer notes (sha256:c6161334…) · AI-assisted drafts, need review
+- id: q-sa-requirements-analysis-strategies-001
+  topic: sa-requirements-analysis-strategies
+  type: multi
+  prompt: 'From the lecture''s sales-system list, which requirements are NONFUNCTIONAL? Select all that apply.'
+  options:
+    - { id: a, text: 'Be accessible to web users' }
+    - { id: b, text: 'Restrict access to profitability information' }
+    - { id: c, text: 'Two-second maximum response time for predefined queries' }
+    - { id: d, text: 'Print subsidiary reports in the primary language of the subsidiary' }
+    - { id: e, text: 'Provide management reports' }
+    - { id: f, text: 'Provide monthly rankings of salesperson performance' }
+  answer: [a, b, c, d]
+  explanation: 'Web access is operational, restricted access is security, response time is performance, and language is cultural/political. Reports and rankings are processes the system performs — functional requirements.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slides 12–15' }]
+
+- id: q-sa-requirements-analysis-strategies-002
+  topic: sa-requirements-analysis-strategies
+  type: single
+  prompt: '"Only direct managers can see personnel records of staff." Which type of nonfunctional requirement is this?'
+  options:
+    - { id: a, text: 'Operational' }
+    - { id: b, text: 'Performance' }
+    - { id: c, text: 'Security' }
+    - { id: d, text: 'Cultural and political' }
+  answer: c
+  explanation: 'Security requirements state who has authorized access to the system under what circumstances.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slide 14' }]
+
+- id: q-sa-requirements-analysis-strategies-003
+  topic: sa-requirements-analysis-strategies
+  type: single
+  prompt: 'Which analysis strategy spends little time on the as-is system because its goal is to change the fundamental way the organization operates?'
+  options:
+    - { id: a, text: 'Business process automation (BPA)' }
+    - { id: b, text: 'Business process improvement (BPI)' }
+    - { id: c, text: 'Business process reengineering (BPR)' }
+    - { id: d, text: 'Problem analysis' }
+  answer: c
+  explanation: 'BPA creates small change and studies the as-is a lot; BPI creates moderate change; BPR obliterates the current way of doing business and focuses on new ideas.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slides 18, 22, 24, 29' }]
+
+- id: q-sa-requirements-analysis-strategies-004
+  topic: sa-requirements-analysis-strategies
+  type: single
+  prompt: 'Analysts find that a bank takes 30 days to approve a mortgage, while the individual steps (data entry, credit check, title search, appraisal) add up to about 8 hours of work. Which BPI technique produced this finding?'
+  options:
+    - { id: a, text: 'Activity-based costing' }
+    - { id: b, text: 'Duration analysis' }
+    - { id: c, text: 'Informal benchmarking' }
+    - { id: d, text: 'Outcome analysis' }
+  answer: b
+  explanation: 'Duration analysis compares the total process time with the sum of its steps; 30 days for one day''s work shows the process is badly broken.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slides 25–26' }]
+
+- id: q-sa-requirements-analysis-strategies-005
+  topic: sa-requirements-analysis-strategies
+  type: single
+  prompt: 'In a BPR session, managers must say for every activity how the process could work without it and what would happen, even if some answers look silly. Which technique is this?'
+  options:
+    - { id: a, text: 'Technology analysis' }
+    - { id: b, text: 'Root cause analysis' }
+    - { id: c, text: 'Activity elimination' }
+    - { id: d, text: 'Problem analysis' }
+  answer: c
+  explanation: 'Activity elimination is a force-fit exercise: participants must address every activity in the business process.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slide 32' }]
+
+- id: q-sa-requirements-analysis-strategies-006
+  topic: sa-requirements-analysis-strategies
+  type: single
+  prompt: 'Requirements written during design from the developer''s perspective, describing how the system will be implemented, are usually called:'
+  options:
+    - { id: a, text: 'Business requirements' }
+    - { id: b, text: 'User requirements' }
+    - { id: c, text: 'System requirements' }
+    - { id: d, text: 'Project requirements' }
+  answer: c
+  explanation: 'During analysis, business (user) requirements describe the "what" from the business perspective; in design they evolve into system requirements describing the "how".'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slide 9' }]
+
+- id: q-sa-requirements-analysis-strategies-007
+  topic: sa-requirements-analysis-strategies
+  type: single
+  prompt: 'A service level agreement with customers (for example, warranty service) is an example of which kind of requirement in the lecture?'
+  options:
+    - { id: a, text: 'A product functional requirement' }
+    - { id: b, text: 'A project requirement' }
+    - { id: c, text: 'A performance requirement' }
+    - { id: d, text: 'A business rule' }
+  answer: b
+  explanation: 'Project requirements cover what the project needs to succeed: resources, training, documentation, infrastructure, release and migration procedures, certification, internal documents and SLAs.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c61613341311be5cf84c1df235dc3f03a46733ca9bc2f88c8b6921b0ea4eecd0', note: 'Lecture 6_1 slides 4–5' }]

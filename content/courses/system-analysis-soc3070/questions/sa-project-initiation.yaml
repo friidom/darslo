@@ -1,0 +1,121 @@
+# Questions: sa-project-initiation · source: Lecture 3_1 (sha256:c10acceb…) · AI-assisted drafts, need review
+- id: q-sa-project-initiation-001
+  topic: sa-project-initiation
+  type: multi
+  prompt: 'Which elements does a system request usually contain? Select all that apply.'
+  options:
+    - { id: a, text: 'Project sponsor' }
+    - { id: b, text: 'Business need' }
+    - { id: c, text: 'Business requirements' }
+    - { id: d, text: 'Business value' }
+    - { id: e, text: 'Special issues' }
+    - { id: f, text: 'Class diagram' }
+  answer: [a, b, c, d, e]
+  explanation: 'The five elements are project sponsor, business need, business requirements, business value and special issues. Class diagrams come much later, in analysis.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '12' }]
+
+- id: q-sa-project-initiation-002
+  topic: sa-project-initiation
+  type: single
+  prompt: 'Which feasibility dimension asks "If we build it, will they come?"'
+  options:
+    - { id: a, text: 'Technical feasibility' }
+    - { id: b, text: 'Economic feasibility' }
+    - { id: c, text: 'Organizational feasibility' }
+    - { id: d, text: 'Schedule feasibility' }
+  answer: c
+  explanation: 'Technical: "Can we build it?" Economic: "Should we build the system?" Organizational: "If we build it, will they come?"'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '21-22,35' }]
+
+- id: q-sa-project-initiation-003
+  topic: sa-project-initiation
+  type: fill
+  prompt: 'A project has total benefits of \$150,000 and total costs of \$100,000. What is its ROI in percent? Enter a number.'
+  answer: ['50', '50%']
+  explanation: 'ROI = (total benefits − total costs) / total costs = 50,000 / 100,000 = 0.5 = 50%.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '26' }]
+
+- id: q-sa-project-initiation-004
+  topic: sa-project-initiation
+  type: single
+  prompt: 'A project''s ROI and break-even point look acceptable, but its NPV at the required 10% rate of return is negative. What should you conclude?'
+  options:
+    - { id: a, text: 'Accept it — ROI is the most reliable measure' }
+    - { id: b, text: 'It is not economically acceptable at that rate; NPV accounts for the time value of money' }
+    - { id: c, text: 'NPV does not matter for IT projects' }
+    - { id: d, text: 'Increase the required rate of return until NPV is positive' }
+  answer: b
+  explanation: 'A project is economically acceptable when NPV > 0. ROI and break-even ignore the time value of money and can make a project look better than it is.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '28,31-32' }]
+
+- id: q-sa-project-initiation-005
+  topic: sa-project-initiation
+  type: single
+  prompt: 'What is the break-even point (payback method)?'
+  options:
+    - { id: a, text: 'The year the project starts' }
+    - { id: b, text: 'The number of years it takes to recover the original investment from net cash flows' }
+    - { id: c, text: 'The rate of return at which NPV is zero' }
+    - { id: d, text: 'The total cost of the project' }
+  answer: b
+  explanation: 'Break-even is reached when the cumulative net cash flow turns positive.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '27' }]
+
+- id: q-sa-project-initiation-006
+  topic: sa-project-initiation
+  type: fill
+  prompt: 'A benefit of \$1,210 is expected two years from now. What is its present value at a 10% required rate of return? Enter a number in dollars.'
+  answer: ['1000']
+  tolerance: 0.5
+  explanation: 'PV = amount / (1 + rate)ⁿ = 1210 / 1.1² = 1210 / 1.21 = 1000. A dollar received in the future is worth less than a dollar today.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '28-29' }]
+
+- id: q-sa-project-initiation-007
+  topic: sa-project-initiation
+  type: single
+  prompt: 'Which description fits Business Process Reengineering (BPR)?'
+  options:
+    - { id: a, text: 'Using technology to replace manual information handling in the existing process to save costs' }
+    - { id: b, text: 'Redesigning some steps of a process to improve its workflow' }
+    - { id: c, text: 'Changing the fundamental way the organization operates, with substantial risk and a need for top-management support' }
+    - { id: d, text: 'Measuring the payback period of a project' }
+  answer: c
+  explanation: 'BPR "obliterates" the current way of doing business. Option a is business process automation and option b is business process improvement.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '8-10' }]
+
+- id: q-sa-project-initiation-008
+  topic: sa-project-initiation
+  type: single
+  prompt: 'Why is it better for a project to have more than one champion?'
+  options:
+    - { id: a, text: 'Each champion must approve a separate feasibility study' }
+    - { id: b, text: 'If the champion leaves the organization, the support could leave too' }
+    - { id: c, text: 'Champions write the program code' }
+    - { id: d, text: 'The steering committee requires it by law' }
+  answer: b
+  explanation: 'The champion is a high-level executive who provides time, money and political support. Having more than one protects the project if one of them leaves; this is part of organizational feasibility.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:c10acceb700a023ad0713b20e0f9bc23bb2b9c98c745114fe85af62f4227fb04', pages: '36-37' }]

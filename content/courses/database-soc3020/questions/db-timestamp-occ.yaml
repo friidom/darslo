@@ -1,0 +1,114 @@
+# Questions: db-timestamp-occ · source: Textbook §18.5–18.6 (sha256:219abe1a…) · AI-assisted drafts, need review
+- id: q-db-timestamp-occ-001
+  topic: db-timestamp-occ
+  type: single
+  prompt: 'Basic timestamp ordering. $TS(T_1) = 5$. Item $Q$ has $W\text{-}ts(Q) = 10$, $R\text{-}ts(Q) = 3$. $T_1$ issues `read(Q)`. What happens?'
+  options:
+    - { id: a, text: 'The read succeeds and R-ts(Q) becomes 5' }
+    - { id: b, text: 'The read is rejected and T1 is rolled back' }
+    - { id: c, text: 'T1 waits until the writer with timestamp 10 commits' }
+    - { id: d, text: 'The read returns an older version of Q' }
+  answer: b
+  explanation: '$TS(T_1) = 5 < W\text{-}ts(Q) = 10$: T1 would need a value that a younger transaction already overwrote, so the read is rejected and T1 restarts with a new timestamp. Basic T/O never waits, and it keeps only one version (returning an older version is multiversion T/O).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '891-892' }]
+
+- id: q-db-timestamp-occ-002
+  topic: db-timestamp-occ
+  type: single
+  prompt: 'Basic timestamp ordering. $TS(T_2) = 8$. Item $Q$ has $R\text{-}ts(Q) = 12$, $W\text{-}ts(Q) = 4$. $T_2$ issues `write(Q)`. What happens?'
+  options:
+    - { id: a, text: 'The write succeeds and W-ts(Q) becomes 8' }
+    - { id: b, text: 'The write is ignored (Thomas'' write rule)' }
+    - { id: c, text: 'The write is rejected and T2 is rolled back' }
+    - { id: d, text: 'T2 waits for the reader with timestamp 12' }
+  answer: c
+  explanation: '$TS(T_2) = 8 < R\text{-}ts(Q) = 12$: a younger transaction already read the old value of Q, assuming T2''s value would never be produced. The write is rejected and T2 rolls back. Thomas'' rule only ignores writes when $TS < W\text{-}ts$ but $TS \ge R\text{-}ts$.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '891, 894' }]
+
+- id: q-db-timestamp-occ-003
+  topic: db-timestamp-occ
+  type: single
+  prompt: '$TS(T_{27}) < TS(T_{28})$. Schedule: $T_{27}$: `read(Q)`; $T_{28}$: `write(Q)`; $T_{27}$: `write(Q)`. What happens to $T_{27}$''s write under **Thomas'' write rule**?'
+  options:
+    - { id: a, text: 'It is executed and overwrites T28''s value' }
+    - { id: b, text: 'It is ignored, and the schedule is view-equivalent to the serial order T27, T28' }
+    - { id: c, text: 'T27 is rolled back, exactly as in basic timestamp ordering' }
+    - { id: d, text: 'T28 is rolled back' }
+  answer: b
+  explanation: '$TS(T_{27}) < W\text{-}ts(Q) = TS(T_{28})$ and $TS(T_{27}) \ge R\text{-}ts(Q)$, so the obsolete write is skipped. The schedule is not conflict serializable but is view serializable (equivalent to ⟨T27, T28⟩).'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '893-895' }]
+
+- id: q-db-timestamp-occ-004
+  topic: db-timestamp-occ
+  type: single
+  prompt: 'Optimistic (validation) protocol: $TS(T_k) < TS(T_i)$, and $T_k$ finished its write phase **after** $T_i$ started. Under which extra condition does $T_i$ pass validation against $T_k$?'
+  options:
+    - { id: a, text: 'Always — overlapping transactions never conflict' }
+    - { id: b, text: 'If the write set of T_k does not intersect the read set of T_i, and T_k finished writing before T_i started validation' }
+    - { id: c, text: 'If T_i has a smaller start timestamp than T_k' }
+    - { id: d, text: 'If T_k is read-only' }
+  answer: b
+  explanation: 'Condition 1 (T_k finished before T_i started) does not hold, so condition 2 is needed: WriteSet(T_k) ∩ ReadSet(T_i) = ∅ and StartTS(T_i) < FinishTS(T_k) < ValidationTS(T_i). (A read-only T_k has an empty write set, so it satisfies the set part.)'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '895-897' }]
+
+- id: q-db-timestamp-occ-005
+  topic: db-timestamp-occ
+  type: multi
+  prompt: 'Which statements about the basic **timestamp-ordering** protocol are true? Select all that apply.'
+  options:
+    - { id: a, text: 'It guarantees conflict serializability' }
+    - { id: b, text: 'It is deadlock-free because no transaction ever waits' }
+    - { id: c, text: 'Long transactions can starve through repeated restarts' }
+    - { id: d, text: 'Every schedule it produces is recoverable without extensions' }
+  answer: [a, b, c]
+  explanation: 'Conflicting operations run in timestamp order (serializable), and rejection means rollback rather than waiting (no deadlock). Starvation is possible. Without extensions (writes at the end, delayed reads or commit dependencies) schedules may be unrecoverable.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '892-893' }]
+
+- id: q-db-timestamp-occ-006
+  topic: db-timestamp-occ
+  type: open
+  prompt: 'Compare **two-phase locking** and **optimistic concurrency control** in terms of blocking, abort rates and the workloads each suits.'
+  rubric:
+    - '2PL is pessimistic: conflicting requests block (wait for locks); deadlocks are possible and need detection/prevention'
+    - 'OCC is optimistic: transactions run without blocking on private copies and are checked at validation; no deadlocks'
+    - 'Under high contention OCC aborts many transactions (wasted work), while 2PL makes them wait'
+    - 'OCC suits read-mostly workloads with rare conflicts; 2PL suits workloads with frequent conflicts'
+    - 'OCC has no cascading aborts because writes reach the database only after validation; plain 2PL can cascade unless strict'
+  sampleAnswer: '2PL is pessimistic: a transaction must get a lock before each access, so conflicts cause waiting, deadlocks can occur, and plain 2PL can have cascading aborts (strict 2PL avoids them). OCC is optimistic: a transaction executes on private copies without any locks, then validates its read/write sets against overlapping transactions and aborts if a conflict is found. OCC never blocks and never deadlocks, and it has no cascading aborts since writes are installed only after validation, but when conflicts are frequent it aborts and restarts many transactions, wasting work. So OCC fits read-mostly, low-contention workloads, while 2PL is better under high contention.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources:
+    - { sourceId: 'sha256:219abe1a643397bad8cd28fd8796631d719ca224eedab815fab42d6e100f2f0c', pages: '895-898' }
+    - { sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '41, 202-214' }
+
+- id: q-db-timestamp-occ-007
+  topic: db-timestamp-occ
+  type: single
+  prompt: 'Under forward validation, what does the committing transaction check its read and write sets against?'
+  options:
+    - { id: a, text: 'Transactions that have already committed' }
+    - { id: b, text: 'Active transactions that have not yet committed' }
+    - { id: c, text: 'The holder of the global latch' }
+    - { id: d, text: 'The oldest active transaction only' }
+  answer: b
+  explanation: 'Forward validation checks active uncommitted transactions; backward validation checks transactions that have already committed. The global latch serializes commits and is not a validation target.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '24, 47, 49' }]

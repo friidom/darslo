@@ -1,0 +1,97 @@
+# Questions: sa-project-management-tools · source: Lecture 4_1 viewer notes (sha256:5b260a5f…) · AI-assisted drafts, need review
+- id: q-sa-project-management-tools-001
+  topic: sa-project-management-tools
+  type: multi
+  prompt: 'According to the lecture, what must a work breakdown structure include at a minimum for each task? Select all that apply.'
+  options:
+    - { id: a, text: 'The duration of the task' }
+    - { id: b, text: 'The current status of the task (open, complete)' }
+    - { id: c, text: 'The task dependencies' }
+    - { id: d, text: 'The hourly salary of the assigned person' }
+    - { id: e, text: 'The class diagram the task produces' }
+  answer: [a, b, c]
+  explanation: 'A hierarchically numbered list of tasks is a WBS; at minimum it records duration, current status and dependencies (a task that cannot start until another is complete).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slides 12, 17' }]
+
+- id: q-sa-project-management-tools-002
+  topic: sa-project-management-tools
+  type: single
+  prompt: 'On a Gantt chart, how are project milestones usually shown?'
+  options:
+    - { id: a, text: 'As upside-down triangles or diamonds' }
+    - { id: b, text: 'As nodes with crossed lines' }
+    - { id: c, text: 'As double-bordered rectangles' }
+    - { id: d, text: 'As dashed arrows between bars' }
+  answer: a
+  explanation: 'Milestones are upside-down triangles or diamonds; arrows between bars show dependencies. Crossed lines mark completed tasks on a network diagram, and double borders mark critical tasks.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slide 21' }]
+
+- id: q-sa-project-management-tools-003
+  topic: sa-project-management-tools
+  type: single
+  prompt: 'What is the critical path of a project network?'
+  options:
+    - { id: a, text: 'The shortest path from project start to completion' }
+    - { id: b, text: 'The longest path from project start to completion; a delay on any of its tasks delays the whole project' }
+    - { id: c, text: 'The path containing the most expensive tasks' }
+    - { id: d, text: 'The path that uses the pessimistic PERT estimates' }
+  answer: b
+  explanation: 'CPM identifies the critical path, the longest path from inception to completion. All tasks on it are critical: if any takes longer than expected, the entire project falls behind.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slide 25' }]
+
+- id: q-sa-project-management-tools-004
+  topic: sa-project-management-tools
+  type: single
+  prompt: 'Which of the following is NOT one of the three problems of a traditional WBS listed in the lecture?'
+  options:
+    - { id: a, text: 'It forces premature decomposition of the system design' }
+    - { id: b, text: 'It forces too many levels of detail early for large projects, or too few for small ones' }
+    - { id: c, text: 'It is project-specific, so it is hard to compare across projects' }
+    - { id: d, text: 'It cannot show task dependencies' }
+  answer: d
+  explanation: 'The three problems are design focus (premature decomposition), the wrong level of detail, and being project-specific. Dependencies are one of the things a WBS must record.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slides 30–32' }]
+
+- id: q-sa-project-management-tools-005
+  topic: sa-project-management-tools
+  type: single
+  prompt: 'In JIRA, which issue type is a big user story that needs to be broken down?'
+  options:
+    - { id: a, text: 'Bug' }
+    - { id: b, text: 'Sub-task' }
+    - { id: c, text: 'Epic' }
+    - { id: d, text: 'Task' }
+  answer: c
+  explanation: 'An epic is a big user story to be broken down into stories; a sub-task is part of an issue, and a bug is a problem that impairs product functions.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slide 47' }]
+
+- id: q-sa-project-management-tools-006
+  topic: sa-project-management-tools
+  type: single
+  prompt: 'Which technique uses three time estimates (optimistic, most likely, pessimistic) because individual task estimates are uncertain?'
+  options:
+    - { id: a, text: 'Gantt chart' }
+    - { id: b, text: 'PERT' }
+    - { id: c, text: 'Work breakdown structure' }
+    - { id: d, text: 'Timeboxing' }
+  answer: b
+  explanation: 'PERT (Program Evaluation and Review Technique) is a network analysis technique for uncertain estimates; it replaces a single point estimate with three.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:5b260a5f15fb74cf98aabf6e39df3659d9cbe654d2450ac0210198b951591090', note: 'Lecture 4_1 slide 22' }]

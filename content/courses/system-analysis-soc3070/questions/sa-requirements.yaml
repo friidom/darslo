@@ -1,0 +1,132 @@
+# Questions: sa-requirements · sources: Lecture 8_1 (sha256:82381229…), Practice 1 (sha256:19b126cd…) · AI-assisted drafts, need review
+- id: q-sa-requirements-001
+  topic: sa-requirements
+  type: single
+  prompt: 'Practice 1: "For at least 95% of ordinary requests under normal teaching-day load, the system should respond within two seconds." What kind of requirement is this?'
+  options:
+    - { id: a, text: 'Functional requirement' }
+    - { id: b, text: 'Non-functional (quality) requirement' }
+    - { id: c, text: 'Business rule' }
+    - { id: d, text: 'Use case' }
+  answer: b
+  explanation: 'It describes a property of the whole system (performance), not something a user can do. Practice 1 lists it as QR-01, a quality requirement.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources:
+    - { sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '9' }
+    - { sourceId: 'sha256:19b126cdc5510e49420c2a4ed7c62589d8647ac2b13407c55b9e14b59ae046ab', pages: '7' }
+
+- id: q-sa-requirements-002
+  topic: sa-requirements
+  type: single
+  prompt: '"A student may have at most two active future reservations at any one time." How should this be modeled?'
+  options:
+    - { id: a, text: 'As a separate use case "Limit reservations"' }
+    - { id: b, text: 'As a business rule checked inside the reservation use case, with an alternative flow when it is violated' }
+    - { id: c, text: 'As an actor' }
+    - { id: d, text: 'As a non-functional performance requirement' }
+  answer: b
+  explanation: 'A rule constrains how a user goal is achieved; it is not an independent actor goal. Practice 1 lists it as BR-02.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources:
+    - { sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '48' }
+    - { sourceId: 'sha256:19b126cdc5510e49420c2a4ed7c62589d8647ac2b13407c55b9e14b59ae046ab', pages: '5' }
+
+- id: q-sa-requirements-003
+  topic: sa-requirements
+  type: single
+  prompt: 'Which requirement is well formed (verifiable)?'
+  options:
+    - { id: a, text: 'The app shall be fast and user-friendly.' }
+    - { id: b, text: 'Visual feedback from tapping a control shall be displayed within 100 ms of the tap.' }
+    - { id: c, text: 'The system should be as secure as possible.' }
+    - { id: d, text: 'Users will like the new interface.' }
+  answer: b
+  explanation: 'It states a measurable condition that a test can check. The other options cannot be verified.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '9' }]
+
+- id: q-sa-requirements-004
+  topic: sa-requirements
+  type: single
+  prompt: 'What is JAD (Joint Application Design)?'
+  options:
+    - { id: a, text: 'A questionnaire sent to all users' }
+    - { id: b, text: 'A facilitated group session where stakeholders and analysts define requirements together' }
+    - { id: c, text: 'A UML diagram type' }
+    - { id: d, text: 'A cost–benefit technique' }
+  answer: b
+  explanation: 'JAD is a collaborative, structured extension of interviewing: a facilitator runs workshops with users and analysts.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '7-8' }]
+
+- id: q-sa-requirements-005
+  topic: sa-requirements
+  type: single
+  prompt: 'What are the three subphases of requirements determination in the lecture, in order?'
+  options:
+    - { id: a, text: 'Design → Coding → Testing' }
+    - { id: b, text: 'Analysis → Modeling → Definition/specification' }
+    - { id: c, text: 'Planning → Feasibility → Approval' }
+    - { id: d, text: 'Sprint planning → Daily scrum → Review' }
+  answer: b
+  explanation: 'Analysis (elicitation with stakeholders), modeling (organize, often with UML), definition (record precise, verifiable requirements) — and the cycle is iterative.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '4,6' }]
+
+- id: q-sa-requirements-006
+  topic: sa-requirements
+  type: single
+  prompt: 'Which fact-finding technique captures what people actually do rather than what they say they do?'
+  options:
+    - { id: a, text: 'Questionnaire' }
+    - { id: b, text: 'Document analysis' }
+    - { id: c, text: 'Observation' }
+    - { id: d, text: 'Structured interview' }
+  answer: c
+  explanation: 'The analyst watches the real workflow and system use. Its limitations are the observer effect, the time it takes, and the risk of missing rare but critical events.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '7' }]
+
+- id: q-sa-requirements-007
+  topic: sa-requirements
+  type: single
+  prompt: 'Practice 1 (CSRRS): a stakeholder asks for students to pay a room fee online. How should the analyst treat this request for version 1.0?'
+  options:
+    - { id: a, text: 'Add it as a new functional requirement' }
+    - { id: b, text: 'Treat it as outside the system boundary, because online payment is excluded from this release' }
+    - { id: c, text: 'Model it as a business rule' }
+    - { id: d, text: 'Treat it as a quality requirement' }
+  answer: b
+  explanation: 'The scope section lists online payment, account registration, password management, university login and reporting as outside this release. A change of scope would have to be agreed first.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:19b126cdc5510e49420c2a4ed7c62589d8647ac2b13407c55b9e14b59ae046ab', pages: '3' }]
+
+- id: q-sa-requirements-008
+  topic: sa-requirements
+  type: multi
+  prompt: 'Practice 1 (CSRRS): which of these statements are functional requirements?'
+  options:
+    - { id: a, text: 'A student can cancel an existing future reservation and receive confirmation' }
+    - { id: b, text: 'The system responds within two seconds for at least 95% of ordinary requests' }
+    - { id: c, text: 'The Library Coordinator can add a room and update its capacity' }
+    - { id: d, text: 'A reservation lasts either 60 or 120 minutes' }
+  answer: [a, c]
+  explanation: 'a and c describe what users can do with the system. b is a measurable quality requirement and d is a business rule; neither is a function on its own.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:19b126cdc5510e49420c2a4ed7c62589d8647ac2b13407c55b9e14b59ae046ab', pages: '4-5,7' }, { sourceId: 'sha256:82381229e41d42bef2d3877076b5822502e210eebb5df77ee2bde05c7e155d01', pages: '9-10' }]

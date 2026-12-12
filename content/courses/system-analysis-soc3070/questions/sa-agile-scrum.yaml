@@ -1,0 +1,118 @@
+# Questions: sa-agile-scrum · source: Lecture 2_1_2 (sha256:31f27c5e…) · AI-assisted drafts, need review
+- id: q-sa-agile-scrum-001
+  topic: sa-agile-scrum
+  type: single
+  prompt: 'Who has the authority to cancel a Sprint in Scrum?'
+  options:
+    - { id: a, text: 'The Scrum Master' }
+    - { id: b, text: 'The Development Team' }
+    - { id: c, text: 'The Product Owner' }
+    - { id: d, text: 'Any stakeholder' }
+  answer: c
+  explanation: 'Only the Product Owner can cancel a Sprint (e.g. when the Sprint Goal becomes obsolete), though others may influence the decision.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '30' }]
+
+- id: q-sa-agile-scrum-002
+  topic: sa-agile-scrum
+  type: fill
+  prompt: 'The Daily Scrum is a time-boxed stand-up event. How many minutes does it last? Enter a number.'
+  answer: ['15']
+  explanation: 'A 15-minute event, held every day of the Sprint, where the Development Team plans the next 24 hours.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '34' }]
+
+- id: q-sa-agile-scrum-003
+  topic: sa-agile-scrum
+  type: single
+  prompt: 'What is the purpose of WIP (work-in-progress) limits on a Kanban board?'
+  options:
+    - { id: a, text: 'To set the maximum amount of work allowed in each workflow state, so bottlenecks become visible early' }
+    - { id: b, text: 'To fix the length of each Sprint' }
+    - { id: c, text: 'To limit the number of team members' }
+    - { id: d, text: 'To count completed story points' }
+  answer: a
+  explanation: 'Limiting work in each column exposes inefficiencies and bottlenecks in the delivery pipeline before they become serious.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '56' }]
+
+- id: q-sa-agile-scrum-004
+  topic: sa-agile-scrum
+  type: single
+  prompt: 'Which pair matches the Agile manifesto ("we value the item on the left more")?'
+  options:
+    - { id: a, text: 'Comprehensive documentation over working software' }
+    - { id: b, text: 'Following a plan over responding to change' }
+    - { id: c, text: 'Customer collaboration over contract negotiation' }
+    - { id: d, text: 'Processes and tools over individuals and interactions' }
+  answer: c
+  explanation: 'The four values: individuals and interactions, working software, customer collaboration, responding to change — each over its counterpart.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '3' }]
+
+- id: q-sa-agile-scrum-005
+  topic: sa-agile-scrum
+  type: single
+  prompt: 'What is the maximum time-box of Sprint Planning for a one-month Sprint?'
+  options:
+    - { id: a, text: '15 minutes' }
+    - { id: b, text: '3 hours' }
+    - { id: c, text: '8 hours' }
+    - { id: d, text: '2 days' }
+  answer: c
+  explanation: 'Sprint Planning ≤ 8 hours and the Sprint Retrospective ≤ 3 hours for a one-month Sprint; shorter Sprints get shorter events.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '31,38' }]
+
+- id: q-sa-agile-scrum-006
+  topic: sa-agile-scrum
+  type: fill
+  prompt: 'What is the maximum length of the Sprint Retrospective for a one-month Sprint, in hours? Enter a number.'
+  answer: ['3']
+  explanation: 'The Sprint Retrospective is at most a three-hour meeting for one-month Sprints, and usually shorter for shorter Sprints. The Scrum Master makes sure it takes place.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '38' }]
+
+- id: q-sa-agile-scrum-007
+  topic: sa-agile-scrum
+  type: single
+  prompt: 'When does the Sprint Retrospective take place?'
+  options:
+    - { id: a, text: 'Before Sprint Planning of the same Sprint' }
+    - { id: b, text: 'After the Sprint Review and before the next Sprint Planning' }
+    - { id: c, text: 'Every day at the same time and place' }
+    - { id: d, text: 'Only when the Sprint is cancelled' }
+  answer: b
+  explanation: 'The Sprint Review inspects the Increment with stakeholders; the Retrospective then lets the Scrum Team inspect itself and plan improvements for the next Sprint. The daily event is the Daily Scrum.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '36-38' }]
+
+- id: q-sa-agile-scrum-008
+  topic: sa-agile-scrum
+  type: multi
+  prompt: 'Which statements about the backlogs match the lecture?'
+  options:
+    - { id: a, text: 'The Product Backlog is prioritized by the Product Owner' }
+    - { id: b, text: 'In the Sprint Backlog, work is never assigned; individuals sign up for work of their own choosing' }
+    - { id: c, text: 'Only the Scrum Master may change the Sprint Backlog' }
+    - { id: d, text: 'The development team pulls work from the Product Backlog rather than having it pushed by the Product Owner' }
+  answer: [a, b, d]
+  explanation: 'The Product Owner orders the Product Backlog and reprioritizes it each Sprint. Any team member can add, delete or change Sprint Backlog items, and estimated remaining work is updated daily.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:31f27c5e33223d28258a4f3d502eefedd620fdb82f35baa95fa656103082b816', pages: '40,43-44' }]
