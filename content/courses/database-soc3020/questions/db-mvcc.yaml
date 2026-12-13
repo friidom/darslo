@@ -125,3 +125,75 @@
   origin: ai-assisted
   review: { status: draft, reviewer: null, reviewedAt: null }
   sources: [{ sourceId: 'sha256:0a9725dbe8e8895ad8535d44a5f423baec3e6365e50fdaf2ee9943a991f9cb7b', pages: '169-170' }]
+
+# Homework 5 (5 questions). Answer key checked against the official CMU 15-445 Spring 2026 solutions.
+
+- id: q-db-mvcc-009
+  topic: db-mvcc
+  type: single
+  prompt: 'HW5 Q4(a). True or false: an MVCC DBMS with append-only version storage can use cooperative garbage collection with oldest-to-newest (O2N) chains **only if** its secondary indexes use logical pointers.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. Cooperative cleaning just needs workers to walk the version chain from the oldest end and drop versions no one can see; how the worker reached the chain (logical or physical index pointer) does not matter.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '8' }]
+
+- id: q-db-mvcc-010
+  topic: db-mvcc
+  type: single
+  prompt: 'HW5 Q4(b)i. True or false: with delta version storage and newest-to-oldest chains, **all** reclaimable versions are in the delta storage area.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. The main table always holds the newest version. A tuple with a single version (for example one that has been deleted) has nothing in the delta area, so its reclaimable version sits in the main table.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '8' }]
+
+- id: q-db-mvcc-011
+  topic: db-mvcc
+  type: single
+  prompt: 'HW5 Q4(b)ii. True or false: when a transaction changes a tuple''s primary key, the DBMS must delete the tuple and re-insert it with the new key, whatever the version chain ordering.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: a
+  explanation: 'True. The primary-key index must point both to the old version (for old snapshots) and to the new one under the new key, so a key update is a DELETE plus an INSERT.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '8' }]
+
+- id: q-db-mvcc-012
+  topic: db-mvcc
+  type: single
+  prompt: 'HW5 Q4(c). True or false: in an MVCC DBMS, writers never wait for exclusive locks on tuples and are never aborted.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. Readers and writers do not block each other, but two writers of the same tuple still conflict: one waits or is aborted (write-write conflict, or a serialization failure).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '8' }]
+
+- id: q-db-mvcc-013
+  topic: db-mvcc
+  type: single
+  prompt: 'HW5 Q4(d). True or false: both cooperative cleaning and background vacuuming need separate cleaning-only threads running next to the worker threads.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. Only background vacuuming uses dedicated threads; in cooperative cleaning the ordinary worker threads reclaim old versions as they traverse the chains.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '8' }]

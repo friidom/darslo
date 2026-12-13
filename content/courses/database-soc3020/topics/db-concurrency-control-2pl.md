@@ -214,6 +214,20 @@ flowchart TD
   class R waitc
 ```
 
+Picking locks that maximize concurrency (Homework 5: database D → table → page → record, no indexes):
+
+| Operation | Locks |
+|---|---|
+| Scan the whole table P (read only) | IS(D), S(P) |
+| Scan table C and update or delete some rows | IX(D), X(C) |
+| Update one known record P2450.5 | IX(D), IX(P), IX(P2450), X(P2450.5) |
+| Scan many pages of P and update one record P75.5 | IX(D), **SIX(P)**, IX(P75), X(P75.5) |
+
+Rule of thumb: whole-table scan → S or X on the table; one record → X on the record with IX on every ancestor; scan plus a few updates → SIX on the table.
+
+```question q-db-concurrency-control-2pl-024
+```
+
 **Lock escalation**: switch to a coarser lock when a txn holds too many fine-grained ones. In SQL: `SELECT … FOR UPDATE` takes X locks on matching rows (`FOR SHARE` / `LOCK IN SHARE MODE` for S); `SELECT … SKIP LOCKED` ignores rows already locked (useful for queues).
 
 ```question q-db-concurrency-control-2pl-006

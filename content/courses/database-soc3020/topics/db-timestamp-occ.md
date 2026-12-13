@@ -162,6 +162,13 @@ Forward validation compares timestamps. If TS(T1) < TS(T2), one of three cases m
 
 In the write phase, serial commits use one global latch, so only one transaction is in validation or write at a time. Parallel commits use fine-grained write latches, acquired in key order to avoid deadlocks.
 
+Anomalies under OCC: **no unrepeatable reads** — the transaction reads its private copy, and a committed writer of something it read makes validation fail. **Phantoms are possible**: validation compares only the objects actually read and written, so a newly inserted row that matches a scanned predicate is not caught.
+
+Homework 5 example (serial backward validation): T1 reads A, writes B, validates first and commits. T2 had read B before that, so RS(T2) ∩ WS(T1) = {B} and **T2 aborts**. T3 started after T1 finished, so it commits. T2's write of A stayed in its private workspace and T3 never saw it.
+
+```question q-db-timestamp-occ-010
+```
+
 The lecture's observations: OCC works well when conflicts are rare (read-only transactions or disjoint data), but it pays for copying data locally, validation and write phases can become bottlenecks, and aborts are more wasteful than in 2PL, because they happen only after the transaction has executed.
 
 ```question q-db-timestamp-occ-007

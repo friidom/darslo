@@ -94,3 +94,254 @@
   origin: ai-assisted
   review: { status: draft, reviewer: null, reviewedAt: null }
   sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '260, 305, 323' }]
+
+# Homework 4 (15 questions). Answer key checked against the official CMU 15-445 Spring 2026 solutions.
+
+- id: q-db-join-algorithms-008
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2. Relations X(a, b), Y(a, c, e), Z(a, d, f) are joined on `a`; no indexes. Buffer $B = 200$ pages. X: $M = 1{,}000$ pages, 200 tuples/page. Y: $N = 500$ pages, 400 tuples/page. Z: $O = 3{,}000$ pages, 150 tuples/page. Y ⋈ Z has $P = 40$ pages. One buffer is the output block and one is the inner input block; ignore writing the final result. What is the I/O cost of a **simple** nested loop join with Y outer and X inner? (HW4 Q2(a))'
+  options:
+    - { id: a, text: '400,500' }
+    - { id: b, text: '500,500' }
+    - { id: c, text: '80,000,500' }
+    - { id: d, text: '200,000,500' }
+    - { id: e, text: '200,200,000' }
+    - { id: f, text: '40,000,000,500' }
+  answer: d
+  explanation: 'For every Y tuple X is scanned once: N + n · M = 500 + (500 · 400) · 1,000 = **200,000,500**.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '4' }]
+
+- id: q-db-join-algorithms-009
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2. Relations X(a, b), Y(a, c, e), Z(a, d, f) are joined on `a`; no indexes. Buffer $B = 200$ pages. X: $M = 1{,}000$ pages, 200 tuples/page. Y: $N = 500$ pages, 400 tuples/page. Z: $O = 3{,}000$ pages, 150 tuples/page. Y ⋈ Z has $P = 40$ pages. One buffer is the output block and one is the inner input block; ignore writing the final result. What is the I/O cost of a **block** nested loop join with Y outer and Z inner? (HW4 Q2(b))'
+  options:
+    - { id: a, text: '6,500' }
+    - { id: b, text: '8,076' }
+    - { id: c, text: '9,000' }
+    - { id: d, text: '9,500' }
+    - { id: e, text: '1,500,000' }
+    - { id: f, text: '1,500,500' }
+  answer: d
+  explanation: 'B − 2 = 198 buffers hold blocks of the outer: N + ⌈N / (B − 2)⌉ · O = 500 + ⌈500 / 198⌉ · 3,000 = 500 + 3 · 3,000 = **9,500**.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '4' }]
+
+- id: q-db-join-algorithms-010
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2. Relations X(a, b), Y(a, c, e), Z(a, d, f) are joined on `a`; no indexes. Buffer $B = 200$ pages. X: $M = 1{,}000$ pages, 200 tuples/page. Y: $N = 500$ pages, 400 tuples/page. Z: $O = 3{,}000$ pages, 150 tuples/page. Y ⋈ Z has $P = 40$ pages. One buffer is the output block and one is the inner input block; ignore writing the final result. What is the I/O cost of a block nested loop join with Z outer and Y inner? (HW4 Q2(c))'
+  options:
+    - { id: a, text: '8,000' }
+    - { id: b, text: '10,500' }
+    - { id: c, text: '10,576' }
+    - { id: d, text: '11,000' }
+    - { id: e, text: '1,500,000' }
+    - { id: f, text: '1,503,000' }
+  answer: d
+  explanation: 'O + ⌈O / (B − 2)⌉ · N = 3,000 + ⌈3,000 / 198⌉ · 500 = 3,000 + 16 · 500 = **11,000** — worse than with the smaller Y outside.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '4-5' }]
+
+- id: q-db-join-algorithms-011
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2. Relations X(a, b), Y(a, c, e), Z(a, d, f) are joined on `a`; no indexes. Buffer $B = 200$ pages. X: $M = 1{,}000$ pages, 200 tuples/page. Y: $N = 500$ pages, 400 tuples/page. Z: $O = 3{,}000$ pages, 150 tuples/page. Y ⋈ Z has $P = 40$ pages. One buffer is the output block and one is the inner input block; ignore writing the final result. Sort-merge join with Z outer and X inner: what does sorting X on `a` cost? (HW4 Q2(d)i)'
+  options:
+    - { id: a, text: '1,000' }
+    - { id: b, text: '2,000' }
+    - { id: c, text: '4,000' }
+    - { id: d, text: '8,000' }
+    - { id: e, text: '16,000' }
+  answer: c
+  explanation: '⌈1,000 / 200⌉ = 5 runs, merged in one pass → 2 passes. Cost 2 · M · passes = 2 · 1,000 · 2 = **4,000**.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '5' }]
+
+- id: q-db-join-algorithms-012
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2. Relations X(a, b), Y(a, c, e), Z(a, d, f) are joined on `a`; no indexes. Buffer $B = 200$ pages. X: $M = 1{,}000$ pages, 200 tuples/page. Y: $N = 500$ pages, 400 tuples/page. Z: $O = 3{,}000$ pages, 150 tuples/page. Y ⋈ Z has $P = 40$ pages. One buffer is the output block and one is the inner input block; ignore writing the final result. Sort-merge join with Z outer and X inner: what does sorting Z on `a` cost? (HW4 Q2(d)ii)'
+  options:
+    - { id: a, text: '6,000' }
+    - { id: b, text: '8,000' }
+    - { id: c, text: '10,000' }
+    - { id: d, text: '12,000' }
+    - { id: e, text: '24,000' }
+  answer: d
+  explanation: '⌈3,000 / 200⌉ = 15 runs, merged in one pass → 2 passes. Cost 2 · 3,000 · 2 = **12,000**.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '5' }]
+
+- id: q-db-join-algorithms-013
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2. Relations X(a, b), Y(a, c, e), Z(a, d, f) are joined on `a`; no indexes. Buffer $B = 200$ pages. X: $M = 1{,}000$ pages, 200 tuples/page. Y: $N = 500$ pages, 400 tuples/page. Z: $O = 3{,}000$ pages, 150 tuples/page. Y ⋈ Z has $P = 40$ pages. One buffer is the output block and one is the inner input block; ignore writing the final result. Sort-merge join with Z outer and X inner: what does the **merge** phase cost in the worst case? (HW4 Q2(d)iii)'
+  options:
+    - { id: a, text: '340' }
+    - { id: b, text: '1,640' }
+    - { id: c, text: '4,000' }
+    - { id: d, text: '28,000' }
+    - { id: e, text: '210,000' }
+    - { id: f, text: '2,800,000' }
+    - { id: g, text: '3,000,000' }
+    - { id: h, text: '90,000,000,000' }
+  answer: g
+  explanation: 'Worst case: every tuple has the same join value, so the merge degenerates into a nested loop over pages: O · M = 3,000 · 1,000 = **3,000,000**.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '5' }]
+
+- id: q-db-join-algorithms-014
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2. Relations X(a, b), Y(a, c, e), Z(a, d, f) are joined on `a`; no indexes. Buffer $B = 200$ pages. X: $M = 1{,}000$ pages, 200 tuples/page. Y: $N = 500$ pages, 400 tuples/page. Z: $O = 3{,}000$ pages, 150 tuples/page. Y ⋈ Z has $P = 40$ pages. One buffer is the output block and one is the inner input block; ignore writing the final result. Sort-merge join with Z outer and X inner: what does the merge phase cost if the join attribute has **no duplicates**? (HW4 Q2(d)iv)'
+  options:
+    - { id: a, text: '340' }
+    - { id: b, text: '1,640' }
+    - { id: c, text: '4,000' }
+    - { id: d, text: '28,000' }
+    - { id: e, text: '210,000' }
+    - { id: f, text: '2,800,000' }
+    - { id: g, text: '3,000,000' }
+    - { id: h, text: '90,000,000,000' }
+  answer: c
+  explanation: 'Each sorted input is read once: O + M = 3,000 + 1,000 = **4,000**.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '5' }]
+
+- id: q-db-join-algorithms-015
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2. Relations X(a, b), Y(a, c, e), Z(a, d, f) are joined on `a`; no indexes. Buffer $B = 200$ pages. X: $M = 1{,}000$ pages, 200 tuples/page. Y: $N = 500$ pages, 400 tuples/page. Z: $O = 3{,}000$ pages, 150 tuples/page. Y ⋈ Z has $P = 40$ pages. One buffer is the output block and one is the inner input block; ignore writing the final result. First Y ⋈ Z is computed, then the result is joined with X by sort-merge. What does the **final** merge phase cost with no duplicates? (HW4 Q2(d)v)'
+  options:
+    - { id: a, text: '420' }
+    - { id: b, text: '1,040' }
+    - { id: c, text: '1,920' }
+    - { id: d, text: '2,170' }
+    - { id: e, text: '28,000' }
+    - { id: f, text: '40,000' }
+  answer: b
+  explanation: 'The intermediate result has P = 40 pages: P + M = 40 + 1,000 = **1,040**.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '5' }]
+
+- id: q-db-join-algorithms-016
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2. Relations X(a, b), Y(a, c, e), Z(a, d, f) are joined on `a`; no indexes. Buffer $B = 200$ pages. X: $M = 1{,}000$ pages, 200 tuples/page. Y: $N = 500$ pages, 400 tuples/page. Z: $O = 3{,}000$ pages, 150 tuples/page. Y ⋈ Z has $P = 40$ pages. One buffer is the output block and one is the inner input block; ignore writing the final result. Hash join with Y outer and X inner (ignore recursive partitioning and partly filled blocks). What do the partition and probe phases cost together? (HW4 Q2(e))'
+  options:
+    - { id: a, text: '1,500' }
+    - { id: b, text: '3,000' }
+    - { id: c, text: '4,500' }
+    - { id: d, text: '6,000' }
+    - { id: e, text: '9,000' }
+  answer: c
+  explanation: 'Partition: read and write both tables, 2(N + M) = 3,000. Probe: read both again, N + M = 1,500. Total 3(N + M) = **4,500**.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '6' }]
+
+- id: q-db-join-algorithms-017
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2(f). The tables do not fit in memory and many distinct values hash to the same bucket with hash function $h_1$. Which approach works best?'
+  options:
+    - { id: a, text: 'Build two half-size hash tables, run the same hash join on each, then merge the hash tables' }
+    - { id: b, text: 'Partition both relations with h1, then rehash each oversized bucket into an embedded hash table with a different function h2 ≠ h1' }
+    - { id: c, text: 'Use linear probing and page parts of the hash table in and out as needed' }
+    - { id: d, text: 'Partition both relations with h1, then rehash each oversized bucket into an embedded hash table with the same h1' }
+  answer: b
+  explanation: 'This is **recursive partitioning** in the GRACE hash join: a bucket that does not fit is split again with a new hash function. Rehashing with the same h₁ would put every tuple back into one bucket.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '6' }]
+
+- id: q-db-join-algorithms-018
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2(g)i. True or false: if both tables of a simple nested loop join fit entirely in memory, the inner/outer order barely affects the I/O cost.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: a
+  explanation: 'True. Each table is then read from disk only once (M + N) whichever is outer.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '6' }]
+
+- id: q-db-join-algorithms-019
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2(g)ii. True or false: if neither table fits in memory, processing both tables block by block costs less I/O than tuple by tuple.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: a
+  explanation: 'True. That is the block nested loop join: the inner table is scanned once per outer **block**, not once per outer tuple.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '6' }]
+
+- id: q-db-join-algorithms-020
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2(g)iii. True or false: sort-merge join is faster than hash join in all circumstances.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. Hashing is usually cheaper; sort-merge only matches or beats it in special cases, e.g. inputs already sorted (cost M + N) or output that must be sorted.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '6' }]
+
+- id: q-db-join-algorithms-021
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2(g)iv. True or false: an index nested loop join needs an index on both the outer and the inner table.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. Only the **inner** table needs an index: each outer tuple probes it.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '6' }]
+
+- id: q-db-join-algorithms-022
+  topic: db-join-algorithms
+  type: single
+  prompt: 'HW4 Q2(g)v. True or false: for a hash join to work, the **inner** table (or its partitions) must fit in memory.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. The hash table is built on the **outer** (build) table, as in this lesson; only the outer table or each of its partitions has to fit. The inner table is streamed page by page during the probe.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '6' }]

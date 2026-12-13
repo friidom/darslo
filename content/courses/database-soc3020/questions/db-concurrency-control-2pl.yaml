@@ -146,3 +146,251 @@
   origin: ai-assisted
   review: { status: draft, reviewer: null, reviewedAt: null }
   sources: [{ sourceId: 'sha256:c8d52d01a375701e83a331bedb476fdd51d19d3fcd512c134c8116905ae00458', pages: '253-267' }]
+
+# Homework 5 (16 questions). Answer key checked against the official CMU 15-445 Spring 2026 solutions.
+
+- id: q-db-concurrency-control-2pl-010
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q1(a)i. True or false: every conflict-serializable schedule is also view-serializable.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: a
+  explanation: 'True. Conflict serializability is the stricter condition; a schedule conflict-equivalent to a serial one is also view-equivalent to it.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '2' }]
+
+- id: q-db-concurrency-control-2pl-011
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q1(a)ii. True or false: regular (not strong strict) 2PL guarantees a view-serializable schedule.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: a
+  explanation: 'True. 2PL guarantees an acyclic dependency graph, i.e. conflict serializability, and that implies view serializability.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '2' }]
+
+- id: q-db-concurrency-control-2pl-012
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q1(a)iii. True or false: 2PL is a pessimistic concurrency control protocol.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: a
+  explanation: 'True. It takes locks to prevent conflicts before they happen, unlike optimistic protocols that detect them at validation.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '2' }]
+
+- id: q-db-concurrency-control-2pl-013
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q1(a)iv. True or false: strong strict 2PL prevents cascading aborts and also avoids deadlocks without any extra prevention or detection.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. Holding locks until commit removes cascading aborts, but transactions can still wait for each other in a cycle: deadlock detection or prevention is still needed.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '2' }]
+
+- id: q-db-concurrency-control-2pl-014
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q1(a)v. True or false: conflict-serializable schedules prevent both unrepeatable reads and dirty reads.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. Unrepeatable reads create a cycle, so they are excluded; but conflict serializability ignores aborts, so reading data written by a transaction that later aborts (a dirty read) is still possible.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '2' }]
+
+- id: q-db-concurrency-control-2pl-015
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q1(b). Schedule in time order: W₁(A), W₂(A), W₁(A), W₁(B), R₃(B), W₃(C), R₄(C), W₄(D) (subscript = transaction). Is this schedule serial? (HW5 Q1(b)i)'
+  options:
+    - { id: a, text: 'Yes' }
+    - { id: b, text: 'No' }
+  answer: b
+  explanation: 'No: operations of different transactions are interleaved (T1 writes A, then T2, then T1 again).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '3' }]
+
+- id: q-db-concurrency-control-2pl-016
+  topic: db-concurrency-control-2pl
+  type: multi
+  prompt: 'HW5 Q1(b). Schedule in time order: W₁(A), W₂(A), W₁(A), W₁(B), R₃(B), W₃(C), R₄(C), W₄(D) (subscript = transaction). Which edges are in the conflict dependency graph? Select all that apply. (HW5 Q1(b)ii)'
+  options:
+    - { id: a, text: 'T1 → T2' }
+    - { id: b, text: 'T2 → T1' }
+    - { id: c, text: 'T1 → T3' }
+    - { id: d, text: 'T3 → T1' }
+    - { id: e, text: 'T2 → T3' }
+    - { id: f, text: 'T3 → T2' }
+    - { id: g, text: 'T1 → T4' }
+    - { id: h, text: 'T4 → T1' }
+    - { id: i, text: 'T2 → T4' }
+    - { id: j, text: 'T4 → T2' }
+    - { id: k, text: 'T3 → T4' }
+    - { id: l, text: 'T4 → T3' }
+  answer: [a, b, c, k]
+  explanation: 'T1 → T2 on A (W₁(A) before W₂(A)); T2 → T1 on A (W₂(A) before the second W₁(A)); T1 → T3 on B (W₁(B) before R₃(B)); T3 → T4 on C (W₃(C) before R₄(C)). D is touched only by T4.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '3' }]
+
+- id: q-db-concurrency-control-2pl-017
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q1(b). Schedule in time order: W₁(A), W₂(A), W₁(A), W₁(B), R₃(B), W₃(C), R₄(C), W₄(D) (subscript = transaction). Is this schedule conflict serializable? (HW5 Q1(b)iii)'
+  options:
+    - { id: a, text: 'Yes' }
+    - { id: b, text: 'No' }
+  answer: b
+  explanation: 'No: the graph has the cycle T1 → T2 → T1.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '3' }]
+
+- id: q-db-concurrency-control-2pl-018
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q1(b). Schedule in time order: W₁(A), W₂(A), W₁(A), W₁(B), R₃(B), W₃(C), R₄(C), W₄(D) (subscript = transaction). Is this schedule view serializable? (HW5 Q1(b)iv)'
+  options:
+    - { id: a, text: 'Yes' }
+    - { id: b, text: 'No' }
+  answer: a
+  explanation: 'Yes: it is view-equivalent to the serial order **T2, T1, T3, T4**. Nobody reads A, so only its final writer matters — T1 in both; T3 reads B from T1 and T4 reads C from T3 in both. W₂(A) is a blind write.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '3' }]
+
+- id: q-db-concurrency-control-2pl-019
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q1(b). Schedule in time order: W₁(A), W₂(A), W₁(A), W₁(B), R₃(B), W₃(C), R₄(C), W₄(D) (subscript = transaction). Is this schedule possible under regular 2PL? (HW5 Q1(b)v)'
+  options:
+    - { id: a, text: 'Yes' }
+    - { id: b, text: 'No' }
+  answer: b
+  explanation: 'No. 2PL only produces conflict-serializable schedules. Directly: T1 would have to release its lock on A before W₂(A) and then lock A again — a lock after an unlock breaks the two phases.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '3' }]
+
+- id: q-db-concurrency-control-2pl-020
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q2. Database D has tables P (pages P1–P2500) and C (pages C1–C150), 160 records per page, no indexes; P3.20 is the 20th record on page P3. Locks S, X, IS, IX, SIX exist at four levels: database, table, page, record. Pick the lock requests that **maximize concurrency** while staying correct. Find the product with the largest `units_sold` where `release_year = 1996`. (HW5 Q2(a))'
+  options:
+    - { id: a, text: 'IX(D), X(P)' }
+    - { id: b, text: 'IS(D), S(P)' }
+    - { id: c, text: 'S(D)' }
+    - { id: d, text: 'IS(D), IS(P)' }
+  answer: b
+  explanation: 'Without an index the whole table P must be read: S on P, with IS on its parent D. S(D) locks the whole database, IS(P) alone gives no right to read, X is not needed for a read.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '4' }]
+
+- id: q-db-concurrency-control-2pl-021
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q2. Database D has tables P (pages P1–P2500) and C (pages C1–C150), 160 records per page, no indexes; P3.20 is the 20th record on page P3. Locks S, X, IS, IX, SIX exist at four levels: database, table, page, record. Pick the lock requests that **maximize concurrency** while staying correct. Set `type` to Conglomerate for every company in C named MegaCorp. (HW5 Q2(b))'
+  options:
+    - { id: a, text: 'X(D)' }
+    - { id: b, text: 'SIX(D), X(C)' }
+    - { id: c, text: 'IX(D), IX(C)' }
+    - { id: d, text: 'IX(D), X(C)' }
+  answer: d
+  explanation: 'The whole C must be scanned and some rows changed: X on C under IX on D. X(D) blocks the other table too, SIX(D) adds a read lock on all of D for nothing, IX(C) alone gives no right to read or write records.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '4' }]
+
+- id: q-db-concurrency-control-2pl-022
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q2. Database D has tables P (pages P1–P2500) and C (pages C1–C150), 160 records per page, no indexes; P3.20 is the 20th record on page P3. Locks S, X, IS, IX, SIX exist at four levels: database, table, page, record. Pick the lock requests that **maximize concurrency** while staying correct. Increment `units_sold` of the 5th record on page P2450. (HW5 Q2(c))'
+  options:
+    - { id: a, text: 'IX(D), IX(P), IX(P2450), IX(P2450.5)' }
+    - { id: b, text: 'SIX(D), SIX(P), SIX(P2450), X(P2450.5)' }
+    - { id: c, text: 'IX(D), IX(P), IX(P2450), X(P2450.5)' }
+    - { id: d, text: 'IS(D), IS(P), IS(P2450), X(P2450.5)' }
+  answer: c
+  explanation: 'One record is written: X on it, IX on every ancestor. An intention lock on the record itself does not allow writing; SIX adds needless reads; IS parents cannot cover an X below.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '4' }]
+
+- id: q-db-concurrency-control-2pl-023
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q2. Database D has tables P (pages P1–P2500) and C (pages C1–C150), 160 records per page, no indexes; P3.20 is the 20th record on page P3. Locks S, X, IS, IX, SIX exist at four levels: database, table, page, record. Pick the lock requests that **maximize concurrency** while staying correct. Delete the records in C whose `type` is Shell. (HW5 Q2(d))'
+  options:
+    - { id: a, text: 'SIX(D), SIX(C)' }
+    - { id: b, text: 'IX(D), IX(C)' }
+    - { id: c, text: 'SIX(D), X(C)' }
+    - { id: d, text: 'IX(D), X(C)' }
+  answer: d
+  explanation: 'The whole C is scanned and any record may be deleted: X on C under IX on D. Shared locks on D are not needed; IX(C) alone lets nothing be deleted.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '4' }]
+
+- id: q-db-concurrency-control-2pl-024
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q2. Database D has tables P (pages P1–P2500) and C (pages C1–C150), 160 records per page, no indexes; P3.20 is the 20th record on page P3. Locks S, X, IS, IX, SIX exist at four levels: database, table, page, record. Pick the lock requests that **maximize concurrency** while staying correct. Scan all records on pages P30–P260 and modify the 5th record on P75. (HW5 Q2(e))'
+  options:
+    - { id: a, text: 'IX(D), SIX(P), IX(P75), X(P75.5)' }
+    - { id: b, text: 'IS(D), S(P), IX(P75.5)' }
+    - { id: c, text: 'IX(D), IX(P), IX(P30-P260), IX(P75), X(P75.5)' }
+    - { id: d, text: 'IS(D), SIX(P), X(P75)' }
+  answer: a
+  explanation: 'Read many pages and write one record = **SIX** on P: S for reading the table plus the right to take IX/X below; then IX(P75) and X(P75.5), with IX on D. IX on pages gives no right to read; IS parents cannot hold IX/X/SIX below them; X on the whole page P75 locks more than the one record.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '5' }]
+
+- id: q-db-concurrency-control-2pl-025
+  topic: db-concurrency-control-2pl
+  type: single
+  prompt: 'HW5 Q2(f). Same database. User C reads every record of table P while user B modifies the 7th record on page C16. Which lock sets fit best?'
+  options:
+    - { id: a, text: 'C: IS(D), S(P); B: IX(D), IX(C), IX(C16), X(C16.7)' }
+    - { id: b, text: 'C: SIX(D), S(P); B: SIX(D), IX(C), IX(C16), X(C16.7)' }
+    - { id: c, text: 'C: S(D); B: X(D)' }
+    - { id: d, text: 'C: IS(D), S(P); B: SIX(D), IX(C), IX(C16), X(C16.7)' }
+  answer: a
+  explanation: 'C needs S on P under IS(D); B needs X on one record under IX on D, C and C16. IS and IX are compatible at D, so both run at once. SIX on D is not needed by either, and S(D)/X(D) serialize the two users.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2', pages: '5' }]

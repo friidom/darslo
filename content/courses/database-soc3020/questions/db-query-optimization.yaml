@@ -100,3 +100,106 @@
   origin: ai-assisted
   review: { status: draft, reviewer: null, reviewedAt: null }
   sources: [{ sourceId: 'sha256:10bafad977e218df6c6e0d04661e3a41bd0f93023170161702fbfeab4a4edb03', pages: '105-116' }]
+
+# Homework 4 (7 questions). Answer key checked against the official CMU 15-445 Spring 2026 solutions.
+
+- id: q-db-query-optimization-008
+  topic: db-query-optimization
+  type: single
+  prompt: 'HW4 Q3(g). True or false: the query optimizer always finds the optimal plan by exhaustively costing every possible plan.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. Enumerating every plan would take longer than running the query; optimizers apply rules/heuristics first and search only part of the plan space.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '7' }]
+
+- id: q-db-query-optimization-009
+  topic: db-query-optimization
+  type: single
+  prompt: 'HW4 Q3(h). True or false: predicate and projection pushdown always improve query performance.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. If the pushed-down predicate is expensive (e.g. a UDF), it can be cheaper to evaluate it later, after a join has already removed most tuples.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '7' }]
+
+- id: q-db-query-optimization-010
+  topic: db-query-optimization
+  type: single
+  prompt: 'HW4 Q3(i). True or false: the plan with the lowest estimated cost is guaranteed to be the most efficient of the plans the optimizer enumerated.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. Costs are estimates: statistics may be stale, and assumptions such as independent predicates can be wrong (see the University example).'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '7' }]
+
+- id: q-db-query-optimization-011
+  topic: db-query-optimization
+  type: single
+  prompt: 'HW4 Q3(j). True or false: sampling-based statistics must evaluate every tuple in the table.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. Sampling looks only at a subset of the table and extrapolates.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '7' }]
+
+- id: q-db-query-optimization-012
+  topic: db-query-optimization
+  type: single
+  prompt: 'HW4 Q3(k). True or false: an equi-depth histogram keeps counts per group of values (not per key) and gives every bucket the same value range.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. The same range per bucket is an **equi-width** histogram. Equi-depth varies the bucket ranges so that every bucket holds about the same number of rows.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '7' }]
+
+- id: q-db-query-optimization-013
+  topic: db-query-optimization
+  type: single
+  prompt: 'HW4 Q3(l). `University(id, name, state, city)` has 5,000 rows; 6% have `state = ''PA''` and 0.6% have `city = ''Pittsburgh''`. Query: `WHERE state = ''PA'' AND city = ''Pittsburgh''`. Under the uniformity and independence assumptions, what is the estimated cardinality $\lceil c \rceil$? (HW4 Q3(l)i)'
+  options:
+    - { id: a, text: '1' }
+    - { id: b, text: '2' }
+    - { id: c, text: '10' }
+    - { id: d, text: '30' }
+    - { id: e, text: '300' }
+  answer: b
+  explanation: '5,000 · 0.06 · 0.006 = 1.8 → ⌈1.8⌉ = **2**.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '7-8' }]
+
+- id: q-db-query-optimization-014
+  topic: db-query-optimization
+  type: single
+  prompt: 'HW4 Q3(l). `University(id, name, state, city)` has 5,000 rows; 6% have `state = ''PA''` and 0.6% have `city = ''Pittsburgh''`. Query: `WHERE state = ''PA'' AND city = ''Pittsburgh''`. Is the estimate from the independence assumption an overestimate or an underestimate of the true cardinality? (HW4 Q3(l)ii)'
+  options:
+    - { id: a, text: 'Overestimate' }
+    - { id: b, text: 'Underestimate' }
+  answer: b
+  explanation: '**Underestimate.** City and state are correlated: every Pittsburgh row is in PA, so the true count is 5,000 · 0.006 = 30, not 2.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '8' }]

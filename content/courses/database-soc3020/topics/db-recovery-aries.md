@@ -1,7 +1,7 @@
 ---
 id: db-recovery-aries
 title: 'Crash recovery and ARIES'
-examStatus: confirmed
+examStatus: unverified
 estMinutes: 35
 summary:
   en: 'ARIES recovers from a crash in phases: analysis, then redo (forward over everything, repeating history), then undo (backward, losers only). The redo pass starts at RedoLSN, the minimum RecLSN in the dirty page table, and skips a record if the page is not dirty, if the LSN of the record is below the RecLSN of the page, or if PageLSN ≥ LSN. Undo writes compensation log records (CLRs), which are never undone; their UndoNextLSN skips work that was already undone.'
@@ -27,6 +27,9 @@ resources:
   - { title: "#21 - Database Recovery with ARIES (CMU Intro to Database Systems)", url: "https://www.youtube.com/watch?v=yVpzHdAP0TY", kind: "video", author: "CMU Database Group" }
   - { title: "Algorithms for Recovery and Isolation Exploiting Semantics", url: "https://en.wikipedia.org/wiki/Algorithms_for_Recovery_and_Isolation_Exploiting_Semantics", kind: "article", author: "Wikipedia" }
 ---
+
+> [!WARNING]
+> **May not be on the final.** The syllabus lists logging and recovery (lecture 14, the last topic), but the instructor reportedly said the last topic may be left out. This is not confirmed: study it after the other topics.
 
 ## Why it matters for the exam
 

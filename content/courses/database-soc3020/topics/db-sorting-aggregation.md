@@ -107,7 +107,12 @@ If a B+Tree index already exists on the sort key:
 - **Clustered** index → walk the leaf pages left to right. Always better than external sorting: no computation and sequential I/O.
 - **Unclustered** index → each record needs its own page read (about one I/O per record). Almost always a bad idea, except for small top-N queries.
 
+An unclustered index is as good as a clustered one in two cases (Homework 4): the query needs only the first tuple (`LIMIT 1`), or every attribute it uses is in the index — a **covering index**, read by an **index-only scan** that never touches the heap.
+
 ```question q-db-sorting-aggregation-003
+```
+
+```question q-db-sorting-aggregation-014
 ```
 
 ## Aggregation: sorting vs hashing

@@ -324,3 +324,37 @@ sources:
     publishable: false
     permissionNote: ""
     notes: ""
+  - id: sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26
+    title: "Homework 4: sorting, joins, query execution and optimization (shared by a student)"
+    fileName: hw4-db.pdf
+    mime: application/pdf
+    bytes: 126279
+    parts: 8
+    locator: page
+    kind: assignment
+    kindConfidence: 0.55
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-13T16:33:12.656Z
+    publishable: false
+    permissionNote: ""
+    notes: "Homework 4 (sorting, joins, query execution/optimization). Answer key checked against the official CMU 15-445 Spring 2026 hw4 solutions."
+  - id: sha256:00a271a4dbe7617ea6cae14458507edb93214348c2ee4fd474d76fae952cf6a2
+    title: "Homework 5: serializability, 2PL, hierarchical locking, OCC, MVCC (shared by a student)"
+    fileName: hw5-db.pdf
+    mime: application/pdf
+    bytes: 156808
+    parts: 8
+    locator: page
+    kind: assignment
+    kindConfidence: 0.55
+    kindConfirmed: true
+    extraction: text
+    partsNeedingOcr: []
+    origin: local-inbox
+    addedAt: 2026-12-13T16:33:12.690Z
+    publishable: false
+    permissionNote: ""
+    notes: "Homework 5 (serializability, 2PL, hierarchical locking, OCC, MVCC). Answer key checked against the official CMU 15-445 Spring 2026 hw5 solutions."

@@ -99,3 +99,155 @@
   origin: ai-assisted
   review: { status: draft, reviewer: null, reviewedAt: null }
   sources: [{ sourceId: 'sha256:4da2fbc4b66a7fa7dd78b73ab9a008d74667f93ea020c987f6fda66baae165a4', pages: '79, 258' }]
+
+# Homework 4 (9 questions). Answer key checked against the official CMU 15-445 Spring 2026 solutions.
+
+- id: q-db-sorting-aggregation-008
+  topic: db-sorting-aggregation
+  type: single
+  prompt: 'HW4 Q1. External merge sort of a file with $N = 8{,}000{,}000$ pages (no double buffering, no blocked I/O, quicksort in memory). With $B = 80$ buffers, how many sorted runs are produced across all passes? The final sorted file does not count as a run. (HW4 Q1(a))'
+  options:
+    - { id: a, text: '34' }
+    - { id: b, text: '80,000' }
+    - { id: c, text: '81,667' }
+    - { id: d, text: '101,282' }
+    - { id: e, text: '101,283' }
+    - { id: f, text: '101,284' }
+  answer: e
+  explanation: 'Pass 0: ⌈8,000,000 / 80⌉ = 100,000 runs. Each merge pass merges B − 1 = 79 runs: pass 1 gives ⌈100,000 / 79⌉ = 1,266 runs, pass 2 gives ⌈1,266 / 79⌉ = 17 runs, pass 3 merges those 17 into the final file. Runs: 100,000 + 1,266 + 17 = **101,283**.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '2' }]
+
+- id: q-db-sorting-aggregation-009
+  topic: db-sorting-aggregation
+  type: single
+  prompt: 'HW4 Q1. External merge sort of a file with $N = 8{,}000{,}000$ pages (no double buffering, no blocked I/O, quicksort in memory). With $B = 80$ buffers, how many passes are needed? (HW4 Q1(b))'
+  options:
+    - { id: a, text: '2' }
+    - { id: b, text: '3' }
+    - { id: c, text: '4' }
+    - { id: d, text: '5' }
+    - { id: e, text: '6' }
+  answer: c
+  explanation: '1 + ⌈log₇₉ 100,000⌉ = 1 + 3 = **4**, because 79² = 6,241 < 100,000 ≤ 79³ = 493,039.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '2' }]
+
+- id: q-db-sorting-aggregation-010
+  topic: db-sorting-aggregation
+  type: single
+  prompt: 'HW4 Q1. External merge sort of a file with $N = 8{,}000{,}000$ pages (no double buffering, no blocked I/O, quicksort in memory). With $B = 80$ buffers, how many pages does each sorted run have after the third pass (pass #2 when counting from pass #0)? (HW4 Q1(c))'
+  options:
+    - { id: a, text: '79' }
+    - { id: b, text: '80' }
+    - { id: c, text: '6,320' }
+    - { id: d, text: '6,400' }
+    - { id: e, text: '499,280' }
+    - { id: f, text: '512,000' }
+    - { id: g, text: '39,443,120' }
+  answer: e
+  explanation: 'Pass 0 runs have B = 80 pages; every merge pass multiplies the run length by B − 1 = 79. After pass #2: 80 · 79 · 79 = **499,280**. (512,000 = 80³ forgets that one buffer is the output.)'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '2' }]
+
+- id: q-db-sorting-aggregation-011
+  topic: db-sorting-aggregation
+  type: single
+  prompt: 'HW4 Q1. External merge sort of a file with $N = 8{,}000{,}000$ pages (no double buffering, no blocked I/O, quicksort in memory). With $B = 80$ buffers, what is the total I/O cost? (HW4 Q1(d))'
+  options:
+    - { id: a, text: '8,000,000' }
+    - { id: b, text: '32,000,000' }
+    - { id: c, text: '64,000,000' }
+    - { id: d, text: '128,000,000' }
+    - { id: e, text: '192,000,000' }
+  answer: c
+  explanation: 'Every pass reads and writes all pages: 2N · passes = 2 · 8,000,000 · 4 = **64,000,000**.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '2' }]
+
+- id: q-db-sorting-aggregation-012
+  topic: db-sorting-aggregation
+  type: single
+  prompt: 'HW4 Q1. External merge sort of a file with $N = 8{,}000{,}000$ pages (no double buffering, no blocked I/O, quicksort in memory). What is the smallest number of buffers $B$ that sorts the file in only **three** passes? (HW4 Q1(e))'
+  options:
+    - { id: a, text: '106' }
+    - { id: b, text: '160' }
+    - { id: c, text: '201' }
+    - { id: d, text: '241' }
+    - { id: e, text: '280' }
+  answer: c
+  explanation: 'Three passes (pass 0 + two merges) sort at most B · (B − 1)² pages. B = 201: 201 · 200² = 8,040,000 ≥ 8,000,000. B = 200: 200 · 199² = 7,920,200 — too small. Answer **201**.'
+  difficulty: 3
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '2' }]
+
+- id: q-db-sorting-aggregation-013
+  topic: db-sorting-aggregation
+  type: single
+  prompt: 'HW4 Q1(f). The DBMS has $B = 67$ buffers. What is the largest file (in pages) that external merge sort can sort in **three** passes?'
+  options:
+    - { id: a, text: '11,342' }
+    - { id: b, text: '120,050' }
+    - { id: c, text: '278,852' }
+    - { id: d, text: '291,852' }
+    - { id: e, text: '300,763' }
+  answer: d
+  explanation: 'Largest N with N ≤ B · (B − 1)²: 67 · 66² = 67 · 4,356 = **291,852**.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '2' }]
+
+- id: q-db-sorting-aggregation-014
+  topic: db-sorting-aggregation
+  type: multi
+  prompt: 'HW4 Q1(g)i. A query needs sorted output, and the sort order is a prefix of a B+Tree index key. When does an **unclustered** B+Tree index perform comparably to a **clustered** one? Select all that apply.'
+  options:
+    - { id: a, text: 'The query has LIMIT 1 and the first tuple answers it' }
+    - { id: b, text: 'The sort order exactly matches the index key' }
+    - { id: c, text: 'All attributes the query uses are in the index' }
+    - { id: d, text: 'An unclustered index is always worse than a clustered one' }
+    - { id: e, text: 'None of these' }
+  answer: [a, c]
+  explanation: 'An unclustered index is slow because each tuple may need its own random heap I/O. With LIMIT 1 both indexes fetch a single tuple. If the index contains every attribute the query needs (a **covering index**), the DBMS does an index-only scan and never touches the heap. A matching key order alone does not remove the random heap fetches.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '2' }]
+
+- id: q-db-sorting-aggregation-015
+  topic: db-sorting-aggregation
+  type: single
+  prompt: 'HW4 Q1(g)ii. True or false: hash aggregation is always more efficient than sort aggregation.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. If the result must be sorted anyway (e.g. `ORDER BY` on the grouping key) or the input is already sorted, sort aggregation can win.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '2' }]
+
+- id: q-db-sorting-aggregation-016
+  topic: db-sorting-aggregation
+  type: single
+  prompt: 'HW4 Q1(g)iii. True or false: sort aggregation cannot implement every aggregate from the lecture (DISTINCT, GROUP BY); some need hash aggregation.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. Sorting puts equal keys next to each other, so both DISTINCT (drop neighbours that repeat) and GROUP BY (aggregate each run of equal keys) work on sorted input.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '3' }]

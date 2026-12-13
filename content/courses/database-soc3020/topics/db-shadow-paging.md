@@ -19,6 +19,9 @@ sources:
     note: 'Lecture 14 "Database Logging and Recovery" slides: NO-STEAL + FORCE (27), shadow paging and its undo and redo (28, 40), disadvantages and the SQLite journal (41-42), random writes and WAL (52-53), buffer policies (75), sequential log flushes (110)'
 ---
 
+> [!WARNING]
+> **May not be on the final.** The syllabus lists logging and recovery (lecture 14, the last topic), but the instructor reportedly said the last topic may be left out. This is not confirmed: study it after the other topics.
+
 ## Why it matters for the exam
 
 Lecture 14 covers logging and recovery. Shadow paging is the one scheme in it that needs neither undo nor redo, so it is a natural comparison with WAL: know why it is simple to recover, and why most systems still keep a log.

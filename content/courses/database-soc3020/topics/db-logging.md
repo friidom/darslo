@@ -1,7 +1,7 @@
 ---
 id: db-logging
 title: 'Database logging: WAL, buffer policies, checkpoints'
-examStatus: confirmed
+examStatus: unverified
 estMinutes: 30
 summary:
   en: 'A transaction counts as committed once its commit record is on stable storage. Write-ahead logging (WAL) writes a log record before the data page it describes, and all log records of a transaction before its commit record. Buffer policies: steal (dirty pages of uncommitted transactions may be written to disk) requires undo; no-force (pages need not be flushed at commit) requires redo; steal plus no-force is the standard choice. Group commit amortizes log flushes, and fuzzy checkpoints avoid stopping the system.'
@@ -28,9 +28,12 @@ resources:
   - { title: "Write-ahead logging", url: "https://en.wikipedia.org/wiki/Write-ahead_logging", kind: "article", author: "Wikipedia" }
 ---
 
+> [!WARNING]
+> **May not be on the final.** The syllabus lists logging and recovery (lecture 14, the last topic), but the instructor reportedly said the last topic may be left out. This is not confirmed: study it after the other topics.
+
 ## Why it matters for the exam
 
-Week 13 (logging) and week 14 (recovery) are both in the final, which assesses "transaction/recovery reasoning". Lecture 14 slides on logging are cited below; this lesson follows the textbook (Chapter 19). Know which buffer policy needs undo or redo, the WAL rule, and how checkpoints shorten recovery.
+Week 13 (logging) and week 14 (recovery) are both in the syllabus for the final, which assesses "transaction/recovery reasoning". Lecture 14 slides on logging are cited below; this lesson follows the textbook (Chapter 19). Know which buffer policy needs undo or redo, the WAL rule, and how checkpoints shorten recovery.
 
 ## Failures and storage
 

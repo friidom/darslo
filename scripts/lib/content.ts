@@ -98,12 +98,23 @@ export function explainsByLetter(explanation: string): boolean {
 }
 
 /**
+ * У вариантов есть естественный порядок — True/False, Yes/No или числа по возрастанию («1,040» < «28,000»):
+ * перемешанные они только мешают, а место правильного ответа и так не постоянное.
+ */
+export function naturalOrder(texts: string[]): boolean {
+  const s = texts.join('|')
+  if (s === 'True|False' || s === 'Yes|No') return true
+  const nums = texts.map((t) => (/^\d[\d,]*(\.\d+)?$/.test(t) ? Number(t.replace(/,/g, '')) : NaN))
+  return nums.length > 1 && nums.every((n, i) => !Number.isNaN(n) && (i === 0 || n > nums[i - 1]!))
+}
+
+/**
  * Перемешивает варианты single/multi детерминированно по id вопроса.
  * Без этого правильный ответ стоял первым примерно в 60% вопросов. Подписи (a, b, c…) идут по порядку, ответ пересчитывается.
  */
 export function shuffleOptions<T extends Question>(q: T): T {
   if (q.type !== 'single' && q.type !== 'multi') return q
-  if (explainsByLetter(q.explanation)) return q
+  if (explainsByLetter(q.explanation) || naturalOrder(q.options.map((o) => o.text))) return q
   const rnd = mulberry32(hash32(q.id))
   const labels = q.options.map((o) => o.id)
   const order = [...q.options]

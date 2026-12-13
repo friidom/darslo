@@ -125,3 +125,89 @@
   origin: ai-assisted
   review: { status: draft, reviewer: null, reviewedAt: null }
   sources: [{ sourceId: 'sha256:4fba93eb338905b77c38ef4b06065dbdf7e77202d2f83d8bb2c2aac7a46bf2a2', pages: '152-177' }]
+
+# Homework 4 (6 questions). Answer key checked against the official CMU 15-445 Spring 2026 solutions.
+
+- id: q-db-query-execution-009
+  topic: db-query-execution
+  type: single
+  prompt: 'HW4 Q3(a). True or false: the iterator model lets every tuple flow through the **entire** chain of operators in the plan before the next tuple is fetched.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. That holds only within one pipeline. A **pipeline breaker** (build side of a hash join, ORDER BY, some subqueries) must consume all of its input before it emits anything, so a plan can have several pipelines.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '7' }]
+
+- id: q-db-query-execution-010
+  topic: db-query-execution
+  type: single
+  prompt: 'HW4 Q3(b). True or false: with up-to-date zone maps the DBMS can answer some queries without reading any tuples from the table heap.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: a
+  explanation: 'True. A zone map stores MIN, MAX, COUNT and so on per page or block, so e.g. `SELECT MIN(x)` can be answered from the zone maps alone.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '7' }]
+
+- id: q-db-query-execution-011
+  topic: db-query-execution
+  type: single
+  prompt: 'HW4 Q3(c). True or false: for a query with several OR predicates, a multi-index scan always beats a sequential scan.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. If the OR predicates together match a large part of the table, a sequential scan is cheaper than many random index lookups.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '7' }]
+
+- id: q-db-query-execution-012
+  topic: db-query-execution
+  type: single
+  prompt: 'HW4 Q3(d). True or false: for OLAP queries on large data, intra-query parallelism is usually **not** preferred.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. Large analytical queries gain the most from running one query on several workers (intra-query parallelism): it cuts latency.'
+  difficulty: 1
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '7' }]
+
+- id: q-db-query-execution-013
+  topic: db-query-execution
+  type: single
+  prompt: 'HW4 Q3(e). True or false: the process-per-worker model gives better fault isolation **and** better scheduling control than the thread-per-worker model.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. Processes do isolate faults better, but with threads the DBMS controls scheduling itself; with processes it relies on the OS scheduler.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '7' }]
+
+- id: q-db-query-execution-014
+  topic: db-query-execution
+  type: single
+  prompt: 'HW4 Q3(f). True or false: in OLAP workloads the vectorized model is faster mainly because it does fewer disk I/Os.'
+  options:
+    - { id: a, text: 'True' }
+    - { id: b, text: 'False' }
+  answer: b
+  explanation: 'False. The gain is CPU-side: one `next()` call returns a batch instead of one tuple, so far fewer function calls, better cache use and SIMD over the batch.'
+  difficulty: 2
+  origin: ai-assisted
+  review: { status: draft, reviewer: null, reviewedAt: null }
+  sources: [{ sourceId: 'sha256:a74572afa845eabbceca80bcfc9b886dfc315e008b342b58565d0b962c0ffa26', pages: '7' }]

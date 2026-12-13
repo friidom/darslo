@@ -21,6 +21,8 @@ exam:
     Syllabus: the final covers weeks 8–14 with emphasis on query execution, optimization, transactions,
     logging/recovery and end-to-end reasoning; exams assess algorithm traces, invariants, cost calculations
     and transaction/recovery reasoning. Weight: final 30%, midterm 30%, homework 20%, quizzes 10%, attendance 10%.
+    The instructor reportedly said the last topic (lecture 14, logging and recovery) may not be on the final; not confirmed,
+    so those three lessons are marked unverified. Homework 4 and 5 are added as practice questions (prompts start with HW4/HW5).
   sources:
     - sourceId: 'sha256:7de0970ad40d3336265a67dceac8d988f29ff0ad74d6191fc303f35eaa8d4d05'
       pages: '1'
